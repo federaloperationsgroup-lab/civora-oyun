@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-17-53cc619b-0b92b6e (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ozet",{async ac(kap){let o=null,g=null,isb=null,hk=null,cs=null,yv=null,ek=null;const baskent=BaskentSahnesi.ac();baskent.dinle("sec",ad=>{const rota={meclis:"ulke/meclis",kisla:"ul\
 ke/cephe",depo:"sehir/is",hazine:"ulke/ekonomi"}[ad];rota&&Kabuk.git(rota)});async function yukle(){[o,g,isb,hk,cs,ek,yv]=await Promise.all([Sunucu.cagir("country_overview"),Sunucu.cagir("customs").catch(
 ()=>null),Sunucu.cagir("coop_status").catch(()=>null),Sunucu.cagir("movement_status").catch(()=>null),Sunucu.cagir("capital_scene").catch(()=>null),Sunucu.cagir("seizure_status").catch(()=>null),Sunucu.
@@ -284,10 +284,10 @@ n:sayi(adaylar.length)}):\u00E7("Adayl\u0131k {zaman} ba\u015Flar.",{zaman:esc(s
         <div class="satir" style="margin-top:8px"><button class="dugme ${oylama&&!e.me_voted&&!b.voter_code?"altin":"ikincil"} kucuk-d" data-bld-ac="${esc(b.region_id)}">${ikon("landmark")}${oylama&&!e.
 me_voted&&!b.voter_code?\u00E7("Oy ver"):adaylik&&!e.me_candidate&&!b.voter_code&&!b.me_president?\u00E7("Aday ol"):\u00E7("Belediyeye git")}</button></div>
       </section>`}function ciz(){durdur();const e=v.s.election,sonuc=e&&["runoff","certified"].includes(e.stage)?e.results:null;kap.innerHTML=`<div class="sayfa">
-        <div class="sayfa-bas"><div>${ulkeUst(v.s.country_id,\u00E7("Se\xE7im"))}<h1 class="b1">${e?e.kind==="founding"?\u00E7("Kurucu Meclis se\xE7imi"):e.kind==="early"?\u00E7("Ola\u011Fan\xFCst\xFC se\xE7im"):
-\u00E7("Ba\u015Fkan ve meclis se\xE7imi"):\u00E7("Se\xE7im")}</h1>
-          <p class="aciklama">${e?`${esc(ASAMA[e.stage]??e.stage)}${siradakiAn(e)?` \xB7 ${esc(SIRADAKI_AD[e.stage]??"")} <b data-bitis="${siradakiAn(e)}"></b>`:""}`:\u00E7("Planl\u0131 se\xE7im yok.")}\
-</p></div>
+        <div class="sayfa-bas"><div>${ulkeUst(v.s.country_id,\u00E7("Se\xE7im"))}<div class="baslik-satir tarihli"><h1 class="b1">${e?e.kind==="founding"?\u00E7("Kurucu Meclis se\xE7imi"):e.kind==="ea\
+rly"?\u00E7("Ola\u011Fan\xFCst\xFC se\xE7im"):\u00E7("Ba\u015Fkan ve meclis se\xE7imi"):\u00E7("Se\xE7im")}</h1>${e&&siradakiAn(e)?tarihRozeti(siradakiAn(e),{etiket:SIRADAKI_AD[e.stage]??"",saat:!0,canli:!0}):
+""}</div>
+          ${e?"":`<p class="aciklama">${\u00E7("Planl\u0131 se\xE7im yok.")}</p>`}</div>
           ${e?`<span class="cip ${e.stage==="voting"||e.stage==="runoff"?"altin":""}">${ikon("calendar")}${esc(ASAMA[e.stage]??e.stage)}</span>`:""}</div>
         ${ogreticiBandi(e)}
         ${e?.kind==="early"?olaganustuBandi(e):""}
@@ -578,5 +578,5 @@ yetki);pencereForm({ust:\u00E7("Sava\u015F ilan\u0131"),baslik:bolgeAdi(hedef),o
           <p class="kucuk">${\u00E7("\u0130lk turdan {n} saat \xF6ncesine kadar iptal edebilirsin; ilan bedeli geri gelmez.",{n:Number(v.w.cancel_cutoff_h??6)})}</p>`,is:async()=>{const s=await Sunucu.
 yap("campaign_declare",{p_authorization:yetki,p_target_region:hedef,p_origin_region:koken});tost(\u00E7("Sava\u015F ilan edildi. \u0130lk tur: {zaman}.",{zaman:saatYaz(s.first_round_at)}),"swords"),Durum.
 askerlik().catch(()=>{}),await tazele()}})}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{olay==="parliament.motion_voted"&&
-salon.oy(yuk?.data),/^(parliament\.|office\.|tax\.|citizenship\.policy|country\.war_)/.test(olay)&&tazele()});return()=>{durdur(),b1(),salon.kapat()}}}),Parcalar.tamam("ek_27_ulke","2026-11-17-53cc619\
-b-0b92b6e");
+salon.oy(yuk?.data),/^(parliament\.|office\.|tax\.|citizenship\.policy|country\.war_)/.test(olay)&&tazele()});return()=>{durdur(),b1(),salon.kapat()}}}),Parcalar.tamam("ek_27_ulke","2026-11-24-f852942\
+4-aea482d");

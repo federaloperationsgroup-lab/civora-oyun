@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-17-53cc619b-0b92b6e (ek_98zb_moderasyon.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98zb_moderasyon.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/moderasyon",{async ac(kap){const roller=Durum.v.ozet?.character?.staff??[],moderator=roller.some(r=>r==="moderator"||r==="admin"),teknik=roller.some(r=>["admin","release","support"].
 includes(r)),v={genel:null,sekme:moderator?"rapor":"sunucu",tur:null,kuyruk:null,bekleyen:null,arama:"",sonuc:null,kayit:null,kayitSonu:!1,sunucu:null,isler:!1,guven:null,guvenTur:null};try{const s=sessionStorage.
 getItem("civora.moderasyon");(moderator&&["rapor","bekleyen","inceleme","oyuncu","kayit"].includes(s)||teknik&&s==="sunucu")&&(v.sekme=s)}catch{}await Durum.kurallar().catch(()=>null);async function yukle(){
@@ -105,17 +105,16 @@ div>`:""}
 ...moderator?[["rapor",\u00E7("Raporlar"),Number(g.open_subjects??0)],["bekleyen",\u00E7("Onay ve itiraz"),Number(g.pending_approvals??0)+Number(g.pending_appeals??0)+Number(g.review_needed??0)],["inc\
 eleme",\u00E7("\u0130nceleme"),Object.values(v.guven?.counts??{}).reduce((a,b)=>a+Number(b),0)],["oyuncu",\u00E7("Oyuncu"),0],["kayit",\u00E7("Kay\u0131t"),0]]:[],...teknik?[["sunucu",\u00E7("Sunucu"),
 (v.sunucu?.open??[]).length]]:[]];kap.innerHTML=`<div class="sayfa sayfa-dar">
-        <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><h1 class="b1">${\u00E7("Moderasyon")}</h1>
+        <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><div class="baslik-satir"><h1 class="b1">${\u00E7("Moderasyon")}</h1>${yenileDugmesi("mod-yenile")}</div>
           <p class="aciklama">${\u00E7("Raporlara bak, gerek\xE7eyle karar ver. Her i\u015Flem kayda ge\xE7er. Kendinle ilgili kay\u0131tta i\u015Flem yapamazs\u0131n; a\u011F\u0131r ask\u0131y\u0131 ikinci bir yetkili onaylar.")}\
-</p></div>
-          <button class="dugme ikincil kucuk-d" type="button" id="mod-yenile">${ikon("rotate-cw")}${\u00E7("Yenile")}</button></div>
+</p></div></div>
         <p class="kucuk" id="mod-ozet">${moderator?`${\u00E7("{n} a\xE7\u0131k konu ({r} rapor)",{n:Number(g.open_subjects??0),r:Number(g.open_reports??0)})} \xB7 ${\u00E7("{n} onay bekleyen",{n:Number(
 g.pending_approvals??0)})} \xB7 ${\u00E7("{n} itiraz",{n:Number(g.pending_appeals??0)})} \xB7 ${\u00E7("{n} inceleme",{n:Number(g.review_needed??0)})}`:\u00E7("Teknik yetki: sunucu panosu")}${g.is_admin?
 " \xB7 "+\u00E7("y\xF6netici"):""}</p>
         <div class="secim-sec" role="tablist" style="margin:10px 0">${sekmeler.map(([k,ad,n])=>`<button class="secim-cip" type="button" data-mod-sekme="${k}" aria-pressed="${v.sekme===k}">${esc(ad)}${n?
 ` <b class="sayi-rozet">${n}</b>`:""}</button>`).join("")}</div>
         <section class="kart" id="mod-icerik">${v.sekme==="rapor"?raporlarHtml():v.sekme==="bekleyen"?bekleyenHtml():v.sekme==="inceleme"?incelemeHtml():v.sekme==="oyuncu"?oyuncuHtml():v.sekme==="sunu\
-cu"?sunucuHtml():kayitHtml()}</section></div>`,bagla()}function bagla(){$("#mod-yenile",kap).onclick=()=>tazele();for(const b of $$("[data-ekonomi-yer]",kap))b.onclick=()=>paraAkisiPenceresi(b.dataset.
+cu"?sunucuHtml():kayitHtml()}</section></div>`,bagla()}function bagla(){yenileBagla($("#mod-yenile",kap),()=>tazele());for(const b of $$("[data-ekonomi-yer]",kap))b.onclick=()=>paraAkisiPenceresi(b.dataset.
 ekonomiYer);for(const b of $$("[data-mod-sekme]",kap))b.onclick=async()=>{v.sekme=b.dataset.modSekme;try{sessionStorage.setItem("civora.moderasyon",v.sekme)}catch{}await tazele()};for(const b of $$("[\
 data-mod-tur]",kap))b.onclick=async()=>{v.tur=b.dataset.modTur||null,await tazele()};for(const b of $$("[data-guven-tur]",kap))b.onclick=()=>{v.guvenTur=b.dataset.guvenTur||null,ciz()};for(const b of $$(
 "[data-guven-incele]",kap))b.onclick=()=>{const[tur,ref]=[b.dataset.guvenIncele.slice(0,b.dataset.guvenIncele.indexOf("|")),b.dataset.guvenIncele.slice(b.dataset.guvenIncele.indexOf("|")+1)];modGerekce(
@@ -136,4 +135,4 @@ rt");return}try{v.sonuc=await Sunucu.cagir("mod_player_search",{p_query:v.arama}
 b.dataset.modOyuncu,sonra);$("#ops-isler-ac",kap)?.addEventListener("click",()=>{v.isler=!v.isler,ciz()}),$("#mod-kayit-daha",kap)?.addEventListener("click",async()=>{const son=(v.kayit??[]).at(-1);try{
 const x=await Sunucu.cagir("mod_log",{p_before:son?Number(son.id):null,p_limit:50});v.kayit=[...v.kayit??[],...x],v.kayitSonu=x.length<50,ciz()}catch(err){tost(hataMetni(err),"circle-alert")}})}const tazele=tazeleyici(
 async()=>{await yukle(),ciz()});await yukle(),ciz();const saat=setInterval(()=>{!document.hidden&&kap.isConnected&&!document.querySelector(".perde")&&tazele()},6e4);return()=>clearInterval(saat)}}),Parcalar.
-tamam("ek_98zb_moderasyon","2026-11-17-53cc619b-0b92b6e");
+tamam("ek_98zb_moderasyon","2026-11-24-f8529424-aea482d");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-17-53cc619b-0b92b6e (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("meydan/meydan",{async ac(kap){let sc=null,d=null,kapandi=!1,yer=null,dinleBirak=null,sonTellal;const kart=MeydanSahnesi.ac(),benimUlke=()=>Durum.v.ozet?.character?.citizenship??null;let ms=null,
 kanalBirak=null,kalp=null,kalpMs=0,durumZaman=null,sonEylem=0,giriyor=null,dbEylem=!1;const kisiler=new Map,yuruS={son:0,pencere:0,n:0,bekleyen:null,zaman:null};let benYerel=null;const benimki=()=>ms?
 kisiler.get(ms.presence_id)??null:null;let evcilim=null;const evcilYuruyenler=()=>(evcilim?.pets??[]).filter(p=>evcilYuruyen(p.species));async function evcilYukle(){const x=await Sunucu.cagir("pets").
@@ -120,8 +120,8 @@ akisSayfa()}function kayitlarSayfa(){kart.sayfaAc("kayitlar",\u00E7("Resm\xEE ka
 p class="bos">${\u00E7("Son yedi g\xFCnde resm\xEE kay\u0131t yok.")}</p>`}
         <button class="dugme sade kucuk-d tam" type="button" data-meydan-akis-git>${ikon("arrow-right")}${\u00E7("Ak\u0131\u015F'\u0131n tamam\u0131")}</button>`,s=>$("[data-meydan-akis-git]",s)?.addEventListener(
 "click",()=>Kabuk.git("meydan/akis")))}const YAN_KAPSAM={all:\u00E7("Hepsi"),country:\u00E7("\xDClkem"),world:\u00E7("D\xFCnya")};async function yanYukle(){const[f,kurallar]=await Promise.all([Sunucu.
-cagir("square_feed",{p_scope:yan.kapsam,p_mode:"recent",p_limit:12}).catch(()=>({posts:[]})),Durum.kurallar()]);yan.posts=f.posts??[],yan.kurallar=kurallar,yan.yeni=0}const yanPaylasim=p=>`<article cl\
-ass="meydan-akis-satir" data-post="${p.post_id}">
+cagir("square_feed",{p_scope:yan.kapsam,p_mode:"recent",p_limit:MEYDAN_AKIS_SON}).catch(()=>({posts:[]})),Durum.kurallar()]);yan.posts=f.posts??[],yan.kurallar=kurallar,yan.yeni=0}const yanPaylasim=p=>`\
+<article class="meydan-akis-satir" data-post="${p.post_id}">
         <button class="meydan-akis-yazar" type="button" data-profil="${esc(p.author_id)}"><b>${esc(p.author_name)}</b><span class="kucuk">${esc(zamanOnce(p.at))}${p.podium?" \xB7 "+esc(\u00E7("k\xFCrs\xFCde\
 n")):""}</span></button>
         <p class="meydan-akis-metin" data-ac="${p.post_id}">${bahsetmeli(meydanKisa(p.body,200))}</p>
@@ -277,4 +277,4 @@ kapandi||tazele()},600)};if(await yukle(),kapandi||(await Promise.all([akisYukle
 b1=Durum.dinle("ulke-olay",x=>{gecikmeliTazele(),x?.olay==="square.new"&&yeniPaylasim()}),b2=Durum.dinle("olay",({olay})=>{/^(travel\.|friend\.|signing\.)/.test(olay)&&gecikmeliTazele()}),b3=Sunucu.Canli.
 dinle("public:square",olay=>{olay==="square.new"&&(yeniPaylasim(),akisGecikmeli())}),saat=setInterval(()=>{document.hidden||tazele()},6e4);return()=>{kapandi=!0,clearInterval(saat),clearTimeout(gecikme),
 clearTimeout(akisGecikme),b1(),b2(),b3(),dinleBirak?.(),kart.kapat(),clearInterval(kalp),clearTimeout(durumZaman),clearTimeout(yuruS.zaman),clearTimeout(kapiNiyet?.zaman),clearInterval(kursuSaat),clearTimeout(
-kursuYurutZaman),document.removeEventListener("visibilitychange",gorunurluk),kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan","2026-11-17-53cc619b-0b92b6e");
+kursuYurutZaman),document.removeEventListener("visibilitychange",gorunurluk),kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan","2026-11-24-f8529424-aea482d");

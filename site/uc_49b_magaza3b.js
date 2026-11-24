@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-17-53cc619b-0b92b6e (uc_49b_magaza3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-11-24-f8529424-aea482d (uc_49b_magaza3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function magaza3bAraclar(THREE){const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.7,...ek}),golge=m=>(m.castShadow=!0,m.receiveShadow=!0,m);return{M,kutu:(gx,gy,gz,mat,x=0,y=0,z=0)=>{
 const m=golge(new THREE.Mesh(new THREE.BoxGeometry(gx,gy,gz),mat));return m.position.set(x,y+gy/2,z),m},silindir:(r1,r2,y0,boy,mat,x=0,z=0,n=14)=>{const m=golge(new THREE.Mesh(new THREE.CylinderGeometry(
 r1,r2,boy,n),mat));return m.position.set(x,y0+boy/2,z),m},kure:(r,mat,x=0,y=0,z=0,n=14)=>{const m=golge(new THREE.Mesh(new THREE.SphereGeometry(r,n,Math.max(6,n-4)),mat));return m.position.set(x,y,z),
@@ -88,5 +88,13 @@ fill()}),kure=new THREE.Mesh(new THREE.SphereGeometry(.2,20,14),new THREE.MeshSt
 eksen.rotation.z=.4,eksen.add(kure),g.add(eksen);const yay=new THREE.Mesh(new THREE.TorusGeometry(.23,.012,6,24,Math.PI),ayak);return yay.position.y=.88,yay.rotation.set(0,Math.PI/2,.4+Math.PI/2),g.add(
 yay),g},esya_bayrak:(A,c,c2,THREE)=>{const g=new THREE.Group,m=A.M(c,{roughness:.3,metalness:.6});g.add(A.silindir(.18,.22,0,.08,A.M("#5E534B"),0,0,14),A.silindir(.022,.022,.08,1.95,m,0,0,8),A.kure(.04,
 m,0,2.05,0,10));const geo=new THREE.PlaneGeometry(.46,.32,8,1),pos=geo.attributes.position;for(let i=0;i<pos.count;i++)pos.setZ(i,Math.sin((pos.getX(i)+.23)*10)*.025);geo.computeVertexNormals();const bez=new THREE.
-Mesh(geo,A.M(c2,{roughness:.85,side:THREE.DoubleSide}));return bez.position.set(.25,1.82,0),bez.castShadow=!0,g.add(bez),g}};function magazaEsya3b(THREE,id,urun){const yap=MAGAZA_ESYA_3B[id];if(!yap)return null;
-const d=urun?.data??{};return yap(magaza3bAraclar(THREE),d.color??"#8E6A4A",d.color2??"#2B2724",THREE)}Parcalar.tamam("uc_49b_magaza3b","2026-11-17-53cc619b-0b92b6e");
+Mesh(geo,A.M(c2,{roughness:.85,side:THREE.DoubleSide}));return bez.position.set(.25,1.82,0),bez.castShadow=!0,g.add(bez),g}},MAGAZA_MODEL_ADI={esya_semaver:"meydan_semaver"},MAGAZA_MODEL_EK={esya_gramofon:(g,A)=>{
+const plak=A.silindir(.11,.11,.317,.01,A.M("#1E1E22",{roughness:.3}),.17,-.05,20);plak.name="plak",plak.add(A.kutu(.035,.003,.035,A.M("#B8862E",{roughness:.5}),.04,.01,0)),g.add(plak)},esya_plak:(g,A)=>{
+g.add(A.silindir(.13,.13,1.024,.01,A.M("#1E1E22",{roughness:.25}),.5,0,20))},esya_ayakli_saat:(g,A,THREE)=>{const kol=(ad,en,boy,z)=>{const k=new THREE.Group;return k.name=ad,k.position.set(0,1.52,z),
+k.add(A.kutu(en,boy,.006,A.M("#2B2724"),0,0,0)),k};g.add(kol("akrep",.016,.085,.222),kol("yelkovan",.011,.13,.228));const sarkac=new THREE.Group;sarkac.name="sarkac",sarkac.position.set(0,1.12,.03);const pirinc=A.
+M("#D9A548",{metalness:.7,roughness:.3}),top=A.silindir(.065,.065,0,.015,pirinc,0,0,16);top.rotation.x=Math.PI/2,top.position.set(0,-.58,0),sarkac.add(top,A.kutu(.012,.55,.01,pirinc,0,-.55,0)),g.add(sarkac)},
+esya_bust:(g,A,THREE)=>{const k=new THREE.Group;return k.add(A.kutu(.42,.98,.42,A.M("#5E534B",{roughness:.5}),0,0,0),A.kutu(.5,.06,.5,A.M("#716359"),0,.98,0)),g.position.y=1.04,k.add(g),k},esya_bonsai:(g,A,THREE)=>{
+const k=new THREE.Group;return k.add(A.kutu(.6,.5,.5,A.M("#6B4423"),0,0,0)),g.position.y=.5,k.add(g),k},esya_semaver:(g,A,THREE)=>{const k=new THREE.Group;k.add(A.kutu(.6,.5,.5,A.M("#8B6B4A"),0,0,0)),
+g.scale.setScalar(.6),g.position.set(0,.5,.02),k.add(g);const buhar=new THREE.Object3D;return buhar.name="buhar",buhar.position.set(-.19,.97,-.06),k.add(buhar),k}},magazaModelAdi=id=>MAGAZA_MODEL_ADI[id]??
+id;function magazaModelEk(THREE,id,g){const f=MAGAZA_MODEL_EK[id];return f&&f(g,magaza3bAraclar(THREE),THREE)||g}function magazaEsya3b(THREE,id,urun){const yap=MAGAZA_ESYA_3B[id];if(!yap)return null;const d=urun?.
+data??{};return yap(magaza3bAraclar(THREE),d.color??"#8E6A4A",d.color2??"#2B2724",THREE)}Parcalar.tamam("uc_49b_magaza3b","2026-11-24-f8529424-aea482d");

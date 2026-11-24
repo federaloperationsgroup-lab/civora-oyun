@@ -1,13 +1,14 @@
-// Civora istemcisi 2026-11-17-53cc619b-0b92b6e (ek_98ze_ekonomi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98ze_ekonomi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ekonomi",{async ac(kap){let pano=null,kamu=null,stok=null,lojistik=null,kapandi=!1,para=null,paraSehir=null;try{paraSehir=sessionStorage.getItem("civora.ekonomi.sehir")||null,sessionStorage.
 removeItem("civora.ekonomi.sehir")}catch{}let ulkeSec=null;try{ulkeSec=sessionStorage.getItem("civora.ekonomi.ulke")||null}catch{}const sahne=EkonomiSahnesi.ac();sahne.dinle("sec",ad=>{if(ad==="pano"){
 $("#ekonomi-akis",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});return}const rota={pazar:"sehir/pazar",hazine:"ulke/ozet",belediye:"sehir/belediye"}[ad];rota&&Kabuk.git(rota)});
-const vatandaslik=()=>Durum.v.ozet?.character?.citizenship??null;async function yukle(){await Durum.ozet(),lojistik=await Sunucu.cagir("logistics_me").catch(()=>lojistik),[vatandaslik(),lojistik?.country_id].
-filter(Boolean).includes(ulkeSec)||(ulkeSec=null);const ulke=ulkeSec??vatandaslik();[pano,kamu,stok,para]=await Promise.all([Sunucu.cagir("economy_board",ulke?{p_country:ulke}:{}),Sunucu.cagir("procur\
-ement_list",ulke?{p_country:ulke}:{}),ulke===vatandaslik()?Sunucu.cagir("state_stock_status").catch(()=>null):null,Durum.v.kurallar?.data?.ops?.economyPlace?paraAkisiYukle(ulke,paraSehir).catch(()=>null):
-null])}function paraBagla(){const sec=$("#para-yer",kap);sec&&(sec.onchange=async()=>{paraSehir=sec.value||null;try{para=await paraAkisiYukle(biz(),paraSehir)}catch(e){tost(hataMetni(e),"circle-alert");
-return}if(kapandi)return;const k=$("#para-akisi",kap);k&&(k.outerHTML=paraAkisiHtml(para.v,paraAkisiSecici(para.ulkeV,paraSehir)),paraBagla())})}function ulkeSecimi(){const v0=vatandaslik(),b=lojistik?.
-country_id;if(!v0||!b||b===v0)return"";const sec=biz(),d=(u,ad)=>`<button class="dugme ${u===sec?"":"ikincil"} kucuk-d" type="button" data-ekonomi-ulke="${esc(u)}" aria-pressed="${u===sec}">
+const vatandaslik=()=>Durum.v.ozet?.character?.citizenship??null;async function yukle(){await Promise.all([Durum.ozet(),Durum.kurallar().catch(()=>null)]),lojistik=await Sunucu.cagir("logistics_me").catch(
+()=>lojistik),[vatandaslik(),lojistik?.country_id].filter(Boolean).includes(ulkeSec)||(ulkeSec=null);const ulke=ulkeSec??vatandaslik();[pano,kamu,stok,para]=await Promise.all([Sunucu.cagir("economy_bo\
+ard",ulke?{p_country:ulke}:{}),Sunucu.cagir("procurement_list",ulke?{p_country:ulke}:{}),ulke===vatandaslik()?Sunucu.cagir("state_stock_status").catch(()=>null):null,Durum.v.kurallar?.data?.ops?.economyPlace?
+paraAkisiYukle(ulke,paraSehir).catch(()=>null):null])}function paraBagla(){const sec=$("#para-yer",kap);sec&&(sec.onchange=async()=>{paraSehir=sec.value||null;try{para=await paraAkisiYukle(biz(),paraSehir)}catch(e){
+tost(hataMetni(e),"circle-alert");return}if(kapandi)return;const k=$("#para-akisi",kap);k&&(k.outerHTML=paraAkisiHtml(para.v,paraAkisiSecici(para.ulkeV,paraSehir)),paraBagla())})}function ulkeSecimi(){
+const v0=vatandaslik(),b=lojistik?.country_id;if(!v0||!b||b===v0)return"";const sec=biz(),d=(u,ad)=>`<button class="dugme ${u===sec?"":"ikincil"} kucuk-d" type="button" data-ekonomi-ulke="${esc(u)}" a\
+ria-pressed="${u===sec}">
         <span class="ulke-nokta" style="background:${ulkeRenk(u)}"></span> ${esc(ad)}</button>`;return`<div class="oneri-dugmeler" style="margin:0 0 14px" role="group" aria-label="${esc(\u00E7("G\xF6ster\
 ilen \xFClke"))}">
         ${d(v0,\u00E7("Vatanda\u015F\u0131 oldu\u011Fun \xFClke \xB7 {ulke}",{ulke:ulkeAdi(v0)}))}${d(b,\u00E7("Bulundu\u011Fun \xFClke \xB7 {ulke}",{ulke:ulkeAdi(b)}))}</div>`}const biz=()=>pano?.country_id??
@@ -140,5 +141,5 @@ store"),await tazele()}}),yaz=()=>{const m=adetAl(new FormData(p.form).get("mikt
 para hazineye).",{kr:kr(top)}):\u00E7("Miktar\u0131 denetle.")};p.form.addEventListener("input",yaz),yaz()}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.
 dinle("ulke-olay",({olay})=>{/^procurement\./.test(olay)&&tazele()}),b2=Sunucu.Canli.dinle("public:procurement",(olay,yuk)=>{yuk?.data?.country_id===biz()&&tazele()}),b3=Durum.dinle("olay",({olay})=>{
 /^(shipment\.|market\.)/.test(olay)&&tazele()}),zaman=setInterval(async()=>{if(document.visibilityState!=="visible")return;const ulke=biz(),yeni=await Sunucu.cagir("economy_board",ulke?{p_country:ulke}:
-{}).catch(()=>null);yeni&&!kapandi&&(pano=yeni,sahne.yaz(pano))},6e4);return()=>{kapandi=!0,b1(),b2(),b3(),clearInterval(zaman),sahne.kapat()}}}),Parcalar.tamam("ek_98ze_ekonomi","2026-11-17-53cc619b-\
-0b92b6e");
+{}).catch(()=>null);yeni&&!kapandi&&(pano=yeni,sahne.yaz(pano))},6e4);return()=>{kapandi=!0,b1(),b2(),b3(),clearInterval(zaman),sahne.kapat()}}}),Parcalar.tamam("ek_98ze_ekonomi","2026-11-24-f8529424-\
+aea482d");

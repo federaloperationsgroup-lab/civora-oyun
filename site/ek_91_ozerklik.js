@@ -1,28 +1,32 @@
-// Civora istemcisi 2026-11-17-53cc619b-0b92b6e (ek_91_ozerklik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_91_ozerklik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/bolge",{async ac(kap){let s=null,bolge=ozkBakilan;ozkBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac();sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#ozk-adaylar",
 kap):$("#ozk-oy",kap)??$("#ozk-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"};let secilenAd=null;
 async function yukle(){[s]=await Promise.all([Sunucu.cagir("autonomy_status",{p_region:bolge}),Durum.ozet(),Durum.kurallar()])}const r=()=>s.rule,bk=()=>s.independence?.rule??(()=>{const c=Durum.v.kurallar?.
 data?.civic;return c?.independence?{...c.independence,warFreeDays:c.autonomy?.region?.warFreeDays,voter:c.autonomy?.voter,petition:{...c.independence.petition,signerRetentionDays:c.autonomy?.petition?.
 signerRetentionDays}}:null})(),ben=()=>Durum.v.ozet?.character??{},benimBolgem=()=>!!s.region.my_region;function sart(tamam,ad,alt){return`<div class="sart ${tamam?"tamam":"eksik"}">${ikon(tamam?"badg\
-e-check":"circle-alert")}<span><b>${esc(ad)}</b><span class="kucuk">${esc(alt)}</span></span><span></span></div>`}function engelHtml(b,bgm=!1){return b?`<div class="hata-kutusu" data-${bgm?"bgm":"ozk"}\
--engel="${esc(b.code)}">${ikon("circle-alert")}<span>${esc(bgm?bgmEngel(b.code,bk()):ozkEngel(b.code,r()))}${b.until?" "+\u00E7("A\xE7\u0131l\u0131\u015F: {zaman}.",{zaman:esc(saatYaz(b.until))})+` <b\
- data-bitis="${esc(b.until)}"></b>`:""}</span></div>`:""}function sartlarKarti(){const g=s.region,b=s.blocker,me=s.me,c=ben(),k=r(),bolgeSart=[sart(!g.capital,\u00E7("Ba\u015Fkent de\u011Fil"),\u00E7(
-"Ba\u015Fkent \xF6zerk olamaz.")),sart(ozkGun(g.owned_since)>=k.region.ownedDays,\u00E7("En az {n} g\xFCnd\xFCr bu \xFClkenin",{n:sayi(k.region.ownedDays)}),\u00E7("{n} g\xFCnd\xFCr {ulke} \xFClkesinin.",
-{n:sayi(Math.floor(ozkGun(g.owned_since))),ulke:ulkeAdi(g.country_id)})),sart(b?.code!=="AUTONOMY_WAR",\u00E7("Son {n} g\xFCnde sava\u015F hedefi de\u011Fil",{n:sayi(k.region.warFreeDays)}),b?.code===
-"AUTONOMY_WAR"?\u00E7("Yak\u0131n zamanda sava\u015F hedefi oldu."):\u00E7("Sava\u015F hedefi olmad\u0131.")),sart(Number(g.level)>=k.region.minLevel,\u00E7("\u015Eehir seviyesi en az {n}",{n:sayi(k.region.
-minLevel)}),\u00E7("\u015Eu an {n}. seviye.",{n:sayi(g.level)})),sart(Number(g.active_residents)>=k.region.minActiveResidents,\u00E7("En az {n} etkin sakin",{n:sayi(k.region.minActiveResidents)}),\u00E7(
-"\u015Eu an {n} etkin sakin (son 7 g\xFCnde \xE7al\u0131\u015Fan).",{n:sayi(g.active_residents)}))],secmenSart=[sart(c.citizenship===g.country_id,\u00E7("Bu \xFClkenin vatanda\u015F\u0131"),\u00E7("Va\
-tanda\u015Fl\u0131\u011F\u0131n: {ulke}.",{ulke:ulkeAdi(c.citizenship)})),sart(c.residence===g.region_id&&ozkGun(me.residence_since)>=k.voter.residenceDays,\u00E7("Bu b\xF6lgede en az {n} g\xFCnd\xFCr ikamet",
-{n:sayi(k.voter.residenceDays)}),c.residence===g.region_id?\u00E7("{n} g\xFCnd\xFCr burada oturuyorsun.",{n:sayi(Math.floor(ozkGun(me.residence_since)))}):\u00E7("\u0130kametin {bolge}.",{bolge:bolgeAdi(
-c.residence)})),sart(ozkGun(c.created_at)>=k.voter.accountDays&&ozkGun(c.citizenship_since)>=k.voter.citizenDays,\u00E7("Hesap ve vatanda\u015Fl\u0131k en az {n} g\xFCnl\xFCk",{n:sayi(Math.max(k.voter.
-accountDays,k.voter.citizenDays))}),\u00E7("Hesap {h} g\xFCn, vatanda\u015Fl\u0131k {v} g\xFCn.",{h:sayi(Math.floor(ozkGun(c.created_at))),v:sayi(Math.floor(ozkGun(c.citizenship_since)))})),sart(!!c.civic_tutorial_done,
-\u00E7("Vatanda\u015Fl\u0131k \xF6\u011Freticisi"),c.civic_tutorial_done?\u00E7("Bitti."):\u00E7("\xDClkem \u2192 \xD6zet'ten bitirilir.")),sart(Number(me.work_days)>=k.voter.workDays,\u00E7("Son {g} \
-g\xFCnde en az {n} g\xFCn i\u015F",{g:sayi(k.voter.workWindowDays),n:sayi(k.voter.workDays)}),\u00E7("{n} farkl\u0131 g\xFCnde i\u015F bitirdin.",{n:sayi(me.work_days)}))];return`<section class="kart"\
- id="ozk-sartlar">
+e-check":"circle-alert")}<span><b>${esc(ad)}</b><span class="kucuk">${esc(alt)}</span></span><span></span></div>`}function sartGrubu(ust,l,id){const eksik=l.filter(x=>!x[0]);return`<div class="ozk-sar\
+t-grup" data-ozk-sart-grup="${id}"><p class="ust-yazi">${esc(ust)} <span class="cip ${eksik.length?"":"yesil"}" data-ozk-sart-sayi>${\u00E7("{a}/{b} tamam",{a:l.length-eksik.length,b:l.length})}</span\
+></p>
+        ${eksik.length?`<div class="yigin" style="gap:8px">${eksik.map(x=>sart(...x)).join("")}</div>`:`<p class="kucuk">${\u00E7("Hepsi tamam.")}</p>`}</div>`}function engelHtml(b,bgm=!1){return b?`<\
+div class="hata-kutusu tarihli-kutu" data-${bgm?"bgm":"ozk"}-engel="${esc(b.code)}">${ikon("circle-alert")}<span>${esc(bgm?bgmEngel(b.code,bk()):ozkEngel(b.code,r()))}</span>${b.until?tarihRozeti(b.until,
+{etiket:\u00E7("A\xE7\u0131l\u0131r"),saat:!0,canli:!0}):""}</div>`:""}function sartlarKarti(){const g=s.region,b=s.blocker,me=s.me,c=ben(),k=r(),bolgeSart=[[!g.capital,\u00E7("Ba\u015Fkent de\u011Fil"),
+\u00E7("Ba\u015Fkent \xF6zerk olamaz.")],[ozkGun(g.owned_since)>=k.region.ownedDays,\u00E7("En az {n} g\xFCnd\xFCr bu \xFClkenin",{n:sayi(k.region.ownedDays)}),\u00E7("{n} g\xFCnd\xFCr {ulke} \xFClkesinin.",
+{n:sayi(Math.floor(ozkGun(g.owned_since))),ulke:ulkeAdi(g.country_id)})],[b?.code!=="AUTONOMY_WAR",\u00E7("Son {n} g\xFCnde sava\u015F hedefi de\u011Fil",{n:sayi(k.region.warFreeDays)}),b?.code==="AUT\
+ONOMY_WAR"?\u00E7("Yak\u0131n zamanda sava\u015F hedefi oldu."):\u00E7("Sava\u015F hedefi olmad\u0131.")],[Number(g.level)>=k.region.minLevel,\u00E7("\u015Eehir seviyesi en az {n}",{n:sayi(k.region.minLevel)}),
+\u00E7("\u015Eu an {n}. seviye.",{n:sayi(g.level)})],[Number(g.active_residents)>=k.region.minActiveResidents,\u00E7("En az {n} etkin sakin",{n:sayi(k.region.minActiveResidents)}),\u00E7("\u015Eu an {n} et\
+kin sakin (son 7 g\xFCnde \xE7al\u0131\u015Fan).",{n:sayi(g.active_residents)})]],secmenSart=[[c.citizenship===g.country_id,\u00E7("Bu \xFClkenin vatanda\u015F\u0131"),\u00E7("Vatanda\u015Fl\u0131\u011F\u0131n: {ulke}.",
+{ulke:ulkeAdi(c.citizenship)})],[c.residence===g.region_id&&ozkGun(me.residence_since)>=k.voter.residenceDays,\u00E7("Bu b\xF6lgede en az {n} g\xFCnd\xFCr ikamet",{n:sayi(k.voter.residenceDays)}),c.residence===
+g.region_id?\u00E7("{n} g\xFCnd\xFCr burada oturuyorsun.",{n:sayi(Math.floor(ozkGun(me.residence_since)))}):\u00E7("\u0130kametin {bolge}.",{bolge:bolgeAdi(c.residence)})],[ozkGun(c.created_at)>=k.voter.
+accountDays&&ozkGun(c.citizenship_since)>=k.voter.citizenDays,\u00E7("Hesap ve vatanda\u015Fl\u0131k en az {n} g\xFCnl\xFCk",{n:sayi(Math.max(k.voter.accountDays,k.voter.citizenDays))}),\u00E7("Hesap \
+{h} g\xFCn, vatanda\u015Fl\u0131k {v} g\xFCn.",{h:sayi(Math.floor(ozkGun(c.created_at))),v:sayi(Math.floor(ozkGun(c.citizenship_since)))})],[!!c.civic_tutorial_done,\u00E7("Vatanda\u015Fl\u0131k \xF6\u011Freticisi"),
+c.civic_tutorial_done?\u00E7("Bitti."):\u00E7("\xDClkem \u2192 \xD6zet'ten bitirilir.")],[Number(me.work_days)>=k.voter.workDays,\u00E7("Son {g} g\xFCnde en az {n} g\xFCn i\u015F",{g:sayi(k.voter.workWindowDays),
+n:sayi(k.voter.workDays)}),\u00E7("{n} farkl\u0131 g\xFCnde i\u015F bitirdin.",{n:sayi(me.work_days)})]],tamamlar=[...bolgeSart,...secmenSart].filter(x=>x[0]);return`<section class="kart" id="ozk-sart\
+lar">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("\u015Eartlar")}</p><h2 class="b2">${\u00E7("\xD6zerklik i\xE7in b\xF6lge ve se\xE7men")}</h2></div><span class="ik-kutu">${ikon("badge-\
 check")}</span></div>
-        <p class="ust-yazi">${\u00E7("B\xF6lge")}</p><div class="yigin" style="gap:8px">${bolgeSart.join("")}</div>
-        <p class="ust-yazi" style="margin-top:12px">${\u00E7("B\xF6lge se\xE7meni (sen)")}</p><div class="yigin" style="gap:8px">${secmenSart.join("")}</div>
+        ${sartGrubu(\u00E7("B\xF6lge"),bolgeSart,"bolge")}${sartGrubu(\u00E7("B\xF6lge se\xE7meni (sen)"),secmenSart,"secmen")}
+        ${tamamlar.length?`<details class="ek-kurallar ozk-tamamlar"><summary>${ikon("badge-check")}${\u00E7("Tamam olan \u015Fartlar ({n})",{n:tamamlar.length})}</summary>
+          <div class="yigin" style="gap:8px;margin-top:8px">${tamamlar.map(x=>sart(...x)).join("")}</div></details>`:""}
         <p class="kucuk" style="margin-top:8px">${\u00E7("Dilek\xE7eyi imzalamak, referandumda ve vali se\xE7iminde oy vermek i\xE7in b\xF6lge se\xE7meni olmak gerekir. Telefon do\u011Frulamas\u0131 gelince o da \u015Fart olacak.")}\
 </p>
       </section>`}function anaKart(sandikYeri=""){const d=s.drive,a=s.autonomy,k=r();if(s.state)return devletKarti(s.state);if(a)return ozerkKarti(a)+(d?(d.stage==="referendum"?sandikYeri:"")+surecKarti(
@@ -225,13 +229,13 @@ zl\u0131k taraf\u0131nda yaln\u0131z b\xF6lgenin se\xE7menleri (kat\u0131larak),
 klik kald\u0131r\u0131lamaz, b\xF6lgeye ba\u015Fka \xFClke sald\u0131ramaz, b\xF6lge bar\u0131\u015Fla devredilemez.")],["hand-coins",\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k taraf\u0131ndakiler sand\u0131\u011Fa kredi, m\xFChimmat ve loji\
 stik koyar; her tur a\xE7\u0131l\u0131rken m\xFChimmat ve lojistik cephedekilere e\u015Fit da\u011F\u0131t\u0131l\u0131r.")],["scale",\u00E7("Kazan\u0131l\u0131rsa devlet kurulur (ba\u015Fkent korumas\u0131z ba\u015Flar). Kay\
 bedilirse \xF6zerklik kalkar, dilek\xE7eyi ba\u015Flatan ve en \xE7ok hasar veren {n} ki\u015Fi siciline kay\u0131t d\xFC\u015Fer, b\xF6lgede {gun} g\xFCn \xF6zerklik s\xFCreci a\xE7\u0131lmaz.",{n:sayi(
-k.war.leaders),gun:sayi(k.war.cooldownDays)})]]:[]];return`<section class="kart" id="bgm-kurallar"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Kurallar")}</p><h2 class="b2">${\u00E7("Ba\u011F\u0131\
-ms\u0131zl\u0131k nas\u0131l i\u015Fler?")}</h2></div><span class="ik-kutu">${ikon("castle")}</span></div>
+k.war.leaders),gun:sayi(k.war.cooldownDays)})]]:[]];return`<section class="kart" id="bgm-kurallar"><details class="ek-kurallar katlanir-kurallar"><summary>${ikon("castle")}${\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k nas\u0131l \
+i\u015Fler?")}</summary>
         <div class="liste">${maddeler.map(([ik,m])=>`<div class="liste-satir"><span class="liste-ikon">${ikon(ik)}</span><div><div class="alt" style="margin:0">${esc(m)}</div></div><span></span></div>`).
 join("")}</div>
-      </section>`}function seciminKarti(a){const e=a?.election;if(!e)return"";const oylama=Date.parse(e.voting_start)<=Date.now()&&Date.parse(e.voting_end)>Date.now(),adaylik=!oylama&&Date.parse(e.candidacy_start)<=
-Date.now()&&Date.parse(e.voting_start)>Date.now(),adaylar=e.candidates??[];return`<section class="kart" id="ozk-secim" data-ozk-secim="${esc(e.election_id)}" data-ozk-secim-asama="${oylama?"voting":adaylik?
-"candidacy":"scheduled"}">
+      </details></section>`}function seciminKarti(a){const e=a?.election;if(!e)return"";const oylama=Date.parse(e.voting_start)<=Date.now()&&Date.parse(e.voting_end)>Date.now(),adaylik=!oylama&&Date.parse(
+e.candidacy_start)<=Date.now()&&Date.parse(e.voting_start)>Date.now(),adaylar=e.candidates??[];return`<section class="kart" id="ozk-secim" data-ozk-secim="${esc(e.election_id)}" data-ozk-secim-asama="${oylama?
+"voting":adaylik?"candidacy":"scheduled"}">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Vali se\xE7imi")}</p><h2 class="b2">${oylama?\u00E7("Oylama s\xFCr\xFCyor"):adaylik?\u00E7("Adayl\u0131k s\xFCr\xFCyor"):\u00E7("S\u0131rada\
 ki se\xE7im")}</h2></div>
           <span class="ik-kutu">${ikon("vote")}</span></div>
@@ -311,11 +315,11 @@ z {e}.",{saat:sayi(k.referendum.hours),k:ppmYuzde(k.referendum.turnoutPpm),e:ppm
 {gun:sayi(k.governor.termDays),c:sayi(k.governor.candidacyH),v:sayi(k.governor.votingH),oran:ppmYuzde(k.taxSharePpm)})],["shield",\u00E7("B\xF6lge \xFClkenin par\xE7as\u0131 kal\u0131r: vatanda\u015Fl\u0131k ve sava\u015F taraf\u0131 de\u011Fi\u015F\
 mez. B\xF6lge el de\u011Fi\u015Ftirirse \xF6zerklik biter; ulusal meclis en erken {gun} g\xFCn sonra \xFC\xE7te iki \xE7o\u011Funlukla kald\u0131rabilir. Biten \xF6zerkli\u011Fin b\xFCt\xE7esi hazineye d\xF6ner.",
 {gun:sayi(k.revoke.minDays)})],["hourglass",\u00E7("Ba\u015Far\u0131s\u0131z s\xFCre\xE7ten sonra {gun} g\xFCn yeni dilek\xE7e a\xE7\u0131lmaz; kald\u0131r\u0131lan \xF6zerklikten sonra {k} g\xFCn.",{
-gun:sayi(k.cooldownDays),k:sayi(k.revoke.cooldownDays)})]];return`<section class="kart" id="ozk-kurallar"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Kurallar")}</p><h2 class="b2">${\u00E7(
-"\xD6zerklik nas\u0131l i\u015Fler?")}</h2></div><span class="ik-kutu">${ikon("scroll-text")}</span></div>
+gun:sayi(k.cooldownDays),k:sayi(k.revoke.cooldownDays)})]];return`<section class="kart" id="ozk-kurallar"><details class="ek-kurallar katlanir-kurallar"><summary>${ikon("scroll-text")}${\u00E7("\xD6zerkl\
+ik nas\u0131l i\u015Fler?")}</summary>
         <div class="liste">${maddeler.map(([ik,m])=>`<div class="liste-satir"><span class="liste-ikon">${ikon(ik)}</span><div><div class="alt" style="margin:0">${esc(m)}</div></div><span></span></div>`).
 join("")}</div>
-      </section>`}function ciz(){durdur();const a=s.autonomy,d=s.drive,cip=s.state?[\u00E7("Yeni devlet"),"yesil","castle"]:d?.stage==="war"?[\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k sava\u015F\u0131"),
+      </details></section>`}function ciz(){durdur();const a=s.autonomy,d=s.drive,cip=s.state?[\u00E7("Yeni devlet"),"yesil","castle"]:d?.stage==="war"?[\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k sava\u015F\u0131"),
 "mercan","swords"]:d?.kind==="independence"?[\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k s\xFCreci"),"mercan","castle"]:a?[\u00E7("\xD6zerk b\xF6lge"),"yesil","landmark"]:d?OZK_ASAMA[d.stage]??[d.stage,"",
 "scroll-text"]:[\u00E7("\xD6zerk de\u011Fil"),"","map-pin-house"],sv=s.state?null:ozkSandikVerisi(s),ref=sv&&d?.stage==="referendum";kap.innerHTML=`<div class="sayfa" data-ozk-bolge-ekran="${esc(s.region.
 region_id)}">
@@ -398,4 +402,4 @@ kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>
 const b5=ulke?Sunucu.Canli.dinle("movement:"+ulke,olay=>{/^autonomy\./.test(olay)&&tazele()},{katilinca:()=>{katildi&&tazele(),katildi=!0}}):()=>{},b2=Durum.dinle("devlet",()=>tazele()),b3=Sunucu.Canli.
 dinle("public:campaign",(olay,yuk)=>{const x=yuk?.data??{},w=s?.drive?.war;!w?.campaign_id||x.campaign_id!==w.campaign_id||/^(independence\.war_|war\.(round_closed|campaign_closed|paused|resuming|cancelled))/.
 test(olay)&&tazele()}),saat=setInterval(()=>{!kapandi&&document.visibilityState==="visible"&&sandik.el.isConnected&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),b2(),b3(),b5(),clearInterval(saat),
-sandik.kapat()}}}),Parcalar.tamam("ek_91_ozerklik","2026-11-17-53cc619b-0b92b6e");
+sandik.kapat()}}}),Parcalar.tamam("ek_91_ozerklik","2026-11-24-f8529424-aea482d");
