@@ -1,10 +1,14 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98zu_araclar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98zu_araclar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/araclar",{async ac(kap){let v=null,kapandi=!1,mesgul=!1,gorunus;const sahne=AracSahnesi.ac();sahne.dinle("sec",ad=>{const el=$({land:"#arac-yer-land",sea:"#arac-yer-sea",kit:"#arac\
 -kurallar",ben:"#arac-bayi"}[ad]??"#arac-bayi",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vur\
-gu-yan"))});const ben=()=>Durum.v.ozet?.character??{};async function yukle(){const[x,bak]=await Promise.all([Sunucu.cagir("vehicles"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null]);v=
-x,gorunus===void 0&&(gorunus=bak?.look??null)}const R=()=>v.rule??{},tur=id=>(R().kinds??[]).find(k=>k.id===id)??null,ORTAM_AD={land:\u00E7("Kara arac\u0131"),sea:\u00E7("Tekne")},KR=()=>R().rental??null,
-kilitli=u=>!!u.rental||!!u.busy,KIRA_DURUM={active:\u00E7("S\xFCr\xFCyor"),returned:\u00E7("D\xF6nd\xFC"),scrapped:\u00E7("Hurdaya ayr\u0131ld\u0131")},kimlikHtml=(u,m)=>`<div class="arac-kimlik" data\
--arac-kimlik="${m}">
+gu-yan"))});const ben=()=>Durum.v.ozet?.character??{};async function yukle(){const[x,bak]=await Promise.all([Sunucu.cagir("vehicles"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Gorunusler.
+yukle().catch(()=>null)]);v=x,gorunus===void 0&&(gorunus=bak?.look??null)}let denenen=null;const desen=()=>denenen??Gorunusler.secili("arac"),garajVerisi=()=>({v,ben:{id:ben().id,ad:ben().name,gorunus,
+ulke:ben().citizenship,desen:desen()}});function desenHtml(){const ic=(v.garage??[]).length?Gorunusler.seciciHtml("arac"):"";return ic?`<section class="kart arac-desen" id="arac-desen"><div class="kar\
+t-bas"><div><p class="ust-yazi">${esc(\u00E7("G\xF6r\xFCn\xFC\u015F"))}</p>
+          <h2 class="b2">${esc(\u00E7("Arac\u0131n\u0131n deseni"))}</h2></div></div>
+          <p class="aciklama">${esc(\u00E7("Desen b\xFCt\xFCn ara\xE7lar\u0131nda g\xF6r\xFCn\xFCr: garajda ve meydanda ara\xE7la gezerken. Renk her arac\u0131n kart\u0131nda."))}</p>${ic}</section>`:
+""}const R=()=>v.rule??{},tur=id=>(R().kinds??[]).find(k=>k.id===id)??null,ORTAM_AD={land:\u00E7("Kara arac\u0131"),sea:\u00E7("Tekne")},KR=()=>R().rental??null,kilitli=u=>!!u.rental||!!u.busy,KIRA_DURUM={
+active:\u00E7("S\xFCr\xFCyor"),returned:\u00E7("D\xF6nd\xFC"),scrapped:\u00E7("Hurdaya ayr\u0131ld\u0131")},kimlikHtml=(u,m)=>`<div class="arac-kimlik" data-arac-kimlik="${m}">
         <span class="plaka" data-plaka="${esc(u.plate??"")}">${esc(u.plate??"")}</span>
         ${u.name?`<b class="arac-adi" data-arac-adi="${esc(u.name)}">${esc(u.name)}</b>`:`<span class="kucuk">${\u00E7("Ads\u0131z")}</span>`}
         ${R().name?`<button class="dugme sade kucuk-d" data-arac-ad="${m}" ${mesgul?"disabled":""}>${ikon("pencil")}${u.name?\u00E7("Ad\u0131n\u0131 de\u011Fi\u015Ftir"):\u00E7("Ad ver")}</button>`:""}\
@@ -194,16 +198,17 @@ aracRenkliAdBas(x.kind,x.color))} \xB7 ${esc(x.plate??"")}</b>
           <p class="aciklama">${\u00E7("Bisikletten tekneye: ara\xE7 yolculuklar\u0131n\u0131 k\u0131salt\u0131r. Kara arac\u0131 ve tekne garaj\u0131nda durur; her yolculukta biraz a\u015F\u0131n\u0131r.")}\
 </p></div></div>
         <div id="arac-garaj-yer"></div>
+        ${(()=>{const h=desenHtml();return h?`<div style="margin-top:20px">${h}</div>`:""})()}
         <div class="izgara iki" style="margin-top:20px">${yerHtml("land")}${yerHtml("sea")}</div>
         ${(()=>{const a=kiraladiklarimHtml(),b=ilanlarHtml();return a||b?`<div class="izgara iki" style="margin-top:20px">${a}${b}</div>`:""})()}
         <div class="izgara iki" style="margin-top:20px">${bayiHtml()}${kurallarHtml()}</div>
         ${(()=>{const k=kazaHtml();return k?`<div style="margin-top:20px">${k}</div>`:""})()}
-      </div>`,$("#arac-garaj-yer",kap)?.replaceWith(sahne.el),sahne.yaz({v,ben:{id:ben().id,ad:ben().name,gorunus,ulke:ben().citizenship}}),bagla()}async function isle(fn,basari){if(!mesgul){mesgul=!0;
-try{const y=await fn();if(kapandi)return;y?.rule&&(v=y),basari?.(y),Durum.ozet().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=!1,kapandi||ciz()}}}
-async function pencereIs(fn,basari){const y=await fn();kapandi||(y?.rule&&(v=y),basari?.(y),Durum.ozet().catch(()=>{}),mesgul||ciz())}function adPenceresi(m){const n=R().name,u=(v.garage??[]).find(x=>x.
-medium===m);!n||!u||pencereForm({ust:\u00E7("Ara\xE7lar\u0131m \xB7 {plaka}",{plaka:u.plate??""}),baslik:\u00E7("Arac\u0131na ad ver"),onayAd:\u00E7("Ad\u0131 kaydet"),onayIkon:"pencil",govde:`<label \
-class="alan"><span>${esc(\u00E7("Ad ({a}\u2013{b} harf)",{a:sayi(n.minLength),b:sayi(n.maxLength)}))}</span><input name="ad" maxlength="${Number(n.maxLength)}" autocomplete="off" value="${esc(u.name??
-"")}"></label>
+      </div>`,$("#arac-garaj-yer",kap)?.replaceWith(sahne.el),sahne.yaz(garajVerisi()),Gorunusler.bagla($("#arac-desen",kap),"arac",id=>{denenen=id===Gorunusler.secili("arac")?null:id,sahne.yaz(garajVerisi())}),
+bagla()}const b2=Gorunusler.dinle(()=>{kapandi||(denenen=null,sahne.yaz(garajVerisi()))});async function isle(fn,basari){if(!mesgul){mesgul=!0;try{const y=await fn();if(kapandi)return;y?.rule&&(v=y),basari?.(
+y),Durum.ozet().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=!1,kapandi||ciz()}}}async function pencereIs(fn,basari){const y=await fn();kapandi||
+(y?.rule&&(v=y),basari?.(y),Durum.ozet().catch(()=>{}),mesgul||ciz())}function adPenceresi(m){const n=R().name,u=(v.garage??[]).find(x=>x.medium===m);!n||!u||pencereForm({ust:\u00E7("Ara\xE7lar\u0131m \xB7 {plak\
+a}",{plaka:u.plate??""}),baslik:\u00E7("Arac\u0131na ad ver"),onayAd:\u00E7("Ad\u0131 kaydet"),onayIkon:"pencil",govde:`<label class="alan"><span>${esc(\u00E7("Ad ({a}\u2013{b} harf)",{a:sayi(n.minLength),
+b:sayi(n.maxLength)}))}</span><input name="ad" maxlength="${Number(n.maxLength)}" autocomplete="off" value="${esc(u.name??"")}"></label>
           <p class="kucuk">${esc(\u00E7("Ad profilinde, kiral\u0131k ilanda ve yolculu\u011Fun kart\u0131nda g\xF6r\xFCn\xFCr; topluluk kurallar\u0131na uymayan ad raporlan\u0131r ve kald\u0131r\u0131l\u0131r. Bo\u015F b\u0131rak\u0131rsan arac\u0131n ads\u0131z olur."))}\
 </p>`,is:async f=>{const ad=String(f.get("ad")??"").trim().replace(/\s+/g," ");if(ad&&([...ad].length<Number(n.minLength)||[...ad].length>Number(n.maxLength)))throw new Error(\u00E7("Arac\u0131n ad\u0131 {a}\u2013{b\
 } harf olmal\u0131.",{a:sayi(n.minLength),b:sayi(n.maxLength)}));await pencereIs(()=>Sunucu.yap("vehicle_name",{p_medium:m,p_name:ad}),()=>tost(ad?\u00E7("Arac\u0131n\u0131n ad\u0131: {ad}",{ad}):\u00E7(
@@ -271,5 +276,5 @@ aracOnar,p_kits:Math.max(1,Number(b.dataset.kit))}),y=>tost(\u00E7("Onar\u0131ld
 c-hurda]",kap))b.onclick=()=>{const u=(v.garage??[]).find(x=>x.medium===b.dataset.aracHurda);pencere({ust:\u00E7("Ara\xE7lar\u0131m"),baslik:\u00E7("Hurdaya ay\u0131rmak istiyor musun?"),govde:`<p cla\
 ss="aciklama">${esc(\u00E7("{arac} t\xFCkenir; geri al\u0131nmaz.",{arac:aracAdi(u?.kind)}))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Hurdaya ay\u0131r"),sinif:"mercan",ikon:"trash",is:()=>isle(
 ()=>Sunucu.yap("vehicle_scrap",{p_medium:b.dataset.aracHurda}),()=>tost(\u00E7("Arac\u0131n hurdaya ayr\u0131ld\u0131."),"trash"))}]})}}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&
-ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(vehicle\.|travel\.|shipment\.)/.test(olay)&&tazele()});return()=>{kapandi=!0,b1(),sahne.kapat()}}}),Parcalar.tamam("ek_98zu_aracla\
-r","2026-11-24-f8529424-aea482d");
+ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(vehicle\.|travel\.|shipment\.)/.test(olay)&&tazele()});return()=>{kapandi=!0,b1(),b2(),sahne.kapat()}}}),Parcalar.tamam("ek_98zu_a\
+raclar","2026-12-14-88137341-78abc9e");

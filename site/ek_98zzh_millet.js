@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98zzh_millet.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98zzh_millet.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/tarih",{async ac(kap){let t=null,h=null,sekme="tarih",kapandi=!1,hata3b=!1,muzeAyr="",ulke=null,acikUlkeler=[],kars=null,karsB=null,karsHata=null;const muzeMod=()=>Gorunum.uc()&&!hata3b?
 "3b":"2b";try{sekme=sessionStorage.getItem("civora.tarih")||"tarih"}catch{}try{ulke=sessionStorage.getItem(TARIH_ULKE)||null,sessionStorage.removeItem(TARIH_ULKE)}catch{}try{karsB=sessionStorage.getItem(
 TARIH_KARSI)||null,sessionStorage.removeItem(TARIH_KARSI)}catch{}const benimUlke=()=>Durum.v.ozet?.character?.citizenship??null,baskasi=()=>!!t&&t.country_id!==benimUlke(),ulkeYaz=u=>{ulke=u&&u!==benimUlke()?
@@ -46,12 +46,25 @@ proposed_by})):""}</p>
           ${toren?`<p class="kucuk">${esc(toren)}</p>`:""}
           ${milliMarsSozKunye(m,t.country_id,"muze",!1)}
           <div class="satir" style="margin-top:10px">${milliMarsDugme(m,"muze",{id:"muze-mars-dinle",sinif:"altin"})}</div>`:`<p class="aciklama">${\u00E7("Meclis \xFClkenin bir grubunun kayd\u0131 bitmi\u015F \u015Far\
-k\u0131s\u0131n\u0131 milli mar\u015F se\xE7ince m\xFCzede ve t\xF6renlerde \xE7alar.")}</p>`}</section>`}function muzeHtml(){const st=h.stats??{},kupalar=[...(h.cups??[]).map(c=>({at:c.at,ik:kupaIkonu(
-c),ad:c.national?\u00E7("Mill\xEE tak\u0131m \xB7 {kupa}",{kupa:kupaAdi(c)}):\u00E7("{kulup} \xB7 {kupa}",{kulup:c.club,kupa:kupaAdi(c)}),alt:\u00E7("{n}. sezon",{n:String(Number(c.season))})})),...(h.
-drill_firsts??[]).map(d=>({at:d.week_start,ik:"medal",ad:\u00E7("Tatbikat turnuvas\u0131 birincili\u011Fi"),alt:\u00E7("{gun} haftas\u0131 \xB7 {p} puan",{gun:gunYaz(d.week_start),p:sayi(d.points)})})),
-...(h.goals??[]).map(g=>({at:g.week_start,ik:"target",ad:\u00E7("Ula\u015F\u0131lan hedef: {hedef}",{hedef:hedefYazi(g.metric,g.target)}),alt:\u00E7("{gun} haftas\u0131 \xB7 {n} ki\u015Fi",{gun:gunYaz(
-g.week_start),n:Number(g.contributors)})}))].sort((a,b)=>String(b.at).localeCompare(String(a.at)));return`${salonHtml()}<section class="kart" style="margin-top:16px"><div class="kart-bas"><div><p clas\
-s="ust-yazi">${\u00E7("M\xFCze")}</p><h2 class="b2">${\u00E7("\xDClkenin say\u0131lar\u0131")}</h2></div><span class="ik-kutu">${ikon("library")}</span></div>
+k\u0131s\u0131n\u0131 milli mar\u015F se\xE7ince m\xFCzede ve t\xF6renlerde \xE7alar.")}</p>`}</section>`}function kabineFotoHtml(){const l=h.cabinet_photos??[],bk=m=>typeof KABINE_BAKANLIK=="object"&&
+KABINE_BAKANLIK[m.ministry]||{ik:"briefcase-business",renk:"#5C6B7A"},kisi=(x,b,baskan)=>`<span class="kabine-foto-kisi${baskan?" baskan":""}" style="--renk:${esc(b?b.renk:"#C9A55A")}">
+          ${x?.name?avatarKutu(x.name,x.character_id):`<span class="avatar silik" aria-hidden="true">${ikon("user-round")}</span>`}<i aria-hidden="true">${ikon(b?b.ik:"landmark")}</i></span>`;return`<\
+section class="kart kabine-foto-kart" id="muze-kabine" style="margin-top:16px"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("M\xFCze")}</p><h2 class="b2">${\u00E7("Kabine foto\u011Fraflar\u0131")}\
+</h2></div><span class="ik-kutu">${ikon("camera")}</span></div>
+        ${l.length?`<div class="kabine-fotolar">${l.map(f=>{const b=f.ministers??[],yari=Math.ceil(b.length/2);return`<figure class="kabine-foto" data-foto="${esc(f.photo_id)}" data-bakan="${b.length}\
+"><div class="kabine-foto-cerceve">
+              ${b.slice(0,yari).map(m=>kisi(m,bk(m),!1)).join("")}${kisi(f.president,null,!0)}${b.slice(yari).map(m=>kisi(m,bk(m),!1)).join("")}</div>
+            <figcaption><b>${esc(\u00E7("{yil} kabinesi",{yil:muzeYil(f.term_start??f.taken_at)}))}</b>
+              <span class="kucuk">${esc(\u00E7("Ba\u015Fkan {ad}",{ad:f.president?.name??\u00E7("Silinmi\u015F hesap")}))} \xB7 ${esc(f.reason==="term_end"?\u00E7("d\xF6nemin sonu"):\u00E7("ba\u015Fkan ayr\
+\u0131ld\u0131"))} \xB7 ${esc(gunYaz(f.taken_at))}</span>
+              <span class="kucuk">${esc(b.map(m=>\u00E7("{bakanlik}: {ad}",{bakanlik:bakanlikTamAdi(m.ministry),ad:m.name??\u00E7("Silinmi\u015F hesap")})).join(" \xB7 "))}</span></figcaption></figure\
+>`}).join("")}</div>`:`<p class="bos">${\u00E7("Hen\xFCz kabine foto\u011Fraf\u0131 yok: ba\u015Fkan\u0131n kabinesi d\xF6nemin sonunda foto\u011Fraflan\u0131r.")}</p>`}
+      </section>`}function muzeHtml(){const st=h.stats??{},kupalar=[...(h.cups??[]).map(c=>({at:c.at,ik:kupaIkonu(c),ad:c.national?\u00E7("Mill\xEE tak\u0131m \xB7 {kupa}",{kupa:kupaAdi(c)}):\u00E7("{\
+kulup} \xB7 {kupa}",{kulup:c.club,kupa:kupaAdi(c)}),alt:\u00E7("{n}. sezon",{n:String(Number(c.season))})})),...(h.drill_firsts??[]).map(d=>({at:d.week_start,ik:"medal",ad:\u00E7("Tatbikat turnuvas\u0131 b\
+irincili\u011Fi"),alt:\u00E7("{gun} haftas\u0131 \xB7 {p} puan",{gun:gunYaz(d.week_start),p:sayi(d.points)})})),...(h.goals??[]).map(g=>({at:g.week_start,ik:"target",ad:\u00E7("Ula\u015F\u0131lan hedef: {hedef}",
+{hedef:hedefYazi(g.metric,g.target)}),alt:\u00E7("{gun} haftas\u0131 \xB7 {n} ki\u015Fi",{gun:gunYaz(g.week_start),n:Number(g.contributors)})}))].sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+return`${salonHtml()}${kabineFotoHtml()}<section class="kart" style="margin-top:16px"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("M\xFCze")}</p><h2 class="b2">${\u00E7("\xDClkenin say\u0131lar\u0131")}\
+</h2></div><span class="ik-kutu">${ikon("library")}</span></div>
           <div class="muze-sayilar">${MUZE_SAYI.map(([k,ad,ik])=>`<div class="muze-sayi" data-muze="${k}">${ikon(ik)}<b>${sayi(st[k]??0)}</b><span class="kucuk">${esc(ad)}</span></div>`).join("")}</di\
 v></section>
         <div class="izgara iki" style="margin-top:16px">
@@ -141,4 +154,4 @@ t.country_id)&&karsAc()};$("#karsi-ulke",kap)?.addEventListener("change",e=>{kar
 muzeBirak()}async function ulkeDegistir(u){ulkeYaz(u),muzeAyr="";try{await yukle()}catch(e){tost(hataMetni(e),"circle-alert")}sekme==="karsilastir"&&t&&await karsYukle(),kapandi||ciz()}async function karsAc(){
 kars=null,karsHata=null,!kapandi&&sekme==="karsilastir"&&ciz(),await karsYukle(),!kapandi&&sekme==="karsilastir"&&ciz()}const tazele=tazeleyici(async()=>{await yukle(),sekme==="karsilastir"&&await karsYukle(),
 ciz()});await Promise.all([yukle(),ulkeleriYukle(),Durum.kurallar().catch(()=>null)]),sekme==="karsilastir"&&await karsYukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{!baskasi()&&/^(nation\.(goal_|drill_|holiday|anthem)|office\.installed|country\.war_closed|region\.annexed)/.
-test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{sekme==="muze"&&t&&h&&ciz()});return()=>{kapandi=!0,b1(),b2(),muzeBirak()}}}),Parcalar.tamam("ek_98zzh_millet","2026-11-24-f8529424-aea482d");
+test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{sekme==="muze"&&t&&h&&ciz()});return()=>{kapandi=!0,b1(),b2(),muzeBirak()}}}),Parcalar.tamam("ek_98zzh_millet","2026-12-14-88137341-78abc9e");

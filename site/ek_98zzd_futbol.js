@@ -1,17 +1,27 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/futbol",{async ac(kap){let v=null,mac=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,izlenen=futbolIzlenecek;futbolIzlenecek=null;let sonCanli=0,sonGenel=0,yoklamaZaman=null,sonEvre=null;
 const saha=HaliSaha.ac(),spiker=MacSpikeri.ac("futbol-spiker"),ben=()=>Durum.v.ozet?.character??{},R=()=>futbolKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.
 scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="ben"){git("#futbol-ben");return}git("#futbol-macim")});
 const sonBiten=()=>{const x=(v?.history??[])[0],bitis=x?Date.parse(x.starts_at)+futbolZaman().son:0;return x&&x.status==="finished"&&x.player_status==="played"&&simdi()-bitis<15*6e4?x.id:null},gosterilen=()=>izlenen??
 me().current??sonBiten()??(v?.program??[]).find(x=>x.id&&["live","locked","closing"].includes(x.phase))?.id??null;let saat={rtt:1/0,an:0};const saatOrnek=(zaman,t0,t1)=>{if(!zaman)return;const rtt=t1-
 t0,fark=Date.parse(zaman)-(t0+t1)/2;Number.isFinite(fark)&&(rtt<=saat.rtt||Date.now()-saat.an>6e4)&&(saat={rtt,an:Date.now()},saatFarki=fark)},zamanli=async(fn,args)=>{const t0=Date.now(),x=await Sunucu.
-cagir(fn,args);return saatOrnek(x?.server_time,t0,Date.now()),x};async function yukle(){try{const[x]=await Promise.all([zamanli("football"),Durum.kurallar().catch(()=>null)]);v=x,sonGenel=Date.now();const id=gosterilen();
-izlenen&&!(v.program??[]).some(p=>p.id===izlenen)&&!(v.recent??[]).some(p=>p.id===izlenen)&&(izlenen=null),id?v.mine?.id===id?mac=v.mine:mac=await zamanli("football_match",{p_match:id}).catch(()=>null):
-mac=null,hata=null}catch(e){hata=e}}async function canliYukle(){const id=gosterilen();if(id)try{const x=await zamanli("football_match",{p_match:id});if(kapandi)return;mac=x,v&&v.mine?.id===x.id&&(v.mine=
-x),sonCanli=Date.now()}catch{}}const ligTakim=(m,s)=>s==="a"?m?.league?.home:m?.league?.away,takimAdi=(s,m=mac)=>m?.league?mahalleTakimAdi(ligTakim(m,s)):futbolTarafAdi(s),takimRengi=(s,m=mac)=>m?.league?
-mahalleFormalari(m.league.home?.color,m.league.away?.color)[s]:FUTBOL_RENK[s],oyuncular=()=>{const l=futbolKadro(mac?.players??[]);if(mac?.league){const F=mahalleFormalari(mac.league.home?.color,mac.league.
-away?.color);for(const o of l)o.renk=o.yer===0?o.taraf==="a"?F.ak:F.bk:F[o.taraf]}return l};function kadroHtml(m){const l=oyuncular(),r=R(),takim=s=>{const t=l.filter(o=>o.taraf===s).sort((x,y)=>x.yer-
-y.yer),satir=o=>{const ic=`<span class="futbol-forma" style="--forma:${futbolForma(o)}">${esc(FUTBOL_POS_KISA[o.mevki]??"")}</span>
+cagir(fn,args);return saatOrnek(x?.server_time,t0,Date.now()),x};let miniBen=null;const penaltiAcik=()=>typeof OyunModu=="object"&&OyunModu.acik&&typeof PenaltiSahnesi=="object";function penaltiKartHtml(){
+if(!penaltiAcik())return"";const p=miniBen?.stats?.penalti,oynadi=Number(p?.played??0)>0,atladi=Number(p?.auto??0)>0,yapti=oynadi||atladi;return`<section class="kart penalti-davet" id="penalti-davet" \
+data-yapti="${yapti?1:0}">
+        <p class="ust-yazi">${ikon("whistle")} ${esc(yapti?\u00E7("Penalt\u0131 antrenman\u0131"):\u00E7("{ad} \xB7 G\xF6n\xFCll\xFC rehber",{ad:REHBER.ece.ad}))}</p>
+        <h2 class="b2">${esc(yapti?\u00E7("Ni\u015Fan\u0131n\u0131 tazele"):\u00E7("Penalt\u0131 antrenman\u0131"))}</h2>
+        <p class="aciklama">${esc(oynadi?\u00E7("En iyi antrenman\u0131n: {g} / 3 gol.",{g:Math.round(Number(p.best_score??0)*3/100)}):atladi?\u00E7("Antrenman\u0131 atlam\u0131\u015Ft\u0131n; istedi\u011Fin zaman deneyebilir\
+sin."):\u00E7("Ak\u015Fam mahalle ma\xE7\u0131 var; ma\xE7ta penalt\u0131 olursa \u015Futu sen \xE7ekeceksin! \xDC\xE7 at\u0131\u015Fla \u0131s\u0131n."))}</p>
+        <p class="kucuk">${esc(\u00E7("Para, puan ya da beceri vermez; ma\xE7tan \xF6nce ni\u015Fan almay\u0131 \xF6\u011Fretir."))}</p>
+        <div class="pencere-dugmeler"><button type="button" class="dugme ${yapti?"ikincil":"altin"}" id="penalti-ac">${ikon("goal")}${esc(yapti?\u00E7("Yeniden antrenman"):\u00E7("Antrenmana ba\u015Fla"))}\
+</button></div>
+      </section>`}async function yukle(){try{const[x,me2]=await Promise.all([zamanli("football"),penaltiAcik()?Sunucu.cagir("minigame_me").catch(()=>null):null,Durum.kurallar().catch(()=>null)]);me2&&
+(miniBen=me2),v=x,sonGenel=Date.now();const id=gosterilen();izlenen&&!(v.program??[]).some(p=>p.id===izlenen)&&!(v.recent??[]).some(p=>p.id===izlenen)&&(izlenen=null),id?v.mine?.id===id?mac=v.mine:mac=
+await zamanli("football_match",{p_match:id}).catch(()=>null):mac=null,hata=null}catch(e){hata=e}}async function canliYukle(){const id=gosterilen();if(id)try{const x=await zamanli("football_match",{p_match:id});
+if(kapandi)return;mac=x,v&&v.mine?.id===x.id&&(v.mine=x),sonCanli=Date.now()}catch{}}const ligTakim=(m,s)=>s==="a"?m?.league?.home:m?.league?.away,takimAdi=(s,m=mac)=>m?.league?mahalleTakimAdi(ligTakim(
+m,s)):futbolTarafAdi(s),takimRengi=(s,m=mac)=>m?.league?mahalleFormalari(m.league.home?.color,m.league.away?.color)[s]:FUTBOL_RENK[s],oyuncular=()=>{const l=futbolKadro(mac?.players??[]);if(mac?.league){
+const F=mahalleFormalari(mac.league.home?.color,mac.league.away?.color);for(const o of l)o.renk=o.yer===0?o.taraf==="a"?F.ak:F.bk:F[o.taraf]}return l};function kadroHtml(m){const l=oyuncular(),r=R(),takim=s=>{
+const t=l.filter(o=>o.taraf===s).sort((x,y)=>x.yer-y.yer),satir=o=>{const ic=`<span class="futbol-forma" style="--forma:${futbolForma(o)}">${esc(FUTBOL_POS_KISA[o.mevki]??"")}</span>
             <div><b>${esc(o.ben?\u00E7("Sen"):o.ad??\u00E7("Ad\u0131n\u0131 gizleyen biri"))}</b><div class="alt">${esc([futbolPosAdi(o.mevki),o.bot?\u00E7("mahalleden yedek"):null,o.guc!=null?\u00E7(
 "g\xFC\xE7 {n}",{n:sayi(o.guc)}):null,o.gol?\u00E7("{n} gol",{n:sayi(o.gol)}):null,o.asist?\u00E7("{n} asist",{n:sayi(o.asist)}):null,o.kurtaris?\u00E7("{n} kurtar\u0131\u015F",{n:sayi(o.kurtaris)}):null].
 filter(Boolean).join(" \xB7 "))}</div></div>
@@ -255,7 +265,7 @@ kap.innerHTML=`<div class="sayfa" data-futbol-bolge="${esc(v.here??"")}">
 "\u015Eehirdesin"):\u00E7("Yoldas\u0131n"))}</span></div></div>
         <div id="futbol-saha-yer"></div>
         <div class="izgara iki futbol-izgara" style="margin-top:20px">
-          <div class="yigin">${davetlerHtml()}${macimHtml()}<div id="futbol-spiker-yer"></div>${ligKartHtml()}${programHtml()}${kurHtml()}</div>
+          <div class="yigin">${davetlerHtml()}${macimHtml()}<div id="futbol-spiker-yer"></div>${penaltiKartHtml()}${ligKartHtml()}${programHtml()}${kurHtml()}</div>
           <div class="yigin">${benHtml()}${golculerHtml()}${sonuclarHtml()}${gecmisHtml()}${kurallarHtml()}</div>
         </div></div>`,$("#futbol-saha-yer",kap)?.replaceWith(saha.el),$("#futbol-spiker-yer",kap)?.replaceWith(spiker.el),sahneYaz(),spikerYaz(),bagla(),mac?.decision&&kararAc(mac)}function canliCiz(){
 if(kapandi)return;const k=$("#futbol-macim",kap);if(k&&mac){const yeni=document.createElement("div");yeni.innerHTML=macimHtml();const el=yeni.firstElementChild;el&&el.outerHTML!==k.outerHTML&&(k.replaceWith(
@@ -330,27 +340,28 @@ el ma\xE7a kat\u0131l"),onayAd:\u00E7("Kat\u0131l ({kr} kredi)",{kr:kr(x.fee_cr?
               <span><b>${esc(futbolPosAdi(o.p))}</b> <small>${esc(o.bos?\u00E7("yer var"):\u00E7("dolu"))}</small></span></label>`).join("")}</div>`).join("")}`,is:async f=>{const[s,p]=String(f.get("y\
 er")??"").split("|");if(!s||!p)throw new Error(\u00E7("Bir yer se\xE7."));await Sunucu.yap("football_invite_answer",{p_match:id,p_accept:!0,p_side:s,p_pos:p}),tost(\u00E7("\xD6zel ma\xE7a kat\u0131ld\u0131n: {taraf},\
  {mevki}. Ma\xE7tan \xF6nce \u015Fehirde ol.",{taraf:futbolTarafAdi(s),mevki:futbolPosAdi(p)}),"goal"),izlenen=null,Durum.ozet().catch(()=>{}),await yukle(),kapandi||ciz()}})}function bagla(){for(const b of $$(
-"[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-futbol-kisi]",kap))b.closest(".futbol-sahne")||(b.onclick=()=>profilAc(b.dataset.futbolKisi));for(const b of $$("[data\
--futbol-katil]",kap))b.onclick=()=>katilPencere(b.dataset.futbolKatil);for(const b of $$("[data-futbol-izle]",kap))b.onclick=async()=>{izlenen=b.dataset.futbolIzle,await yukle(),kapandi||(ciz(),git("#\
-futbol-saha"))};const ib=$("#futbol-izleme-birak",kap);ib&&(ib.onclick=async()=>{izlenen=null,await yukle(),kapandi||ciz()});const kb=$("#futbol-kur-ac",kap);kb&&(kb.onclick=()=>kurPencere());const ob=$(
-"#futbol-ozel-ac",kap);ob&&(ob.onclick=()=>ozelPencere());for(const b of $$("[data-futbol-davet-katil]",kap))b.onclick=()=>davetKatilPencere(b.dataset.futbolDavetKatil);for(const b of $$("[data-futbol\
--davet-red]",kap))b.onclick=()=>isle(()=>Sunucu.yap("football_invite_answer",{p_match:b.dataset.futbolDavetRed,p_accept:!1}),()=>tost(\u00E7("Daveti geri \xE7evirdin; kurucuya haber gitti."),"x"));for(const b of $$(
-"[data-futbol-davet-git]",kap))b.onclick=()=>git("#futbol-davetler");const de=$("#futbol-davet-ekle",kap);de&&(de.onclick=()=>davetEklePencere(mac));const ip=$("#futbol-iptal",kap);ip&&(ip.onclick=()=>{
-const m=mac;pencere({ust:\u00E7("{saat} ma\xE7\u0131",{saat:saatKisa(m.starts_at)}),baslik:\u00E7("\xD6zel ma\xE7\u0131 iptal et"),govde:`<p class="aciklama">${esc(\u00E7("Kat\u0131lanlar\u0131n \xFCcreti d\xF6ner; k\
-at\u0131lanlara ve yan\u0131t bekleyen davetlilere haber gider."))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\u0130ptal et"),sinif:"mercan",ikon:"x",is:()=>isle(()=>Sunucu.yap("football_pri\
-vate_cancel",{p_match:m.id}),()=>tost(\u00E7("\xD6zel ma\xE7 iptal edildi; \xFCcretler d\xF6nd\xFC."),"x"))}]})});for(const b of $$("[data-futbol-yokum]",kap))b.onclick=()=>{const yok=b.dataset.yokum===
-"1";isle(()=>Sunucu.yap("football_league_skip",{p_match:b.dataset.futbolYokum,p_skip:yok}),()=>tost(yok?\u00E7("Bu ma\xE7ta yokum dedin; kendili\u011Finden kadroya girmezsin."):\u00E7("Gelirim dedin; \
-kilitte \u015Fehirdeysen kendili\u011Finden oynars\u0131n."),yok?"calendar-x":"check"))};for(const b of $$("[data-futbol-taktik]",kap))b.onclick=()=>{const t=b.dataset.futbolTaktik;isle(()=>Sunucu.yap(
-"football_tactic",{p_match:mac.id,p_tactic:t}),()=>tost(\u00E7("Taktik: {t}.",{t:futbolTaktikAdi(t)}),FUTBOL_TAKTIK_IK[t]))};const ay=$("#futbol-ayril",kap);ay&&(ay.onclick=()=>{const m=mac;pencere({ust:\u00E7(
-"{saat} ma\xE7\u0131",{saat:saatKisa(m.starts_at)}),baslik:\u00E7("Ma\xE7tan ayr\u0131l"),govde:`<p class="aciklama">${esc(m.league?\u00E7("Bu ma\xE7ta yokum say\u0131l\u0131rs\u0131n: kilitte kendili\u011Finden kadroya gir\
-mezsin. Fikrini de\u011Fi\u015Ftirirsen yeniden kat\u0131l."):\u00E7("\xDCcretin geri d\xF6ner; bug\xFCnk\xFC hakk\u0131ndan say\u0131lmaz. Kaptan ayr\u0131l\u0131rsa tak\u0131m\u0131na sonra kat\u0131lan kaptan olur."))}\
-</p>`,dugmeler:[{ad:\u00E7("Kal")},{ad:\u00E7("Ayr\u0131l"),sinif:"mercan",ikon:"door-open",is:()=>isle(()=>Sunucu.yap("football_leave",{p_match:m.id}),()=>tost(m.league?\u00E7("Ma\xE7tan ayr\u0131ld\u0131n; bu ma\
-\xE7ta yokum say\u0131ld\u0131n."):\u00E7("Ma\xE7tan ayr\u0131ld\u0131n; \xFCcretin geri d\xF6nd\xFC."),"door-open"))}]})})}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&!document.
-querySelector(".perde")&&ciz()});function sonrakiYoklama(){if(clearTimeout(yoklamaZaman),kapandi)return;const m=mac,canli=m&&["closing","locked","live","ended"].includes(m.phase);let bekle=canli?2500:
-3e4;if(m&&m.phase==="open"&&m.lock_at){const x=Date.parse(m.lock_at)-simdi()+2e3;x>150&&x<bekle&&(bekle=x)}if(m&&canli){const el=futbolEl({bas:Date.parse(m.starts_at)},simdi());for(const n of m.next??
-[]){const sonuc=n.t-el+300,pencereOnu=n.t-el-Number(R().decisionMs??6e3)-2500;for(const x of[sonuc,pencereOnu])x>150&&x<bekle&&(bekle=x)}const Z=futbolZaman();for(const x of[-el+300,Z.yari-el+300,Z.ikinci-
-el+300,Z.son-el+1500])x>150&&x<bekle&&(bekle=x)}yoklamaZaman=setTimeout(async()=>{if(kapandi)return;if(document.hidden){sonrakiYoklama();return}const evre=mac?.phase;canli?(await canliYukle(),mac?.phase!==
-evre||mac?.phase==="finished"||Date.now()-sonGenel>3e4?(await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()):canliCiz()):(await yukle(),!kapandi&&!mesgul&&!document.querySelector(
-".perde")&&ciz()),sonEvre=mac?.phase??null,sonrakiYoklama()},Math.max(150,bekle))}if(await yukle(),!kap.isConnected)return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{
-/^football\./.test(olay)&&tazele().then(()=>sonrakiYoklama())});return()=>{kapandi=!0,b1(),clearTimeout(yoklamaZaman),kararKapat(),saha.kapat(),spiker.kapat()}}}),Parcalar.tamam("ek_98zzd_futbol","202\
-6-11-24-f8529424-aea482d");
+"[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);const pa=$("#penalti-ac",kap);pa&&(pa.onclick=async()=>{const bak=await Sunucu.cagir("my_look").catch(()=>null);kapandi||PenaltiSahnesi.antrenman(
+{gorunus:bak?.look??null,sonra:async()=>{miniBen=await Sunucu.cagir("minigame_me").catch(()=>miniBen),kapandi||ciz()}})});for(const b of $$("[data-futbol-kisi]",kap))b.closest(".futbol-sahne")||(b.onclick=
+()=>profilAc(b.dataset.futbolKisi));for(const b of $$("[data-futbol-katil]",kap))b.onclick=()=>katilPencere(b.dataset.futbolKatil);for(const b of $$("[data-futbol-izle]",kap))b.onclick=async()=>{izlenen=
+b.dataset.futbolIzle,await yukle(),kapandi||(ciz(),git("#futbol-saha"))};const ib=$("#futbol-izleme-birak",kap);ib&&(ib.onclick=async()=>{izlenen=null,await yukle(),kapandi||ciz()});const kb=$("#futbo\
+l-kur-ac",kap);kb&&(kb.onclick=()=>kurPencere());const ob=$("#futbol-ozel-ac",kap);ob&&(ob.onclick=()=>ozelPencere());for(const b of $$("[data-futbol-davet-katil]",kap))b.onclick=()=>davetKatilPencere(
+b.dataset.futbolDavetKatil);for(const b of $$("[data-futbol-davet-red]",kap))b.onclick=()=>isle(()=>Sunucu.yap("football_invite_answer",{p_match:b.dataset.futbolDavetRed,p_accept:!1}),()=>tost(\u00E7(
+"Daveti geri \xE7evirdin; kurucuya haber gitti."),"x"));for(const b of $$("[data-futbol-davet-git]",kap))b.onclick=()=>git("#futbol-davetler");const de=$("#futbol-davet-ekle",kap);de&&(de.onclick=()=>davetEklePencere(
+mac));const ip=$("#futbol-iptal",kap);ip&&(ip.onclick=()=>{const m=mac;pencere({ust:\u00E7("{saat} ma\xE7\u0131",{saat:saatKisa(m.starts_at)}),baslik:\u00E7("\xD6zel ma\xE7\u0131 iptal et"),govde:`<p \
+class="aciklama">${esc(\u00E7("Kat\u0131lanlar\u0131n \xFCcreti d\xF6ner; kat\u0131lanlara ve yan\u0131t bekleyen davetlilere haber gider."))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\u0130ptal\
+ et"),sinif:"mercan",ikon:"x",is:()=>isle(()=>Sunucu.yap("football_private_cancel",{p_match:m.id}),()=>tost(\u00E7("\xD6zel ma\xE7 iptal edildi; \xFCcretler d\xF6nd\xFC."),"x"))}]})});for(const b of $$(
+"[data-futbol-yokum]",kap))b.onclick=()=>{const yok=b.dataset.yokum==="1";isle(()=>Sunucu.yap("football_league_skip",{p_match:b.dataset.futbolYokum,p_skip:yok}),()=>tost(yok?\u00E7("Bu ma\xE7ta yokum ded\
+in; kendili\u011Finden kadroya girmezsin."):\u00E7("Gelirim dedin; kilitte \u015Fehirdeysen kendili\u011Finden oynars\u0131n."),yok?"calendar-x":"check"))};for(const b of $$("[data-futbol-taktik]",kap))
+b.onclick=()=>{const t=b.dataset.futbolTaktik;isle(()=>Sunucu.yap("football_tactic",{p_match:mac.id,p_tactic:t}),()=>tost(\u00E7("Taktik: {t}.",{t:futbolTaktikAdi(t)}),FUTBOL_TAKTIK_IK[t]))};const ay=$(
+"#futbol-ayril",kap);ay&&(ay.onclick=()=>{const m=mac;pencere({ust:\u00E7("{saat} ma\xE7\u0131",{saat:saatKisa(m.starts_at)}),baslik:\u00E7("Ma\xE7tan ayr\u0131l"),govde:`<p class="aciklama">${esc(m.league?
+\u00E7("Bu ma\xE7ta yokum say\u0131l\u0131rs\u0131n: kilitte kendili\u011Finden kadroya girmezsin. Fikrini de\u011Fi\u015Ftirirsen yeniden kat\u0131l."):\u00E7("\xDCcretin geri d\xF6ner; bug\xFCnk\xFC hakk\u0131ndan s\
+ay\u0131lmaz. Kaptan ayr\u0131l\u0131rsa tak\u0131m\u0131na sonra kat\u0131lan kaptan olur."))}</p>`,dugmeler:[{ad:\u00E7("Kal")},{ad:\u00E7("Ayr\u0131l"),sinif:"mercan",ikon:"door-open",is:()=>isle(()=>Sunucu.
+yap("football_leave",{p_match:m.id}),()=>tost(m.league?\u00E7("Ma\xE7tan ayr\u0131ld\u0131n; bu ma\xE7ta yokum say\u0131ld\u0131n."):\u00E7("Ma\xE7tan ayr\u0131ld\u0131n; \xFCcretin geri d\xF6nd\xFC."),
+"door-open"))}]})})}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});function sonrakiYoklama(){if(clearTimeout(yoklamaZaman),kapandi)return;
+const m=mac,canli=m&&["closing","locked","live","ended"].includes(m.phase);let bekle=canli?2500:3e4;if(m&&m.phase==="open"&&m.lock_at){const x=Date.parse(m.lock_at)-simdi()+2e3;x>150&&x<bekle&&(bekle=
+x)}if(m&&canli){const el=futbolEl({bas:Date.parse(m.starts_at)},simdi());for(const n of m.next??[]){const sonuc=n.t-el+300,pencereOnu=n.t-el-Number(R().decisionMs??6e3)-2500;for(const x of[sonuc,pencereOnu])
+x>150&&x<bekle&&(bekle=x)}const Z=futbolZaman();for(const x of[-el+300,Z.yari-el+300,Z.ikinci-el+300,Z.son-el+1500])x>150&&x<bekle&&(bekle=x)}yoklamaZaman=setTimeout(async()=>{if(kapandi)return;if(document.
+hidden){sonrakiYoklama();return}const evre=mac?.phase;canli?(await canliYukle(),mac?.phase!==evre||mac?.phase==="finished"||Date.now()-sonGenel>3e4?(await yukle(),!kapandi&&!mesgul&&!document.querySelector(
+".perde")&&ciz()):canliCiz()):(await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()),sonEvre=mac?.phase??null,sonrakiYoklama()},Math.max(150,bekle))}if(await yukle(),!kap.isConnected)
+return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{/^football\./.test(olay)&&tazele().then(()=>sonrakiYoklama())});return()=>{kapandi=!0,b1(),clearTimeout(yoklamaZaman),
+kararKapat(),saha.kapat(),spiker.kapat()}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-14-88137341-78abc9e");

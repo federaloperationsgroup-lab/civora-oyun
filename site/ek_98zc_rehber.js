@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98zc_rehber.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98zc_rehber.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/gorevler",{async ac(kap){let g=null;const yukle=async()=>{g=await Sunucu.cagir("missions")};await yukle();const ciz=()=>{const rol=g.role?Rehber.ROL[g.role]:null;kap.innerHTML=`<di\
 v class="sayfa sayfa-dar">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><div class="baslik-satir"><h1 class="b1">${\u00E7("G\xFCn\xFCn g\xF6revleri")}</h1>${yenileDugmesi("gorev-yenile")}\
@@ -24,4 +24,4 @@ w-right")}${\u00E7("Git")}</button>`:`<span class="cip">${\u00E7("S\xFCr\xFCyor"
 tir.dokunulur",kap))s.onclick=e=>{e.target.closest("button, a")||s.querySelector("[data-gorev-al], [data-gorev-git]")?.click()};for(const b of $$("[data-gorev-al]",kap))b.onclick=async()=>{b.disabled=
 !0;try{const r=await Sunucu.yap("mission_claim",{p_key:b.dataset.gorevAl});g=r.missions??g,tost(\u00E7("G\xF6rev al\u0131nd\u0131: +{xp} deneyim.",{xp:Number(r.xp??0)}),"gift"),typeof Ses=="object"&&Ses.
 kutla(),ciz(),Durum.askerlik().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert"),b.disabled=!1}}};ciz();const b1=Durum.dinle("olay",({olay})=>{(olay==="mission.claimed"||olay==="progress.level_\
-up")&&yukle().then(ciz).catch(()=>{})});return()=>b1()}}),Parcalar.tamam("ek_98zc_rehber","2026-11-24-f8529424-aea482d");
+up")&&yukle().then(ciz).catch(()=>{})});return()=>b1()}}),Parcalar.tamam("ek_98zc_rehber","2026-12-14-88137341-78abc9e");

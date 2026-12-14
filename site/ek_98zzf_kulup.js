@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98zzf_kulup.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98zzf_kulup.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/stadyum",{async ac(kap){let v=null,kul=null,mac=null,lig=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,izlenen=null,kulupId=null,ligSecili=null,arama={q:"",sonuc:null},sonGenel=0,
 yoklamaZaman=null;const saha=FutbolKart.ac({kulup:!0}),spiker=MacSpikeri.ac("stadyum-spiker"),ben=()=>Durum.v.ozet?.character??{},KR=()=>kulupKurali()??v?.rule?.club??{},simdi=()=>Date.now()+saatFarki,
 git=sec=>$(sec,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}git("#stadyum-mac")});let saat={rtt:1/0,an:0};
@@ -486,7 +486,7 @@ ydin. Hayat\u0131m \u2192 G\xF6r\xFCn\xFCm'den \xE7\u0131karabilirsin.",{ad:kulu
 next??[]){const sonuc=n.t-el+300,pencereOnu=n.t-el-Number(futbolKurali()?.decisionMs??6e3)-2500;for(const x of[sonuc,pencereOnu])x>150&&x<bekle&&(bekle=x)}const Z=kulupZaman();for(const x of[-el+300,Z.
 yari-el+300,Z.ikinci-el+300,Z.son-el+1500])x>150&&x<bekle&&(bekle=x)}yoklamaZaman=setTimeout(async()=>{if(kapandi)return;if(document.hidden){sonrakiYoklama();return}const evre=mac?.phase;canli&&!kulupId?
 (await canliYukle(),mac?.phase!==evre||mac?.phase==="finished"||Date.now()-sonGenel>3e4?(await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()):canliCiz()):(await yukle(),!kapandi&&
-!mesgul&&!document.querySelector(".perde")&&ciz()),sonrakiYoklama()},Math.max(150,bekle))}if(kulupAcilacak&&(kulupId=kulupAcilacak,kulupAcilacak=null),await yukle(),!kap.isConnected)return saha.kapat(),
-()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{!/^(club|cup|federation|national|transfer|sponsor)\./.test(olay)&&olay!=="football.award"||tazele().then(()=>sonrakiYoklama())}),b2=typeof Ezgi==
-"object"?Ezgi.dinle(()=>{!kapandi&&kul&&$("#kulup-gorunum",kap)&&ciz()}):()=>{};return()=>{kapandi=!0,b1(),b2(),clearTimeout(yoklamaZaman),KP.kapat(),saha.kapat(),spiker.kapat(),typeof Ezgi=="object"&&
-/^(kulup|stadyum)-mars:/.test(String(Ezgi.calan??""))&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98zzf_kulup","2026-11-24-f8529424-aea482d");
+!mesgul&&!document.querySelector(".perde")&&ciz()),sonrakiYoklama()},Math.max(150,bekle))}if(kulupAcilacak&&(kulupId=kulupAcilacak,kulupAcilacak=null),kulupMacAcilacak&&(izlenen=kulupMacAcilacak,kulupMacAcilacak=
+null),await yukle(),!kap.isConnected)return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{!/^(club|cup|federation|national|transfer|sponsor)\./.test(olay)&&olay!=="\
+football.award"||tazele().then(()=>sonrakiYoklama())}),b2=typeof Ezgi=="object"?Ezgi.dinle(()=>{!kapandi&&kul&&$("#kulup-gorunum",kap)&&ciz()}):()=>{};return()=>{kapandi=!0,b1(),b2(),clearTimeout(yoklamaZaman),
+KP.kapat(),saha.kapat(),spiker.kapat(),typeof Ezgi=="object"&&/^(kulup|stadyum)-mars:/.test(String(Ezgi.calan??""))&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98zzf_kulup","2026-12-14-88137341-78abc9e");

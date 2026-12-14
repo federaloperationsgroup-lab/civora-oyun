@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (uc_41_harita3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (uc_41_harita3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function harita3bKur(THREE,MapControls,cizici,veri){if(!cizici.kur())throw new Error("webgl-yok");const S=.1,YUK_KAPALI=.32,YUK_ACIK=.62,YUK_NOTR=.22,SIS=new THREE.Color("#E8E4D6"),[W,H]=veri.tuval,sahne=new THREE.
 Scene,kamera=new THREE.PerspectiveCamera(36,1,.5,1200);let kontrol=null,kap=null,etiketKap=null,ipucuEl=null,boyutW=1,boyutH=1;const isinci=new THREE.Raycaster,isaretci=new THREE.Vector2,secilebilir=[],
 bolgeMesh=new Map,ulkeMesh=new Map,sehirKume=new Map,baskentEtiket=new Map,etiketler=[],surekli=[];let kip="siyasi",secili=null,uzerinde=null;const zaman={value:0};let kameraDegisti=!0,ciz=!0,kaliteAdi="\
@@ -41,7 +41,9 @@ varying vec3 vD; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vD = w.
         varying vec3 vD;
         void main(){
           vec2 uv = vec2(vD.x / uBoyut.x + 0.5, 1.0 - (vD.z / uBoyut.y + 0.5));
-          float k = texture2D(uKiyi, uv).r;
+          // Haritan\u0131n d\u0131\u015F\u0131 a\xE7\u0131k deniz (D-276): k\u0131y\u0131 dokusunun kenar\u0131 d\u0131\u015Far\u0131 uzay\u0131p uzakta \u0131\u015F\u0131k h\xFCzmesi gibi \xE7izgiler \xE7iziyordu
+          float icerde = smoothstep(0.0, 0.012, uv.x) * smoothstep(1.0, 0.988, uv.x) * smoothstep(0.0, 0.012, uv.y) * smoothstep(1.0, 0.988, uv.y);
+          float k = texture2D(uKiyi, clamp(uv, 0.0, 1.0)).r * icerde;
           vec3 renk = mix(uDerin, uSig, smoothstep(0.02, 0.8, k));
           float d = sin(k * 20.0 - uZaman * 1.2) * 0.5 + 0.5;
           float serit = smoothstep(0.9, 1.0, d) * smoothstep(0.42, 0.6, k) * (1.0 - smoothstep(0.82, 0.95, k));
@@ -319,22 +321,22 @@ fragmentShader:`uniform vec3 uRenk; varying vec3 vP;
           void main(){ if (fract((vP.x + vP.z) * 2.6) < 0.55) discard; gl_FragColor = vec4(uRenk, 0.72);
           #include <colorspace_fragment>
           }`}),m=new THREE.Mesh(g,mat);m.position.y=YUK_ACIK+.012,m.renderOrder=2.5,m.raycast=()=>{},ana.add(m),isgalMeshler.push(m)}ciz=!0}}const api={etiket:\u00E7("D\xFCnya haritas\u0131"),sahne,kamera,
-get veri(){return veri},get secili(){return secili},get kareMs(){return ucuyor||performance.now()-etkilesimAn<1200?0:kaliteAdi==="yuksek"?33:kaliteAdi==="orta"?66:0},dinle(ad,fn){yokEdildi||(dinleyici[ad]=
-fn)},kapBagla(kapEl,etiketKapEl){if(!yokEdildi){kap=kapEl,etiketKap=etiketKapEl;for(const e of etiketler)etiketKap.appendChild(e.el),e.w=0,e.gorunur=null;ipucuEl??=Object.assign(document.createElement(
-"div"),{className:"etiket cam"}),ipucuEl.style.cssText="padding:6px 10px;font-size:13px;font-weight:650;border-radius:10px;opacity:0;pointer-events:none;z-index:3",kap.appendChild(ipucuEl),kameraDegisti=
-!0,trafikAnahtar=""}},durumYaz(d){if(yokEdildi)return;const eskiKonum=durum.konum;durum=d,renkleriYenile();const sehirDegisti=sehirleriKur()===!0;savaslariKur(),girisimleriKur(),ozerkleriKur(),direnisleriKur(),
-filmKur(),katmanlariKur(),trafikKur();const yolDegisti=yolculukKur();(eskiKonum!==d.konum||yolDegisti||sehirDegisti||!konumGrubu&&!d.yol)&&konumuKur(),geceUygula()},kipAyarla(k){yokEdildi||(kip=k,renkleriYenile(),
-katmanlariKur(),trafikKur())},sec(id){if(yokEdildi)return;if(!id){sec(null,!1);return}const m=bolgeMesh.get(id)||ulkeMesh.get(id);m&&sec(m.userData,!1)},odakla(id,mesafe=26){if(yokEdildi||!kontrol)return;
-const b=bolgeById.get(id),u=ulkeById.get(id)?.u,nokta=b?b.etiket:u?u.etiket:null;if(!nokta)return;const hedef=dunyaNokta(nokta[0],nokta[1],0),yon=kamera.position.clone().sub(kontrol.target).normalize();
-kameraUc(hedef,hedef.clone().add(yon.multiplyScalar(b?mesafe:Math.max(mesafe,40))),1.1)},yakinlas(oran){if(yokEdildi)return;const yon=kamera.position.clone().sub(kontrol.target),yeni=THREE.MathUtils.clamp(
-yon.length()*oran,kontrol.minDistance,kontrol.maxDistance);kameraUc(kontrol.target.clone(),kontrol.target.clone().add(yon.setLength(yeni)),.45)},eveDon(){if(yokEdildi)return;if(yolArac){const hedef2=yolArac.
-position.clone().setY(0);kameraUc(hedef2,hedef2.clone().add(new THREE.Vector3(2,21,18.5)),1.2);return}const b=bolgeById.get(durum.konum)??bolgeById.get(DUNYA.ulkeler?.[durum.ulkem]?.baskent)??bolgeById.
-get("TUR-ICA");if(!b)return;const hedef=(kap?.clientWidth??1e3)<700?dunyaNokta(b.etiket[0],b.etiket[1],YUK_ACIK):dunyaNokta(b.etiket[0]-4,b.etiket[1]+1,0);kameraUc(hedef,hedef.clone().add(new THREE.Vector3(
-2,21,18.5)),1.2)},kalite(k){if(yokEdildi||k===kaliteAdi)return;kaliteAdi=k,gunes.castShadow=k!=="dusuk";const boy=k==="yuksek"?2048:1024;gunes.shadow.mapSize.x!==boy&&(gunes.shadow.mapSize.set(boy,boy),
-gunes.shadow.map?.dispose(),gunes.shadow.map=null),ciz=!0},boyut(w,h){if(!yokEdildi){boyutW=w,boyutH=h,kamera.aspect=w/h,kamera.updateProjectionMatrix(),kameraDegisti=!0;for(const e of etiketler)e.w=0}},
-etkinlestir(acik){yokEdildi||(kontrol.enabled=acik,acik?(kameraDegisti=!0,ciz=!0):(kameraDurdur(),basla=null,sonDokunma=0,uzerineGel(null),ipucuEl&&(ipucuEl.style.opacity=0),cizici.etkin===api&&(tuval.
-style.cursor="")))},guncelle(dt,t){if(!yokEdildi){if(kaliteAdi!=="dusuk"){zaman.value=t;for(const a of surekli)a(t);yolArac&&(yolArac.userData.kasa.position.y=Math.abs(Math.sin(t*9))*.012),ciz=!0}yolEgri&&
-t-yolSon>2&&(yolSon=t,yolGuncelle()),trafikAraclari.length&&(kaliteAdi!=="dusuk"&&!hareketAzalt||t-trafikSon>2)&&(trafikSon=t,trafikYerlestir(t)),t-geceSon>30&&(geceSon=t,geceUygula(),katmanlariKur()),
+get kontrol(){return kontrol},get veri(){return veri},get secili(){return secili},get kareMs(){return ucuyor||performance.now()-etkilesimAn<1200?0:kaliteAdi==="yuksek"?33:kaliteAdi==="orta"?66:0},dinle(ad,fn){
+yokEdildi||(dinleyici[ad]=fn)},kapBagla(kapEl,etiketKapEl){if(!yokEdildi){kap=kapEl,etiketKap=etiketKapEl;for(const e of etiketler)etiketKap.appendChild(e.el),e.w=0,e.gorunur=null;ipucuEl??=Object.assign(
+document.createElement("div"),{className:"etiket cam"}),ipucuEl.style.cssText="padding:6px 10px;font-size:13px;font-weight:650;border-radius:10px;opacity:0;pointer-events:none;z-index:3",kap.appendChild(
+ipucuEl),kameraDegisti=!0,trafikAnahtar=""}},durumYaz(d){if(yokEdildi)return;const eskiKonum=durum.konum;durum=d,renkleriYenile();const sehirDegisti=sehirleriKur()===!0;savaslariKur(),girisimleriKur(),
+ozerkleriKur(),direnisleriKur(),filmKur(),katmanlariKur(),trafikKur();const yolDegisti=yolculukKur();(eskiKonum!==d.konum||yolDegisti||sehirDegisti||!konumGrubu&&!d.yol)&&konumuKur(),geceUygula()},kipAyarla(k){
+yokEdildi||(kip=k,renkleriYenile(),katmanlariKur(),trafikKur())},sec(id){if(yokEdildi)return;if(!id){sec(null,!1);return}const m=bolgeMesh.get(id)||ulkeMesh.get(id);m&&sec(m.userData,!1)},odakla(id,mesafe=26){
+if(yokEdildi||!kontrol)return;const b=bolgeById.get(id),u=ulkeById.get(id)?.u,nokta=b?b.etiket:u?u.etiket:null;if(!nokta)return;const hedef=dunyaNokta(nokta[0],nokta[1],0),yon=kamera.position.clone().
+sub(kontrol.target).normalize();kameraUc(hedef,hedef.clone().add(yon.multiplyScalar(b?mesafe:Math.max(mesafe,40))),1.1)},yakinlas(oran){if(yokEdildi)return;const yon=kamera.position.clone().sub(kontrol.
+target),yeni=THREE.MathUtils.clamp(yon.length()*oran,kontrol.minDistance,kontrol.maxDistance);kameraUc(kontrol.target.clone(),kontrol.target.clone().add(yon.setLength(yeni)),.45)},eveDon(){if(yokEdildi)
+return;if(yolArac){const hedef2=yolArac.position.clone().setY(0);kameraUc(hedef2,hedef2.clone().add(new THREE.Vector3(2,21,18.5)),1.2);return}const b=bolgeById.get(durum.konum)??bolgeById.get(DUNYA.ulkeler?.[durum.
+ulkem]?.baskent)??bolgeById.get("TUR-ICA");if(!b)return;const hedef=(kap?.clientWidth??1e3)<700?dunyaNokta(b.etiket[0],b.etiket[1],YUK_ACIK):dunyaNokta(b.etiket[0]-4,b.etiket[1]+1,0);kameraUc(hedef,hedef.
+clone().add(new THREE.Vector3(2,21,18.5)),1.2)},kalite(k){if(yokEdildi||k===kaliteAdi)return;kaliteAdi=k,gunes.castShadow=k!=="dusuk";const boy=k==="yuksek"?2048:1024;gunes.shadow.mapSize.x!==boy&&(gunes.
+shadow.mapSize.set(boy,boy),gunes.shadow.map?.dispose(),gunes.shadow.map=null),ciz=!0},boyut(w,h){if(!yokEdildi){boyutW=w,boyutH=h,kamera.aspect=w/h,kamera.updateProjectionMatrix(),kameraDegisti=!0;for(const e of etiketler)
+e.w=0}},etkinlestir(acik){yokEdildi||(kontrol.enabled=acik,acik?(kameraDegisti=!0,ciz=!0):(kameraDurdur(),basla=null,sonDokunma=0,uzerineGel(null),ipucuEl&&(ipucuEl.style.opacity=0),cizici.etkin===api&&
+(tuval.style.cursor="")))},guncelle(dt,t){if(!yokEdildi){if(kaliteAdi!=="dusuk"){zaman.value=t;for(const a of surekli)a(t);yolArac&&(yolArac.userData.kasa.position.y=Math.abs(Math.sin(t*9))*.012),ciz=
+!0}yolEgri&&t-yolSon>2&&(yolSon=t,yolGuncelle()),trafikAraclari.length&&(kaliteAdi!=="dusuk"&&!hareketAzalt||t-trafikSon>2)&&(trafikSon=t,trafikYerlestir(t)),t-geceSon>30&&(geceSon=t,geceUygula(),katmanlariKur()),
 kontrol.update();for(const m of bolgeMesh.values()){const ud=m.userData;Math.abs(ud.yuk-ud.hedefYuk)>.001&&(ud.yuk+=(ud.hedefYuk-ud.yuk)*Math.min(1,dt*10),m.position.y=ud.yuk,sehirYukselt(ud.id,ud.yuk),
 ud.id===durum.konum&&!durum.yol&&konumYukselt(ud.yuk),ciz=!0)}gunes.target.position.copy(kontrol.target),gunes.position.copy(kontrol.target).add(new THREE.Vector3(-40,60,35)),kameraDegisti&&(etiketleriGuncelle(),
 kameraDegisti=!1,ciz=!0)}},cizilmeli(){const c=ciz;return ciz=!1,c},yokEt(){if(yokEdildi)return;yokEdildi=!0,kameraDurdur(),basla=null,sonDokunma=0,secili=null,uzerinde=null,ciz=!1,cizici.etkin===api&&
@@ -345,4 +347,4 @@ has(m))){for(const deger of Object.values(m))dokuBirak(deger);for(const uniform 
 concat(o.material??[]))gerecBirak(m);o.isInstancedMesh&&birak(o),o.shadow&&birak(o.shadow)});for(const g of[KUTU,PARILTI_GEO,BASKENT_NOKTA])birak(g);for(const m of[DUVAR,CATI,KUBBE,GOVDE_MAT,PARILTI_MAT,
 kapaliYan,BASKENT_MAT,...yanMalzeme.values()])gerecBirak(m);for(const t of[PENCERE,PARILTI])birak(t);for(const e of etiketler)e.el.remove();etiketler.length=0,ipucuEl?.remove(),ipucuEl=null,kap=null,etiketKap=
 null,kontrol=null;for(const ad of Object.keys(dinleyici))delete dinleyici[ad];sahne.clear(),secilebilir.length=0,surekli.length=0,bolgeMesh.clear(),ulkeMesh.clear(),sehirKume.clear(),baskentEtiket.clear(),
-yanMalzeme.clear()}};return api}Parcalar.tamam("uc_41_harita3b","2026-11-24-f8529424-aea482d");
+yanMalzeme.clear()}};return api}Parcalar.tamam("uc_41_harita3b","2026-12-14-88137341-78abc9e");

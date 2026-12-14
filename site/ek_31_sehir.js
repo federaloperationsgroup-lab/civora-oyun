@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_31_sehir.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_31_sehir.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/ev",{async ac(kap){let v=null,odaKapat=null,zy=null;const partiEl=document.createElement("div");partiEl.id="parti-yer",partiEl.style.marginTop="20px";const partiKapat=EvPartisiKart.
 ac(partiEl);async function yukle(){const[ev,kurallar,,oda,harita,kariyer]=await Promise.all([Sunucu.cagir("my_home"),Durum.kurallar(),Durum.ozet(),Sunucu.cagir("home_layout"),Durum.harita().catch(()=>null),
 Sunucu.cagir("media_career").catch(()=>null)]),burasi=await Sunucu.cagir("city",{p_region:ev.location_region_id});v={ev,burasi,kurallar,oda,harita,kariyer}}function evimKarti(ev,kurallar){const h=ev.house;
@@ -88,14 +88,15 @@ d.get("fiyat"));if(!Number.isFinite(fiyat)||fiyat<100)throw new Error(\u00E7("Ge
 {kr:kr(enCok)}));await Sunucu.yap("house_list",{p_house:h.house_id,p_price:fiyat}),tost(\u00E7("Evin {kr} krediden sat\u0131\u015Fta.",{kr:kr(fiyat)}),"hand-coins"),await tazele()}})}function satinAlSor(x,ev,kurallar){
 evSatinAlSor(x,ev,kurallar,{once:()=>{for(const b of $$("button",kap))b.disabled=!0},sonra:()=>tazele()})}async function islem(fn,args,mesaj,ik){for(const b of $$("button",kap))b.disabled=!0;try{await Sunucu.
 yap(fn,args),tost(mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz(),zy&&!zy.s&&zy.gir()});await yukle(),zy=EvZiyareti.ac(null),ciz(),
-zy.gir();const b1=Durum.dinle("olay",({olay})=>{/^(house\.|travel\.)/.test(olay)&&tazele()});return()=>{b1(),odaKapat?.(),partiKapat(),zy.kapat()}}}),Kabuk.kaydet("sehir/yol",{async ac(kap){let durdur=()=>{},
-v=null,varisDeneme=0;const yolculuk=YolculukSahnesi.ac();yolculuk.dinle("arac",()=>$("#yol-kart",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"}));const istasyon=IstasyonKarti.
-ac(),sira=sahneSirasiKur();let istZaman=null;async function yukle(){const[ys,harita,kurallar,,,ist]=await Promise.all([Sunucu.cagir("travel_status"),Durum.harita(),Durum.kurallar(),Durum.ozet(),Durum.
-askerlik().catch(()=>null),Sunucu.cagir("station_board").catch(()=>null)]);v={ys,harita,kurallar,ist}}function yolKazasi(a){const ad=a.severity==="agir"?\u00E7("A\u011F\u0131r kaza"):\u00E7("Hafif kaz\
-a"),sonuc=a.insured?\u00E7("sigorta kar\u015F\u0131lad\u0131, ara\xE7 a\u015F\u0131nmad\u0131"):Number(a.applied)>0?\u00E7("a\u015F\u0131nma +{n} ({a}/{b})",{n:sayi(a.applied),a:sayi(a.wear_after),b:sayi(
-a.durability)}):\u00E7("ara\xE7 daha fazla a\u015F\u0131nmad\u0131"),gec=Number(a.delay_ms??0)>0?" "+\u00E7("Kazada gecikme: {sure} (ara\xE7 kazan\u0131n yerinde bekler; var\u0131\u015F o kadar ileri).",
-{sure:gecikmeYaz(a.delay_ms)}):"";return`<p class="kucuk arac-kaza" data-yol-kart-kaza="${esc(a.severity)}"${gec?` data-yol-kart-gecikme="${esc(String(a.delay_ms))}"`:""}>${ikon(a.insured?"shield-chec\
-k":"triangle-alert")} ${esc(\u00E7("{ad}: {arac}, {sonuc}.",{ad,arac:aracRenkliAd(a.kind,a.color),sonuc})+gec)}</p>`}function yolKarti(tr){return`<section class="kart" id="yol-kart">
+zy.gir();const b1=Durum.dinle("olay",({olay})=>{/^(house\.|travel\.)/.test(olay)&&tazele()});return()=>{b1(),odaKapat?.(),partiKapat(),zy.kapat()}}}),Kabuk.kaydet("sehir/yol",{async ac(kap){if(typeof OyunModu==
+"object"&&OyunModu.acik&&typeof yolYerEkrani=="function")return yolYerEkrani(kap);let durdur=()=>{},v=null,varisDeneme=0;const yolculuk=YolculukSahnesi.ac();yolculuk.dinle("arac",()=>$("#yol-kart",kap)?.
+scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"}));const istasyon=IstasyonKarti.ac(),sira=sahneSirasiKur();let istZaman=null;async function yukle(){const[ys,harita,kurallar,,,ist]=await Promise.
+all([Sunucu.cagir("travel_status"),Durum.harita(),Durum.kurallar(),Durum.ozet(),Durum.askerlik().catch(()=>null),Sunucu.cagir("station_board").catch(()=>null)]);v={ys,harita,kurallar,ist}}function yolKazasi(a){
+const ad=a.severity==="agir"?\u00E7("A\u011F\u0131r kaza"):\u00E7("Hafif kaza"),sonuc=a.insured?\u00E7("sigorta kar\u015F\u0131lad\u0131, ara\xE7 a\u015F\u0131nmad\u0131"):Number(a.applied)>0?\u00E7("\
+a\u015F\u0131nma +{n} ({a}/{b})",{n:sayi(a.applied),a:sayi(a.wear_after),b:sayi(a.durability)}):\u00E7("ara\xE7 daha fazla a\u015F\u0131nmad\u0131"),gec=Number(a.delay_ms??0)>0?" "+\u00E7("Kazada geci\
+kme: {sure} (ara\xE7 kazan\u0131n yerinde bekler; var\u0131\u015F o kadar ileri).",{sure:gecikmeYaz(a.delay_ms)}):"";return`<p class="kucuk arac-kaza" data-yol-kart-kaza="${esc(a.severity)}"${gec?` da\
+ta-yol-kart-gecikme="${esc(String(a.delay_ms))}"`:""}>${ikon(a.insured?"shield-check":"triangle-alert")} ${esc(\u00E7("{ad}: {arac}, {sonuc}.",{ad,arac:aracRenkliAd(a.kind,a.color),sonuc})+gec)}</p>`}
+function yolKarti(tr){return`<section class="kart" id="yol-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Yoldas\u0131n")}</p><h2 class="b2">${esc(bolgeAdi(tr.to))}</h2></div><span class="ik-kutu">${ikon("route")}</span></div>
         <div class="rota">${tr.route.map(r=>`<span class="cip">${esc(bolgeAdi(r))}</span>`).join(ikon("arrow-right"))}</div>
         ${tr.vehicle?`<p class="kucuk arac-yol" data-yol-arac="${esc(String(tr.vehicle.ppm))}">${[tr.vehicle.land,tr.vehicle.sea].filter(Boolean).map(x=>`${ikon(ARAC_IK[x.kind]??"car")} ${\u00E7("{ara\
@@ -167,4 +168,4 @@ ad:\u00E7("\u0130ptal et"),sinif:"mercan",ikon:"x",is:iptal}]}))}async function 
 varisDeneme>=6||!kap.isConnected)){varisDeneme++;try{await Sunucu.cagir("travel_arrive")}catch(e){e.kod!=="TRAVEL_NOT_DUE"&&e.kod!=="NOT_TRAVELING"&&tost(hataMetni(e),"circle-alert")}await tazele()}}const tazele=tazeleyici(
 async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(travel\.|vehicle\.accident$)/.test(olay)&&(varisDeneme=0,tazele())});return istZaman=setInterval(()=>{document.
 hidden||!kap.isConnected||!v?.ist||Sunucu.cagir("station_board").then(b=>{b&&kap.isConnected&&(v.ist=b,istasyon.yaz(b))}).catch(()=>{})},3e4),()=>{durdur(),b1(),clearInterval(istZaman),sira.kapat(),yolculuk.
-kapat(),istasyon.kapat()}}}),Parcalar.tamam("ek_31_sehir","2026-11-24-f8529424-aea482d");
+kapat(),istasyon.kapat()}}}),Parcalar.tamam("ek_31_sehir","2026-12-14-88137341-78abc9e");

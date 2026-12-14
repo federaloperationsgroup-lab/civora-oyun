@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/muzik",{async ac(kap){let v=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},oda=ProvaOdasi.ac();oda.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&
 profilAc(id,()=>tazele());return}if(ad==="calgi"){sahneRolu();return}const el=$({afis:"#muzik-ayar",gosterge:"#muzik-provalar",pano:"#muzik-repertuvar"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?
 "auto":"smooth",block:"start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.m?.rule??Durum.v.kurallar?.data?.culture??
@@ -43,7 +43,16 @@ lass="ik-kutu">${ikon("graduation-cap")}</span></div>
 {taban:Number(R().song?.point?.base??20),yuzde:Number(R().song?.point?.perSkillPct??80)})}</p>
             <div class="satir" style="margin-top:10px"><button class="dugme ikincil kucuk-d" data-git="hayat/egitim">${ikon("graduation-cap")}${\u00E7("E\u011Fitime git")}</button></div></section>
         </div>
-        <div class="izgara iki" style="margin-top:16px">${biletlerHtml()}${koleksiyonHtml(v.m)}</div>`}function sarkilarHtml(b){const taslak=b.drafts??[],biten=b.finished??[],S=R().song??{},sarkiSatir=(s,tas)=>{
+        <div class="izgara iki" style="margin-top:16px">${sahneEzgileriHtml()}${biletlerHtml()}${koleksiyonHtml(v.m)}</div>`}const sahneKurali=()=>Durum.v.kurallar?.data?.minigame??null,sahneVar=()=>typeof SahneOyunu==
+"object"&&!!sahneKurali()?.sahne;function sahneEzgileriHtml(){return sahneVar()?`<section class="kart" id="muzik-sahne"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Sahne \xB7 Antrenman")}\
+</p><h2 class="b2">${\u00E7("Ritmi tut")}</h2></div>
+          <span class="ik-kutu">${ikon("eighth-notes")}</span></div>
+        <p class="aciklama">${\u00E7("Notalar \u015Fark\u0131n\u0131n vuru\u015Flar\u0131nda d\xFC\u015Fer; \xE7izgiye gelince dokun. 45 saniye. Grubunun bitmi\u015F \u015Fark\u0131lar\u0131n\u0131 da \xE7alabilirsin. Antrenman: para ve prim yok.")}\
+</p>
+        <div class="sahne-ezgiler">${(sahneKurali().sahne.tunes??[]).map(e=>`<button class="dugme ikincil" type="button" data-sahne-ezgi="${esc(e.id)}">${ikon(MUZIK_TUR_IK[e.genre]??"eighth-notes")}
+          <span><b>${esc(sahneEzgiAdi(e.id))}</b><small>${esc(MUZIK_TUR[e.genre]??e.genre)} \xB7 ${\u00E7("{n} BPM",{n:Number(e.tempo)})}</small></span></button>`).join("")}</div></section>`:""}async function sahneAc(secenek){
+const b=B(),benUye=(b?.members_list??[]).find(m=>m.character_id===ben().id);let gorunus=null;try{gorunus=(await Sunucu.cagir("my_look"))?.look??null}catch{}SahneOyunu.ac({...secenek,kural:sahneKurali(),
+gorunus,rol:benUye?.stage_role??"telli",grup:b?{id:b.band_id??b.id,ad:b.name}:null,sonra:()=>tazele()})}function sarkilarHtml(b){const taslak=b.drafts??[],biten=b.finished??[],S=R().song??{},sarkiSatir=(s,tas)=>{
 const yazarlar=(s.writers??[]).map(w=>tas?`${esc(w.name)} (${\u00E7("{n} birim",{n:Number(w.units)})})`:`${esc(w.name)} ${esc(muzikYuzde(w.share_ppm??0))}`).join(", "),benimki=s.owner_id===ben().id;return`\
 <div class="muzik-sarki${tas?" taslak":""}" data-sarki="${esc(s.song_id)}">
           <div class="muzik-sarki-bas"><div><b>${esc(s.title)}</b>${muzikYarismaRozeti(s)}<span class="kucuk">${esc(MUZIK_TEMA[s.theme]??s.theme)} \xB7 ${esc(muzikSure(s.duration_s))} \xB7 ${\u00E7("{\
@@ -59,6 +68,7 @@ max:Number(S.maxUnits??16),min:Number(S.minUnits??4),tam:Number(S.fullUnits??8)}
           <div class="oneri-dugmeler">
             ${tas?`<button class="dugme kucuk-d" data-yaz="${esc(s.song_id)}">${ikon("notebook-pen")}${\u00E7("beste::Yaz")}</button>`:""}
             ${muzikDinle(s)}
+            ${!tas&&sahneVar()?`<button class="dugme ikincil kucuk-d" data-sahne-sarki="${esc(s.song_id)}">${ikon("eighth-notes")}${\u00E7("Sahnede \xE7al")}</button>`:""}
             ${tas&&(benimki||yetki("repertoire"))&&Number(s.units)>=Number(S.minUnits??4)?`<button class="dugme ikincil kucuk-d" data-bitir="${esc(s.song_id)}">${ikon("check")}${\u00E7("Bitir")}</butt\
 on>`:""}
             ${tas&&(benimki||yetki("repertoire"))?`<button class="dugme sade kucuk-d" data-birak="${esc(s.song_id)}">${\u00E7("B\u0131rak")}</button>`:""}
@@ -251,7 +261,7 @@ zaman:esc(saatYaz(new Date(usBekle).toISOString()))}):""].filter(Boolean).join("
         <div class="izgara iki">
           <div class="yigin">${konserlerHtml(b)}${turneKartHtml(b,R().tour,yetki("rehearse"))}${festivalKartHtml(v.fv,b,yetki("repertoire"))}${studyoKartHtml(b,v.m,RK())}${epKartHtml(b,yetki("repertoi\
 re"),RK())}${sarkilarHtml(b)}${repertuvarHtml(b)}${provalarHtml(b)}</div>
-          <div class="yigin">${uyelerHtml(b)}${enstrumanHtml()}${payHtml(b)}${kasaHtml(b)}${dukkanHtml()}${biletlerHtml()}${koleksiyonHtml(v.m)}${ayarHtml(b)}</div>
+          <div class="yigin">${uyelerHtml(b)}${sahneEzgileriHtml()}${enstrumanHtml()}${payHtml(b)}${kasaHtml(b)}${dukkanHtml()}${biletlerHtml()}${koleksiyonHtml(v.m)}${ayarHtml(b)}</div>
         </div>`}function ciz(){durdur();const girdi=$("#muzik-ara input",kap),odak=!!girdi&&document.activeElement===girdi;girdi&&(arama.q=girdi.value);const acikDetay=new Set($$("details[data-ac]",kap).
 filter(x=>x.open).map(x=>x.dataset.ac)),kapaliDetay=new Set($$("details[data-ac]",kap).filter(x=>!x.open).map(x=>x.dataset.ac)),b=B();if(kap.innerHTML=`<div class="sayfa">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("M\xFCzik")}</p>
@@ -264,11 +274,13 @@ filter(x=>x.open).map(x=>x.dataset.ac)),kapaliDetay=new Set($$("details[data-ac]
 if(bagla(),odak){const g=$("#muzik-ara input",kap);g?.focus({preventScroll:!0}),g?.setSelectionRange?.(g.value.length,g.value.length)}for(const dt of $$("details[data-ac]",kap))acikDetay.has(dt.dataset.
 ac)&&(dt.open=!0),kapaliDetay.has(dt.dataset.ac)&&(dt.open=!1);durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||tazele()},gecikmeli(sayac)))}const sayac={n:0};async function islem(fn,args,mesaj,ik){try{
 const y=await Sunucu.yap(fn,args);return mesaj&&tost(typeof mesaj=="function"?mesaj(y):mesaj,ik??"check"),y??!0}catch(e){return tost(hataMetni(e),"circle-alert"),null}finally{await tazele()}}const konusmaTazele=()=>{
-try{Konusma.ozetYukle?.().catch(()=>{})}catch{}};function bagla(){muzikDinleBagla(kap),Yarisma.bagla(kap),ImzaGunu.bagla(kap,"muzik",tazele);for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(
-b.dataset.profil,()=>tazele());for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-grup-ac]",kap))b.onclick=()=>muzikKartiAc(b.dataset.grupAc);for(const b of $$(
-"[data-davet-kabul]",kap))b.onclick=()=>{const x=(v.m.invites??[]).find(q=>q.invite_id===b.dataset.davetKabul);pencereForm({ust:\u00E7("M\xFCzik"),baslik:\u00E7("Daveti kabul et: {grup}",{grup:x?.name??
-""}),onayAd:\u00E7("Kat\u0131l"),onayIkon:"eighth-notes",govde:`<p class="aciklama">${\u00E7("{tur} grubuna kat\u0131l\u0131rs\u0131n; \xF6teki davetlerin d\xFC\u015Fer. Ayn\u0131 anda tek grupta olabilirsin; ayr\u0131l\u0131rsan {n} saat ba\
-\u015Fka gruba giremezsin.",{tur:esc(MUZIK_TUR[x?.genre]??""),n:Number(R().band?.joinCooldownH??24)})}</p>
+try{Konusma.ozetYukle?.().catch(()=>{})}catch{}};function bagla(){muzikDinleBagla(kap);for(const x of $$("[data-sahne-ezgi]",kap))x.onclick=()=>sahneAc({ezgi:x.dataset.sahneEzgi});for(const x of $$("[\
+data-sahne-sarki]",kap))x.onclick=()=>{const s=(B()?.finished??[]).find(y=>y.song_id===x.dataset.sahneSarki);s&&sahneAc({sarki:{song_id:s.song_id,title:s.title,genre:s.genre??B()?.genre,tempo:s.tempo,
+key_no:s.key_no,seed:s.seed}})};Yarisma.bagla(kap),ImzaGunu.bagla(kap,"muzik",tazele);for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,()=>tazele());for(const b of $$("[d\
+ata-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-grup-ac]",kap))b.onclick=()=>muzikKartiAc(b.dataset.grupAc);for(const b of $$("[data-davet-kabul]",kap))b.onclick=()=>{const x=(v.
+m.invites??[]).find(q=>q.invite_id===b.dataset.davetKabul);pencereForm({ust:\u00E7("M\xFCzik"),baslik:\u00E7("Daveti kabul et: {grup}",{grup:x?.name??""}),onayAd:\u00E7("Kat\u0131l"),onayIkon:"eighth-\
+notes",govde:`<p class="aciklama">${\u00E7("{tur} grubuna kat\u0131l\u0131rs\u0131n; \xF6teki davetlerin d\xFC\u015Fer. Ayn\u0131 anda tek grupta olabilirsin; ayr\u0131l\u0131rsan {n} saat ba\u015Fka gruba giremezsin.",
+{tur:esc(MUZIK_TUR[x?.genre]??""),n:Number(R().band?.joinCooldownH??24)})}</p>
             ${rolSecimi("rol")}
             <p class="kucuk">${\u00E7("{tur} i\xE7in a\u011F\u0131rl\u0131klar: {agirlik}.",{tur:esc(MUZIK_TUR[x?.genre]??""),agirlik:esc(agirliklar(x?.genre))})}</p>`,is:async f=>{await Sunucu.yap("b\
 and_invite_answer",{p_invite:b.dataset.davetKabul,p_accept:!0,p_stage_role:String(f.get("rol")??"")}),tost(\u00E7("Gruba kat\u0131ld\u0131n: {grup}.",{grup:x?.name??""}),"eighth-notes"),konusmaTazele(),
@@ -520,4 +532,4 @@ tost(\u00E7("Kasadan {ulke} hazinesine {kr} kredi ba\u011F\u0131\u015Fland\u0131
 kapandi||ciz()});await yukle(),ciz();const ayir=KonserHedef.ayirAl();ayir&&(B()&&yetki("rehearse")?konserAyir(ayir.bolge):tost(B()?\u00E7("Konseri y\xF6netici ya da vekil ay\u0131r\u0131r."):\u00E7("K\
 onser vermek i\xE7in \xF6nce bir gruba kat\u0131l ya da grup kur."),"circle-alert"));const b1=Durum.dinle("olay",({olay})=>{/^band\./.test(olay)?(yakinda(),konusmaTazele()):/^(concert\.|instrument\.|contest\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),
-kanalBirak=null,kanal=null,oda.kapat(),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-11-24-f8529424-aea482d");
+kanalBirak=null,kanal=null,oda.kapat(),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-14-88137341-78abc9e");

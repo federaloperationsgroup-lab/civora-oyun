@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/ayarlar",{async ac(kap){const[liste,silme,dog,guven]=await Promise.all([Sunucu.cagir("my_feedback").catch(()=>null),Sunucu.cagir("account_deletion_status").catch(()=>null),Sunucu.cagir(
 "verification_status").catch(()=>null),Sunucu.cagir("trust_status").catch(()=>null)]),email=Sunucu.Giris.kullanici?.email??"",misafir=Sunucu.Giris.misafirMi,gbler=Array.isArray(liste)?liste:liste?.items??
 [],bekleyenSilme=silme?.status==="pending",baslangicKarti=()=>{const o=Durum.v.ozet?.onboarding;if(!o||typeof Rehber!="object")return"";const rol=o.role?Rehber.ROL[o.role]:null;return`<section class="\
@@ -18,14 +18,24 @@ pan></div>
             <label class="radyo" style="margin-top:10px"><input type="checkbox" id="rehberlik-ayar" ${o.guide?"checked":""} ${o.can_guide?"":"disabled"}>
               <span><b>${\u00E7("Rehber olmak istiyorum")}</b><span class="kucuk">${o.can_guide?\u00E7("Sohbet'teki Yeni gelenler kanal\u0131n\u0131 g\xF6r\xFCr, sorular\u0131 yan\u0131tlars\u0131n. Mesajlar\u0131nda rehber i\u015Fareti \xE7\u0131ka\
 r."):\u00E7("Hesab\u0131n en az bir haftal\u0131k olunca a\xE7\u0131l\u0131r; o zamana dek Yeni gelenler kanal\u0131 senin de sorular\u0131n\u0131 bekler.")}</span></span></label>
+            ${typeof Hamle=="object"?`<label class="radyo" style="margin-top:10px"><input type="checkbox" id="hamle-ayar" ${Hamle.acik()?"checked":""}>
+              <span><b>${\u00E7("S\u0131radaki hamle d\xFC\u011Fmesi")}</b><span class="kucuk">${\u00E7('Ekranlar\u0131n alt\u0131nda, "?" d\xFC\u011Fmesinin yan\u0131nda: s\u0131radaki hamleni s\xF6yler, dokununca oraya g\xF6t\xFCr\xFCr. B\
+u cihazda saklan\u0131r.')}</span></span></label>`:""}
+            ${typeof Tanitim=="object"&&Tanitim.hazir?`<hr class="ayrac">
+            <div class="satir" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+              <span><b>${\u00E7("Giri\u015F tan\u0131t\u0131m\u0131")}</b><br><span class="kucuk">${\u00E7("Oyunun {sn} saniyelik m\xFCzikli tan\u0131t\u0131m\u0131: kahraman\u0131n d\xFCnyadaki ilk g\xFCn\xFC.",
+{sn:Tanitim.saniye})}</span></span>
+              <button class="dugme ikincil kucuk-d" type="button" id="tanitim-izle">${ikon("play")}${\u00E7("\u0130zle")}</button>
+            </div>`:""}
           </section>`},baslangicBagla=()=>{const k=$("#baslangic-kart",kap);k&&($("#rol-degistir",k).onclick=()=>Rehber.rolSec(),$("#rehber-ayar",k).addEventListener("change",async e=>{try{await Rehber.
 ayarla({p_guided:e.target.checked}),tost(e.target.checked?\u00E7("Rehberli ba\u015Flang\u0131\xE7 a\xE7\u0131k."):\u00E7("Rehberli ba\u015Flang\u0131\xE7 kapand\u0131; b\xFCt\xFCn sistemler a\xE7\u0131k."),
-"lock-open")}catch(err){e.target.checked=!e.target.checked,tost(hataMetni(err),"circle-alert")}}),$("#rehberlik-ayar",k).addEventListener("change",async e=>{try{await Rehber.ayarla({p_guide:e.target.checked}),
-tost(e.target.checked?\u00E7("Rehbersin: Yeni gelenler kanal\u0131 Sohbet'te."):\u00E7("Rehberlik kapand\u0131."),"hand-helping")}catch(err){e.target.checked=!e.target.checked,tost(hataMetni(err),"cir\
-cle-alert")}}))},KAPI_AD={mayor:\u00E7("belediye ba\u015Fkanl\u0131\u011F\u0131"),governor:\u00E7("valilik"),autonomy:\u00E7("\xF6zerklik ve ba\u011F\u0131ms\u0131zl\u0131k"),petition:\u00E7("imza kam\
-panyalar\u0131"),resistance:\u00E7("direni\u015F"),federation:\u00E7("futbol federasyonu")},telefonKarti=d=>{const ekler=(d.gates??[]).filter(g=>KAPI_AD[g]).map(g=>KAPI_AD[g]);return(d.gates??[]).includes(
-"transfer")&&d.big_transfer_cr&&ekler.push(\u00E7("ba\u015Fka oyunculara bir seferde {n} kredi ve \xFCst\xFC aktar\u0131m",{n:kr(d.big_transfer_cr)})),`<section class="kart" id="telefon-dogrulama" dat\
-a-telefon="${d.phone_verified?"dogrulandi":d.phone_required?"gerekli":"kapali"}">
+"lock-open")}catch(err){e.target.checked=!e.target.checked,tost(hataMetni(err),"circle-alert")}}),$("#tanitim-izle",k)?.addEventListener("click",()=>Tanitim.ac({elle:!0})),$("#hamle-ayar",k)?.addEventListener(
+"change",e=>{Hamle.ayarla(e.target.checked),tost(e.target.checked?\u00E7("S\u0131radaki hamle d\xFC\u011Fmesi a\xE7\u0131k."):\u00E7("S\u0131radaki hamle d\xFC\u011Fmesi kapal\u0131; hamlen Hayat\u0131m'\u0131n en \xFCst\xFCnde."),
+"compass")}),$("#rehberlik-ayar",k).addEventListener("change",async e=>{try{await Rehber.ayarla({p_guide:e.target.checked}),tost(e.target.checked?\u00E7("Rehbersin: Yeni gelenler kanal\u0131 Sohbet'te."):
+\u00E7("Rehberlik kapand\u0131."),"hand-helping")}catch(err){e.target.checked=!e.target.checked,tost(hataMetni(err),"circle-alert")}}))},KAPI_AD={mayor:\u00E7("belediye ba\u015Fkanl\u0131\u011F\u0131"),
+governor:\u00E7("valilik"),autonomy:\u00E7("\xF6zerklik ve ba\u011F\u0131ms\u0131zl\u0131k"),petition:\u00E7("imza kampanyalar\u0131"),resistance:\u00E7("direni\u015F"),federation:\u00E7("futbol feder\
+asyonu")},telefonKarti=d=>{const ekler=(d.gates??[]).filter(g=>KAPI_AD[g]).map(g=>KAPI_AD[g]);return(d.gates??[]).includes("transfer")&&d.big_transfer_cr&&ekler.push(\u00E7("ba\u015Fka oyunculara bir sefer\
+de {n} kredi ve \xFCst\xFC aktar\u0131m",{n:kr(d.big_transfer_cr)})),`<section class="kart" id="telefon-dogrulama" data-telefon="${d.phone_verified?"dogrulandi":d.phone_required?"gerekli":"kapali"}">
             <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("G\xFCvenlik")}</p><h2 class="b2">${\u00E7("Telefon do\u011Frulamas\u0131")}</h2></div><span class="ik-kutu">${ikon(d.phone_verified?
 "badge-check":"id-card")}</span></div>
             ${d.phone_verified?`<div class="bilgi-kutusu">${ikon("badge-check")}<span>${\u00E7("Telefonun do\u011Fruland\u0131 ({zaman}).",{zaman:esc(saatYaz(d.phone_verified_at))})}</span></div>`:d.phone_required?
@@ -120,6 +130,16 @@ v>
             </div>
           </section>
           ${baslangicKarti()}
+          <section class="kart" id="oyun-kart">
+            <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Yeni oyun")}</p><h2 class="b2">${\u00E7("Ya\u015Fayan \u015Fehir (deneme)")}</h2></div><span class="ik-kutu">${ikon("trees")}</span\
+></div>
+            <label class="radyo"><input type="checkbox" id="oyun-ayar" ${typeof OyunModu=="object"&&OyunModu.acik?"checked":""}>
+              <span><b>${\u00E7("Yeni oyunu a\xE7")}</b><span class="kucuk">${\u00E7("Meydan tam ekran olur: telefon yatay, kamera karakterinin arkas\u0131ndan; parmak koluyla y\xFCr\xFCr, kap\u0131lardan girersin. Y\
+ap\u0131m s\xFCr\xFCyor; klasik g\xF6r\xFCn\xFCm burada kal\u0131r.")}</span></span></label>
+            <label class="radyo" style="margin-top:10px"><input type="checkbox" id="mini-kolay" ${typeof CekicOyunu=="object"&&CekicOyunu.kolay?"checked":""}>
+              <span><b>${\u00E7("Mini oyunlar: kolay")}</b><span class="kucuk">${hareketAzalt?\u00E7("Hareketi azaltm\u0131\u015Fs\u0131n; kolay ayar \xF6nerilir. Ye\u015Fil b\xF6lge geni\u015F, h\u0131z sabit; iyi i\u015F primi en \xE7ok %10."):
+\u00E7('Ye\u015Fil b\xF6lge geni\u015F, h\u0131z sabit; iyi i\u015F primi en \xE7ok %10. "Karakterim oynas\u0131n" her zaman var.')}</span></span></label>
+          </section>
           <section class="kart">
             <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Dil")}</p><h2 class="b2">${\u00E7("Oyunun dili")}</h2></div><span class="ik-kutu">${ikon("globe")}</span></div>
             <div class="radyo-liste" id="dil-secim">${[["tr","T\xFCrk\xE7e"],["en","English"]].map(([k,ad])=>`<label class="radyo"><input type="radio" name="dil" value="${k}"
@@ -148,17 +168,24 @@ secim===k?"checked":""}>
           </section>
           <div id="tatil-yer"></div>
           <div id="bildirim-yer"></div>
-          <section class="kart">
-            <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Ses")}</p><h2 class="b2">${\u00E7("Efekt ve ortam sesleri")}</h2></div><span class="ik-kutu">${ikon("volume-2")}</span></div>
-            <div class="radyo-liste" id="ses-secim">${[["kapali",\u00E7("Kapal\u0131"),\u00E7("Dokunu\u015F ve bildirim sesi \xE7almaz.")],["kisik",\u00E7("K\u0131s\u0131k"),\u00E7("Hafif dokunu\u015F ve b\
-ildirim sesleri.")],["acik",\u00E7("A\xE7\u0131k"),\u00E7("Ayn\u0131 sesler, daha duyulur.")]].map(([k,ad,a])=>`<label class="radyo"><input type="radio" name="ses" value="${k}" ${Ses.secim===k?"checke\
-d":""}>
+          <section class="kart" id="ses-kart">
+            <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Ses")}</p><h2 class="b2">${\u00E7("Efekt, m\xFCzik ve ortam")}</h2></div><span class="ik-kutu">${ikon("volume-2")}</span></div>
+            <p class="ust-yazi">${\u00E7("Efekt sesi")}</p>
+            <div class="radyo-liste" id="ses-secim">${[["kapali",\u00E7("Kapal\u0131"),\u00E7("Dokunu\u015F, bildirim ve \xF6d\xFCl sesleri \xE7almaz.")],["kisik",\u00E7("K\u0131s\u0131k"),\u00E7("Haf\
+if dokunu\u015F, bildirim ve \xF6d\xFCl sesleri.")],["acik",\u00E7("A\xE7\u0131k"),\u00E7("Ayn\u0131 sesler, daha duyulur.")]].map(([k,ad,a])=>`<label class="radyo"><input type="radio" name="ses" valu\
+e="${k}" ${Ses.secim===k?"checked":""}>
               <span><b>${ad}</b><span class="kucuk">${a}</span></span></label>`).join("")}</div>
+            <p class="ust-yazi" style="margin-top:12px">${\u00E7("M\xFCzik")}</p>
+            <div class="radyo-liste" id="muzik-secim">${[["kapali",\u00E7("Kapal\u0131")],["kisik",\u00E7("K\u0131s\u0131k")],["acik",\u00E7("A\xE7\u0131k")]].map(([k,ad])=>`<label class="radyo"><inpu\
+t type="radio" name="muzik" value="${k}" ${Ses.muzikSecim===k?"checked":""}><span><b>${ad}</b></span></label>`).join("")}</div>
             <p class="ust-yazi" style="margin-top:12px">${\u00E7("Ortam sesi")}</p>
             <div class="radyo-liste" id="ortam-secim">${[["kapali",\u00E7("Kapal\u0131")],["kisik",\u00E7("K\u0131s\u0131k")],["acik",\u00E7("A\xE7\u0131k")]].map(([k,ad])=>`<label class="radyo"><inpu\
 t type="radio" name="ortam" value="${k}" ${Ses.ortamSecim===k?"checked":""}><span><b>${ad}</b></span></label>`).join("")}</div>
-            <p class="kucuk" style="margin-top:8px">${\u00E7("Efekt sesi (dokunu\u015F, bildirim) ve ortam sesi (\u015Fehir, meydan, trib\xFCn u\u011Fultusu) ayr\u0131 ayarlan\u0131r. Sesler cihazda \xFCretilir, dosya indirilmez; m\
-\xFCzik yok. Telefonun sessiz modu her zaman \xF6nde.")}</p>
+            <label class="radyo" style="margin-top:12px"><input type="checkbox" id="titresim-ayar" ${Titresim.acik?"checked":""}>
+              <span><b>${\u00E7("Titre\u015Fim")}</b><span class="kucuk">${Titresim.destekli?\u00E7("Vuru\u015Fta, golde, seviye atlay\u0131nca, telefona mesaj gelince ve kap\u0131dan girerken k\u0131sa titre\u015Fim."):
+\u00E7("Bu cihaz titre\u015Fimi desteklemiyor.")}</span></span></label>
+            <p class="kucuk" style="margin-top:8px">${\u00E7("Efekt sesi (dokunu\u015F, bildirim, \xF6d\xFCl, para, ad\u0131mlar), m\xFCzik ve ortam sesi (\u015Fehir, meydan\u0131n g\xFCnd\xFCz\xFC ve gecesi, at\xF6lye, trib\xFCn u\u011Fultusu) ayr\u0131\
+ ayarlan\u0131r. M\xFCzik oyunun i\xE7inde ara ara, al\xE7ak sesle \xE7alar; \u015Fark\u0131 ya da mar\u015F \xE7alarken susar. Bu cihazda saklan\u0131r.")}</p>
           </section>
           <section class="kart">
             <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Hesab\u0131 sil")}</p><h2 class="b2">${\u00E7("Kal\u0131c\u0131 silme")}</h2></div><span class="ik-kutu">${ikon("circle-alert")}</s\
@@ -185,33 +212,37 @@ starter_granted&&!dog?.starter_granted?\u00E7("Telefonun do\u011Fruland\u0131; b
 catch(()=>{}),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){telHata(f,telMetni(err))}finally{d.disabled=!1,formSerbest(f)}}),$("#telefon-geri",kap)?.addEventListener("click",()=>{$("#telefon-kod-f\
 orm",kap).hidden=!0,$("#telefon-form",kap).hidden=!1}),$("#topluluk-kurallar",kap).onclick=()=>toplulukKurallari({kabul:!Durum.v.ozet?.character?.terms_accepted}),$("#moderasyon-kayitlarim",kap).onclick=
 ()=>yaptirimlarimAc(),$("#dil-secim",kap).addEventListener("change",async e=>{await Promise.all([Sunucu.cagir("locale_set",{p_locale:e.target.value}).catch(()=>{}),Sunucu.Giris.dilYaz(e.target.value)]),
-DIL.ayarla(e.target.value)}),$("#gorunum-secim",kap).addEventListener("change",e=>{Gorunum.ayarla(e.target.value),tost(\u00E7("G\xF6r\xFCn\xFCm kaydedildi."),"layers")}),$("#yazi-secim",kap).addEventListener(
-"change",e=>{YaziBoyu.ayarla(e.target.value),tost(\u00E7("Yaz\u0131 boyu kaydedildi."),"zoom-in")}),$("#toren-ayar",kap).addEventListener("change",e=>{Toren.ayarla(e.target.checked),tost(e.target.checked?
-\u00E7("T\xF6renler a\xE7\u0131k."):\u00E7("T\xF6renler kapal\u0131."),"party-popper")}),$("#ortam-secim",kap).addEventListener("change",e=>{Ses.ayarlaOrtam(e.target.value),tost(e.target.value==="kapa\
-li"?\u00E7("Ortam sesi kapal\u0131."):\u00E7("Ortam sesi kaydedildi."),"volume-2")}),typeof Sezon=="object"&&(Sezon.tatilKarti($("#tatil-yer",kap)),Sezon.bildirimKarti($("#bildirim-yer",kap))),$("#ses\
--secim",kap).addEventListener("change",e=>{Ses.ayarla(e.target.value),tost(e.target.value==="kapali"?\u00E7("Ses kapal\u0131."):\u00E7("Ses kaydedildi."),"volume-2"),e.target.value!=="kapali"&&Ses.bildir()}),
-$("[data-git-pilot]",kap)?.addEventListener("click",()=>Kabuk.git("hayat/pilot")),$("#gb-form",kap).addEventListener("submit",async e=>{e.preventDefault();const v=new FormData(e.target),yer=$(".form-m\
-esaj",e.target),metin=String(v.get("metin")??"").trim();if(metin.length<10){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("En az 10 karakter yaz.")}</span></div>`;return}
-try{await Sunucu.yap("feedback_send",{p_kind:String(v.get("tur")),p_body:metin,p_context:GeriBildirim.baglam(Kabuk.onceki??"hayat/ayarlar")}),tost(\u00E7("Geri bildirimin al\u0131nd\u0131. Te\u015Fekk\xFCrler!"),
-"badge-check"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}}),$("#parola-form",kap)?.addEventListener(
-"submit",async e=>{e.preventDefault();const p=String(new FormData(e.target).get("parola")??""),yer=$(".form-mesaj",e.target);if(yer.innerHTML="",!alanHatalari(e.target,p.length<8?[["parola",\u00E7("Pa\
-rola en az 8 karakter olmal\u0131.")]]:[]))try{await Sunucu.Giris.parolaDegistir(p),tost(\u00E7("Parolan de\u011Fi\u015Ftirildi."),"lock"),e.target.reset()}catch(err){yer.innerHTML=`<div class="hata-k\
-utusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}}),$("#cikis",kap).onclick=()=>{if(!Sunucu.Giris.misafirMi){Uygulama.cikis();return}pencere({ust:\u00E7("Misafir hesab\u0131"),
-baslik:\u00E7("\xC7\u0131k\u0131ls\u0131n m\u0131?"),govde:`<p class="aciklama">${esc(\u00E7("Misafir hesab\u0131ndan \xE7\u0131karsan bu karaktere bir daha giremezsin. \xD6nce Ayarlar'dan e-posta ve parola ekleyerek\
- hesab\u0131 kal\u0131c\u0131 yapabilirsin."))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Yine de \xE7\u0131k"),sinif:"mercan",ikon:"door-open",is:()=>Uygulama.cikis()}]})},$("#kalici-form",
-kap)?.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,v=new FormData(f),yer=$(".form-mesaj",f),d=$("button[type=submit]",f),ePosta=String(v.get("email")??"").trim(),p=String(v.
-get("parola")??"");if(yer.innerHTML="",alanHatalari(f,[.../^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ePosta)?[]:[["email",\u00E7("E-posta adresini denetle.")]],...p.length<8?[["parola",\u00E7("Parola en az \
-8 karakter olmal\u0131.")]]:[]])){formSerbest(f);return}d.disabled=!0;try{await Sunucu.Giris.kaliciYap(ePosta,p),yer.innerHTML=`<div class="bilgi-kutusu">${ikon("send")}<span>${esc(\u00E7("{email} adr\
-esine do\u011Frulama ba\u011Flant\u0131s\u0131 g\xF6nderildi. Ba\u011Flant\u0131ya t\u0131klay\u0131nca hesab\u0131n kal\u0131c\u0131 olur; sonra bu e-posta ve parolayla her cihazdan girebilirsin.",{email:ePosta}))}\
-</span></div>`,f.querySelectorAll("input").forEach(g=>{g.disabled=!0})}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,d.disabled=!1}finally{
-formSerbest(f)}}),$("#veri-indir",kap).onclick=async()=>{try{const v=await Sunucu.cagir("my_data_export"),url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"})),a=document.
-createElement("a");a.href=url,a.download="civora-verilerim.json",a.click(),setTimeout(()=>URL.revokeObjectURL(url),5e3)}catch(err){tost(hataMetni(err),"circle-alert")}},$("#silme-vazgec",kap)?.addEventListener(
-"click",async()=>{try{await Sunucu.yap("account_deletion_cancel"),tost(\u00E7("Hesap silme talebin iptal edildi."),"check"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){tost(hataMetni(err),"circl\
-e-alert")}}),$("#silme-baslat",kap)?.addEventListener("click",async()=>{let on;try{on=await Sunucu.cagir("account_deletion_preview")}catch(err){tost(hataMetni(err),"circle-alert");return}const ad=Durum.
-v.ozet?.character?.name??"";let onay="";pencere({ust:\u00E7("Hesab\u0131 sil"),baslik:\u00E7("Emin misin?"),govde:`<p class="aciklama">${\u00E7("Karakterin, mesajlar\u0131n ve ki\u015Fisel verilerin silinir; ba\
-\u015Fka oyuncular\u0131n haklar\u0131 korunur.")} ${on?.summary?esc(\u00E7v(on.summary)):""}</p>
+DIL.ayarla(e.target.value)}),$("#mini-kolay",kap)?.addEventListener("change",e=>{CekicOyunu.kolayAyarla(e.target.checked),tost(e.target.checked?\u00E7("Mini oyunlar kolay ayarda."):\u00E7("Mini oyunla\
+r ola\u011Fan ayarda."),"hammer")}),$("#oyun-ayar",kap)?.addEventListener("change",e=>{OyunModu.ayarla(e.target.checked),tost(e.target.checked?\u00E7("Yeni oyun a\xE7\u0131k; meydana ge\xE7iliyor."):\u00E7(
+"Klasik g\xF6r\xFCn\xFCm se\xE7ildi."),"trees"),e.target.checked&&Kabuk.git("meydan/meydan")}),$("#gorunum-secim",kap).addEventListener("change",e=>{Gorunum.ayarla(e.target.value),tost(\u00E7("G\xF6r\xFCn\xFCm\
+ kaydedildi."),"layers")}),$("#yazi-secim",kap).addEventListener("change",e=>{YaziBoyu.ayarla(e.target.value),tost(\u00E7("Yaz\u0131 boyu kaydedildi."),"zoom-in")}),$("#toren-ayar",kap).addEventListener(
+"change",e=>{Toren.ayarla(e.target.checked),tost(e.target.checked?\u00E7("T\xF6renler a\xE7\u0131k."):\u00E7("T\xF6renler kapal\u0131."),"party-popper")}),$("#titresim-ayar",kap).addEventListener("cha\
+nge",e=>{Titresim.ayarla(e.target.checked),tost(e.target.checked?\u00E7("Titre\u015Fim a\xE7\u0131k."):\u00E7("Titre\u015Fim kapal\u0131."),"volume-2"),e.target.checked&&Titresim.titret("hafif")}),$("\
+#ortam-secim",kap).addEventListener("change",e=>{Ses.ayarlaOrtam(e.target.value),tost(e.target.value==="kapali"?\u00E7("Ortam sesi kapal\u0131."):\u00E7("Ortam sesi kaydedildi."),"volume-2")}),$("#muz\
+ik-secim",kap).addEventListener("change",e=>{Ses.ayarlaMuzik(e.target.value),tost(e.target.value==="kapali"?\u00E7("M\xFCzik kapal\u0131."):\u00E7("M\xFCzik kaydedildi; birazdan \xE7alar."),"eighth-no\
+tes")}),typeof Sezon=="object"&&(Sezon.tatilKarti($("#tatil-yer",kap)),Sezon.bildirimKarti($("#bildirim-yer",kap))),$("#ses-secim",kap).addEventListener("change",e=>{Ses.ayarla(e.target.value),tost(e.
+target.value==="kapali"?\u00E7("Ses kapal\u0131."):\u00E7("Ses kaydedildi."),"volume-2"),e.target.value!=="kapali"&&Ses.bildir()}),$("[data-git-pilot]",kap)?.addEventListener("click",()=>Kabuk.git("ha\
+yat/pilot")),$("#gb-form",kap).addEventListener("submit",async e=>{e.preventDefault();const v=new FormData(e.target),yer=$(".form-mesaj",e.target),metin=String(v.get("metin")??"").trim();if(metin.length<
+10){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("En az 10 karakter yaz.")}</span></div>`;return}try{await Sunucu.yap("feedback_send",{p_kind:String(v.get("tur")),p_body:metin,
+p_context:GeriBildirim.baglam(Kabuk.onceki??"hayat/ayarlar")}),tost(\u00E7("Geri bildirimin al\u0131nd\u0131. Te\u015Fekk\xFCrler!"),"badge-check"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){yer.
+innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}}),$("#parola-form",kap)?.addEventListener("submit",async e=>{e.preventDefault();const p=String(new FormData(
+e.target).get("parola")??""),yer=$(".form-mesaj",e.target);if(yer.innerHTML="",!alanHatalari(e.target,p.length<8?[["parola",\u00E7("Parola en az 8 karakter olmal\u0131.")]]:[]))try{await Sunucu.Giris.
+parolaDegistir(p),tost(\u00E7("Parolan de\u011Fi\u015Ftirildi."),"lock"),e.target.reset()}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span><\
+/div>`}}),$("#cikis",kap).onclick=()=>{if(!Sunucu.Giris.misafirMi){Uygulama.cikis();return}pencere({ust:\u00E7("Misafir hesab\u0131"),baslik:\u00E7("\xC7\u0131k\u0131ls\u0131n m\u0131?"),govde:`<p cla\
+ss="aciklama">${esc(\u00E7("Misafir hesab\u0131ndan \xE7\u0131karsan bu karaktere bir daha giremezsin. \xD6nce Ayarlar'dan e-posta ve parola ekleyerek hesab\u0131 kal\u0131c\u0131 yapabilirsin."))}</p\
+>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Yine de \xE7\u0131k"),sinif:"mercan",ikon:"door-open",is:()=>Uygulama.cikis()}]})},$("#kalici-form",kap)?.addEventListener("submit",async e=>{e.preventDefault();
+const f=e.target,v=new FormData(f),yer=$(".form-mesaj",f),d=$("button[type=submit]",f),ePosta=String(v.get("email")??"").trim(),p=String(v.get("parola")??"");if(yer.innerHTML="",alanHatalari(f,[.../^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.
+test(ePosta)?[]:[["email",\u00E7("E-posta adresini denetle.")]],...p.length<8?[["parola",\u00E7("Parola en az 8 karakter olmal\u0131.")]]:[]])){formSerbest(f);return}d.disabled=!0;try{await Sunucu.Giris.
+kaliciYap(ePosta,p),yer.innerHTML=`<div class="bilgi-kutusu">${ikon("send")}<span>${esc(\u00E7("{email} adresine do\u011Frulama ba\u011Flant\u0131s\u0131 g\xF6nderildi. Ba\u011Flant\u0131ya t\u0131klay\u0131nca hesab\u0131n kal\u0131c\u0131 olur; sonra bu e-\
+posta ve parolayla her cihazdan girebilirsin.",{email:ePosta}))}</span></div>`,f.querySelectorAll("input").forEach(g=>{g.disabled=!0})}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle\
+-alert")}<span>${esc(hataMetni(err))}</span></div>`,d.disabled=!1}finally{formSerbest(f)}}),$("#veri-indir",kap).onclick=async()=>{try{const v=await Sunucu.cagir("my_data_export"),url=URL.createObjectURL(
+new Blob([JSON.stringify(v,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url,a.download="civora-verilerim.json",a.click(),setTimeout(()=>URL.revokeObjectURL(url),5e3)}catch(err){
+tost(hataMetni(err),"circle-alert")}},$("#silme-vazgec",kap)?.addEventListener("click",async()=>{try{await Sunucu.yap("account_deletion_cancel"),tost(\u00E7("Hesap silme talebin iptal edildi."),"check"),
+Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){tost(hataMetni(err),"circle-alert")}}),$("#silme-baslat",kap)?.addEventListener("click",async()=>{let on;try{on=await Sunucu.cagir("account_deletion_p\
+review")}catch(err){tost(hataMetni(err),"circle-alert");return}const ad=Durum.v.ozet?.character?.name??"";let onay="";pencere({ust:\u00E7("Hesab\u0131 sil"),baslik:\u00E7("Emin misin?"),govde:`<p clas\
+s="aciklama">${\u00E7("Karakterin, mesajlar\u0131n ve ki\u015Fisel verilerin silinir; ba\u015Fka oyuncular\u0131n haklar\u0131 korunur.")} ${on?.summary?esc(\u00E7v(on.summary)):""}</p>
           <label class="alan" style="margin-top:12px"><span>${\u00E7("Onay i\xE7in karakter ad\u0131n\u0131 yaz:")} <b>${esc(ad)}</b></span><input id="silme-onay" autocomplete="off"></label>`,dugmeler:[
 {ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Silme talebini g\xF6nder"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("account_deletion_request",{p_confirm:onay}),tost(\u00E7("Silme talebin al\u0131nd\u0131."),
 "circle-alert"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){if(err.kod==="REAUTH_REQUIRED"){tost(\u00E7("G\xFCvenlik i\xE7in \xE7\u0131k\u0131\u015F yap\u0131p yeniden giri\u015F yap, sonra tekrar dene."),
 "lock");return}tost(hataMetni(err),"circle-alert")}}}]}),document.getElementById("silme-onay")?.addEventListener("input",e=>{onay=e.target.value})});const b1=Durum.dinle("ozet",()=>{const k=$("#baslan\
-gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-11-24-f8529424-aea482d");
+gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-14-88137341-78abc9e");

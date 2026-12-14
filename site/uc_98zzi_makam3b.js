@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (uc_98zzi_makam3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (uc_98zzi_makam3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const makamYil=an=>an?new Date(an).getUTCFullYear():"";function makam3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(34,
 1,.1,60),tuval=cizici.renderer.domElement;let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null;const dinleyici={};let d=makamVerisi(null);const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,
 roughness:.8,...ek}),KUTU=new THREE.BoxGeometry(1,1,1).translate(0,.5,0),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(KUTU,typeof mat=="string"?M(mat):mat);return m.scale.set(gx,gy,gz),
@@ -43,36 +43,37 @@ wx,wy,6,8);x.fillStyle=gece>.5?"#26324A":"#8E9AA6"}px+=bw+4+r()*10}}x.fillStyle=
 x.fillStyle=gece>.5?"#FFD38A":"#C9A55A",x.fillRect(253,t.height-200,6,36),doku.needsUpdate=!0,lamba.intensity=gece>.5?2.2:0,abajurMat.emissive.set(gece>.5?"#2E6B4F":"#000000"),abajurMat.emissiveIntensity=
 gece>.5?.9:0}function yazilar(){const renk=d.ulke?ulkeRenk(d.ulke):"#C65A3B";{const{x,t,doku}=adLevha;x.fillStyle="#F4EDE0",x.fillRect(0,0,t.width,t.height),x.strokeStyle="#C9A55A",x.lineWidth=8,x.strokeRect(
 6,6,t.width-12,t.height-12),x.textAlign="center",x.textBaseline="middle",x.fillStyle="#5B4532",x.font="700 30px Figtree, system-ui, sans-serif",x.fillText(d.baskan?\u00E7("\xDClke Ba\u015Fkan\u0131"):
-d.vekil?\u00E7("Ba\u015Fkan vekili"):\u00E7("Ba\u015Fkanl\u0131k"),t.width/2,44,t.width-40),x.fillStyle="#1F2A2E",x.font="800 46px Figtree, system-ui, sans-serif",x.fillText(d.baskan?String(d.baskan).
-slice(0,26):d.vekil?String(d.vekil).slice(0,26):\u00E7("Ge\xE7ici sistem y\xF6netimi"),t.width/2,102,t.width-40),doku.needsUpdate=!0}{const{x,t,doku}=emirKart;x.fillStyle="#FBF6EA",x.fillRect(0,0,t.width,
-t.height),x.fillStyle=renk,x.fillRect(0,0,t.width,16),x.textAlign="center",x.textBaseline="middle",x.fillStyle="#6A5A48",x.font="800 24px Figtree, system-ui, sans-serif",x.fillText(\u00E7("G\xFCn\xFCn emri").
-toLocaleUpperCase(DIL.yerel),t.width/2,48,t.width-24),x.fillStyle=d.emir?"#1F2A2E":"#8A8F8C",x.font="800 52px Figtree, system-ui, sans-serif",x.fillText(d.emir?emirAdi(d.emir):\u00E7("Emir yok"),t.width/
-2,112,t.width-24),x.fillStyle="#5B4532",x.font="600 24px Figtree, system-ui, sans-serif",x.fillText(d.emir?\u00E7("{n} vatanda\u015F uydu",{n:sayi(d.uyan)}):\u00E7("Bug\xFCn verilmedi"),t.width/2,172,
-t.width-24),doku.needsUpdate=!0}{const{x,t,doku}=pano;if(x.fillStyle="#F7F1E3",x.fillRect(0,0,t.width,t.height),x.fillStyle=renk,x.fillRect(0,0,t.width,14),x.textBaseline="alphabetic",x.textAlign="lef\
-t",x.fillStyle="#1F2A2E",x.font="800 34px Figtree, system-ui, sans-serif",x.fillText(\u00E7("Bu haftan\u0131n \xFClke hedefi"),24,60,t.width-48),x.font="700 28px Figtree, system-ui, sans-serif",d.hedef){
-const oran=makamHedefOrani(d);x.fillStyle="#5B4532",x.fillText(hedefYazi(d.hedef.metrik,d.hedef.hedef),24,112,t.width-48),x.fillStyle="#DDD3BF",x.fillRect(24,150,t.width-48,40),x.fillStyle=d.hedef.ulasti?
-"#D9A548":"#2F8F62",x.fillRect(24,150,(t.width-48)*oran,40),x.fillStyle="#1F2A2E",x.font="800 30px Figtree, system-ui, sans-serif",x.fillText(d.hedef.ulasti?\u00E7("Hedefe ula\u015F\u0131ld\u0131!"):\u00E7(
-"{p}/{h} puan",{p:sayi(d.hedef.ilerleme),h:sayi(d.hedef.hedef)}),24,240,t.width-48)}else x.fillStyle="#6A7473",x.fillText(\u00E7("Meclis bu hafta hedef koymad\u0131."),24,120,t.width-48);doku.needsUpdate=
-!0}{const{x,t,doku}=saat;x.clearRect(0,0,t.width,t.height),x.fillStyle="#FBF6EA",x.beginPath(),x.arc(128,128,120,0,Math.PI*2),x.fill(),x.strokeStyle="#C9A55A",x.lineWidth=12,x.stroke(),x.fillStyle="#1\
-F2A2E";for(let i=0;i<12;i++){const a=i/12*Math.PI*2,r0=i%3?96:86;x.save(),x.translate(128+Math.sin(a)*r0,128-Math.cos(a)*r0),x.rotate(a),x.fillRect(-3,-8,6,i%3?12:20),x.restore()}doku.needsUpdate=!0}portreler.
-forEach((p,i)=>{const b=d.baskanlar[i];if(p.cer.visible=!!b,p.lv.m.visible=!!b,!b)return;p.cer.material.color.set(b.gorevde?"#C9A55A":"#6B4A32"),p.cer.material.metalness=b.gorevde?.5:0;const{x,t,doku}=p.
-lv;x.fillStyle=renkKaristir(renk,"#F4EDE0",.55),x.fillRect(0,0,t.width,t.height),x.fillStyle="#3B3A44",x.beginPath(),x.ellipse(t.width/2,238,78,50,0,Math.PI,0),x.fill(),x.fillStyle="#E3B892",x.beginPath(),
-x.arc(t.width/2,132,42,0,Math.PI*2),x.fill(),x.fillStyle=renk,x.fillRect(t.width/2-6,196,12,42),x.fillStyle="rgba(20,20,20,0.72)",x.fillRect(0,t.height-70,t.width,70),x.textAlign="center",x.textBaseline=
-"middle",x.fillStyle="#FFFFFF",x.font="800 22px Figtree, system-ui, sans-serif",x.fillText(String(b.ad).slice(0,18),t.width/2,t.height-46,t.width-16),x.fillStyle="#FFE7A8",x.font="600 18px Figtree, sy\
-stem-ui, sans-serif",x.fillText(b.gorevde?\u00E7("{yil} y\u0131l\u0131ndan beri",{yil:String(makamYil(b.ilk))}):String(makamYil(b.ilk)),t.width/2,t.height-20,t.width-16),doku.needsUpdate=!0}),bayrakMat.
-color.set(renk),sancakMat.color.set(renkKaristir(renk,"#1F2A2E",.25)),kusakMat.color.set(renk)}function dosyalarYaz(){const n=makamEvrak(d);for(let i=0;i<n;i++){const r=rastgele(500+i);q.setFromEuler(
-e.set(0,(r()-.5)*.2,0)),dosyalar.setMatrixAt(i,mt.compose(v.set((r()-.5)*.04,.03+i*.012,(r()-.5)*.04),q,o.set(.34,.01,.26))),dosyalar.setColorAt(i,c.set(DOSYA_RENK[i%DOSYA_RENK.length]))}return dosyalar.
-count=n,dosyalar.instanceMatrix.needsUpdate=!0,dosyalar.instanceColor&&(dosyalar.instanceColor.needsUpdate=!0),n}function figurYaz(){const var_=!!(d.baskan||d.vekil);baskan.yaz(var_?[{x:0,z:-2.98,yon:0,
-giysi:"#23395B",eylem:"bekle",faz:.2}]:[]),kusak.visible=!!d.baskan}function saatYazdir(){const t=new Date,dk=t.getMinutes()+t.getSeconds()/60,sa=t.getHours()%12+dk/60;yelkovan.rotation.z=-(dk/60)*Math.
-PI*2,akrep.rotation.z=-(sa/12)*Math.PI*2}function yaz(){manzaraCiz(),yazilar();const evrak=dosyalarYaz();if(figurYaz(),saatYazdir(),telLambaMat.emissive.set(d.savas?"#FF3A2A":"#000000"),telLambaMat.emissiveIntensity=
-d.savas?1.4:0,kapEl){const ds=kapEl.dataset,yeni={baskan:d.baskan?"1":d.vekil?"vekil":"0",savas:d.savas?"1":"0",evrak:String(evrak),emir:d.emir??"",hedef:d.hedef?String(Math.round(makamHedefOrani(d)*100)):
-"-1",portre:String(d.baskanlar.length)};for(const[k,x]of Object.entries(yeni))ds[k]!==x&&(ds[k]=x)}kirli=!0}const YON=new THREE.Vector3(.04,.62,1).normalize();function kameraKur(){kamera.aspect=w/h;const V=dizi=>dizi.
-map(p=>new THREE.Vector3(...p));kameraSigdir(THREE,kamera,V([[-4.65,3.1,-3.68],[4.1,3.3,-3.68],[-1.2,.4,-.8],[1.2,.4,-.8],[3.9,1.6,-1.4],[-4.6,1.2,-3.6]]),YON,{x:.985,ust:.97,alt:-.97}),kirli=!0}const etkinMi=()=>cizici.
-etkin===api,isin=new THREE.Raycaster,imlec=new THREE.Vector2;tuval.addEventListener("pointerup",ev=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();imlec.set((ev.clientX-rr.left)/rr.width*
-2-1,-((ev.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(imlec,kamera);const vur=isin.intersectObjects(tiklanir.map(x=>x.nesne),!0)[0];if(!vur)return;let nesne=vur.object;for(;nesne&&!tiklanir.some(
-x=>x.nesne===nesne);)nesne=nesne.parent;const t=tiklanir.find(x=>x.nesne===nesne);t&&dinleyici.sec?.(t.ad)});const api={get etiket(){return \u00E7("Ba\u015Fkanl\u0131k makam\u0131 (3B): ba\u015Fkan\u0131n masas\u0131, k\u0131rm\u0131z\u0131 tele\
-fon, evrak, g\xFCn\xFCn emri, haftal\u0131k hedef ve eski ba\u015Fkanlar")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){
-kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kapEl&&yaz()},
-durumYaz(y){d={...d,...y},yaz()},kalite(k){isik.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(saatYazdir(),kirli=!0)},guncelle(dt,t){if(gorunur){if(saatYazdir(),
-!hareketAzalt){baskan.guncelle(t),kure.rotation.y=t*.25;for(const[i,b]of bayraklar.entries())b.rotation.y=Math.sin(t*1.6+i)*.06;d.savas&&(telLambaMat.emissiveIntensity=Math.sin(t*5)>0?1.6:.15)}kirli=!0}},
-cizilmeli(){const x=kirli;return kirli=!1,x}};return yaz(),api}Parcalar.tamam("uc_98zzi_makam3b","2026-11-24-f8529424-aea482d");
+d.vekil?d.vekilMb?\u00E7("Meclis Ba\u015Fkan\u0131 (vek\xE2let)"):\u00E7("Ba\u015Fkan vekili"):\u00E7("Ba\u015Fkanl\u0131k"),t.width/2,44,t.width-40),x.fillStyle="#1F2A2E",x.font="800 46px Figtree, sy\
+stem-ui, sans-serif",x.fillText(d.baskan?String(d.baskan).slice(0,26):d.vekil?String(d.vekil).slice(0,26):\u00E7("Ge\xE7ici sistem y\xF6netimi"),t.width/2,102,t.width-40),doku.needsUpdate=!0}{const{x,
+t,doku}=emirKart;x.fillStyle="#FBF6EA",x.fillRect(0,0,t.width,t.height),x.fillStyle=renk,x.fillRect(0,0,t.width,16),x.textAlign="center",x.textBaseline="middle",x.fillStyle="#6A5A48",x.font="800 24px \
+Figtree, system-ui, sans-serif",x.fillText(\u00E7("G\xFCn\xFCn emri").toLocaleUpperCase(DIL.yerel),t.width/2,48,t.width-24),x.fillStyle=d.emir?"#1F2A2E":"#8A8F8C",x.font="800 52px Figtree, system-ui, \
+sans-serif",x.fillText(d.emir?emirAdi(d.emir):\u00E7("Emir yok"),t.width/2,112,t.width-24),x.fillStyle="#5B4532",x.font="600 24px Figtree, system-ui, sans-serif",x.fillText(d.emir?\u00E7("{n} vatanda\u015F\
+ uydu",{n:sayi(d.uyan)}):\u00E7("Bug\xFCn verilmedi"),t.width/2,172,t.width-24),doku.needsUpdate=!0}{const{x,t,doku}=pano;if(x.fillStyle="#F7F1E3",x.fillRect(0,0,t.width,t.height),x.fillStyle=renk,x.fillRect(
+0,0,t.width,14),x.textBaseline="alphabetic",x.textAlign="left",x.fillStyle="#1F2A2E",x.font="800 34px Figtree, system-ui, sans-serif",x.fillText(\u00E7("Bu haftan\u0131n \xFClke hedefi"),24,60,t.width-
+48),x.font="700 28px Figtree, system-ui, sans-serif",d.hedef){const oran=makamHedefOrani(d);x.fillStyle="#5B4532",x.fillText(hedefYazi(d.hedef.metrik,d.hedef.hedef),24,112,t.width-48),x.fillStyle="#DD\
+D3BF",x.fillRect(24,150,t.width-48,40),x.fillStyle=d.hedef.ulasti?"#D9A548":"#2F8F62",x.fillRect(24,150,(t.width-48)*oran,40),x.fillStyle="#1F2A2E",x.font="800 30px Figtree, system-ui, sans-serif",x.fillText(
+d.hedef.ulasti?\u00E7("Hedefe ula\u015F\u0131ld\u0131!"):\u00E7("{p}/{h} puan",{p:sayi(d.hedef.ilerleme),h:sayi(d.hedef.hedef)}),24,240,t.width-48)}else x.fillStyle="#6A7473",x.fillText(\u00E7("Meclis\
+ bu hafta hedef koymad\u0131."),24,120,t.width-48);doku.needsUpdate=!0}{const{x,t,doku}=saat;x.clearRect(0,0,t.width,t.height),x.fillStyle="#FBF6EA",x.beginPath(),x.arc(128,128,120,0,Math.PI*2),x.fill(),
+x.strokeStyle="#C9A55A",x.lineWidth=12,x.stroke(),x.fillStyle="#1F2A2E";for(let i=0;i<12;i++){const a=i/12*Math.PI*2,r0=i%3?96:86;x.save(),x.translate(128+Math.sin(a)*r0,128-Math.cos(a)*r0),x.rotate(a),
+x.fillRect(-3,-8,6,i%3?12:20),x.restore()}doku.needsUpdate=!0}portreler.forEach((p,i)=>{const b=d.baskanlar[i];if(p.cer.visible=!!b,p.lv.m.visible=!!b,!b)return;p.cer.material.color.set(b.gorevde?"#C9\
+A55A":"#6B4A32"),p.cer.material.metalness=b.gorevde?.5:0;const{x,t,doku}=p.lv;x.fillStyle=renkKaristir(renk,"#F4EDE0",.55),x.fillRect(0,0,t.width,t.height),x.fillStyle="#3B3A44",x.beginPath(),x.ellipse(
+t.width/2,238,78,50,0,Math.PI,0),x.fill(),x.fillStyle="#E3B892",x.beginPath(),x.arc(t.width/2,132,42,0,Math.PI*2),x.fill(),x.fillStyle=renk,x.fillRect(t.width/2-6,196,12,42),x.fillStyle="rgba(20,20,20\
+,0.72)",x.fillRect(0,t.height-70,t.width,70),x.textAlign="center",x.textBaseline="middle",x.fillStyle="#FFFFFF",x.font="800 22px Figtree, system-ui, sans-serif",x.fillText(String(b.ad).slice(0,18),t.width/
+2,t.height-46,t.width-16),x.fillStyle="#FFE7A8",x.font="600 18px Figtree, system-ui, sans-serif",x.fillText(b.gorevde?\u00E7("{yil} y\u0131l\u0131ndan beri",{yil:String(makamYil(b.ilk))}):String(makamYil(
+b.ilk)),t.width/2,t.height-20,t.width-16),doku.needsUpdate=!0}),bayrakMat.color.set(renk),sancakMat.color.set(renkKaristir(renk,"#1F2A2E",.25)),kusakMat.color.set(renk)}function dosyalarYaz(){const n=makamEvrak(
+d);for(let i=0;i<n;i++){const r=rastgele(500+i);q.setFromEuler(e.set(0,(r()-.5)*.2,0)),dosyalar.setMatrixAt(i,mt.compose(v.set((r()-.5)*.04,.03+i*.012,(r()-.5)*.04),q,o.set(.34,.01,.26))),dosyalar.setColorAt(
+i,c.set(DOSYA_RENK[i%DOSYA_RENK.length]))}return dosyalar.count=n,dosyalar.instanceMatrix.needsUpdate=!0,dosyalar.instanceColor&&(dosyalar.instanceColor.needsUpdate=!0),n}function figurYaz(){const var_=!!(d.
+baskan||d.vekil);baskan.yaz(var_?[{x:0,z:-2.98,yon:0,giysi:"#23395B",eylem:"bekle",faz:.2}]:[]),kusak.visible=!!d.baskan}function saatYazdir(){const t=new Date,dk=t.getMinutes()+t.getSeconds()/60,sa=t.
+getHours()%12+dk/60;yelkovan.rotation.z=-(dk/60)*Math.PI*2,akrep.rotation.z=-(sa/12)*Math.PI*2}function yaz(){manzaraCiz(),yazilar();const evrak=dosyalarYaz();if(figurYaz(),saatYazdir(),telLambaMat.emissive.
+set(d.savas?"#FF3A2A":"#000000"),telLambaMat.emissiveIntensity=d.savas?1.4:0,kapEl){const ds=kapEl.dataset,yeni={baskan:d.baskan?"1":d.vekil?"vekil":"0",savas:d.savas?"1":"0",evrak:String(evrak),emir:d.
+emir??"",hedef:d.hedef?String(Math.round(makamHedefOrani(d)*100)):"-1",portre:String(d.baskanlar.length)};for(const[k,x]of Object.entries(yeni))ds[k]!==x&&(ds[k]=x)}kirli=!0}const YON=new THREE.Vector3(
+.04,.62,1).normalize();function kameraKur(){kamera.aspect=w/h;const V=dizi=>dizi.map(p=>new THREE.Vector3(...p));kameraSigdir(THREE,kamera,V([[-4.65,3.1,-3.68],[4.1,3.3,-3.68],[-1.2,.4,-.8],[1.2,.4,-.8],
+[3.9,1.6,-1.4],[-4.6,1.2,-3.6]]),YON,{x:.985,ust:.97,alt:-.97}),kirli=!0}const etkinMi=()=>cizici.etkin===api,isin=new THREE.Raycaster,imlec=new THREE.Vector2;tuval.addEventListener("pointerup",ev=>{if(!etkinMi())
+return;const rr=tuval.getBoundingClientRect();imlec.set((ev.clientX-rr.left)/rr.width*2-1,-((ev.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(imlec,kamera);const vur=isin.intersectObjects(tiklanir.
+map(x=>x.nesne),!0)[0];if(!vur)return;let nesne=vur.object;for(;nesne&&!tiklanir.some(x=>x.nesne===nesne);)nesne=nesne.parent;const t=tiklanir.find(x=>x.nesne===nesne);t&&dinleyici.sec?.(t.ad)});const api={
+get etiket(){return \u00E7("Ba\u015Fkanl\u0131k makam\u0131 (3B): ba\u015Fkan\u0131n masas\u0131, k\u0131rm\u0131z\u0131 telefon, evrak, g\xFCn\xFCn emri, haftal\u0131k hedef ve eski ba\u015Fkanlar")},
+sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<
+"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kapEl&&yaz()},durumYaz(y){d={...d,...y},yaz()},kalite(k){isik.castShadow=k!=="dusuk",kirli=
+!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(saatYazdir(),kirli=!0)},guncelle(dt,t){if(gorunur){if(saatYazdir(),!hareketAzalt){baskan.guncelle(t),kure.rotation.y=t*.25;for(const[
+i,b]of bayraklar.entries())b.rotation.y=Math.sin(t*1.6+i)*.06;d.savas&&(telLambaMat.emissiveIntensity=Math.sin(t*5)>0?1.6:.15)}kirli=!0}},cizilmeli(){const x=kirli;return kirli=!1,x}};return yaz(),api}
+Parcalar.tamam("uc_98zzi_makam3b","2026-12-14-88137341-78abc9e");

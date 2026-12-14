@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/isbirligi",{async ac(kap){let v=null,sekme="ortaklar";const akisKart=AkisKarti.ac();akisKart.dinle("sec",async(ad,ulke)=>{ad!=="ortak"||!ulke||(sekme="ortaklar",await tazele(),$(`[d\
 ata-is-ortak="${CSS.escape(ulke)}"]`,kap)?.scrollIntoView({behavior:"smooth",block:"center"}))});let akisVeri=null,akisAn=0,hatId=null,hat=null,kanal=null,kanalVeri=null,elcilikSec=null,sonMesaj=0,kapandi=!1,
 durdur=()=>{},elcilikMod=Gorunum.uc()?"3b":"2b",santiyeMod=Gorunum.uc()?"3b":"2b",elcilikHata=!1,santiyeHata=!1,santiyeOynat=!1;const form={ulke:null,maddeler:new Set(["embassy","trade"]),yardimUlke:null,
@@ -8,32 +8,33 @@ ben,kurallar,harita]=await Promise.all([Sunucu.cagir("coop_status"),Sunucu.cagir
 cagir("coop_flow").catch(()=>akisVeri),akisAn=Date.now()),hatId&&(hat=await Sunucu.cagir("line_status",{p_line:hatId}).catch(()=>null)),hat||(hatId=null);const kanallar=ben.embassies??[];if(kanal&&!kanallar.
 some(k=>k.partner_id===kanal)&&(kanal=null,kanalVeri=null),sekme==="elcilik"&&!kanal&&kanallar.length&&(kanal=kanallar[0].partner_id),kanal&&sekme==="elcilik"){kanalVeri=await Sunucu.cagir("embassy_hi\
 story",{p_country:kanal,p_limit:60}).catch(()=>null);const son=kanalVeri?.messages?.at(-1);son&&(sonMesaj=Math.max(sonMesaj,Date.parse(son.at)))}await teklifHazirla()}const d=()=>v.d,biz=()=>v.d.country_id,
-kural=()=>v.d.rules,baskan=()=>!!v.d.is_president,hukumet=()=>!!v.d.in_government,acikUlkeler=()=>(v.harita.open_countries??[]).filter(u=>u!==biz()).sort((a,b)=>ulkeAdi(a).localeCompare(ulkeAdi(b),DIL.
-yerel)),karsi=t=>t.country_a===biz()?t.country_b:t.country_a,sayac=()=>v.kurallar?.data?.civic?.diplomacy?.counter??null,karsiOlur=t=>!!sayac()&&(sayac().kinds??[]).includes(t.kind)&&Number(t.round??1)<=
-Number(sayac().maxCounters??0);function kenarlar(ulke){return(v.d.borders??[]).filter(b=>b.partner===ulke)}async function teklifHazirla(){if(!baskan()){teklifQ=null;return}const ortaklar=[...new Set((v.
-d.borders??[]).map(b=>b.partner))];ortaklar.includes(form.hatUlke)||(form.hatUlke=ortaklar[0]??null);const ks=kenarlar(form.hatUlke);ks.some(k2=>`${k2.region}|${k2.neighbor}`===form.hatKenar)||(form.hatKenar=
-ks[0]?`${ks[0].region}|${ks[0].neighbor}`:null);const k=ks.find(x=>`${x.region}|${x.neighbor}`===form.hatKenar);k&&!k.kinds.includes(form.hatTur)&&(form.hatTur=k.kinds[0]);const anahtar=k?`${form.hatUlke}\
-|${form.hatKenar}|${form.hatTur}`:"";if(!k){teklifQ=null,teklifQAnahtar="";return}anahtar===teklifQAnahtar&&teklifQ||(teklifQAnahtar=anahtar,teklifQ=await Sunucu.cagir("line_quote",{p_target_country:form.
-hatUlke,p_region_a:k.region,p_region_b:k.neighbor,p_kind:form.hatTur}).catch(()=>null))}const meclisCip=(u,an)=>an?`<span class="cip yesil">${ikon("check")}${\u00E7("{ulke} meclisi onaylad\u0131",{ulke:esc(
-ulkeAdi(u))})}</span>`:`<span class="cip">${ikon("hourglass")}${\u00E7("{ulke} meclisi bekleniyor",{ulke:esc(ulkeAdi(u))})}</span>`;function bekleyenKarti(liste,baslik){return liste.length?`<section c\
-lass="kart" id="is-bekleyen">
+kural=()=>v.d.rules,baskan=()=>!!v.d.is_president,hukumet=()=>!!v.d.in_government,yetki=g=>yetkim(g,biz()),rolAdi=()=>baskan()?\u00E7("Ba\u015Fkan"):bakanUnvani(bakanligim(biz())),eskiMaddeler=t=>t.kind===
+"cooperation"?(v.d.partners??[]).find(p=>p.partner===karsi(t)&&p.treaty_id!==t.treaty_id)?.clauses??[]:[],anlasmaYetkili=t=>anlasmaYetkim(t,biz(),eskiMaddeler(t)),acikUlkeler=()=>(v.harita.open_countries??
+[]).filter(u=>u!==biz()).sort((a,b)=>ulkeAdi(a).localeCompare(ulkeAdi(b),DIL.yerel)),karsi=t=>t.country_a===biz()?t.country_b:t.country_a,sayac=()=>v.kurallar?.data?.civic?.diplomacy?.counter??null,karsiOlur=t=>!!sayac()&&
+(sayac().kinds??[]).includes(t.kind)&&Number(t.round??1)<=Number(sayac().maxCounters??0);function kenarlar(ulke){return(v.d.borders??[]).filter(b=>b.partner===ulke)}async function teklifHazirla(){if(!yetki(
+"line")){teklifQ=null;return}const ortaklar=[...new Set((v.d.borders??[]).map(b=>b.partner))];ortaklar.includes(form.hatUlke)||(form.hatUlke=ortaklar[0]??null);const ks=kenarlar(form.hatUlke);ks.some(
+k2=>`${k2.region}|${k2.neighbor}`===form.hatKenar)||(form.hatKenar=ks[0]?`${ks[0].region}|${ks[0].neighbor}`:null);const k=ks.find(x=>`${x.region}|${x.neighbor}`===form.hatKenar);k&&!k.kinds.includes(
+form.hatTur)&&(form.hatTur=k.kinds[0]);const anahtar=k?`${form.hatUlke}|${form.hatKenar}|${form.hatTur}`:"";if(!k){teklifQ=null,teklifQAnahtar="";return}anahtar===teklifQAnahtar&&teklifQ||(teklifQAnahtar=
+anahtar,teklifQ=await Sunucu.cagir("line_quote",{p_target_country:form.hatUlke,p_region_a:k.region,p_region_b:k.neighbor,p_kind:form.hatTur}).catch(()=>null))}const meclisCip=(u,an)=>an?`<span class="\
+cip yesil">${ikon("check")}${\u00E7("{ulke} meclisi onaylad\u0131",{ulke:esc(ulkeAdi(u))})}</span>`:`<span class="cip">${ikon("hourglass")}${\u00E7("{ulke} meclisi bekleniyor",{ulke:esc(ulkeAdi(u))})}\
+</span>`;function bekleyenKarti(liste,baslik){return liste.length?`<section class="kart" id="is-bekleyen">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Bekleyen teklifler")}</p><h2 class="b2">${esc(baslik)}</h2></div><span class="ik-kutu">${ikon("hourglass")}</span></div>
-        <div class="yigin">${liste.map(t=>{const gelen=t.country_b===biz(),dugmeler=[];baskan()&&t.status==="offered"&&gelen&&(dugmeler.push(`<button class="dugme altin kucuk-d" data-is-kabul="${esc(t.
-treaty_id)}">${ikon("check")}${\u00E7("Kabul et")}</button>`),karsiOlur(t)&&dugmeler.push(`<button class="dugme ikincil kucuk-d" data-is-karsi="${esc(t.treaty_id)}">${ikon("repeat-2")}${\u00E7("Kar\u015F\u0131 \
-teklif")}</button>`),dugmeler.push(`<button class="dugme ikincil kucuk-d" data-is-ret="${esc(t.treaty_id)}">${ikon("x")}${\u00E7("Reddet")}</button>`)),baskan()&&!gelen&&dugmeler.push(`<button class="\
-dugme ikincil kucuk-d" data-is-geri="${esc(t.treaty_id)}">${ikon("x")}${\u00E7("Geri \xE7ek")}</button>`);const ne=t.kind==="cooperation"?`${\u00E7("\u0130\u015Fbirli\u011Fi")} \xB7 ${(t.clauses??[]).
-map(isMaddeAd).map(esc).join(", ")}`:t.kind==="aid"?\u00E7("Kalk\u0131nma yard\u0131m\u0131 \xB7 {kr} kredi",{kr:kr(t.aid_cr)}):t.line?`${esc(hatTurAd(t.line.kind))} \xB7 ${esc(hatAdi(t.line))} \xB7 ${\u00E7(
-"b\xFCt\xE7e {kr} kredi",{kr:kr(t.line.budget_cr)})}`:esc(t.kind),yon=t.kind==="aid"?t.country_a===biz()?\u00E7("Biz veriyoruz \u2192 {ulke}",{ulke:esc(ulkeAdi(t.country_b))}):\u00E7("{ulke} veriyor \u2192\
- biz",{ulke:esc(ulkeAdi(t.country_a))}):gelen?\u00E7("{ulke} teklif etti",{ulke:esc(ulkeAdi(t.country_a))}):\u00E7("Biz teklif ettik \u2192 {ulke}",{ulke:esc(ulkeAdi(t.country_b))});return`<article cl\
-ass="antlasma" data-is-teklif="${esc(t.treaty_id)}">
+        <div class="yigin">${liste.map(t=>{const gelen=t.country_b===biz(),yetkili=anlasmaYetkili(t),dugmeler=[];yetkili&&t.status==="offered"&&gelen&&(dugmeler.push(`<button class="dugme altin kucuk-\
+d" data-is-kabul="${esc(t.treaty_id)}">${ikon("check")}${\u00E7("Kabul et")}</button>`),karsiOlur(t)&&dugmeler.push(`<button class="dugme ikincil kucuk-d" data-is-karsi="${esc(t.treaty_id)}">${ikon("r\
+epeat-2")}${\u00E7("Kar\u015F\u0131 teklif")}</button>`),dugmeler.push(`<button class="dugme ikincil kucuk-d" data-is-ret="${esc(t.treaty_id)}">${ikon("x")}${\u00E7("Reddet")}</button>`)),yetkili&&!gelen&&
+dugmeler.push(`<button class="dugme ikincil kucuk-d" data-is-geri="${esc(t.treaty_id)}">${ikon("x")}${\u00E7("Geri \xE7ek")}</button>`);const ne=t.kind==="cooperation"?`${\u00E7("\u0130\u015Fbirli\u011Fi")}\
+ \xB7 ${(t.clauses??[]).map(isMaddeAd).map(esc).join(", ")}`:t.kind==="aid"?\u00E7("Kalk\u0131nma yard\u0131m\u0131 \xB7 {kr} kredi",{kr:kr(t.aid_cr)}):t.line?`${esc(hatTurAd(t.line.kind))} \xB7 ${esc(
+hatAdi(t.line))} \xB7 ${\u00E7("b\xFCt\xE7e {kr} kredi",{kr:kr(t.line.budget_cr)})}`:esc(t.kind),yon=t.kind==="aid"?t.country_a===biz()?\u00E7("Biz veriyoruz \u2192 {ulke}",{ulke:esc(ulkeAdi(t.country_b))}):
+\u00E7("{ulke} veriyor \u2192 biz",{ulke:esc(ulkeAdi(t.country_a))}):gelen?\u00E7("{ulke} teklif etti",{ulke:esc(ulkeAdi(t.country_a))}):\u00E7("Biz teklif ettik \u2192 {ulke}",{ulke:esc(ulkeAdi(t.country_b))});
+return`<article class="antlasma" data-is-teklif="${esc(t.treaty_id)}">
             <div class="antlasma-bas"><span class="liste-ikon lacivert">${ikon(t.kind==="aid"?"hand-coins":t.kind==="line"?HAT_TUR[t.line?.kind]?.ik??"route":"handshake")}</span>
               <div><span class="tur">${ne}</span><b><span class="ulke-nokta" style="background:${ulkeRenk(karsi(t))}"></span> ${esc(ulkeAdi(karsi(t)))}</b>
                 <div class="alt">${yon} \xB7 ${esc(saatYaz(t.offered_at))}</div></div>
               <span class="cip altin">${t.status==="offered"?\u00E7("Yan\u0131t bekleniyor"):\u00E7("Meclis onay\u0131nda")}</span></div>
             ${antlasmaCizgisi(t)}
             ${t.previous?`<p class="antlasma-onceki" data-onceki="${esc(t.previous.treaty_id)}">${esc(oncekiTeklifMetni(t))}</p>`:""}
-            ${t.status==="offered"&&gelen&&baskan()&&sayac()&&(sayac().kinds??[]).includes(t.kind)&&!karsiOlur(t)?`<p class="kucuk">${\u00E7("Bu g\xF6r\xFC\u015Fmede kar\u015F\u0131 teklif hakk\u0131 bitti ({n} tur): kabul et \
-ya da reddet.",{n:Number(sayac().maxCounters??3)})}</p>`:""}
+            ${t.status==="offered"&&gelen&&yetkili&&sayac()&&(sayac().kinds??[]).includes(t.kind)&&!karsiOlur(t)?`<p class="kucuk">${\u00E7("Bu g\xF6r\xFC\u015Fmede kar\u015F\u0131 teklif hakk\u0131 bitti ({n} tur): kabul et y\
+a da reddet.",{n:Number(sayac().maxCounters??3)})}</p>`:""}
             ${t.status==="accepted"?`<div class="oneri-dugmeler">${meclisCip(t.country_a,t.approved_a_at)}${meclisCip(t.country_b,t.approved_b_at)}</div>
               <p class="kucuk">${\u00E7("Onay oylamas\u0131 \xDClkem \u2192 Meclis'te; yaln\u0131z milletvekilleri oy verir.")}</p>`:""}
             ${dugmeler.length?`<div class="oneri-dugmeler">${dugmeler.join("")}</div>`:""}
@@ -69,29 +70,35 @@ t.starts_at))})}</span>
 \u00E7("Y\xFCr\xFCrl\xFCkte")}</span></div>
             <div class="is-maddeler">${(t.clauses??[]).map(m=>`<div class="is-madde" data-madde="${esc(m)}"><span class="liste-ikon">${ikon(IS_MADDE_IKON[m]??"check")}</span>
               <div><b>${esc(isMaddeAd(m))}</b><p class="kucuk">${isMaddeEtki(m,kural())}</p></div></div>`).join("")}</div>
-            ${baskan()&&t.status==="in_force"?`<div class="oneri-dugmeler"><button class="dugme ikincil kucuk-d" data-is-degistir="${esc(t.partner)}">${ikon("notebook-pen")}${\u00E7("Maddeleri de\u011Fi\u015Fti\
-r")}</button>
+            ${anlasmaYetkili({kind:"cooperation",clauses:t.clauses,treaty_id:t.treaty_id,country_a:biz(),country_b:t.partner})&&t.status==="in_force"?`<div class="oneri-dugmeler"><button class="dugme \
+ikincil kucuk-d" data-is-degistir="${esc(t.partner)}">${ikon("notebook-pen")}${\u00E7("Maddeleri de\u011Fi\u015Ftir")}</button>
               <button class="dugme sade kucuk-d" data-is-fesih="${esc(t.treaty_id)}">${ikon("scroll-text")}${\u00E7("Fesih bildir")}</button></div>`:""}
           </article>`).join("")}</div>`:`<p class="bos">${\u00E7("\xDClkenin hen\xFCz bir i\u015Fbirli\u011Fi orta\u011F\u0131 yok.")}</p>`}
-        <p class="kucuk" style="margin-top:8px">${\u00E7("Anla\u015Fmalar s\xFCresizdir; taraflardan birinin ba\u015Fkan\u0131 {n} saat \xF6nceden bildirerek bitirir. Ayn\u0131 etki birden \xE7ok ortakla katlanmaz. \u0130ki \xFClke aras\u0131\
-nda sava\u015F varken maddelerin etkisi durur.",{n:sayi(kural()?.notice_h??72)})}</p>
-      </section>`}function isbirligiTeklifKarti(){if(!baskan())return`<section class="kart"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Teklif")}</p><h2 class="b2">${\u00E7("\u0130\u015Fbirli\u011Fini b\
-a\u015Fkan teklif eder")}</h2></div><span class="ik-kutu">${ikon("handshake")}</span></div>
-          <p class="aciklama">${\u00E7("\xDClke ba\u015Fkan\u0131 maddeleri se\xE7ip teklif eder; kar\u015F\u0131 \xFClkenin ba\u015Fkan\u0131 kabul edince iki \xFClkenin meclisi onaylar. Milletvekilleri onay oylamas\u0131n\u0131 Meclis'te yapar.")}\
-</p></section>`;const ulkeler=acikUlkeler();ulkeler.includes(form.ulke)||(form.ulke=ulkeler[0]??null);const mevcut=(v.d.partners??[]).find(t=>t.partner===form.ulke),maddeler=kural()?.clauses??["embass\
-y","trade","customs_union","free_movement","education"];return`<section class="kart" id="is-teklif">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Ba\u015Fkan")}</p><h2 class="b2">${\u00E7("\u0130\u015Fbirli\u011Fi teklifi")}</h2></div><span class="ik-kutu">${ikon("handshake")}</sp\
-an></div>
+        <p class="kucuk" style="margin-top:8px">${\u00E7("Anla\u015Fmalar s\xFCresizdir; taraflardan birinin ba\u015Fkan\u0131 ya da ilgili bakan\u0131 {n} saat \xF6nceden bildirerek bitirir. Ayn\u0131 etki birden \xE7ok ortakla katla\
+nmaz. \u0130ki \xFClke aras\u0131nda sava\u015F varken maddelerin etkisi durur.",{n:sayi(kural()?.notice_h??72)})}</p>
+      </section>`}function isbirligiTeklifKarti(){if(!yetki("treaty")&&!yetki("trade_clauses"))return`<section class="kart"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Teklif")}</p><h2 cl\
+ass="b2">${\u00E7("\u0130\u015Fbirli\u011Fini ba\u015Fkan ya da D\u0131\u015Fi\u015Fleri Bakan\u0131 teklif eder")}</h2></div><span class="ik-kutu">${ikon("handshake")}</span></div>
+          <p class="aciklama">${\u00E7("\xDClke ba\u015Fkan\u0131 ya da D\u0131\u015Fi\u015Fleri Bakan\u0131 maddeleri se\xE7ip teklif eder; yaln\u0131z ticaret ve g\xFCmr\xFCk birli\u011Fi maddelisini Ticaret Bakan\u0131 da. Kar\u015F\u0131 \xFClke kabul edince iki \xFClk\
+enin meclisi onaylar; milletvekilleri onay oylamas\u0131n\u0131 Meclis'te yapar.")}</p></section>`;const ulkeler=acikUlkeler();ulkeler.includes(form.ulke)||(form.ulke=ulkeler[0]??null);const mevcut=(v.
+d.partners??[]).find(t=>t.partner===form.ulke),maddeler=kural()?.clauses??["embassy","trade","customs_union","free_movement","education"],yalnizTicaret=!yetki("treaty"),ticaretEngel=yalnizTicaret&&(mevcut?.
+clauses??[]).some(m=>!TICARET_MADDE.includes(m));if(yalnizTicaret)for(const m of[...form.maddeler])TICARET_MADDE.includes(m)||form.maddeler.delete(m);return yalnizTicaret&&!form.maddeler.size&&form.maddeler.
+add("trade"),`<section class="kart" id="is-teklif">
+        <div class="kart-bas"><div><p class="ust-yazi">${esc(rolAdi())}</p><h2 class="b2">${\u00E7("\u0130\u015Fbirli\u011Fi teklifi")}</h2></div><span class="ik-kutu">${ikon("handshake")}</span></div\
+>
+        ${yalnizTicaret?`<div class="bilgi-kutusu" data-yalniz-ticaret>${ikon("info")}<span>${ticaretEngel?\u00E7("{ulke} ile y\xFCr\xFCrl\xFCkteki i\u015Fbirli\u011Finde ba\u015Fka maddeler de var; yeni teklif onlar\u0131n yerin\
+e ge\xE7ece\u011Fi i\xE7in ba\u015Fkan ya da D\u0131\u015Fi\u015Fleri Bakan\u0131 teklif eder.",{ulke:esc(ulkeAdi(form.ulke))}):\u00E7("Ticaret Bakan\u0131 olarak yaln\u0131z ticaret ve g\xFCmr\xFCk birli\u011Fi maddesini\
+ teklif edersin; \xF6teki maddeleri ba\u015Fkan ya da D\u0131\u015Fi\u015Fleri Bakan\u0131.")}</span></div>`:""}
         <form class="form" id="isbirligi-form" novalidate>
           <label class="alan"><span>${\u00E7("\xDClke")}</span><select name="ulke">${ulkeler.map(u=>`<option value="${esc(u)}" ${u===form.ulke?"selected":""}>${esc(ulkeAdi(u))}</option>`).join("")}</s\
 elect></label>
           ${mevcut?`<div class="bilgi-kutusu">${ikon("info")}<span>${\u00E7("{ulke} ile anla\u015Fma y\xFCr\xFCrl\xFCkte. Yeni teklif y\xFCr\xFCrl\xFC\u011Fe girince eskisinin yerine ge\xE7er.",{ulke:esc(
 ulkeAdi(form.ulke))})}</span></div>`:""}
-          <div class="radyo-liste">${maddeler.map(m=>`<label class="radyo"><input type="checkbox" name="madde" value="${esc(m)}" ${form.maddeler.has(m)?"checked":""}>
+          <div class="radyo-liste">${maddeler.map(m=>`<label class="radyo"><input type="checkbox" name="madde" value="${esc(m)}" ${form.maddeler.has(m)?"checked":""} ${yalnizTicaret&&!TICARET_MADDE.includes(
+m)?"disabled":""}>
             <span><b>${ikon(IS_MADDE_IKON[m]??"check")} ${esc(isMaddeAd(m))}</b><span class="kucuk">${isMaddeEtki(m,kural())}</span></span></label>`).join("")}</div>
-          <p class="kucuk">${\u00E7("Kar\u015F\u0131 \xFClkenin ba\u015Fkan\u0131 b\xFCt\xFCn maddeleri birlikte kabul eder, reddeder ya da maddeleri de\u011Fi\u015Ftirip kar\u015F\u0131 teklif yapar. Kabulde iki \xFClkenin meclisinde onay oylamas\u0131 a\xE7\u0131\
-l\u0131r.")}</p>
-          <button class="dugme altin" type="submit">${ikon("send")}${\u00E7("Teklif et")}</button>
+          <p class="kucuk">${\u00E7("Kar\u015F\u0131 \xFClkenin ba\u015Fkan\u0131 ya da ilgili bakan\u0131 b\xFCt\xFCn maddeleri birlikte kabul eder, reddeder ya da maddeleri de\u011Fi\u015Ftirip kar\u015F\u0131 teklif yapar. Kabulde iki \xFClkenin meclisin\
+de onay oylamas\u0131 a\xE7\u0131l\u0131r.")}</p>
+          <button class="dugme altin" type="submit" ${ticaretEngel?"disabled":""}>${ikon("send")}${\u00E7("Teklif et")}</button>
           <div class="form-mesaj"></div>
         </form>
       </section>`}const hatBakim=l=>l.status!=="built"?"":l.weight_q==null?l.at_war?\u00E7("Kapal\u0131: iki \xFClke sava\u015Fta"):\u00E7("Kapal\u0131: u\xE7lardan biri el de\u011Fi\u015Ftirdi"):l.upkeep_paid===
@@ -111,10 +118,10 @@ l)):l.status==="closed"?\u00E7("Kapand\u0131: {neden}",{neden:esc(HAT_KAPANIS[l.
 "Fesih: {zaman}",{zaman:esc(saatYaz(l.treaty_ends_at))}):esc(durum.ad)}</span>
               ${["building","built"].includes(l.status)?`<button class="dugme ${l.status==="building"?"":"ikincil"} kucuk-d" data-hat-ac="${esc(l.line_id)}">${ikon(l.status==="building"?"hammer":"eye")}${l.
 status==="building"?\u00E7("\u015Eantiye"):\u00E7("G\xF6ster")}</button>`:""}
-              ${baskan()&&["building","built"].includes(l.status)&&l.treaty_status==="in_force"?`<button class="dugme sade kucuk-d" data-is-fesih="${esc(l.treaty_id)}" data-is-fesih-hat="1">${ikon("sc\
-roll-text")}${\u00E7("Feshet")}</button>`:""}</span>
-          </div>`}).join("")}</div>`:`<p class="bos">${\u00E7("\xDClkenin hen\xFCz bir ortak hatt\u0131 yok. Ba\u015Fkan kom\u015Fu \xFClkeyle demiryolu, feribot ya da k\xF6pr\xFC \xF6nerebilir.")}</p\
->`}
+              ${yetki("line")&&["building","built"].includes(l.status)&&l.treaty_status==="in_force"?`<button class="dugme sade kucuk-d" data-is-fesih="${esc(l.treaty_id)}" data-is-fesih-hat="1">${ikon(
+"scroll-text")}${\u00E7("Feshet")}</button>`:""}</span>
+          </div>`}).join("")}</div>`:`<p class="bos">${\u00E7("\xDClkenin hen\xFCz bir ortak hatt\u0131 yok. Ba\u015Fkan ya da Ticaret Bakan\u0131 kom\u015Fu \xFClkeyle demiryolu, feribot ya da k\xF6pr\xFC \xF6nerebilir.")}\
+</p>`}
         <p class="kucuk" style="margin-top:8px">${\u00E7("Hat bitince iki b\xF6lge aras\u0131ndaki yolculuk yar\u0131m kenar say\u0131l\u0131r (s\xFCre ve bilet yar\u0131). B\xFCt\xFCn i\u015Fbirli\u011Fi etkileri birlikte yolculu\u011Fu en \xE7ok yar\u0131ya \
 indirir. Bak\u0131m\u0131 iki hazine \xF6der; \xF6denmezse hat yava\u015Flar. Sava\u015Fta ve sava\u015F\u0131n cephesine giden yolculukta hat kullan\u0131lmaz.")}</p>
       </section>`}function santiyeDurumu(){const l=hat,p=l.progress,malzeme=Object.fromEntries((p?.materials??[]).map(m=>[m.asset,[Number(m.delivered),Number(m.need)]])),suren=(l.shifts??[]).filter(s=>s.
@@ -187,12 +194,12 @@ daki para i\u015F\xE7ilere ve \xF6teki malzemeye kal\u0131r.")}</span></span></l
 paid?"yesil":"mercan"}">${u.paid?ikon("check"):ikon("x")}${esc(new Date(u.game_day+"T00:00:00Z").toLocaleDateString(DIL.yerel,{day:"numeric",month:"short"}))}</span>`).join("")}</div>`:""}
         <p class="ust-yazi" style="margin-top:12px">${\u00E7("Katk\u0131 verenler (herkese a\xE7\u0131k)")}</p>
         ${katkilar.length?`<div class="liste">${katkilar.map(x=>x.html).join("")}</div>`:`<p class="bos">${\u00E7("Hen\xFCz katk\u0131 yok.")}</p>`}
-      </section>`}function hatTeklifKarti(){if(!baskan())return"";const ortaklar=[...new Set((v.d.borders??[]).map(b=>b.partner))].sort((a,b)=>ulkeAdi(a).localeCompare(ulkeAdi(b),DIL.yerel));if(!ortaklar.
-length)return`<section class="kart"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Ba\u015Fkan")}</p><h2 class="b2">${\u00E7("Ortak hat teklifi")}</h2></div><span class="ik-kutu">${ikon("tra\
-in-front")}</span></div>
+      </section>`}function hatTeklifKarti(){if(!yetki("line"))return"";const ortaklar=[...new Set((v.d.borders??[]).map(b=>b.partner))].sort((a,b)=>ulkeAdi(a).localeCompare(ulkeAdi(b),DIL.yerel));if(!ortaklar.
+length)return`<section class="kart"><div class="kart-bas"><div><p class="ust-yazi">${esc(rolAdi())}</p><h2 class="b2">${\u00E7("Ortak hat teklifi")}</h2></div><span class="ik-kutu">${ikon("train-front")}\
+</span></div>
         <p class="bos">${\u00E7("\xDClkenin oyundaki bir \xFClkeyle ortak s\u0131n\u0131r\u0131 yok.")}</p></section>`;const ks=kenarlar(form.hatUlke),k=ks.find(x=>`${x.region}|${x.neighbor}`===form.hatKenar),
 q=teklifQ,engel=q?.blocked;return`<section class="kart" id="hat-teklif">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Ba\u015Fkan")}</p><h2 class="b2">${\u00E7("Ortak hat teklifi")}</h2></div><span class="ik-kutu">${ikon("train-front")}</span></div>
+        <div class="kart-bas"><div><p class="ust-yazi">${esc(rolAdi())}</p><h2 class="b2">${\u00E7("Ortak hat teklifi")}</h2></div><span class="ik-kutu">${ikon("train-front")}</span></div>
         <form class="form" id="hat-form" novalidate>
           <label class="alan"><span>${\u00E7("Kom\u015Fu \xFClke")}</span><select name="ulke">${ortaklar.map(u=>`<option value="${esc(u)}" ${u===form.hatUlke?"selected":""}>${esc(ulkeAdi(u))}</option>`).
 join("")}</select></label>
@@ -238,16 +245,16 @@ b>
 </div></div></div>`).join("")}</div>`:""}
         <p class="kucuk" style="margin-top:8px">${\u00E7("Yard\u0131m hazineden hazineye ge\xE7er; herkes g\xF6r\xFCr. Yeni para bas\u0131lmaz: iki \xFClkenin son d\xF6rt haftada verdi\u011Fi ve ald\u0131\u011F\u0131 toplam s\u0131n\u0131rl\u0131d\u0131r. \u0130ki \xFClke \
 uyan\u0131k olmal\u0131, aralar\u0131nda sava\u015F olmamal\u0131; onay an\u0131nda \u015Fart tutmazsa yard\u0131m d\xFC\u015Fer.")}</p>
-      </section>`}function yardimTeklifKarti(){if(!baskan())return"";const ulkeler=acikUlkeler();ulkeler.includes(form.yardimUlke)||(form.yardimUlke=ulkeler[0]??null);const a=v.d.aid,enCok=Math.max(0,
-Math.min(Number(a.max_cr),Math.floor(Number(v.d.treasury_cr)*Number(a.max_treasury_ppm)/1e6),Number(a.given_max_cr)-Number(a.given_cr)));return`<section class="kart" id="yardim-teklif">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Ba\u015Fkan")}</p><h2 class="b2">${\u00E7("Yard\u0131m teklifi")}</h2></div><span class="ik-kutu">${ikon("hand-coins")}</span></div>
+      </section>`}function yardimTeklifKarti(){if(!yetki("treaty"))return"";const ulkeler=acikUlkeler();ulkeler.includes(form.yardimUlke)||(form.yardimUlke=ulkeler[0]??null);const a=v.d.aid,enCok=Math.
+max(0,Math.min(Number(a.max_cr),Math.floor(Number(v.d.treasury_cr)*Number(a.max_treasury_ppm)/1e6),Number(a.given_max_cr)-Number(a.given_cr)));return`<section class="kart" id="yardim-teklif">
+        <div class="kart-bas"><div><p class="ust-yazi">${esc(rolAdi())}</p><h2 class="b2">${\u00E7("Yard\u0131m teklifi")}</h2></div><span class="ik-kutu">${ikon("hand-coins")}</span></div>
         <form class="form" id="yardim-form" novalidate>
           <label class="alan"><span>${\u00E7("Al\u0131c\u0131 \xFClke")}</span><select name="ulke">${ulkeler.map(u=>`<option value="${esc(u)}" ${u===form.yardimUlke?"selected":""}>${esc(ulkeAdi(u))}</\
 option>`).join("")}</select></label>
           <label class="alan"><span>${\u00E7("Tutar (kredi; en \xE7ok {kr})",{kr:kr(enCok)})}</span><input name="tutar" inputmode="decimal" value="${esc(form.yardim)}" placeholder="${esc(kr(Math.min(enCok,
 5e4)))}"></label>
-          <p class="kucuk">${\u00E7("Al\u0131c\u0131 ba\u015Fkan kabul eder, iki meclis onaylar; onayla para hazineden hazineye ge\xE7er. Al\u0131c\u0131n\u0131n son d\xF6rt haftada alabilece\u011Fi de s\u0131n\u0131rl\u0131d\u0131r.")}\
-</p>
+          <p class="kucuk">${\u00E7("Al\u0131c\u0131 \xFClkenin ba\u015Fkan\u0131 ya da D\u0131\u015Fi\u015Fleri Bakan\u0131 kabul eder, iki meclis onaylar; onayla para hazineden hazineye ge\xE7er. Al\u0131c\u0131n\u0131n son d\xF6rt haftada alabilece\u011Fi de s\u0131n\u0131rl\u0131\
+d\u0131r.")}</p>
           <button class="dugme altin" type="submit" ${enCok>0?"":"disabled"}>${ikon("send")}${\u00E7("Teklif et")}</button>
           <div class="form-mesaj"></div>
         </form>
@@ -319,39 +326,40 @@ m),kisi:k})};const fi=$("#isbirligi-form",kap);fi?.addEventListener("change",e=>
 checked&&kutu("trade")&&(kutu("trade").checked=!0),e.target.name==="madde"&&e.target.value==="trade"&&!e.target.checked&&kutu("customs_union")&&(kutu("customs_union").checked=!1);const fd=new FormData(
 fi);form.ulke=String(fd.get("ulke")),form.maddeler=new Set(fd.getAll("madde").map(String)),e.target.name==="ulke"&&ciz()}),fi?.addEventListener("submit",async e=>{e.preventDefault();const yer=$(".form\
 -mesaj",fi),b=$("button[type=submit]",fi);b.disabled=!0;try{await Sunucu.yap("coop_offer",{p_target_country:form.ulke,p_clauses:[...form.maddeler]}),tost(\u00E7("Teklif g\xF6nderildi. Yan\u0131t\u0131 kar\u015F\u0131 \xFClkeni\
-n ba\u015Fkan\u0131 verir."),"send"),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,b.disabled=
-!1}});const fh=$("#hat-form",kap);fh?.addEventListener("change",async e=>{const fd=new FormData(fh);form.hatUlke=String(fd.get("ulke")),e.target.name!=="ulke"&&(form.hatKenar=String(fd.get("kenar"))),
-e.target.name==="tur"&&(form.hatTur=String(fd.get("tur"))),await teklifHazirla(),kapandi||ciz()}),fh?.addEventListener("submit",async e=>{e.preventDefault();const yer=$(".form-mesaj",fh),b=$("button[t\
-ype=submit]",fh),[a,c]=String(form.hatKenar??"").split("|");b.disabled=!0;try{await Sunucu.yap("line_offer",{p_target_country:form.hatUlke,p_region_a:a,p_region_b:c,p_kind:form.hatTur}),tost(\u00E7("H\
-at teklifi g\xF6nderildi. Yan\u0131t\u0131 kar\u015F\u0131 \xFClkenin ba\u015Fkan\u0131 verir."),"send"),teklifQAnahtar="",await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="marg\
-in-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,b.disabled=!1}});const fy=$("#yardim-form",kap);fy?.addEventListener("input",()=>{const fd=new FormData(fy);form.yardimUlke=
-String(fd.get("ulke")),form.yardim=String(fd.get("tutar")??"")}),fy?.addEventListener("submit",async e=>{e.preventDefault();const yer=$(".form-mesaj",fy),b=$("button[type=submit]",fy),tutar=krediAlt(form.
-yardim);if(!(tutar>0)){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${\u00E7("Tutar\u0131 denetle.")}</span></div>`;return}b.disabled=!0;try{await Sunucu.
-yap("aid_offer",{p_target_country:form.yardimUlke,p_amount:tutar}),tost(\u00E7("Yard\u0131m teklifi g\xF6nderildi. Yan\u0131t\u0131 al\u0131c\u0131 \xFClkenin ba\u015Fkan\u0131 verir."),"send"),form.yardim=
-"",await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,b.disabled=!1}});const ft=$("#teslim-form",
-kap);ft?.addEventListener("input",e=>{const fd=new FormData(ft),yeniMal=String(fd.get("mal")??form.teslimMal);if(form.bagis=fd.get("bagis")==="on",form.teslimAdet=Math.max(1,Number(fd.get("adet"))||1),
-yeniMal!==form.teslimMal){form.teslimMal=yeniMal,ciz();return}const mal=(hat?.progress?.materials??[]).find(m=>m.asset===form.teslimMal),bilgi=$("#teslim-bilgi",ft);bilgi&&(bilgi.textContent=form.bagis?
-\u00E7("Ba\u011F\u0131\u015F: para almazs\u0131n."):\u00E7("Kasadan alaca\u011F\u0131n: {kr} kredi",{kr:kr(form.teslimAdet*Number(mal?.price_cr??0))}))}),ft?.addEventListener("submit",async e=>{e.preventDefault();
-const yer=$(".form-mesaj",ft),b=$("button[type=submit]",ft),mal=(hat?.progress?.materials??[]).find(m=>m.asset===form.teslimMal);if(!mal)return;const beklenen=form.bagis?0:form.teslimAdet*Number(mal.price_cr);
-b.disabled=!0;try{const r=await Sunucu.yap("line_deliver",{p_line:hat.line_id,p_asset:mal.asset,p_qty:form.teslimAdet,p_donate:form.bagis,p_expected_cr:beklenen});tost(Number(r.paid_cr)?\u00E7("{n} {u\
-run} teslim ettin; {kr} kredi ald\u0131n.",{n:sayi(r.qty),urun:varlikAdi(r.asset),kr:kr(r.paid_cr)}):\u00E7("{n} {urun} ba\u011F\u0131\u015Flad\u0131n. Te\u015Fekk\xFCrler!",{n:sayi(r.qty),urun:varlikAdi(
-r.asset)}),"package"),santiyeOynat=!0,Durum.ozet().catch(()=>{}),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(
-err))}</span></div>`,b.disabled=!1}});const fw=$("#is-form",kap);fw?.addEventListener("change",()=>{form.isBirim=Number(new FormData(fw).get("birim"))||1}),fw?.addEventListener("submit",async e=>{e.preventDefault();
-const yer=$(".form-mesaj",fw),b=$("button[type=submit]",fw);b.disabled=!0;try{const r=await Sunucu.yap("line_work",{p_line:hat.line_id,p_units:form.isBirim,p_expected_wage:form.isBirim*Number(hat.wage_cr)});
-tost(\u00E7("\u015Eantiyede \xE7al\u0131\u015F\u0131yorsun: {n} birim, {kr} kredi hesab\u0131na ge\xE7ti. Biti\u015F {zaman}.",{n:sayi(r.units),kr:kr(r.wage_cr),zaman:saatYaz(r.ends_at)}),"hammer"),santiyeOynat=
-!0,Durum.ozet().catch(()=>{}),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,b.disabled=!1}});
-const fe=$("#elcilik-form",kap);fe?.addEventListener("submit",async e=>{e.preventDefault();const g=$("input",fe),metin=g.value.trim();if(!metin)return;const b=$("button",fe);b.disabled=!0;try{await Sunucu.
-yap("embassy_send",{p_country:$("#elcilik-kanal",kap).dataset.kanal,p_body:metin}),g.value="",sonMesaj=Date.now(),await tazele(),$("#elcilik-form input",kap)?.focus()}catch(err){err.kod==="TERMS_REQUI\
-RED"&&kurallariKabul(),tost(hataMetni(err),"circle-alert"),b.disabled=!1}})}function karsiTeklif(t){if(!t)return;const ulke=t.country_a,tur=Number(t.round??1)+1,giris=\u00E7("{ulke} teklifinin \u015Fartlar\
-\u0131n\u0131 de\u011Fi\u015Ftirip geri g\xF6nderirsin: bu teklif kapan\u0131r, yeni teklif {ulke} ba\u015Fkan\u0131na gider. Bu g\xF6r\xFC\u015Fmede en \xE7ok {n} kar\u015F\u0131 teklif yap\u0131l\u0131r; bu {t}. tur olacak.",
-{ulke:esc(ulkeAdi(ulke)),n:Number(sayac()?.maxCounters??3),t:tur});if(t.kind==="cooperation"){const maddeler=kural()?.clauses??["embassy","trade","customs_union","free_movement","education"],secili=new Set(
-t.clauses??[]);pencereForm({ust:\u00E7("\u0130\u015Fbirli\u011Fi"),baslik:\u00E7("Kar\u015F\u0131 teklif \xB7 i\u015Fbirli\u011Fi"),onayAd:\u00E7("Kar\u015F\u0131 teklifi g\xF6nder"),onayIkon:"repeat-\
-2",govde:`<p class="aciklama">${giris}</p><div class="radyo-liste">${maddeler.map(m=>`<label class="radyo"><input type="checkbox" name="madde" value="${esc(m)}" ${secili.has(m)?"checked":""}>
+n ba\u015Fkan\u0131 ya da ilgili bakan\u0131 verir."),"send"),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(err))}\
+</span></div>`,b.disabled=!1}});const fh=$("#hat-form",kap);fh?.addEventListener("change",async e=>{const fd=new FormData(fh);form.hatUlke=String(fd.get("ulke")),e.target.name!=="ulke"&&(form.hatKenar=
+String(fd.get("kenar"))),e.target.name==="tur"&&(form.hatTur=String(fd.get("tur"))),await teklifHazirla(),kapandi||ciz()}),fh?.addEventListener("submit",async e=>{e.preventDefault();const yer=$(".form\
+-mesaj",fh),b=$("button[type=submit]",fh),[a,c]=String(form.hatKenar??"").split("|");b.disabled=!0;try{await Sunucu.yap("line_offer",{p_target_country:form.hatUlke,p_region_a:a,p_region_b:c,p_kind:form.
+hatTur}),tost(\u00E7("Hat teklifi g\xF6nderildi. Yan\u0131t\u0131 kar\u015F\u0131 \xFClkenin ba\u015Fkan\u0131 ya da Ticaret Bakan\u0131 verir."),"send"),teklifQAnahtar="",await tazele()}catch(err){yer.
+innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,b.disabled=!1}});const fy=$("#yardim-form",kap);fy?.addEventListener("inpu\
+t",()=>{const fd=new FormData(fy);form.yardimUlke=String(fd.get("ulke")),form.yardim=String(fd.get("tutar")??"")}),fy?.addEventListener("submit",async e=>{e.preventDefault();const yer=$(".form-mesaj",
+fy),b=$("button[type=submit]",fy),tutar=krediAlt(form.yardim);if(!(tutar>0)){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${\u00E7("Tutar\u0131 denetle.")}\
+</span></div>`;return}b.disabled=!0;try{await Sunucu.yap("aid_offer",{p_target_country:form.yardimUlke,p_amount:tutar}),tost(\u00E7("Yard\u0131m teklifi g\xF6nderildi. Yan\u0131t\u0131 al\u0131c\u0131 \xFClkenin ba\u015Fkan\u0131 ya da D\u0131\u015Fi\u015F\
+leri Bakan\u0131 verir."),"send"),form.yardim="",await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></d\
+iv>`,b.disabled=!1}});const ft=$("#teslim-form",kap);ft?.addEventListener("input",e=>{const fd=new FormData(ft),yeniMal=String(fd.get("mal")??form.teslimMal);if(form.bagis=fd.get("bagis")==="on",form.
+teslimAdet=Math.max(1,Number(fd.get("adet"))||1),yeniMal!==form.teslimMal){form.teslimMal=yeniMal,ciz();return}const mal=(hat?.progress?.materials??[]).find(m=>m.asset===form.teslimMal),bilgi=$("#tesl\
+im-bilgi",ft);bilgi&&(bilgi.textContent=form.bagis?\u00E7("Ba\u011F\u0131\u015F: para almazs\u0131n."):\u00E7("Kasadan alaca\u011F\u0131n: {kr} kredi",{kr:kr(form.teslimAdet*Number(mal?.price_cr??0))}))}),
+ft?.addEventListener("submit",async e=>{e.preventDefault();const yer=$(".form-mesaj",ft),b=$("button[type=submit]",ft),mal=(hat?.progress?.materials??[]).find(m=>m.asset===form.teslimMal);if(!mal)return;
+const beklenen=form.bagis?0:form.teslimAdet*Number(mal.price_cr);b.disabled=!0;try{const r=await Sunucu.yap("line_deliver",{p_line:hat.line_id,p_asset:mal.asset,p_qty:form.teslimAdet,p_donate:form.bagis,
+p_expected_cr:beklenen});tost(Number(r.paid_cr)?\u00E7("{n} {urun} teslim ettin; {kr} kredi ald\u0131n.",{n:sayi(r.qty),urun:varlikAdi(r.asset),kr:kr(r.paid_cr)}):\u00E7("{n} {urun} ba\u011F\u0131\u015Flad\u0131n. Te\u015Fekk\
+\xFCrler!",{n:sayi(r.qty),urun:varlikAdi(r.asset)}),"package"),santiyeOynat=!0,Durum.ozet().catch(()=>{}),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon(
+"circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,b.disabled=!1}});const fw=$("#is-form",kap);fw?.addEventListener("change",()=>{form.isBirim=Number(new FormData(fw).get("birim"))||1}),fw?.addEventListener(
+"submit",async e=>{e.preventDefault();const yer=$(".form-mesaj",fw),b=$("button[type=submit]",fw);b.disabled=!0;try{const r=await Sunucu.yap("line_work",{p_line:hat.line_id,p_units:form.isBirim,p_expected_wage:form.
+isBirim*Number(hat.wage_cr)});tost(\u00E7("\u015Eantiyede \xE7al\u0131\u015F\u0131yorsun: {n} birim, {kr} kredi hesab\u0131na ge\xE7ti. Biti\u015F {zaman}.",{n:sayi(r.units),kr:kr(r.wage_cr),zaman:saatYaz(
+r.ends_at)}),"hammer"),santiyeOynat=!0,Durum.ozet().catch(()=>{}),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(
+err))}</span></div>`,b.disabled=!1}});const fe=$("#elcilik-form",kap);fe?.addEventListener("submit",async e=>{e.preventDefault();const g=$("input",fe),metin=g.value.trim();if(!metin)return;const b=$("\
+button",fe);b.disabled=!0;try{await Sunucu.yap("embassy_send",{p_country:$("#elcilik-kanal",kap).dataset.kanal,p_body:metin}),g.value="",sonMesaj=Date.now(),await tazele(),$("#elcilik-form input",kap)?.
+focus()}catch(err){err.kod==="TERMS_REQUIRED"&&kurallariKabul(),tost(hataMetni(err),"circle-alert"),b.disabled=!1}})}function karsiTeklif(t){if(!t)return;const ulke=t.country_a,tur=Number(t.round??1)+
+1,giris=\u00E7("{ulke} teklifinin \u015Fartlar\u0131n\u0131 de\u011Fi\u015Ftirip geri g\xF6nderirsin: bu teklif kapan\u0131r, yeni teklif {ulke} ba\u015Fkan\u0131na ve ilgili bakan\u0131na gider. Bu g\xF6r\xFC\u015Fmede en \xE7ok {n} kar\u015F\u0131 teklif yap\u0131l\u0131r; bu {t}\
+. tur olacak.",{ulke:esc(ulkeAdi(ulke)),n:Number(sayac()?.maxCounters??3),t:tur});if(t.kind==="cooperation"){const maddeler=kural()?.clauses??["embassy","trade","customs_union","free_movement","educat\
+ion"],secili=new Set(t.clauses??[]);pencereForm({ust:\u00E7("\u0130\u015Fbirli\u011Fi"),baslik:\u00E7("Kar\u015F\u0131 teklif \xB7 i\u015Fbirli\u011Fi"),onayAd:\u00E7("Kar\u015F\u0131 teklifi g\xF6nder"),
+onayIkon:"repeat-2",govde:`<p class="aciklama">${giris}</p><div class="radyo-liste">${maddeler.map(m=>`<label class="radyo"><input type="checkbox" name="madde" value="${esc(m)}" ${secili.has(m)?"check\
+ed":""}>
             <span><b>${ikon(IS_MADDE_IKON[m]??"check")} ${esc(isMaddeAd(m))}</b><span class="kucuk">${isMaddeEtki(m,kural())}</span></span></label>`).join("")}</div>`,is:async d2=>{const l=d2.getAll("\
 madde").map(String);if(!l.length)throw new Error(\u00E7("En az bir madde se\xE7."));await Sunucu.yap("treaty_counter",{p_treaty:t.treaty_id,p_terms:{clauses:l}}),tost(\u00E7("Kar\u015F\u0131 teklif g\xF6nderildi. \
-Yan\u0131t\u0131 {ulke} ba\u015Fkan\u0131 verir.",{ulke:ulkeAdi(ulke)}),"repeat-2"),await tazele()}});return}if(t.kind!=="line")return;const ks=kenarlar(ulke),once=t.line?`${t.line.region_b}|${t.line.
-region_a}`:null;let kenar=ks.some(k=>`${k.region}|${k.neighbor}`===once)?once:ks[0]?`${ks[0].region}|${ks[0].neighbor}`:null;const turlerHtml=(k,sec)=>k?k.kinds.map(x=>`<label class="radyo"><input typ\
-e="radio" name="tur" value="${esc(x)}" ${x===(k.kinds.includes(sec)?sec:k.kinds[0])?"checked":""}>
+Yan\u0131t\u0131 {ulke} ba\u015Fkan\u0131 ya da ilgili bakan\u0131 verir.",{ulke:ulkeAdi(ulke)}),"repeat-2"),await tazele()}});return}if(t.kind!=="line")return;const ks=kenarlar(ulke),once=t.line?`${t.
+line.region_b}|${t.line.region_a}`:null;let kenar=ks.some(k=>`${k.region}|${k.neighbor}`===once)?once:ks[0]?`${ks[0].region}|${ks[0].neighbor}`:null;const turlerHtml=(k,sec)=>k?k.kinds.map(x=>`<label \
+class="radyo"><input type="radio" name="tur" value="${esc(x)}" ${x===(k.kinds.includes(sec)?sec:k.kinds[0])?"checked":""}>
         <span><b>${ikon(HAT_TUR[x]?.ik??"route")} ${esc(hatTurAd(x))}</b></span></label>`).join(""):"",p=pencereForm({ust:\u00E7("\u0130\u015Fbirli\u011Fi"),baslik:\u00E7("Kar\u015F\u0131 teklif \xB7 ortak hat"),
 onayAd:\u00E7("Kar\u015F\u0131 teklifi g\xF6nder"),onayIkon:"repeat-2",govde:`<p class="aciklama">${giris}</p>
           <label class="alan"><span>${\u00E7("S\u0131n\u0131r")}</span><select name="kenar">${ks.map(x=>`<option value="${esc(x.region+"|"+x.neighbor)}" ${`${x.region}|${x.neighbor}`===kenar?"selected":
@@ -359,13 +367,13 @@ onayAd:\u00E7("Kar\u015F\u0131 teklifi g\xF6nder"),onayIkon:"repeat-2",govde:`<p
           <div class="radyo-liste" id="karsi-hat-tur">${turlerHtml(ks.find(x=>`${x.region}|${x.neighbor}`===kenar),t.line?.kind)}</div>
           <p class="kucuk">${\u00E7("B\xFCt\xE7e ve paylar yeni teklifte hatt\u0131n t\xFCr\xFCne ve uzunlu\u011Funa g\xF6re yeniden hesaplan\u0131r.")}</p>`,is:async d2=>{const[a,b]=String(d2.get("ke\
 nar")??"").split("|"),x=String(d2.get("tur")??"");if(!a||!b||!x)throw new Error(\u00E7("S\u0131n\u0131r\u0131 ve hatt\u0131n t\xFCr\xFCn\xFC se\xE7."));await Sunucu.yap("treaty_counter",{p_treaty:t.treaty_id,
-p_terms:{region_a:a,region_b:b,kind:x}}),tost(\u00E7("Kar\u015F\u0131 teklif g\xF6nderildi. Yan\u0131t\u0131 {ulke} ba\u015Fkan\u0131 verir.",{ulke:ulkeAdi(ulke)}),"repeat-2"),await tazele()}});$("sel\
-ect[name=kenar]",p.form)?.addEventListener("change",e=>{kenar=e.target.value;const k=ks.find(x=>`${x.region}|${x.neighbor}`===kenar);$("#karsi-hat-tur",p.form).innerHTML=turlerHtml(k,k?.kinds.includes(
-t.line?.kind)?t.line.kind:k?.kinds[0])})}async function islem(fn,args,mesaj){for(const b of $$("button",kap))b.disabled=!0;try{await Sunucu.yap(fn,args),mesaj&&tost(mesaj,"handshake")}catch(e){tost(hataMetni(
-e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("diplomasi",()=>tazele()),b2=Sunucu.Canli.dinle("public:coop\
-_line",(olay,yuk)=>{const x=yuk?.data??{};(x.line_id===hatId||x.country_a===biz()||x.country_b===biz())&&tazele()}),b3=Durum.dinle("ulke-olay",({olay})=>{/^(coop\.|parliament\.motion_closed|country\.war_|office\.installed)/.
+p_terms:{region_a:a,region_b:b,kind:x}}),tost(\u00E7("Kar\u015F\u0131 teklif g\xF6nderildi. Yan\u0131t\u0131 {ulke} ba\u015Fkan\u0131 ya da ilgili bakan\u0131 verir.",{ulke:ulkeAdi(ulke)}),"repeat-2"),
+await tazele()}});$("select[name=kenar]",p.form)?.addEventListener("change",e=>{kenar=e.target.value;const k=ks.find(x=>`${x.region}|${x.neighbor}`===kenar);$("#karsi-hat-tur",p.form).innerHTML=turlerHtml(
+k,k?.kinds.includes(t.line?.kind)?t.line.kind:k?.kinds[0])})}async function islem(fn,args,mesaj){for(const b of $$("button",kap))b.disabled=!0;try{await Sunucu.yap(fn,args),mesaj&&tost(mesaj,"handshak\
+e")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("diplomasi",()=>tazele()),b2=Sunucu.
+Canli.dinle("public:coop_line",(olay,yuk)=>{const x=yuk?.data??{};(x.line_id===hatId||x.country_a===biz()||x.country_b===biz())&&tazele()}),b3=Durum.dinle("ulke-olay",({olay})=>{/^(coop\.|parliament\.motion_closed|country\.war_|office\.installed)/.
 test(olay)&&tazele()}),b4=Durum.dinle("olay",({olay,yuk})=>{if(olay==="chat.message"&&yuk?.data?.channel==="embassy"){sonMesaj=Date.now(),sekme==="elcilik"&&(yuk.data.partner_id===kanal||yuk.data.country_id===
 kanal)?tazele():sekme==="ortaklar"&&elcilik3bOrnek?.durumYaz?.(elcilikDurumu());return}/^coop\./.test(olay)&&tazele()}),b5=Gorunum.dinle(()=>{const e=Gorunum.uc()&&!elcilikHata?"3b":"2b",s=Gorunum.uc()&&
 !santiyeHata?"3b":"2b";(e!==elcilikMod||s!==santiyeMod)&&v&&(elcilikMod=e,santiyeMod=s,ciz())}),akisSaat=setInterval(async()=>{if(!(kapandi||sekme!=="akis"||document.hidden||!akisKart.el.isConnected||
 Date.now()-akisAn<55e3)){akisAn=Date.now();try{akisVeri=await Sunucu.cagir("coop_flow"),akisKart.yaz({biz:biz(),status:v.d,akis:akisVeri})}catch{}}},15e3);return()=>{kapandi=!0,durdur(),clearInterval(
-akisSaat),b1(),b2(),b3(),b4(),b5(),elcilikBirak(),santiyeBirak(),akisKart.kapat()}}}),Parcalar.tamam("ek_54_isbirligi","2026-11-24-f8529424-aea482d");
+akisSaat),b1(),b2(),b3(),b4(),b5(),elcilikBirak(),santiyeBirak(),akisKart.kapat()}}}),Parcalar.tamam("ek_54_isbirligi","2026-12-14-88137341-78abc9e");

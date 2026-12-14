@@ -1,13 +1,14 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (uc_98zt_arac3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
-"use strict";const aracKurali=()=>Durum.v.kurallar?.data?.vehicle??{},aracTuru=id=>(aracKurali().kinds??[]).find(k=>k.id===id)??null;function aracModeli(THREE,tur,renk){const g=new THREE.Group,kasa=new THREE.Group;
-g.add(kasa);const mats=[],geos=[],M=(c,ek={})=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.55,...ek});return mats.push(m),m},boya=M(renk,{roughness:.38,metalness:.12}),koyu=M("#2A2724",
-{roughness:.8}),krom=M("#C9CED3",{roughness:.3,metalness:.6}),cam=M("#2C3E50",{roughness:.12,metalness:.25}),far=M("#FFF3C4",{emissive:new THREE.Color("#FFE7A0"),emissiveIntensity:.45}),stop=M("#B3261\
-E",{emissive:new THREE.Color("#B3261E"),emissiveIntensity:.3}),beyaz=M("#F2EFE8",{roughness:.5}),geo=x=>(geos.push(x),x),mesh=(p,gx,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(gx,mat);return m.position.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (uc_98zt_arac3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";const aracKurali=()=>Durum.v.kurallar?.data?.vehicle??{},aracTuru=id=>(aracKurali().kinds??[]).find(k=>k.id===id)??null;function aracModeli(THREE,tur,renk,ek={}){const g=new THREE.Group,kasa=new THREE.
+Group;g.add(kasa);const mats=[],geos=[],M=(c,ek2={})=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.55,...ek2});return mats.push(m),m},boya=M(renk,{roughness:.38,metalness:.12}),koyu=M("\
+#2A2724",{roughness:.8}),krom=M("#C9CED3",{roughness:.3,metalness:.6}),cam=M("#2C3E50",{roughness:.12,metalness:.25}),far=M("#FFF3C4",{emissive:new THREE.Color("#FFE7A0"),emissiveIntensity:.45}),stop=M(
+"#B3261E",{emissive:new THREE.Color("#B3261E"),emissiveIntensity:.3}),beyaz=M("#F2EFE8",{roughness:.5}),geo=x=>(geos.push(x),x),mesh=(p,gx,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(gx,mat);return m.position.
 set(x,y,z),m.castShadow=!0,m.receiveShadow=!0,p.add(m),m},kutu=(p,gx,gy,gz,mat,x,y,z)=>mesh(p,geo(new THREE.BoxGeometry(gx,gy,gz)),mat,x,y,z),boru=(p,a,b,r,mat)=>{const A=new THREE.Vector3(...a),B=new THREE.
 Vector3(...b),m=mesh(p,geo(new THREE.CylinderGeometry(r,r,A.distanceTo(B),8)),mat);return m.position.copy(A).add(B).multiplyScalar(.5),m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().
 sub(A).normalize()),m},tekerler=[],teker=(x,y,z,r,en)=>{const t=new THREE.Group;mesh(t,geo(new THREE.CylinderGeometry(r,r,en,16).rotateZ(Math.PI/2)),koyu),mesh(t,geo(new THREE.CylinderGeometry(r*.55,r*
-.55,en*1.06,10).rotateZ(Math.PI/2)),krom),mesh(t,geo(new THREE.BoxGeometry(en*1.1,r*.9,r*.12)),koyu),t.position.set(x,y,z),g.add(t),tekerler.push(t)};if(tur==="otomobil"){kutu(kasa,.84,.3,1.9,boya,0,.33,
-0),kutu(kasa,.72,.25,.98,cam,0,.6,-.12),kutu(kasa,.74,.05,.9,boya,0,.745,-.12),kutu(kasa,.86,.08,.07,krom,0,.22,.97),kutu(kasa,.86,.08,.07,krom,0,.22,-.97);for(const x of[-.27,.27])kutu(kasa,.16,.08,.03,
+.55,en*1.06,10).rotateZ(Math.PI/2)),krom),mesh(t,geo(new THREE.BoxGeometry(en*1.1,r*.9,r*.12)),koyu),t.position.set(x,y,z),g.add(t),tekerler.push(t)};if(tur==="otomobil"){if(kutu(kasa,.84,.3,1.9,boya,
+0,.33,0),ek.acik){const onCam=kutu(kasa,.72,.22,.025,cam,0,.58,.36);onCam.rotation.x=-.42,kutu(kasa,.7,.012,.82,koyu,0,.487,-.14);const sirt=kutu(kasa,.62,.2,.07,koyu,0,.57,-.5);sirt.rotation.x=.18}else
+kutu(kasa,.72,.25,.98,cam,0,.6,-.12),kutu(kasa,.74,.05,.9,boya,0,.745,-.12);kutu(kasa,.86,.08,.07,krom,0,.22,.97),kutu(kasa,.86,.08,.07,krom,0,.22,-.97);for(const x of[-.27,.27])kutu(kasa,.16,.08,.03,
 far,x,.38,.956),kutu(kasa,.14,.07,.03,stop,x,.38,-.956);for(const x of[-.42,.42])for(const z of[-.6,.62])teker(x,.17,z,.17,.12)}else if(tur==="motosiklet")teker(0,.22,.5,.22,.08),teker(0,.22,-.5,.22,.08),
 boru(kasa,[0,.3,-.45],[0,.44,.25],.045,koyu),kutu(kasa,.26,.17,.36,boya,0,.57,.12),kutu(kasa,.22,.07,.42,koyu,0,.61,-.22),kutu(kasa,.24,.05,.3,boya,0,.48,-.44),boru(kasa,[0,.22,.5],[0,.8,.36],.026,krom),
 boru(kasa,[-.23,.82,.36],[.23,.82,.36],.02,koyu),mesh(kasa,geo(new THREE.SphereGeometry(.065,12,8)),far,0,.72,.44),boru(kasa,[.13,.28,-.02],[.13,.33,-.58],.035,krom);else if(tur==="bisiklet"){for(const z of[
@@ -17,11 +18,23 @@ boru(kasa,[-.23,.82,.36],[.23,.82,.36],.02,koyu),mesh(kasa,geo(new THREE.SphereG
 kasa,[0,.32,.46],[0,.32+.5,.33],.02,krom),boru(kasa,[-.2,.32+.5,.33],[.2,.32+.5,.33],.016,koyu),kutu(kasa,.1,.04,.2,koyu,0,.32+.41,-.18)}else{const s=new THREE.Shape;s.moveTo(-.45,-1),s.lineTo(.45,-1),
 s.lineTo(.45,.3),s.quadraticCurveTo(.42,.85,0,1.15),s.quadraticCurveTo(-.42,.85,-.45,.3),s.closePath(),mesh(kasa,geo(new THREE.ExtrudeGeometry(s,{depth:.36,bevelEnabled:!1}).rotateX(-Math.PI/2).rotateY(
 Math.PI)),boya),kutu(kasa,.72,.03,1.3,beyaz,0,.37,-.12),kutu(kasa,.36,.22,.24,beyaz,0,.49,.16);const rz=kutu(kasa,.5,.2,.03,cam,0,.66,.29);rz.rotation.x=-.35,kutu(kasa,.6,.12,.3,koyu,0,.44,-.55),kutu(
-kasa,.2,.3,.22,koyu,0,.46,-1.08),kutu(kasa,.06,.34,.06,koyu,0,.14,-1.12),kutu(kasa,.92,.04,.02,beyaz,0,.3,-1)}return g.userData={tur,kasa,tekerler,boya,renk0:new THREE.Color(renk),mats,geos},g}function aracAsinmaUygula(g,oran){
-const u=g?.userData;if(!u?.boya)return;const o=Math.max(0,Math.min(1,Number(oran)||0));u.boya.color.copy(u.renk0).lerp(new u.renk0.constructor("#6E6253"),o*.5),u.boya.roughness=.38+o*.45}function aracBirak(g){
-for(const m of g?.userData?.mats??[])m.dispose();for(const x of g?.userData?.geos??[])x.dispose()}function aracTekerDondur(g,adim){for(const t of g?.userData?.tekerler??[])t.rotation.x+=adim}function arac3bKur(THREE,cizici){
-if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,120);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,
-d={kara:null,deniz:null,kit:0,yolda:!1,ben:{id:"",ad:"",gorunus:null,ulke:null}};const dinleyici={},M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.85,...ek}),kutu=(g,gx,gy,gz,mat,x=0,y=0,z=0)=>{
+kasa,.2,.3,.22,koyu,0,.46,-1.08),kutu(kasa,.06,.34,.06,koyu,0,.14,-1.12),kutu(kasa,.92,.04,.02,beyaz,0,.3,-1)}return aracDesenEkle(THREE,tur,kasa,tekerler,ek.desen,{M,geo,mesh,kutu,boru}),g.userData={
+tur,kasa,tekerler,boya,renk0:new THREE.Color(renk),mats,geos,desen:ek.desen??null},g}function aracDesenEkle(THREE,tur,kasa,tekerler,desen,{M,geo,mesh,kutu,boru}){if(!desen||desen==="arac_duz")return;const cik=m=>(m.
+castShadow=!1,m),iki={side:THREE.DoubleSide,polygonOffset:!0,polygonOffsetFactor:-2},yanYama=(sekil,mat,x,y,z,o)=>{for(const yan of[-1,1]){const m=cik(mesh(kasa,geo(new THREE.ShapeGeometry(sekil)),mat,
+yan*x,y,z));m.rotation.y=yan*Math.PI/2,m.scale.set(yan*o,o,o)}},ustYama=(sekil,mat,y,z,o)=>{const m=cik(mesh(kasa,geo(new THREE.ShapeGeometry(sekil)),mat,0,y,z));m.rotation.x=-Math.PI/2,m.scale.setScalar(
+o)};if(desen==="arac_serit"){const s=M("#F7F5EF",{roughness:.4,...iki});if(tur==="otomobil")for(const x of[-.09,.09])cik(kutu(kasa,.07,.006,1.88,s,x,.484,0));else if(tur==="motosiklet")cik(kutu(kasa,.07,
+.006,.37,s,0,.658,.12)),cik(kutu(kasa,.05,.006,.3,s,0,.506,-.44));else if(tur==="tekne")for(const yan of[-1,1])cik(kutu(kasa,.006,.05,1.7,s,yan*.455,.24,-.05));else for(const z of[-.05,.08,.21])cik(boru(
+kasa,[0,.67,z-.03],[0,.67,z+.03],.031,s));return}if(desen==="arac_alev"){const dis=M("#E8661C",{roughness:.45,...iki}),ic=M("#FFC93C",{roughness:.4,...iki}),alev=o2=>{const a=new THREE.Shape;return a.
+moveTo(0,0),a.quadraticCurveTo(.1*o2,.11*o2,.34*o2,.075*o2),a.quadraticCurveTo(.19*o2,.035*o2,.27*o2,0),a.quadraticCurveTo(.17*o2,-.022*o2,.31*o2,-.07*o2),a.quadraticCurveTo(.1*o2,-.09*o2,0,0),a};if(tur===
+"bisiklet"){for(const t of tekerler)cik(mesh(t,geo(new THREE.TorusGeometry(.22,.02,6,24).rotateY(Math.PI/2)),dis));return}const yer={otomobil:[.4235,.33,.9,1.55],motosiklet:[.1315,.57,.29,.9],tekne:[.4535,
+.2,.85,1.9]}[tur];if(!yer)return;const[x,y,z,o]=yer;yanYama(alev(1),dis,x,y,z,o),yanYama(alev(.62),ic,x+.0012,y,z-.02*o,o);return}if(desen==="arac_yildiz"){const altin=M("#E8BE4E",{roughness:.3,metalness:.55,
+...iki}),yildiz=r=>{const a=new THREE.Shape;for(let i=0;i<10;i++){const t=i/10*Math.PI*2+Math.PI/2,rr=i%2?r*.45:r;i===0?a.moveTo(Math.cos(t)*rr,Math.sin(t)*rr):a.lineTo(Math.cos(t)*rr,Math.sin(t)*rr)}
+return a.closePath(),a};tur==="otomobil"?(ustYama(yildiz(.14),altin,.4855,.64,1),yanYama(yildiz(.085),altin,.4235,.34,-.12,1)):tur==="motosiklet"?yanYama(yildiz(.06),altin,.1315,.575,.13,1):tur==="tek\
+ne"?(yanYama(yildiz(.1),altin,.4535,.2,.45,1),yanYama(yildiz(.07),altin,.4535,.2,-.35,1)):yanYama(yildiz(.07),altin,.03,.52,-.06,1)}}function aracAsinmaUygula(g,oran){const u=g?.userData;if(!u?.boya)return;
+const o=Math.max(0,Math.min(1,Number(oran)||0));u.boya.color.copy(u.renk0).lerp(new u.renk0.constructor("#6E6253"),o*.5),u.boya.roughness=.38+o*.45}function aracBirak(g){for(const m of g?.userData?.mats??
+[])m.dispose();for(const x of g?.userData?.geos??[])x.dispose()}function aracTekerDondur(g,adim){for(const t of g?.userData?.tekerler??[])t.rotation.x+=adim}function arac3bKur(THREE,cizici){if(!cizici.
+kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,120);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={
+kara:null,deniz:null,kit:0,yolda:!1,ben:{id:"",ad:"",gorunus:null,ulke:null}};const dinleyici={},M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.85,...ek}),kutu=(g,gx,gy,gz,mat,x=0,y=0,z=0)=>{
 const m=new THREE.Mesh(new THREE.BoxGeometry(gx,gy,gz),typeof mat=="string"?M(mat):mat);return m.position.set(x,y+gy/2,z),m.castShadow=!0,m.receiveShadow=!0,g.add(m),m},W=9.2,D=5.6,KX=-2.3,DX=2.3,tiklanir=[],
 yari=new THREE.HemisphereLight(UC_RENK.gokIc,UC_RENK.yerIc,1.2),gunes=new THREE.DirectionalLight(UC_RENK.gunesIc,1.55);gunes.position.set(3,9,6),gunes.castShadow=!0,gunes.shadow.mapSize.set(1024,1024),
 Object.assign(gunes.shadow.camera,{left:-6,right:6,top:5,bottom:-5,near:1,far:40}),gunes.shadow.camera.updateProjectionMatrix(),gunes.shadow.bias=-5e-4,sahne.add(yari,gunes,gunes.target),sahne.background=
@@ -44,22 +57,22 @@ middle",x.font="bold 62px ui-monospace, 'DejaVu Sans Mono', monospace",x.fillTex
 1.1*c.height/c.width),m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:doku,transparent:!0}));return m.renderOrder=2,m}function plakaBirak(m){m.geometry.dispose(),m.material.map?.dispose(),m.material.
 dispose()}function plakaYaz(){const anahtar=JSON.stringify([d.kara?.plaka,d.kara?.ad,d.deniz?.plaka,d.deniz?.ad]);if(anahtar!==plakaAnahtar){plakaAnahtar=anahtar;for(const m of["land","sea"]){plakalar[m]&&
 (sahne.remove(plakalar[m]),plakaBirak(plakalar[m]),plakalar[m]=null);const a=m==="land"?d.kara:d.deniz;if(!a?.plaka)continue;const t=plakaYap(a.plaka,a.ad);t&&(t.position.set(m==="land"?KX:DX,1.5,-D/2+
-.075),sahne.add(t),plakalar[m]=t)}}}function modelYaz(){const anahtar=JSON.stringify([d.kara&&[d.kara.tur,d.kara.renk],d.deniz&&[d.deniz.tur,d.deniz.renk]]);if(anahtar!==modelAnahtar){modelAnahtar=anahtar;
-for(const m of["land","sea"]){modeller[m]&&(yerGrup[m].remove(modeller[m]),aracBirak(modeller[m]),modeller[m]=null);const x=m==="land"?d.kara:d.deniz;if(!x)continue;const model=aracModeli(THREE,x.tur,
-aracRengi(x.renk));model.scale.setScalar(x.tur==="otomobil"?1.25:x.tur==="tekne"?1.05:1.6),model.rotation.y=m==="land"?.5:-.4,m==="sea"&&(model.position.y=.26),yerGrup[m].add(model),modeller[m]=model}}
-for(const m of["land","sea"]){const x=m==="land"?d.kara:d.deniz;koniler[m].visible=!x,m==="sea"&&(romork.visible=!0),x&&modeller[m]&&aracAsinmaUygula(modeller[m],x.asinma),isiklar[m].visible=!!x?.uyari}
-kitlar.forEach((k,i)=>{k.visible=i<Math.min(8,d.kit)}),plakaYaz(),kirli=!0}const fp=figurParcasi(THREE);fp.grup.scale.setScalar(.62);const benKok=new THREE.Group;benKok.add(fp.grup),benKok.position.set(
-0,.02,.9),benKok.visible=!1,sahne.add(benKok),tiklanir.push({nesne:benKok,ad:"ben"});let kisiAnahtar="",benFaz=0;function kisiYaz(){const anahtar=JSON.stringify(d.ben);anahtar!==kisiAnahtar&&(kisiAnahtar=
-anahtar,benKok.visible=!!d.ben.id,d.ben.id&&(fp.kur({anahtar:d.ben.id,ad:d.ben.ad,gorunus:d.ben.gorunus,ulke:d.ben.ulke,rutbe:{sira:0,sayi:12},ek:null}),benFaz=ozet(String(d.ben.id))%1e3/1e3,kirli=!0))}
-const YON=new THREE.Vector3(0,.72,1).normalize(),YON_DAR=new THREE.Vector3(0,1,1).normalize();function kameraKur(){kamera.aspect=w/h;const dar=w/h<1.3,n=[[-W/2,0,D/2-.6],[W/2,0,D/2-.6],[-W/2,2.4,-D/2],
-[W/2,2.4,-D/2]].map(([a,b,c])=>new THREE.Vector3(a,b,c));kameraSigdir(THREE,kamera,n,dar?YON_DAR:YON,{x:.99,ust:.95,alt:-.97}),kirli=!0}const isin=new THREE.Raycaster,imlec=new THREE.Vector2;tuval.addEventListener(
-"pointerup",e=>{if(cizici.etkin!==api)return;const rr=tuval.getBoundingClientRect();imlec.set((e.clientX-rr.left)/rr.width*2-1,-((e.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(imlec,kamera);const vur=isin.
-intersectObjects(tiklanir.filter(x=>x.nesne.visible).map(x=>x.nesne),!0)[0];if(!vur)return;let o=vur.object;for(;o&&!tiklanir.some(x=>x.nesne===o);)o=o.parent;const t=tiklanir.find(x=>x.nesne===o);t&&
-dinleyici.sec?.(t.ad)});function yaz(){if(modelYaz(),kisiYaz(),kapEl){const ds=kapEl.dataset,yeni={kara:d.kara?d.kara.tur:"",deniz:d.deniz?d.deniz.tur:"",kit:String(Math.min(8,d.kit)),uyari:[d.kara?.uyari?
-"land":"",d.deniz?.uyari?"sea":""].filter(Boolean).join(","),plaka:[d.kara?.plaka??"",d.deniz?.plaka??""].join("|")};for(const[k,v]of Object.entries(yeni))ds[k]!==v&&(ds[k]=v)}kirli=!0}const api={get etiket(){
-return \u00E7("Garaj (3B): kara arac\u0131n\u0131n ve teknenin yeri, alet panosu ve bak\u0131m kitleri")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){
-dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),
-gozcu.observe(kapEl)),kisiAnahtar="",yaz()},get modeller(){return{land:modeller.land?.userData.tur??null,sea:modeller.sea?.userData.tur??null}},durumYaz(y){d={...d,...y},yaz()},kalite(k){gunes.castShadow=
-k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){if(gorunur){if(benKok.visible){const sure=fp.eylemSuresi("bekle")||3;fp.pozla("bekle",(t+
-benFaz*sure)%sure/sure,t+benFaz*7,hareketAzalt,!0),hareketAzalt||fp.canli(t+benFaz*5)}for(const m of["land","sea"])isiklar[m].visible&&(isikMat[m].emissiveIntensity=hareketAzalt?.8:.4+.6*Math.abs(Math.
-sin(t*3)));kirli=!0}},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zt_arac3b","2026-11-24-f8529424-aea482d");
+.075),sahne.add(t),plakalar[m]=t)}}}function modelYaz(){const anahtar=JSON.stringify([d.kara&&[d.kara.tur,d.kara.renk,d.kara.desen],d.deniz&&[d.deniz.tur,d.deniz.renk,d.deniz.desen]]);if(anahtar!==modelAnahtar){
+modelAnahtar=anahtar;for(const m of["land","sea"]){modeller[m]&&(yerGrup[m].remove(modeller[m]),aracBirak(modeller[m]),modeller[m]=null);const x=m==="land"?d.kara:d.deniz;if(!x)continue;const model=aracModeli(
+THREE,x.tur,aracRengi(x.renk),{desen:x.desen});model.scale.setScalar(x.tur==="otomobil"?1.25:x.tur==="tekne"?1.05:1.6),model.rotation.y=m==="land"?.5:-.4,m==="sea"&&(model.position.y=.26),yerGrup[m].add(
+model),modeller[m]=model}}for(const m of["land","sea"]){const x=m==="land"?d.kara:d.deniz;koniler[m].visible=!x,m==="sea"&&(romork.visible=!0),x&&modeller[m]&&aracAsinmaUygula(modeller[m],x.asinma),isiklar[m].
+visible=!!x?.uyari}kitlar.forEach((k,i)=>{k.visible=i<Math.min(8,d.kit)}),plakaYaz(),kirli=!0}const fp=figurParcasi(THREE);fp.grup.scale.setScalar(.62);const benKok=new THREE.Group;benKok.add(fp.grup),
+benKok.position.set(0,.02,.9),benKok.visible=!1,sahne.add(benKok),tiklanir.push({nesne:benKok,ad:"ben"});let kisiAnahtar="",benFaz=0;function kisiYaz(){const anahtar=JSON.stringify(d.ben);anahtar!==kisiAnahtar&&
+(kisiAnahtar=anahtar,benKok.visible=!!d.ben.id,d.ben.id&&(fp.kur({anahtar:d.ben.id,ad:d.ben.ad,gorunus:d.ben.gorunus,ulke:d.ben.ulke,rutbe:{sira:0,sayi:12},ek:null}),benFaz=ozet(String(d.ben.id))%1e3/
+1e3,kirli=!0))}const YON=new THREE.Vector3(0,.72,1).normalize(),YON_DAR=new THREE.Vector3(0,1,1).normalize();function kameraKur(){kamera.aspect=w/h;const dar=w/h<1.3,n=[[-W/2,0,D/2-.6],[W/2,0,D/2-.6],
+[-W/2,2.4,-D/2],[W/2,2.4,-D/2]].map(([a,b,c])=>new THREE.Vector3(a,b,c));kameraSigdir(THREE,kamera,n,dar?YON_DAR:YON,{x:.99,ust:.95,alt:-.97}),kirli=!0}const isin=new THREE.Raycaster,imlec=new THREE.Vector2;
+tuval.addEventListener("pointerup",e=>{if(cizici.etkin!==api)return;const rr=tuval.getBoundingClientRect();imlec.set((e.clientX-rr.left)/rr.width*2-1,-((e.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(
+imlec,kamera);const vur=isin.intersectObjects(tiklanir.filter(x=>x.nesne.visible).map(x=>x.nesne),!0)[0];if(!vur)return;let o=vur.object;for(;o&&!tiklanir.some(x=>x.nesne===o);)o=o.parent;const t=tiklanir.
+find(x=>x.nesne===o);t&&dinleyici.sec?.(t.ad)});function yaz(){if(modelYaz(),kisiYaz(),kapEl){const ds=kapEl.dataset,yeni={kara:d.kara?d.kara.tur:"",deniz:d.deniz?d.deniz.tur:"",kit:String(Math.min(8,
+d.kit)),uyari:[d.kara?.uyari?"land":"",d.deniz?.uyari?"sea":""].filter(Boolean).join(","),plaka:[d.kara?.plaka??"",d.deniz?.plaka??""].join("|")};for(const[k,v]of Object.entries(yeni))ds[k]!==v&&(ds[k]=
+v)}kirli=!0}const api={get etiket(){return \u00E7("Garaj (3B): kara arac\u0131n\u0131n ve teknenin yeri, alet panosu ve bak\u0131m kitleri")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?
+1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(
+x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kisiAnahtar="",yaz()},get modeller(){return{land:modeller.land?.userData.tur??null,sea:modeller.sea?.userData.tur??null}},durumYaz(y){d={...d,...y},
+yaz()},kalite(k){gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){if(gorunur){if(benKok.visible){const sure=fp.eylemSuresi(
+"bekle")||3;fp.pozla("bekle",(t+benFaz*sure)%sure/sure,t+benFaz*7,hareketAzalt,!0),hareketAzalt||fp.canli(t+benFaz*5)}for(const m of["land","sea"])isiklar[m].visible&&(isikMat[m].emissiveIntensity=hareketAzalt?
+.8:.4+.6*Math.abs(Math.sin(t*3)));kirli=!0}},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zt_arac3b","2026-12-14-88137341-78abc9e");

@@ -1,12 +1,12 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_58_hareket.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_58_hareket.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/hareket",{async ac(kap){let s=null,es=null,kapandi=!1,durdur=()=>{};const ek=ElKoyma.ekran({kap,tazele:()=>tazele(),ciz:()=>{!kapandi&&s&&ciz()},kapandi:()=>kapandi});let mod=Gorunum.
 uc()?"3b":"2b",hata3b=!1;const form={sebep:"economy",metin:"",yanit:""};async function yukle(){[s,es]=await Promise.all([Sunucu.cagir("movement_status"),Sunucu.cagir("seizure_status").catch(()=>null),
 Durum.ozet()]),ek.durumYaz(es)}const r=()=>s.rules,p=()=>s.petition,acik=()=>p()?.status==="open";function mitingDurumu(){const x=p(),durum=x?x.status==="open"?"acik":x.status==="succeeded"?"basarili":
 "basarisiz":"yok",sandik=!!s.early_election||x?.status==="succeeded";return{ulke:s.country_id,durum,imza:Number(x?.signatures??0),esik:Number(x?.threshold??5),sebep:x?.reason??"other",yanit:!!x?.response,
-imzaladim:!!x?.signed,sandik,anahtar:`${x?.petition_id??"-"}|${durum}|${x?.signatures??0}|${x?.response?1:0}|${sandik?1:0}`}}function mitingKarti(){const m=mitingDurumu(),yazi=m.durum==="yok"?\u00E7("\
-Meydan sakin. \u0130mza kampanyas\u0131 ba\u015Flay\u0131nca kalabal\u0131k imzalarla b\xFCy\xFCr."):m.durum==="acik"?\u00E7("{n} imza, e\u015Fik {esik}. Meydan e\u015Fikte dolar.",{n:sayi(m.imza),esik:sayi(
-m.esik)}):m.durum==="basarili"?\u00E7("Kampanya e\u015Fi\u011Fe ula\u015Ft\u0131: {n} imza.",{n:sayi(m.imza)}):\u00E7("Kampanya s\xFCresinde e\u015Fi\u011Fe ula\u015Famad\u0131 ({n}/{esik}); kalabal\u0131k da\u011F\u0131ld\u0131.",
-{n:sayi(m.imza),esik:sayi(m.esik)});return`<section class="kart miting-kart" id="miting-kart">
+imzaladim:!!x?.signed,sandik,parti:null,konu:null,hatip:!1,anahtar:`${x?.petition_id??"-"}|${durum}|${x?.signatures??0}|${x?.response?1:0}|${sandik?1:0}`}}function mitingKarti(){const m=mitingDurumu(),
+yazi=m.durum==="yok"?\u00E7("Meydan sakin. \u0130mza kampanyas\u0131 ba\u015Flay\u0131nca kalabal\u0131k imzalarla b\xFCy\xFCr."):m.durum==="acik"?\u00E7("{n} imza, e\u015Fik {esik}. Meydan e\u015Fikte dolar.",
+{n:sayi(m.imza),esik:sayi(m.esik)}):m.durum==="basarili"?\u00E7("Kampanya e\u015Fi\u011Fe ula\u015Ft\u0131: {n} imza.",{n:sayi(m.imza)}):\u00E7("Kampanya s\xFCresinde e\u015Fi\u011Fe ula\u015Famad\u0131 ({n}/{esik}); kalaba\
+l\u0131k da\u011F\u0131ld\u0131.",{n:sayi(m.imza),esik:sayi(m.esik)});return`<section class="kart miting-kart" id="miting-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Miting meydan\u0131")}</p><h2 class="b2">${esc(ulkeAdi(s.country_id))}</h2></div>
           ${Gorunum.webglVar()?`<button class="dugme sade kucuk-d" id="miting-mod" aria-pressed="${mod==="2b"}" title="${mod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7("3B g\xF6r\xFCn\xFCme ge\
 \xE7")}">${ikon("layers")}${mod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
@@ -170,4 +170,4 @@ try{await Sunucu.yap("motion_propose_no_confidence",{}),tost(\u00E7("G\xFCvensiz
 const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{if(olay==="seizure.live"){ek.canli(yuk?.data);return}/^(movement\.|parliament\.motion_|election\.|office\.installed|country\.(war_|awoke|dormant)|seizure\.)/.
 test(olay)&&tazele()}),b3=Durum.dinle("olay",({olay})=>{/^seizure\./.test(olay)&&tazele()}),ulke=Durum.v.ozet?.character?.citizenship;let katildi=!1;const b4=ulke?Sunucu.Canli.dinle("movement:"+ulke,olay=>{
 /^movement\./.test(olay)&&tazele()},{katilinca:()=>{katildi&&tazele(),katildi=!0}}):()=>{},b2=Gorunum.dinle(()=>{const m=Gorunum.uc()&&!hata3b?"3b":"2b";m!==mod&&s&&(mod=m,ciz())});return()=>{kapandi=
-!0,durdur(),b1(),b2(),b3(),b4(),ek.birak(),mitingBirak()}}}),Parcalar.tamam("ek_58_hareket","2026-11-24-f8529424-aea482d");
+!0,durdur(),b1(),b2(),b3(),b4(),ek.birak(),mitingBirak()}}}),Parcalar.tamam("ek_58_hareket","2026-12-14-88137341-78abc9e");

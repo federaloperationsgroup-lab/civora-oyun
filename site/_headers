@@ -43,3 +43,9 @@
 # Meshy modelleri (D-259): dosya adı içeriğin özetini taşır (model/<ad>.<özet>.glb), içerik değişmez
 /model/*
   Cache-Control: public, max-age=31536000, immutable
+# Sesler (D-272): dosya adı içeriğin özetini taşır (ses/<ad>.<özet>.m4a), içerik değişmez
+/ses/*
+  Cache-Control: public, max-age=31536000, immutable
+# Giriş tanıtımı (D-274): dosya adı içeriğin özetini taşır (tanitim/tanitim.<özet>.mp4 ve .jpg), içerik değişmez
+/tanitim/*
+  Cache-Control: public, max-age=31536000, immutable

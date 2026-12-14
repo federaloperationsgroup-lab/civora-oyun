@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-11-24-f8529424-aea482d (ek_98c_isgal.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98c_isgal.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/topraklar",{async ac(kap){let o=null,s=null,bakilan=isgBakilan;isgBakilan=null;try{const x=sessionStorage.getItem("civora.topraklar");x&&(bakilan??=x,sessionStorage.removeItem("civo\
 ra.topraklar"))}catch{}let kapandi=!1,durdur=()=>{};const depo={varlik:"muhimmat@1",miktar:""},ben=()=>Durum.v.ozet?.character??{};async function yukle(){const[ov,h]=await Promise.all([Sunucu.cagir("o\
 ccupation_overview"),Durum.harita().catch(()=>Durum.v.harita),Durum.ozet(),Durum.kurallar()]);if(o=ov,!bakilan){const yer=ben().location;bakilan=(h?.occupations??[]).some(([id])=>id===yer)||Number(h?.
@@ -73,9 +73,9 @@ i\u015Fgal ve sava\u015F hasar\u0131 azalt\u0131yor.",{n:sayi(a.base)})}</span><
             ${ikon(g.paid?"check":"x")}<small>${esc(new Date(g.game_day+"T12:00:00Z").toLocaleDateString(DIL.yerel,{day:"numeric",month:"short"}))}</small></div>`).join("")}</div>`:""}
         ${!s.me?.here&&ben().location!==s.region_id?`<div class="satir" style="margin-top:12px"><button class="dugme ikincil kucuk-d" data-isg-seyahat="${esc(s.region_id)}">${ikon("route")}${\u00E7("B\
 u b\xF6lgeye seyahat et")}</button></div>`:""}
-      </section>`}function bicimHtml(io){const ozerk=io.regime==="autonomous",kural=io.regime_rule??null,benBaskan=ben().citizenship===io.occupier_country_id&&!!o.me_president,breach=io.breach_until&&
-Date.parse(io.breach_until)>Date.now(),erken=kural?.to_direct_from&&Date.parse(kural.to_direct_from)>Date.now();return`<div class="yasa-bant" data-isg-bicim="${esc(io.regime)}" style="margin-top:8px">${ikon(
-ozerk?"landmark":"flag")}<span>
+      </section>`}function bicimHtml(io){const ozerk=io.regime==="autonomous",kural=io.regime_rule??null,benBaskan=ben().citizenship===io.occupier_country_id&&(!!o.me_president||yetkim("regime",io.occupier_country_id)),
+breach=io.breach_until&&Date.parse(io.breach_until)>Date.now(),erken=kural?.to_direct_from&&Date.parse(kural.to_direct_from)>Date.now();return`<div class="yasa-bant" data-isg-bicim="${esc(io.regime)}"\
+ style="margin-top:8px">${ikon(ozerk?"landmark":"flag")}<span>
           <b>${ozerk?\u00E7("\xD6zerk b\xF6lge"):\u00E7("Do\u011Frudan y\xF6netim")}</b> \xB7 ${ozerk?\u00E7("yerliler valisini se\xE7er; gelirin yar\u0131s\u0131 {ulke} \xFClkesine hara\xE7, bak\u0131m d\xF6rtte bir, direni\u015F e\
 \u015Fi\u011Fi %40",{ulke:esc(ulkeAdi(io.occupier_country_id))}):\u00E7("gelir ve vergi {ulke} \xFClkesinin; bak\u0131m tam, direni\u015F e\u015Fi\u011Fi %25",{ulke:esc(ulkeAdi(io.occupier_country_id))})}\
 .</span></div>
@@ -242,4 +242,4 @@ x=>x.occupation.region_id),...(o?.lost??[]).map(x=>x.occupation.region_id)]),b1=
 kap),cb=$("[data-isg-katilim-cubuk]",kap);el&&(el.textContent=sayi(d.voters)),cb&&(cb.style.width=Math.round(Math.min(1,Number(d.voters)/Math.max(1,Number(d.roll_size)))*100)+"%");return}tazele()}}),b2=Durum.
 dinle("ulke-olay",({olay})=>{/^(occupation\.|resistance\.|country\.war_)/.test(olay)&&tazele()}),b3=Sunucu.Canli.dinle("public:campaign",(olay,yuk)=>{const c=s?.campaign;!c||yuk?.data?.campaign_id!==c.
 campaign_id||/^(war\.(round_closed|campaign_closed|cancelled)|resistance\.supplied)/.test(olay)&&tazele()}),b4=Durum.dinle("olay",({olay})=>{/^(travel\.arrived|repair\.)/.test(olay)&&tazele()});return()=>{
-kapandi=!0,durdur(),b1(),b2(),b3(),b4()}}}),Parcalar.tamam("ek_98c_isgal","2026-11-24-f8529424-aea482d");
+kapandi=!0,durdur(),b1(),b2(),b3(),b4()}}}),Parcalar.tamam("ek_98c_isgal","2026-12-14-88137341-78abc9e");
