@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-03f15595-fb1ece4 (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const IKON={activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />',anchor:'<path d="M12 6v16" /> <path d="m1\
 9 13 2-1a9 9 0 0 1-18 0l2 1" /> <path d="M9 11h6" /> <circle cx="12" cy="4" r="2" />',anvil:'<path d="M7 10H6a4 4 0 0 1-4-4 1 1 0 0 1 1-1h4" /> <path d="M7 5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1 7 7 0 0 1-7\
  7H8a1 1 0 0 1-1-1z" /> <path d="M9 12v5" /> <path d="M15 12v5" /> <path d="M5 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1" />',armchair:'<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-\
@@ -294,7 +294,7 @@ setItem("civora.dil",yeni)}catch{}yeni!==kod&&location.reload()}}}})();function 
 typeof k=="string"?s=k:k&&typeof k=="object"&&(s=k[DIL.cogul.select(Number(d?.n??(typeof d?.kr=="string"?d.kr.replace(/[^\d.-]/g,""):0)))]??k.other??metin)}return d?s.replace(/\{(\w+)\}/g,(m,a)=>a in d?
 typeof d[a]=="number"?d[a].toLocaleString(DIL.yerel):String(d[a]??""):m):s}const \u00E7v=(metin,d)=>metin==null?"":\u00E7(String(metin),d),veri=x=>x,listeYaz=l=>new Intl.ListFormat(DIL.yerel,{type:"co\
 njunction"}).format(l.map(String));function dunyaAdlariniDileUydur(dunya){if(DIL.kod==="en"&&dunya)for(const grup of[dunya.ulkeler,dunya.bolgeler])for(const x of Object.values(grup??{}))x.en&&(x.ad=x.
-en)}const Parcalar=(()=>{const SURUM="2026-12-15-03f15595-fb1ece4";let dunyaYolu=null,yeniSurum=null,sonDenetim=0,denetimSozu=null;const sozler=new Map;function surumBulundu(s){if(!(typeof s!="string"||
+en)}const Parcalar=(()=>{const SURUM="2026-12-15-6bd683f3-393a5fe";let dunyaYolu=null,yeniSurum=null,sonDenetim=0,denetimSozu=null;const sozler=new Map;function surumBulundu(s){if(!(typeof s!="string"||
 !s||s===SURUM||s===yeniSurum)){yeniSurum=s;try{dispatchEvent(new CustomEvent("civora-surum",{detail:{surum:s}}))}catch{}}}function denetle({zorla=!1}={}){if(denetimSozu)return denetimSozu;if(!zorla&&Date.
 now()-sonDenetim<6e4)return Promise.resolve(yeniSurum);sonDenetim=Date.now();try{denetimSozu=fetch(`surum.json?t=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>(surumBulundu(j?.
 surum),yeniSurum),()=>yeniSurum).finally(()=>{denetimSozu=null})}catch{return denetimSozu=null,Promise.resolve(yeniSurum)}return denetimSozu}function kayit(ad){if(!sozler.has(ad)){let tamam2,ret;const soz=new Promise(
@@ -336,12 +336,13 @@ m.remove()}function alanHatalari(f,hatalar){for(const m of $$(".alan-hata",f))al
 createElement("small");m.className="alan-hata",m.id=`alan-hata-${++alanHataNo}`,m.setAttribute("aria-hidden","true"),m.innerHTML=`${ikon("circle-alert")}<span>${esc(ileti)}</span>`;const etiket=el.closest(
 "label");etiket?.classList.contains("alan")?etiket.append(m):(etiket??el).after(m),el.setAttribute("aria-invalid","true"),el.setAttribute("aria-describedby",[el.getAttribute("aria-describedby"),m.id].
 filter(Boolean).join(" "));const temizle=()=>{el.removeEventListener("input",temizle),el.removeEventListener("change",temizle),m.isConnected&&alanHataSil(f,m)};el.addEventListener("input",temizle),el.
-addEventListener("change",temizle),ilk??=el}return ilk?.focus(),hatalar.length>0}function tost(metin,ik="sparkles",ses=null){const kutu=$("#tostlar"),eski=[...kutu.children].filter(x=>!x.classList.contains(
-"cikis"));for(const x of eski.slice(0,Math.max(0,eski.length-1)))x.classList.add("cikis"),setTimeout(()=>x.remove(),320);const el=document.createElement("div");el.className="tost",el.innerHTML=`${ikon(
-ik)}<span>${esc(metin)}</span>`,kutu.appendChild(el),setTimeout(()=>{el.classList.add("cikis"),setTimeout(()=>el.remove(),320)},3600),typeof Ses=="object"&&(ses?Ses.efekt(ses,{ozel:!0}):Ses.bildir(ik===
-"circle-alert")),ik==="circle-alert"&&typeof Kazanc=="object"&&Kazanc.hata()}const pencereOlayKatmani=new WeakMap,pencereOdakKaydi=new WeakMap,pencereUstKatman=()=>[...document.querySelectorAll(".perd\
-e")].filter(p=>p.getClientRects().length).at(-1)??null,pencereUstteMi=(perde,olay)=>(olay&&pencereOlayKatmani.has(olay)?pencereOlayKatmani.get(olay):pencereUstKatman())===perde;document.addEventListener(
-"keydown",e=>{(e.key==="Escape"||e.key==="Tab")&&pencereOlayKatmani.set(e,pencereUstKatman())},!0),document.addEventListener("keydown",e=>{if(e.key!=="Tab"||e.defaultPrevented)return;const perde=pencereOlayKatmani.
+addEventListener("change",temizle),ilk??=el}return ilk?.focus(),hatalar.length>0}function tost(metin,ik="sparkles",ses=null,{sessiz=!1}={}){const kutu=$("#tostlar"),eski=[...kutu.children].filter(x=>!x.
+classList.contains("cikis"));for(const x of eski.slice(0,Math.max(0,eski.length-1)))clearTimeout(x._cik),x.classList.add("cikis"),setTimeout(()=>x.remove(),320);const el=document.createElement("div");
+return el.className="tost",el.innerHTML=`${ikon(ik)}<span>${esc(metin)}</span>`,kutu.appendChild(el),tostZamanla(el,3600),!sessiz&&typeof Ses=="object"&&(ses?Ses.efekt(ses,{ozel:!0}):Ses.bildir(ik==="\
+circle-alert")),ik==="circle-alert"&&typeof Kazanc=="object"&&Kazanc.hata(),typeof Kazanc=="object"&&Kazanc.tostGeldi?.(el,ik),el}function tostZamanla(el,ms){clearTimeout(el._cik),el._cik=setTimeout(()=>{
+el.classList.add("cikis"),setTimeout(()=>el.remove(),320)},ms)}const pencereOlayKatmani=new WeakMap,pencereOdakKaydi=new WeakMap,pencereUstKatman=()=>[...document.querySelectorAll(".perde")].filter(p=>p.
+getClientRects().length).at(-1)??null,pencereUstteMi=(perde,olay)=>(olay&&pencereOlayKatmani.has(olay)?pencereOlayKatmani.get(olay):pencereUstKatman())===perde;document.addEventListener("keydown",e=>{
+(e.key==="Escape"||e.key==="Tab")&&pencereOlayKatmani.set(e,pencereUstKatman())},!0),document.addEventListener("keydown",e=>{if(e.key!=="Tab"||e.defaultPrevented)return;const perde=pencereOlayKatmani.
 get(e),kayit=pencereOdakKaydi.get(perde);if(!perde?.isConnected||!kayit)return;const l=kayit.alanlar(),ilk=l[0],son=l.at(-1);l.length?e.shiftKey&&(document.activeElement===ilk||!perde.contains(document.
 activeElement))?(e.preventDefault(),son.focus()):!e.shiftKey&&(document.activeElement===son||!perde.contains(document.activeElement))&&(e.preventDefault(),ilk.focus()):(e.preventDefault(),kayit.odakla())}),
 document.addEventListener("focusin",e=>{const perde=pencereUstKatman(),kayit=pencereOdakKaydi.get(perde);kayit&&(perde.contains(e.target)?kayit.son=e.target:kayit.odakla(kayit.son))});function pencereOdak(perde,{
@@ -660,39 +661,39 @@ y morning_bulletin motions movement_status municipal_status music_overview my_bl
 my_work nation_status national_team newcomers_history news_feed newspaper_get newspapers occupation_overview occupation_region offices offices_of ops_status parties party_chat_history party_colors par\
 ty_get party_tombala pet_photos pets pets_of photo_album photo_candidates photo_feed pilot_info place_chat_history police_quote police_status postcards president_office procurement_deliveries procurem\
 ent_list promise_sources push_status rallies realtime_can_listen record_status repair_status room_ticket rules season_champions season_film season_night season_rankings season_status season_summary se\
-ason_titles_of seizure_status shadow_quote shadow_status signings_here skins social_settings soldier souvenirs speaker_status square_blocks square_feed square_get square_profile square_scene square_st\
-ate square_thread square_trends state_stock_status states station_board store_view stream_get streams_live studio_view tax_audits today tour_get tour_quote trade_receipts training_scene travel_quote t\
-ravel_status treasury_report treaties trust_status unit_card_of unit_chat_history unit_front unit_get unit_mine units vacation_status vehicles vehicles_of venue_stage_requestable venue_stage_songs ven\
-ue_state video_feed video_sources war_board war_results war_targets wardrobe watch_status welcome_back world_map world_pulse".split(" ")),NESIL_DISI=new Set(["ping","stream_ping","missions","onboardin\
-g","venue_get","venues_here","verification_status","contest_status","contest_results","chambers","chamber_hall","signing_options","mentor_board","life_journal","album","article_get","photo_get","video\
-_get"]);let okumaNesli=0;const okunan=new Map,kopya=v=>v===null||typeof v!="object"?v:typeof structuredClone=="function"?structuredClone(v):JSON.parse(JSON.stringify(v));function cagir(fn,args={}){if("\
-p_idempotency_key"in args)return cagirTek(fn,args);if(!OKUMA_ISLEVLERI.has(fn))return NESIL_DISI.has(fn)?cagirTek(fn,args):cagirTek(fn,args).finally(()=>{okumaNesli++});const imza=oturumKusagi+"|"+okumaNesli+
-"|"+fn+"|"+JSON.stringify(args),suren=okunan.get(imza);if(suren)return suren.katilan++,suren.p.then(kopya);const kayit={katilan:0,p:null};return kayit.p=cagirTek(fn,args).finally(()=>{okunan.get(imza)===
-kayit&&okunan.delete(imza)}),okunan.set(imza,kayit),kayit.p.then(v=>kayit.katilan?kopya(v):v)}const ucusta=new Map;function yap(fn,args={}){const imza=oturumKusagi+"|"+fn+"|"+JSON.stringify(args),suren=ucusta.
-get(imza);if(suren)return suren;if(!dispatchEvent(new CustomEvent("civora:yazma",{cancelable:!0,detail:{fn}})))return Promise.reject(new SunucuHatasi("CLIENT_REFUSED",\u00E7("\u0130\u015Flem kendili\u011Finden ba\u015Fla\
-t\u0131lmad\u0131; d\xFC\u011Fmeye yeniden bas."),fn));const p=cagir(fn,{p_idempotency_key:anahtar(),...args}).then(r=>{try{dispatchEvent(new CustomEvent("civora:yazildi",{detail:{fn}}))}catch(e){console.
-error(e)}return r},e=>{throw/^INSUFFICIENT_(STOCK|FUNDS|FOOD)$/.test(String(e?.kod??""))&&dispatchEvent(new CustomEvent("civora:bayat",{detail:{fn,kod:e.kod}})),e}).finally(()=>{okumaNesli++,ucusta.get(
-imza)===p&&ucusta.delete(imza)});return ucusta.set(imza,p),p}const bildir=(fn,args={})=>cagir(fn,{p_idempotency_key:anahtar(),...args}),Canli=(()=>{let ws=null,ref=0,kalp=null,kalpBekleyen=null,yoklama=null,
-sonDuyulan=0,kopusAn=null,kopanSagir=!1,yenidenZaman=null;const KALP_MS=Number(globalThis.__CIVORA_KALP_MS)||25e3,YOKLAMA_MS=Math.min(5e3,KALP_MS);let bekleme=1e3,kapatildi=!0;const kanallar=new Map,durumDinleyici=new Set;
-let bagliMi=!1;const gonder=m=>{ws?.readyState===1&&ws.send(JSON.stringify(m))},durumBildir=(b,bilgi={})=>{bagliMi=b;for(const f of durumDinleyici)try{f(b,bilgi)}catch(e){console.error(e)}};function katil(konu){
-const k=kanallar.get(konu);!k||!oturum||(k.joinRef=String(++ref),gonder({topic:"realtime:"+konu,event:"phx_join",ref:k.joinRef,join_ref:k.joinRef,payload:{config:{broadcast:{ack:!1,self:!1},presence:{
-key:"",enabled:!1},postgres_changes:[],private:!0},access_token:oturum.access_token}}))}function ac(){if(!ayar||!oturum||ws)return;kapatildi=!1;const adres=ayar.supabaseUrl.replace(/^http/,"ws")+"/rea\
-ltime/v1/websocket?apikey="+encodeURIComponent(ayar.anahtar)+"&vsn=1.0.0";ws=new WebSocket(adres),ws.onopen=()=>{bekleme=1e3,sonDuyulan=Date.now();const kopukMs=kopusAn==null?0:Date.now()-kopusAn,sagir=kopanSagir;
-kopusAn=null,kopanSagir=!1,durumBildir(!0,{kopukMs,sagir});for(const konu of kanallar.keys())katil(konu);kalpBekleyen=null,kalp=setInterval(()=>{if(kalpBekleyen){koptu(!0);return}kalpBekleyen=String(++ref),
-gonder({topic:"phoenix",event:"heartbeat",payload:{},ref:kalpBekleyen})},KALP_MS)},ws.onmessage=m=>{sonDuyulan=Date.now();let i;try{i=JSON.parse(m.data)}catch{return}if(i.topic==="phoenix"&&i.ref===kalpBekleyen){
-kalpBekleyen=null,clearTimeout(yoklama),yoklama=null;return}const konu=typeof i.topic=="string"&&i.topic.startsWith("realtime:")?i.topic.slice(9):null,k=konu?kanallar.get(konu):null;if(k){if(i.event===
-"phx_reply"&&i.ref===k.joinRef){if(k.katildi=i.payload?.status==="ok",!k.katildi)console.warn("canl\u0131 yay\u0131n kanal\u0131 reddedildi:",konu,i.payload?.response);else for(const g of k.katilinca)
-try{g()}catch(e){console.error(e)}return}if(i.event==="phx_close"||i.event==="phx_error"){k.katildi=!1,setTimeout(()=>katil(konu),3e3);return}if(i.event==="broadcast"){okumaNesli++;const p=i.payload??
-{};for(const f of k.isleyiciler)try{f(p.event,p.payload??{})}catch(e){console.error(e)}}}},ws.onclose=()=>koptu(!1),ws.onerror=()=>{}}function koptu(sagir,birak=sagir){clearInterval(kalp),clearTimeout(
-yoklama),yoklama=null,clearTimeout(yenidenZaman);const eski=ws;if(ws=null,eski&&(eski.onopen=eski.onmessage=eski.onclose=eski.onerror=null,birak))try{eski.close()}catch{}kopusAn==null&&(kopusAn=sagir&&
-sonDuyulan||Date.now()),sagir&&(kopanSagir=!0),durumBildir(!1,{sagir});for(const k of kanallar.values())k.katildi=!1;!kapatildi&&oturum&&(yenidenZaman=setTimeout(ac,sagir?0:bekleme),sagir||(bekleme=Math.
-min(bekleme*2,3e4)))}function yokla(){if(!ws||ws.readyState!==1||yoklama||kalpBekleyen)return;const r=kalpBekleyen=String(++ref);gonder({topic:"phoenix",event:"heartbeat",payload:{},ref:r}),yoklama=setTimeout(
-()=>{yoklama=null,kalpBekleyen===r&&koptu(!0)},YOKLAMA_MS)}function kapat(){kapatildi=!0,clearInterval(kalp),clearTimeout(yoklama),yoklama=null,clearTimeout(yenidenZaman),ws&&(ws.onclose=null,ws.close(),
-ws=null),kopusAn=null,kopanSagir=!1,durumBildir(!1,{kapandi:!0})}function dinle(konu,f,{katilinca}={}){let k=kanallar.get(konu);return k||(k={isleyiciler:new Set,katilinca:new Set,katildi:!1,joinRef:null},
-kanallar.set(konu,k),katil(konu)),k.isleyiciler.add(f),katilinca&&(k.katilinca.add(katilinca),k.katildi&&queueMicrotask(()=>{k.katilinca.has(katilinca)&&katilinca()})),ac(),()=>{k.isleyiciler.delete(f),
-katilinca&&k.katilinca.delete(katilinca),k.isleyiciler.size===0&&(kanallar.delete(konu),gonder({topic:"realtime:"+konu,event:"phx_leave",payload:{},ref:String(++ref)}))}}return Giris.dinle(o=>{if(!o){
-kanallar.clear(),kapat();return}for(const konu of kanallar.keys())gonder({topic:"realtime:"+konu,event:"access_token",payload:{access_token:o.access_token},ref:String(++ref)})}),addEventListener("onli\
-ne",()=>{!ws&&oturum&&kanallar.size&&!kapatildi?(clearTimeout(yenidenZaman),bekleme=1e3,ac()):yokla()}),document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&yokla()}),
+ason_titles_of seizure_status shadow_quote shadow_status signings_here skins sleep social_settings soldier souvenirs speaker_status square_blocks square_close_people square_feed square_get square_prof\
+ile square_scene square_state square_thread square_trends state_stock_status states station_board store_view stream_get streams_live studio_view tax_audits today tour_get tour_quote trade_receipts tra\
+ining_scene travel_quote travel_status treasury_report treaties trust_status unit_card_of unit_chat_history unit_front unit_get unit_mine units vacation_status vehicles vehicles_of venue_stage_request\
+able venue_stage_songs venue_state video_feed video_sources war_board war_results war_targets wardrobe watch_status welcome_back world_map world_pulse".split(" ")),NESIL_DISI=new Set(["ping","stream_p\
+ing","missions","onboarding","venue_get","venues_here","verification_status","contest_status","contest_results","chambers","chamber_hall","signing_options","mentor_board","life_journal","album","artic\
+le_get","photo_get","video_get"]);let okumaNesli=0;const okunan=new Map,kopya=v=>v===null||typeof v!="object"?v:typeof structuredClone=="function"?structuredClone(v):JSON.parse(JSON.stringify(v));function cagir(fn,args={}){
+if("p_idempotency_key"in args)return cagirTek(fn,args);if(!OKUMA_ISLEVLERI.has(fn))return NESIL_DISI.has(fn)?cagirTek(fn,args):cagirTek(fn,args).finally(()=>{okumaNesli++});const imza=oturumKusagi+"|"+
+okumaNesli+"|"+fn+"|"+JSON.stringify(args),suren=okunan.get(imza);if(suren)return suren.katilan++,suren.p.then(kopya);const kayit={katilan:0,p:null};return kayit.p=cagirTek(fn,args).finally(()=>{okunan.
+get(imza)===kayit&&okunan.delete(imza)}),okunan.set(imza,kayit),kayit.p.then(v=>kayit.katilan?kopya(v):v)}const ucusta=new Map;function yap(fn,args={}){const imza=oturumKusagi+"|"+fn+"|"+JSON.stringify(
+args),suren=ucusta.get(imza);if(suren)return suren;if(!dispatchEvent(new CustomEvent("civora:yazma",{cancelable:!0,detail:{fn}})))return Promise.reject(new SunucuHatasi("CLIENT_REFUSED",\u00E7("\u0130\u015Flem \
+kendili\u011Finden ba\u015Flat\u0131lmad\u0131; d\xFC\u011Fmeye yeniden bas."),fn));const p=cagir(fn,{p_idempotency_key:anahtar(),...args}).then(r=>{try{dispatchEvent(new CustomEvent("civora:yazildi",
+{detail:{fn}}))}catch(e){console.error(e)}return r},e=>{throw/^INSUFFICIENT_(STOCK|FUNDS|FOOD)$/.test(String(e?.kod??""))&&dispatchEvent(new CustomEvent("civora:bayat",{detail:{fn,kod:e.kod}})),e}).finally(
+()=>{okumaNesli++,ucusta.get(imza)===p&&ucusta.delete(imza)});return ucusta.set(imza,p),p}const bildir=(fn,args={})=>cagir(fn,{p_idempotency_key:anahtar(),...args}),Canli=(()=>{let ws=null,ref=0,kalp=null,
+kalpBekleyen=null,yoklama=null,sonDuyulan=0,kopusAn=null,kopanSagir=!1,yenidenZaman=null;const KALP_MS=Number(globalThis.__CIVORA_KALP_MS)||25e3,YOKLAMA_MS=Math.min(5e3,KALP_MS);let bekleme=1e3,kapatildi=!0;
+const kanallar=new Map,durumDinleyici=new Set;let bagliMi=!1;const gonder=m=>{ws?.readyState===1&&ws.send(JSON.stringify(m))},durumBildir=(b,bilgi={})=>{bagliMi=b;for(const f of durumDinleyici)try{f(b,
+bilgi)}catch(e){console.error(e)}};function katil(konu){const k=kanallar.get(konu);!k||!oturum||(k.joinRef=String(++ref),gonder({topic:"realtime:"+konu,event:"phx_join",ref:k.joinRef,join_ref:k.joinRef,
+payload:{config:{broadcast:{ack:!1,self:!1},presence:{key:"",enabled:!1},postgres_changes:[],private:!0},access_token:oturum.access_token}}))}function ac(){if(!ayar||!oturum||ws)return;kapatildi=!1;const adres=ayar.
+supabaseUrl.replace(/^http/,"ws")+"/realtime/v1/websocket?apikey="+encodeURIComponent(ayar.anahtar)+"&vsn=1.0.0";ws=new WebSocket(adres),ws.onopen=()=>{bekleme=1e3,sonDuyulan=Date.now();const kopukMs=kopusAn==
+null?0:Date.now()-kopusAn,sagir=kopanSagir;kopusAn=null,kopanSagir=!1,durumBildir(!0,{kopukMs,sagir});for(const konu of kanallar.keys())katil(konu);kalpBekleyen=null,kalp=setInterval(()=>{if(kalpBekleyen){
+koptu(!0);return}kalpBekleyen=String(++ref),gonder({topic:"phoenix",event:"heartbeat",payload:{},ref:kalpBekleyen})},KALP_MS)},ws.onmessage=m=>{sonDuyulan=Date.now();let i;try{i=JSON.parse(m.data)}catch{
+return}if(i.topic==="phoenix"&&i.ref===kalpBekleyen){kalpBekleyen=null,clearTimeout(yoklama),yoklama=null;return}const konu=typeof i.topic=="string"&&i.topic.startsWith("realtime:")?i.topic.slice(9):null,
+k=konu?kanallar.get(konu):null;if(k){if(i.event==="phx_reply"&&i.ref===k.joinRef){if(k.katildi=i.payload?.status==="ok",!k.katildi)console.warn("canl\u0131 yay\u0131n kanal\u0131 reddedildi:",konu,i.payload?.
+response);else for(const g of k.katilinca)try{g()}catch(e){console.error(e)}return}if(i.event==="phx_close"||i.event==="phx_error"){k.katildi=!1,setTimeout(()=>katil(konu),3e3);return}if(i.event==="br\
+oadcast"){okumaNesli++;const p=i.payload??{};for(const f of k.isleyiciler)try{f(p.event,p.payload??{})}catch(e){console.error(e)}}}},ws.onclose=()=>koptu(!1),ws.onerror=()=>{}}function koptu(sagir,birak=sagir){
+clearInterval(kalp),clearTimeout(yoklama),yoklama=null,clearTimeout(yenidenZaman);const eski=ws;if(ws=null,eski&&(eski.onopen=eski.onmessage=eski.onclose=eski.onerror=null,birak))try{eski.close()}catch{}
+kopusAn==null&&(kopusAn=sagir&&sonDuyulan||Date.now()),sagir&&(kopanSagir=!0),durumBildir(!1,{sagir});for(const k of kanallar.values())k.katildi=!1;!kapatildi&&oturum&&(yenidenZaman=setTimeout(ac,sagir?
+0:bekleme),sagir||(bekleme=Math.min(bekleme*2,3e4)))}function yokla(){if(!ws||ws.readyState!==1||yoklama||kalpBekleyen)return;const r=kalpBekleyen=String(++ref);gonder({topic:"phoenix",event:"heartbea\
+t",payload:{},ref:r}),yoklama=setTimeout(()=>{yoklama=null,kalpBekleyen===r&&koptu(!0)},YOKLAMA_MS)}function kapat(){kapatildi=!0,clearInterval(kalp),clearTimeout(yoklama),yoklama=null,clearTimeout(yenidenZaman),
+ws&&(ws.onclose=null,ws.close(),ws=null),kopusAn=null,kopanSagir=!1,durumBildir(!1,{kapandi:!0})}function dinle(konu,f,{katilinca}={}){let k=kanallar.get(konu);return k||(k={isleyiciler:new Set,katilinca:new Set,
+katildi:!1,joinRef:null},kanallar.set(konu,k),katil(konu)),k.isleyiciler.add(f),katilinca&&(k.katilinca.add(katilinca),k.katildi&&queueMicrotask(()=>{k.katilinca.has(katilinca)&&katilinca()})),ac(),()=>{
+k.isleyiciler.delete(f),katilinca&&k.katilinca.delete(katilinca),k.isleyiciler.size===0&&(kanallar.delete(konu),gonder({topic:"realtime:"+konu,event:"phx_leave",payload:{},ref:String(++ref)}))}}return Giris.
+dinle(o=>{if(!o){kanallar.clear(),kapat();return}for(const konu of kanallar.keys())gonder({topic:"realtime:"+konu,event:"access_token",payload:{access_token:o.access_token},ref:String(++ref)})}),addEventListener(
+"online",()=>{!ws&&oturum&&kanallar.size&&!kapatildi?(clearTimeout(yenidenZaman),bekleme=1e3,ac()):yokla()}),document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&yokla()}),
 addEventListener("offline",()=>{ws&&koptu(!1,!0)}),{dinle,kapat,get bagli(){return bagliMi},durum(f){return durumDinleyici.add(f),()=>durumDinleyici.delete(f)}}})();return{yukle,Giris,cagir,yap,bildir,
 anahtar,Canli,Olcum,Hatalar,get ayar(){return ayar},get nesil(){return okumaNesli}}})(),kupaAdiBildirim=d=>typeof kupaAdi=="function"?kupaAdi({competition:d.competition,country_id:d.country_id,continent:d.
 continent}):String(d.competition??""),albumAdiBildirim=s=>typeof albumCikartmaAdi=="function"?albumCikartmaAdi(s):String(s??""),albumSayfaBildirim=p=>typeof albumSayfaAdi=="function"?albumSayfaAdi(p):
@@ -1327,16 +1328,21 @@ etiket="",saat=!1,canli=!1,gun=null}={}){const t=new Date(iso);if(!iso||!Number.
 {day:"numeric",month:"long",...yil?{year:"numeric"}:{}}),s=saat?t.toLocaleTimeString(DIL.yerel,{hour:"2-digit",minute:"2-digit"}):"",g=gun??Math.max(0,Math.ceil((t.getTime()-Date.now())/864e5)),kalan=canli?
 `<span data-bitis="${esc(iso)}"></span>`:esc(g>0?\u00E7("{n} g\xFCn kald\u0131",{n:g}):\u00E7("bug\xFCn"));return`<span class="tarih-rozet" data-tarih="${esc(iso)}">${etiket?`<span class="tarih-etiket\
 ">${esc(etiket)}</span>`:""}<b class="tarih-gun">${esc(tarih)}${s?` <span class="tarih-saat">${esc(s)}</span>`:""}</b><span class="tarih-kalan">${kalan}</span></span>`}const GirisEkrani=(()=>{let yenidenGonderSon=0;
-function sahne(icerik){$("#uygulama").innerHTML=`
+function sahne({bas,govde,ek="",dipnot="",ekran=""}){$("#uygulama").innerHTML=`
       <div class="giris-sahne">
         <picture>
-          <source media="(max-width: 700px)" srcset="img/acilis_dikey.webp">
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="img/acilis_dikey.webp">
           <img src="img/acilis_yatay.webp" alt="" class="giris-resim">
         </picture>
-        <section class="giris-kart">
-          <div class="giris-logo"><img src="img/amblem.png" alt="" width="52" height="52"><div><small>${\u00E7("\xC7EVR\u0130M\u0130\xC7\u0130 D\xDCNYA")}</small><b>C\u0130VORA</b></div>
-            <button class="baglanti dil-sec" id="dil-sec" type="button" lang="${DIL.kod==="tr"?"en":"tr"}">${DIL.kod==="tr"?"English":"T\xFCrk\xE7e"}</button></div>
-          ${icerik}
+        <section class="giris-kart giris-iki" data-ekran="${ekran}">
+          <div class="giris-bas">
+            <div class="giris-logo"><img src="img/amblem.png" alt="" width="52" height="52"><div><small>${\u00E7("\xC7EVR\u0130M\u0130\xC7\u0130 D\xDCNYA")}</small><b>C\u0130VORA</b></div>
+              <button class="baglanti dil-sec" id="dil-sec" type="button" lang="${DIL.kod==="tr"?"en":"tr"}">${DIL.kod==="tr"?"English":"T\xFCrk\xE7e"}</button></div>
+            ${bas}
+          </div>
+          <div class="giris-govde">${govde}</div>
+          ${ek}
+          ${dipnot}
         </section>
       </div>`,$("#dil-sec").onclick=()=>DIL.ayarla(DIL.kod==="tr"?"en":"tr")}const kutu=(tur,metin)=>metin?`<div class="${tur==="hata"?"hata-kutusu":tur==="uyari"?"bilgi-kutusu uyari-kutusu":"bilgi-ku\
 tusu"}" role="${tur==="bilgi"?"status":"alert"}">
@@ -1345,9 +1351,9 @@ tusu"}" role="${tur==="bilgi"?"status":"alert"}">
 "";try{await is(new FormData(f),yer)}catch(err){yer.innerHTML=kutu("hata",hataMetni(err))}finally{d.disabled=!1,formSerbest(f)}})}const epostaGecerli=e=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e),onayHatalari=v=>[
 ...v.get("yas")?[]:[["yas",\u00E7("18 ya\u015F\u0131ndan b\xFCy\xFCk oldu\u011Funu onayla.")]],...v.get("kural")?[]:[["kural",\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 kabul etmelisin.")]]],parolaHatalari=(p1,p2)=>p1.
 length<8?[["parola",\u00E7("Parola en az 8 karakter olmal\u0131.")]]:p1!==p2?[["parola2",\u00E7("\u0130ki parola ayn\u0131 de\u011Fil.")]]:[],hataOzeti=h=>kutu("hata",\u00E7("Formda {n} yer d\xFCzeltilme\
-li.",{n:h.length}));function giris({mesaj="",hata=""}={}){const depo=depoKapali();sahne(`
+li.",{n:h.length}));function giris({mesaj="",hata=""}={}){const depo=depoKapali();sahne({ekran:"giris",bas:`
       <h1>${\u00E7("Ho\u015F geldin")}</h1>
-      <p class="aciklama">${\u00E7("\xDClkeni kur, \u015Fehrini b\xFCy\xFCt, tarihini birlikte yaz.")}</p>
+      <p class="aciklama">${\u00E7("\xDClkeni kur, \u015Fehrini b\xFCy\xFCt, tarihini birlikte yaz.")}</p>`,govde:`
       <form class="form" id="giris-form" novalidate>
         <label class="alan"><span>${\u00E7("E-posta")}</span><input name="email" type="email" autocomplete="email" required inputmode="email"></label>
         <label class="alan"><span>${\u00E7("Parola")}</span><input name="parola" type="password" autocomplete="current-password" required minlength="8"></label>
@@ -1358,7 +1364,7 @@ li.",{n:h.length}));function giris({mesaj="",hata=""}={}){const depo=depoKapali(
         <button class="baglanti" id="kayit-git" type="button">${\u00E7("Hesab\u0131n yok mu? Kay\u0131t ol")}</button>
         <button class="baglanti" id="sifirla-git" type="button">${\u00E7("Parolam\u0131 unuttum")}</button>
       </div>
-      ${depo?kutu("uyari",\u00E7("Taray\u0131c\u0131n bu sitenin verisini saklam\u0131yor: sayfay\u0131 yenileyince ya da kapat\u0131nca yeniden giri\u015F yapman gerekir.")):""}
+      ${depo?kutu("uyari",\u00E7("Taray\u0131c\u0131n bu sitenin verisini saklam\u0131yor: sayfay\u0131 yenileyince ya da kapat\u0131nca yeniden giri\u015F yapman gerekir.")):""}`,ek:`
       <div class="misafir-kutu">
         <button class="dugme ikincil tam" id="misafir-gir" type="button">${ikon("footprints")}${\u00E7("Misafir olarak dene")}</button>
         <small>${\u00E7("Hesap a\xE7madan bakmak i\xE7in. \u0130lerlemen yaln\u0131z bu taray\u0131c\u0131da kal\u0131r; \xE7\u0131k\u0131\u015F yaparsan geri d\xF6nemezsin. Be\u011Fenirsen Ayarlar'dan e-posta ekleyip kal\u0131c\u0131 yapabilirsin.")}\
@@ -1373,63 +1379,68 @@ rsan e-postayla kay\u0131t ol ya da taray\u0131c\u0131n\u0131n ayarlar\u0131ndan
           <div class="form-mesaj"></div>
           <button class="dugme altin tam" type="submit">${ikon("footprints")}${\u00E7("Misafir olarak ba\u015Fla")}</button>
         </form>
-      </div>
-      <p class="giris-dipnot"><a href="gizlilik.html">${\u00E7("Gizlilik ve oyun kurallar\u0131")}</a></p>`),$("#kayit-git").onclick=()=>kayit(),$("#sifirla-git").onclick=()=>sifirla(),$("#misafir-gir").
-onclick=()=>{if(Uygulama.yapimKullan()){$("#misafir-gir").disabled=!0,Uygulama.yapim().finally(()=>{const b=$("#misafir-gir");b&&(b.disabled=!1)});return}$("#misafir-gir").style.display="none";const f=$(
-"#misafir-form");f.hidden=!1,$("input[name=yas]",f).focus()},formBagla("#misafir-form",async(v,yer)=>{if(alanHatalari($("#misafir-form"),onayHatalari(v))){yer.innerHTML=kutu("hata",\u00E7("Devam etmek\
- i\xE7in iki onay\u0131 da i\u015Faretlemelisin."));return}await Sunucu.Giris.misafir(),await Uygulama.oturumAcildi()}),formBagla("#giris-form",async(v,yer)=>{const email=String(v.get("email")).trim(),
-h=[...epostaGecerli(email)?[]:[["email",\u00E7("E-posta adresini denetle.")]],...String(v.get("parola")??"")?[]:[["parola",\u00E7("Parolan\u0131 yaz.")]]];if(alanHatalari($("#giris-form"),h)){h.length>
-1&&(yer.innerHTML=hataOzeti(h));return}try{await Sunucu.Giris.giris(email,String(v.get("parola")))}catch(e){if(e.kod==="email_not_confirmed")return dogrula(email,\u00E7("\xD6nce e-postana gelen ba\u011Flant\u0131y\
-a t\u0131klayarak adresini do\u011Frulamal\u0131s\u0131n."));throw e}await Uygulama.oturumAcildi()}),$("#giris-form input[name=email]").focus()}function kayit(){sahne(`
+      </div>`,dipnot:`
+      <p class="giris-dipnot"><a href="gizlilik.html">${\u00E7("Gizlilik ve oyun kurallar\u0131")}</a></p>`}),$("#kayit-git").onclick=()=>kayit(),$("#sifirla-git").onclick=()=>sifirla(),$("#misafir-gi\
+r").onclick=()=>{if(Uygulama.yapimKullan()){$("#misafir-gir").disabled=!0,Uygulama.yapim().finally(()=>{const b=$("#misafir-gir");b&&(b.disabled=!1)});return}$("#misafir-gir").style.display="none";const f=$(
+"#misafir-form");f.hidden=!1,$(".misafir-kutu")?.classList.add("acik"),$(".giris-kart")?.classList.add("misafir-acik"),$("input[name=yas]",f).focus()},formBagla("#misafir-form",async(v,yer)=>{if(alanHatalari(
+$("#misafir-form"),onayHatalari(v))){yer.innerHTML=kutu("hata",\u00E7("Devam etmek i\xE7in iki onay\u0131 da i\u015Faretlemelisin."));return}await Sunucu.Giris.misafir(),await Uygulama.oturumAcildi()}),
+formBagla("#giris-form",async(v,yer)=>{const email=String(v.get("email")).trim(),h=[...epostaGecerli(email)?[]:[["email",\u00E7("E-posta adresini denetle.")]],...String(v.get("parola")??"")?[]:[["paro\
+la",\u00E7("Parolan\u0131 yaz.")]]];if(alanHatalari($("#giris-form"),h)){h.length>1&&(yer.innerHTML=hataOzeti(h));return}try{await Sunucu.Giris.giris(email,String(v.get("parola")))}catch(e){if(e.kod===
+"email_not_confirmed")return dogrula(email,\u00E7("\xD6nce e-postana gelen ba\u011Flant\u0131ya t\u0131klayarak adresini do\u011Frulamal\u0131s\u0131n."));throw e}await Uygulama.oturumAcildi()}),$("#g\
+iris-form input[name=email]").focus()}function kayit(){sahne({ekran:"kayit",bas:`
       <h1>${\u00E7("Hesap a\xE7")}</h1>
-      <p class="aciklama">${\u00E7("\xDCcretsiz. E-posta adresine bir do\u011Frulama ba\u011Flant\u0131s\u0131 gelecek.")}</p>
-      <form class="form" id="kayit-form" novalidate>
-        <label class="alan"><span>${\u00E7("E-posta")}</span><input name="email" type="email" autocomplete="email" required inputmode="email"></label>
-        <label class="alan"><span>${\u00E7("Parola")}</span><input name="parola" type="password" autocomplete="new-password" required minlength="8">
-          <small>${\u00E7("En az 8 karakter.")}</small></label>
-        <label class="alan"><span>${\u00E7("Parola (yeniden)")}</span><input name="parola2" type="password" autocomplete="new-password" required minlength="8"></label>
-        <label class="onay"><input type="checkbox" name="yas" required><span>${\u00E7("18 ya\u015F\u0131ndan b\xFCy\xFC\u011F\xFCm.")}</span></label>
-        <label class="onay"><input type="checkbox" name="kural" required><span>${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 okudum, kabul ediyorum.")}</span></label>
+      <p class="aciklama">${\u00E7("\xDCcretsiz. E-posta adresine bir do\u011Frulama ba\u011Flant\u0131s\u0131 gelecek.")}</p>`,govde:`
+      <form class="form iki-sutun" id="kayit-form" novalidate>
+        <div class="form-sutun">
+          <label class="alan"><span>${\u00E7("E-posta")}</span><input name="email" type="email" autocomplete="email" required inputmode="email"></label>
+          <label class="alan"><span>${\u00E7("Parola")}</span><input name="parola" type="password" autocomplete="new-password" required minlength="8">
+            <small>${\u00E7("En az 8 karakter.")}</small></label>
+          <label class="alan"><span>${\u00E7("Parola (yeniden)")}</span><input name="parola2" type="password" autocomplete="new-password" required minlength="8"></label>
+        </div>
+        <div class="form-sutun">
+          <label class="onay"><input type="checkbox" name="yas" required><span>${\u00E7("18 ya\u015F\u0131ndan b\xFCy\xFC\u011F\xFCm.")}</span></label>
+          <label class="onay"><input type="checkbox" name="kural" required><span>${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 okudum, kabul ediyorum.")}</span></label>
           <p class="kucuk onay-baglanti"><a href="gizlilik.html" target="_blank" rel="noopener">${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 oku")}</a></p>
           <p class="kucuk"><button class="baglanti" type="button" data-topluluk-kural>${\u00E7("Topluluk kurallar\u0131n\u0131 oku")}</button></p>
-        <div class="form-mesaj"></div>
-        <button class="dugme altin tam" type="submit">${ikon("user-round-plus")}${\u00E7("Kay\u0131t ol")}</button>
+          <div class="form-mesaj"></div>
+          <button class="dugme altin tam" type="submit">${ikon("user-round-plus")}${\u00E7("Kay\u0131t ol")}</button>
+        </div>
       </form>
-      <div class="giris-alt"><button class="baglanti" id="giris-git" type="button">${\u00E7("Hesab\u0131n var m\u0131? Giri\u015F yap")}</button></div>`),$("#giris-git").onclick=()=>giris(),formBagla(
+      <div class="giris-alt"><button class="baglanti" id="giris-git" type="button">${\u00E7("Hesab\u0131n var m\u0131? Giri\u015F yap")}</button></div>`}),$("#giris-git").onclick=()=>giris(),formBagla(
 "#kayit-form",async(v,yer)=>{const email=String(v.get("email")).trim(),p1=String(v.get("parola")),p2=String(v.get("parola2")),h=[...epostaGecerli(email)?[]:[["email",\u00E7("E-posta adresini denetle.")]],
 ...parolaHatalari(p1,p2),...onayHatalari(v)];if(alanHatalari($("#kayit-form"),h)){yer.innerHTML=hataOzeti(h);return}if((await Sunucu.Giris.kayit(email,p1)).dogrulamaGerekli)return dogrula(email);await Uygulama.
-oturumAcildi()})}function dogrula(email,ust=""){sahne(`
+oturumAcildi()})}function dogrula(email,ust=""){sahne({ekran:"dogrula",bas:`
       <h1>${\u00E7("E-postan\u0131 denetle")}</h1>
       <p class="aciklama">${ust?esc(ust)+" ":""}${\u00E7("<b>{email}</b> adresine bir ba\u011Flant\u0131 g\xF6nderdik. Ba\u011Flant\u0131ya t\u0131klay\u0131nca hesab\u0131n a\xE7\u0131l\u0131r ve oyuna d\xF6nersin.",
-{email:esc(email)})}</p>
+{email:esc(email)})}</p>`,govde:`
       ${kutu("bilgi",\u00E7("E-posta birka\xE7 dakika i\xE7inde gelmezse istenmeyen (spam) klas\xF6r\xFCne bak."))}
       <div class="form" style="margin-top:14px">
         <div class="form-mesaj" id="dogrula-mesaj"></div>
         <button class="dugme ikincil tam" id="yeniden-gonder" type="button">${ikon("send")}${\u00E7("Ba\u011Flant\u0131y\u0131 yeniden g\xF6nder")}</button>
       </div>
-      <div class="giris-alt"><button class="baglanti" id="giris-git" type="button">${\u00E7("Giri\u015Fe d\xF6n")}</button></div>`),$("#giris-git").onclick=()=>giris(),$("#yeniden-gonder").onclick=async()=>{
+      <div class="giris-alt"><button class="baglanti" id="giris-git" type="button">${\u00E7("Giri\u015Fe d\xF6n")}</button></div>`}),$("#giris-git").onclick=()=>giris(),$("#yeniden-gonder").onclick=async()=>{
 const yer=$("#dogrula-mesaj"),dugme=$("#yeniden-gonder");if(dugme.disabled)return;const kalan=60-Math.floor((Date.now()-yenidenGonderSon)/1e3);if(kalan>0){yer.innerHTML=kutu("bilgi",\u00E7("Yeniden g\xF6\
 ndermek i\xE7in {n} saniye bekle.",{n:kalan}));return}dugme.disabled=!0;try{await Sunucu.Giris.dogrulamaYenidenGonder(email),yenidenGonderSon=Date.now(),yer.innerHTML=kutu("bilgi",\u00E7("Ba\u011Flant\u0131 yen\
-iden g\xF6nderildi."))}catch(e){yer.innerHTML=kutu("hata",hataMetni(e))}finally{dugme.isConnected&&(dugme.disabled=!1)}}}function sifirla(){sahne(`
+iden g\xF6nderildi."))}catch(e){yer.innerHTML=kutu("hata",hataMetni(e))}finally{dugme.isConnected&&(dugme.disabled=!1)}}}function sifirla(){sahne({ekran:"sifirla",bas:`
       <h1>${\u00E7("Parolan\u0131 s\u0131f\u0131rla")}</h1>
-      <p class="aciklama">${\u00E7("E-posta adresini yaz; parolan\u0131 de\u011Fi\u015Ftirmen i\xE7in bir ba\u011Flant\u0131 g\xF6nderelim.")}</p>
+      <p class="aciklama">${\u00E7("E-posta adresini yaz; parolan\u0131 de\u011Fi\u015Ftirmen i\xE7in bir ba\u011Flant\u0131 g\xF6nderelim.")}</p>`,govde:`
       <form class="form" id="sifirla-form" novalidate>
         <label class="alan"><span>${\u00E7("E-posta")}</span><input name="email" type="email" autocomplete="email" required inputmode="email"></label>
         <div class="form-mesaj"></div>
         <button class="dugme altin tam" type="submit">${ikon("send")}${\u00E7("Ba\u011Flant\u0131 g\xF6nder")}</button>
       </form>
-      <div class="giris-alt"><button class="baglanti" id="giris-git" type="button">${\u00E7("Giri\u015Fe d\xF6n")}</button></div>`),$("#giris-git").onclick=()=>giris(),formBagla("#sifirla-form",async(v,yer)=>{
+      <div class="giris-alt"><button class="baglanti" id="giris-git" type="button">${\u00E7("Giri\u015Fe d\xF6n")}</button></div>`}),$("#giris-git").onclick=()=>giris(),formBagla("#sifirla-form",async(v,yer)=>{
 const email=String(v.get("email")).trim();alanHatalari($("#sifirla-form"),epostaGecerli(email)?[]:[["email",\u00E7("E-posta adresini denetle.")]])||(await Sunucu.Giris.sifirlamaIste(email),yer.innerHTML=
-kutu("bilgi",\u00E7("Bu adresle bir hesap varsa ba\u011Flant\u0131 g\xF6nderildi. E-postan\u0131 denetle.")))})}function yeniParola(){sahne(`
+kutu("bilgi",\u00E7("Bu adresle bir hesap varsa ba\u011Flant\u0131 g\xF6nderildi. E-postan\u0131 denetle.")))})}function yeniParola(){sahne({ekran:"parola",bas:`
       <h1>${\u00E7("Yeni parola")}</h1>
-      <p class="aciklama">${\u00E7("Hesab\u0131n i\xE7in yeni bir parola belirle.")}</p>
+      <p class="aciklama">${\u00E7("Hesab\u0131n i\xE7in yeni bir parola belirle.")}</p>`,govde:`
       <form class="form" id="parola-form" novalidate>
         <label class="alan"><span>${\u00E7("Yeni parola")}</span><input name="parola" type="password" autocomplete="new-password" required minlength="8">
           <small>${\u00E7("En az 8 karakter.")}</small></label>
         <label class="alan"><span>${\u00E7("Yeni parola (yeniden)")}</span><input name="parola2" type="password" autocomplete="new-password" required minlength="8"></label>
         <div class="form-mesaj"></div>
         <button class="dugme altin tam" type="submit">${ikon("lock")}${\u00E7("Parolay\u0131 de\u011Fi\u015Ftir")}</button>
-      </form>`),formBagla("#parola-form",async(v,yer)=>{const p1=String(v.get("parola")),p2=String(v.get("parola2"));if(!alanHatalari($("#parola-form"),parolaHatalari(p1,p2))){await Sunucu.Giris.parolaDegistir(
+      </form>`}),formBagla("#parola-form",async(v,yer)=>{const p1=String(v.get("parola")),p2=String(v.get("parola2"));if(!alanHatalari($("#parola-form"),parolaHatalari(p1,p2))){await Sunucu.Giris.parolaDegistir(
 p1);try{sessionStorage.removeItem("civora.kurtarma")}catch{}tost(\u00E7("Parolan de\u011Fi\u015Ftirildi."),"lock"),await Uygulama.oturumAcildi()}})}return{giris,kayit,dogrula,sifirla,yeniParola}})(),Tanitim=(()=>{
 const ANAHTAR="civora.tanitim",D=typeof TANITIM_DOSYALARI=="object"&&TANITIM_DOSYALARI?.video?TANITIM_DOSYALARI:null,YAZILAR=[[14.4,16.2,()=>\u00E7("\u015Eimdi s\u0131ra sende.")]],LOGO=[12.3,13.95],BASLAMA_SINIRI=12e3,
 TAKILMA_SINIRI=8e3;let kok=null,video=null,birak=null,raf=0,zaman=0,durum="",yazi=-1,arkadaDurdu=!1,sonra=null,logo=!1;const oku=()=>{try{return localStorage.getItem(ANAHTAR)}catch{return null}},yaz=v=>{
@@ -1478,7 +1489,7 @@ Giris.sonlanmaHatasi){const kusak=Sunucu.Giris.kusak;return Sunucu.Giris.oturum|
 giris({hata:\u00E7("Oturumun sona erdi; yeniden giri\u015F yap.")})),!0)}function acilisHatasi(metin){$("#uygulama").innerHTML=`<div class="baslangic"><img src="img/amblem.png" alt="" width="72" heigh\
 t="72">
       <p>${esc(metin)}</p><button class="dugme ikincil" type="button" id="acilis-yenile">${\u00E7("Yeniden dene")}</button></div>`,$("#acilis-yenile").addEventListener("click",()=>location.reload())}function parcaBoyutu(){
-return({"app":809499,"en":501707})}const mb=n=>\u00E7("{n} MB",{n:(Number(n||0)/1048576).toLocaleString(DIL.yerel,{minimumFractionDigits:1,maximumFractionDigits:1})});function yavasIlerleme(){const t0=Date.now(),
+return({"app":837312,"en":504329})}const mb=n=>\u00E7("{n} MB",{n:(Number(n||0)/1048576).toLocaleString(DIL.yerel,{minimumFractionDigits:1,maximumFractionDigits:1})});function yavasIlerleme(){const t0=Date.now(),
 zaman=setInterval(()=>{const kap=$("#baslangic");if(!kap||Parcalar.hazir("app")){clearInterval(zaman);return}const sn=Math.round((Date.now()-t0)/1e3);if(sn<10)return;const B=parcaBoyutu(),liste=[...DIL.
 kod==="en"?[["en",\u00E7("Dil katalo\u011Fu")]]:[],["app",\u00E7("Oyun dosyas\u0131")]],toplam=liste.reduce((t,[a])=>t+Number(B?.[a]??0),0)||1,oran=Math.round(liste.reduce((t,[a])=>t+(Parcalar.hazir(a)?
 Number(B?.[a]??0):0),0)/toplam*100);let yer=$("#baslangic-ilerleme",kap);yer||(yer=document.createElement("div"),yer.id="baslangic-ilerleme",yer.className="baslangic-ilerleme",yer.innerHTML=`<p>${\u00E7(
@@ -1507,14 +1518,14 @@ Giris.oturum||e.kod==="NOT_AUTHENTICATED"||String(e.kod).startsWith("refresh_tok
 kusak?void 0:GirisEkrani.giris({hata:\u00E7("Oturumun sona erdi; yeniden giri\u015F yap.")})}return acilisHatasi(hataMetni(e))}Sunucu.cagir("ping").catch(()=>{}),Durum.kurallar().then(()=>{gecerli()&&
 (Kabuk.ustGuncelle(),Gorunus.yenile())}).catch(e=>{sonlananOturumuGoster(e)}),await Durum.askerlik().catch(e=>{sonlananOturumuGoster(e)}),gecerli()&&(await devletler,gecerli()&&(Durum.canliBaslat(),Kabuk.
 sifirla(),typeof OyunModu=="object"&&typeof OyunModu.varsayilan=="function"&&OyunModu.varsayilan(Sunucu.ayar?.oyun==="yeni"),await Kabuk.git(location.hash.slice(1)||(typeof OyunModu=="object"&&OyunModu.
-acik?"meydan/meydan":Kabuk.VARSAYILAN),{gecmis:!1}),gecerli()&&(Konusma.baslat().catch(e=>console.warn("Sohbet a\xE7\u0131lamad\u0131:",e)),typeof Sezon=="object"&&Sezon.acilis(),typeof Anit=="object"&&
-Anit.baslat(),typeof Gelen=="object"&&Gelen.ayarla(Durum.v.ozet?.inbox_unread??0),adYenileIste(),toplulukSurumDenetle())))}function aski(){AskiEkrani.acik||!Sunucu.Giris.oturum||(Konusma.bitir(),Durum.
-canliBitir(),Kabuk.sifirla(),AskiEkrani.ac())}addEventListener("civora:aski",aski);async function cikis(){Konusma.bitir(),Durum.temizle(),Gorunus.temizle();const kapanis=Sunucu.Giris.cikis(),kapanisKusagi=Sunucu.
-Giris.kusak;await kapanis,kapanisKusagi===Sunucu.Giris.kusak&&(Kabuk.sifirla(),history.replaceState(null,"",location.pathname),GirisEkrani.giris({mesaj:\u00E7("\xC7\u0131k\u0131\u015F yapt\u0131n.")}))}
-return addEventListener("storage",e=>{if(e.key!=="civora.oturum")return;const eski=Sunucu.Giris.oturum;let yeni=null;try{if(yeni=e.newValue?JSON.parse(e.newValue):null,yeni&&(typeof yeni!="object"||typeof yeni.
-access_token!="string"||!yeni.access_token))return}catch{return}!yeni&&eski?(typeof Konusma=="object"&&Konusma.bitir(),Durum.temizle(),typeof Gorunus=="object"&&Gorunus.temizle(),Sunucu.Giris.yereldenCik(),
-typeof Kabuk=="object"&&Kabuk.sifirla(),history.replaceState(null,"",location.pathname),GirisEkrani.giris({mesaj:\u00E7("Ba\u015Fka bir sekmede \xE7\u0131k\u0131\u015F yap\u0131ld\u0131.")})):yeni&&!eski||
-yeni&&eski&&yeni.user?.id&&eski.user?.id&&yeni.user.id!==eski.user.id?location.reload():yeni&&eski&&Sunucu.Giris.yereldenAl(yeni)}),document.addEventListener("visibilitychange",()=>{document.visibilityState===
-"visible"&&Sunucu.Giris.oturum&&Durum.v.ozet&&(Sunucu.cagir("ping").catch(()=>{}),Durum.ozet().catch(()=>{}),Durum.v.askerlik&&Durum.askerlik().catch(()=>{}))}),setInterval(()=>{document.visibilityState===
-"visible"&&Sunucu.Giris.oturum&&Durum.v.ozet&&(Sunucu.cagir("ping").catch(()=>{}),Durum.v.askerlik&&Durum.askerlik().catch(()=>{}))},600*1e3),{basla,oturumAcildi,cikis,aski,yapim:yapimAc,yapimKullan}})();
-Uygulama.basla(),Parcalar.tamam("acilis");
+acik?Durum.v.ozet?.sleep?"sehir/ev":"meydan/meydan":Kabuk.VARSAYILAN),{gecmis:!1}),gecerli()&&(Konusma.baslat().catch(e=>console.warn("Sohbet a\xE7\u0131lamad\u0131:",e)),typeof Sezon=="object"&&Sezon.
+acilis(),typeof Anit=="object"&&Anit.baslat(),typeof Gelen=="object"&&Gelen.ayarla(Durum.v.ozet?.inbox_unread??0),adYenileIste(),toplulukSurumDenetle())))}function aski(){AskiEkrani.acik||!Sunucu.Giris.
+oturum||(Konusma.bitir(),Durum.canliBitir(),Kabuk.sifirla(),AskiEkrani.ac())}addEventListener("civora:aski",aski);async function cikis(){Konusma.bitir(),Durum.temizle(),Gorunus.temizle();const kapanis=Sunucu.
+Giris.cikis(),kapanisKusagi=Sunucu.Giris.kusak;await kapanis,kapanisKusagi===Sunucu.Giris.kusak&&(Kabuk.sifirla(),history.replaceState(null,"",location.pathname),GirisEkrani.giris({mesaj:\u00E7("\xC7\u0131k\u0131\u015F\
+ yapt\u0131n.")}))}return addEventListener("storage",e=>{if(e.key!=="civora.oturum")return;const eski=Sunucu.Giris.oturum;let yeni=null;try{if(yeni=e.newValue?JSON.parse(e.newValue):null,yeni&&(typeof yeni!=
+"object"||typeof yeni.access_token!="string"||!yeni.access_token))return}catch{return}!yeni&&eski?(typeof Konusma=="object"&&Konusma.bitir(),Durum.temizle(),typeof Gorunus=="object"&&Gorunus.temizle(),
+Sunucu.Giris.yereldenCik(),typeof Kabuk=="object"&&Kabuk.sifirla(),history.replaceState(null,"",location.pathname),GirisEkrani.giris({mesaj:\u00E7("Ba\u015Fka bir sekmede \xE7\u0131k\u0131\u015F yap\u0131ld\u0131.")})):
+yeni&&!eski||yeni&&eski&&yeni.user?.id&&eski.user?.id&&yeni.user.id!==eski.user.id?location.reload():yeni&&eski&&Sunucu.Giris.yereldenAl(yeni)}),document.addEventListener("visibilitychange",()=>{document.
+visibilityState==="visible"&&Sunucu.Giris.oturum&&Durum.v.ozet&&(Sunucu.cagir("ping").catch(()=>{}),Durum.ozet().catch(()=>{}),Durum.v.askerlik&&Durum.askerlik().catch(()=>{}))}),setInterval(()=>{document.
+visibilityState==="visible"&&Sunucu.Giris.oturum&&Durum.v.ozet&&(Sunucu.cagir("ping").catch(()=>{}),Durum.v.askerlik&&Durum.askerlik().catch(()=>{}))},600*1e3),{basla,oturumAcildi,cikis,aski,yapim:yapimAc,
+yapimKullan}})();Uygulama.basla(),Parcalar.tamam("acilis");
