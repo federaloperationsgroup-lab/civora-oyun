@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-03f15595-fb1ece4 (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("meydan/meydan",{async ac(kap){let sc=null,d=null,kapandi=!1,yer=null,dinleBirak=null,sonTellal;const kart=MeydanSahnesi.ac(),oyunda=typeof OyunModu=="object"&&OyunModu.acik;kart.oyunKamerasi(
 oyunda);let oyunEk=null;const benimUlke=()=>Durum.v.ozet?.character?.citizenship??null;let ms=null,kanalBirak=null,kalp=null,kalpMs=0,durumZaman=null,sonEylem=0,giriyor=null,dbEylem=!1;const kisiler=new Map,
 yuruS={son:0,pencere:0,n:0,bekleyen:null,zaman:null},kol={v:[0,0],aktif:!1,zaman:null,gonderZaman:null,engel:!1};let benYerel=null;const benimki=()=>ms?kisiler.get(ms.presence_id)??null:null;let evcilim=null;
@@ -129,12 +129,14 @@ addEventListener("click",()=>{listeAcik=!listeAcik;try{localStorage.setItem("civ
 listeDugme(),listeDugmeBagla(),listeAcik&&$("#meydan-liste",kap)?.scrollIntoView({block:"start",behavior:hareketAzalt?"auto":"smooth"})})}function tazeCiz(){if(!$("#meydan-liste-yer",kap)){ciz();return}
 $("#meydan-h1",kap).textContent=\u00E7("{sehir} meydan\u0131",{sehir:bolgeAdi(d.bolge)});const vakit=d.gece>.5?\u00E7("Gece"):\u00E7("G\xFCnd\xFCz");if($("#meydan-ust",kap).textContent=[d.ulke?ulkeAdi(
 d.ulke):"",vakit,havaAdi({tur:d.hava,guclu:d.havaGuclu}),\u00E7("\u015Fu an {n} ki\u015Fi",{n:sayi(d.bulunan)})].filter(Boolean).join(" \xB7 "),!!$("#meydan-yolda",kap)!=!!d.yol){ciz();return}$("#meyd\
-an-liste-yer",kap).innerHTML=liste(),listeBagla(),kart.yaz(sahneVerisi()),kart.sayfaAcik()==="gundem"&&gundemSayfa()}function git(ad){if(ad==="adgizle"){adGizle();return}if(ad==="hayvan"){hayvanGelsin();
-return}if(ad.startsWith("kapi:")){kapiyaGit(ad.slice(5));return}if(ad.startsWith("kapigit:")){kapiyaGit(ad.slice(8),!0);return}if(ad.startsWith("rehber:")){rehberKonus(ad.slice(7));return}if(ad==="pan\
-o"){akisAc();return}if(ad==="ekran"){kayitlarSayfa();return}if(ad==="hatira"){Kabuk.git("meydan/arkadas");return}if(ad==="gundem"){gundemSayfa();return}if(ad==="kursu"){kursuSayfa();return}if(ad==="so\
-kak"){sokakSayfa();return}if(ad==="etkinlik"){Kabuk.git("sehir/etkinlikler");return}if(ad==="imza"){d.imza?imzaKartiAc(d.imza,()=>tazele()):tost(\u00E7("Bug\xFCn bu meydanda imza g\xFCn\xFC yok."),"pe\
-ncil");return}if(ad==="mac"||ad==="devekran"&&d.mac){kulupMaciniAc(d.mac?.id);return}if(ad==="forma"){macFormaGiy();return}if(ad==="kulup"){kulupSayfasiniAc(d.mac?d.mac.side==="b"?d.mac.away?.id:d.mac.
-home?.id:null);return}if(ad==="devekran"){d.medya?.canli?yayinOdasi(d.medya.canli.stream_id,{sonra:()=>tazele()}):d.medya?.video?videoAc(d.medya.video.video_id,()=>tazele()):tost(devEkranMetni(d.medya),
+an-liste-yer",kap).innerHTML=liste(),listeBagla(),kart.yaz(sahneVerisi()),kart.sayfaAcik()==="gundem"&&gundemSayfa()}function simgeAc(id){if(id==="anitkabir"){typeof Anit=="object"&&Anit.ac("anitkabir",
+meydanSaygi);return}const s=(d.simgeler?.simgeler??[]).find(x=>x.id===id);s&&(tost(s.tanim?`${s.ad}: ${s.tanim}`:s.ad,"landmark"),meydan3bOrnek?.saygiBasla?.(id)&&setTimeout(()=>{(!meydan3bOrnek?.saygi||
+meydan3bOrnek.saygi.id===id)&&meydan3bOrnek?.saygiBitir?.()},5e3))}function git(ad){if(ad==="adgizle"){adGizle();return}if(ad==="hayvan"){hayvanGelsin();return}if(ad.startsWith("kapi:")){kapiyaGit(ad.
+slice(5));return}if(ad.startsWith("kapigit:")){kapiyaGit(ad.slice(8),!0);return}if(ad.startsWith("rehber:")){rehberKonus(ad.slice(7));return}if(ad.startsWith("simge:")){simgeAc(ad.slice(6));return}if(ad===
+"pano"){akisAc();return}if(ad==="ekran"){kayitlarSayfa();return}if(ad==="hatira"){Kabuk.git("meydan/arkadas");return}if(ad==="gundem"){gundemSayfa();return}if(ad==="kursu"){kursuSayfa();return}if(ad===
+"sokak"){sokakSayfa();return}if(ad==="etkinlik"){Kabuk.git("sehir/etkinlikler");return}if(ad==="imza"){d.imza?imzaKartiAc(d.imza,()=>tazele()):tost(\u00E7("Bug\xFCn bu meydanda imza g\xFCn\xFC yok."),
+"pencil");return}if(ad==="mac"||ad==="devekran"&&d.mac){kulupMaciniAc(d.mac?.id);return}if(ad==="forma"){macFormaGiy();return}if(ad==="kulup"){kulupSayfasiniAc(d.mac?d.mac.side==="b"?d.mac.away?.id:d.
+mac.home?.id:null);return}if(ad==="devekran"){d.medya?.canli?yayinOdasi(d.medya.canli.stream_id,{sonra:()=>tazele()}):d.medya?.video?videoAc(d.medya.video.video_id,()=>tazele()):tost(devEkranMetni(d.medya),
 "tv");return}if(ad==="bufe"){meydanBufeAc(akis.gazete);return}if(ad==="kus"){meydanPaylasimAc(akis.kus?.post,akisTazele);return}if(ad==="cay"){cayaOtur();return}if(ad==="cay-konus"){if(d.yolda){tost(\u00E7(
 "Yoldayken \xE7ay bah\xE7esine oturulmaz."),"route");return}Konusma.ac("burasi");return}if(ad==="tellal"){d.tellal?(kart.cal(),tost(d.tellal.metin,"bell")):tost(\u00E7("Bug\xFCn duyurulacak b\xFCy\xFCk bir hab\
 er yok."),"bell");return}if(ad==="sahne"){const r=d.ulke&&d.ulke===benimUlke()?{devlet:"ulke/ozet",yemin:"ulke/ozet",sonuc:"ulke/secim",hareket:"ulke/hareket",afis:"ulke/secim"}[d.sahne.tur]:null;r?Kabuk.
@@ -411,4 +413,4 @@ akisGecikmeli())}),saat=setInterval(()=>{document.hidden||tazele()},6e4),macSaat
 akisGecikme),b1(),b2(),b3(),dinleBirak?.(),kart.kapat(),clearInterval(yakinSaat),b4?.(),b5?.(),b6?.(),clearTimeout(kol.zaman),clearTimeout(kol.gonderZaman),kart.kolda(!1),kart.hedefOk(null),kart.rehberGorev(
 null),oyunEk?.birak(),oyunEk=null,telefonBirak?.(),telefonBirak=null,typeof Telefon=="object"&&Telefon.acik&&Telefon.kapat(),clearInterval(kalp),clearTimeout(durumZaman),clearTimeout(yuruS.zaman),clearTimeout(
 kapiNiyet?.zaman),clearInterval(kursuSaat),clearTimeout(kursuYurutZaman),clearInterval(sokakSaat),clearTimeout(sokakZaman),SahneMuzik.durdur(),document.removeEventListener("visibilitychange",gorunurluk),
-kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan","2026-12-14-88137341-78abc9e");
+kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan","2026-12-15-03f15595-fb1ece4");

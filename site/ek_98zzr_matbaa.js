@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-03f15595-fb1ece4 (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/matbaa",{async ac(kap){let n=null,b=null,kapandi=!1,hata3b=!1,ayr="",okunuyor=!1,ilkCizim=!0,odakX=[-1,1];const yr=YerRehberi.durum(),tanisti=yerTanisti("matbaa");yerTanis("matbaa");
 let ilkHaber=null,haberDegisti=!1;const mod=()=>Gorunum.uc()&&!hata3b?"3b":"2b",makaleler=new Map;async function yukle(){[n,b]=await Promise.all([Sunucu.cagir("news_feed",{p_mode:"recent",p_limit:20}).
 catch(()=>({articles:[]})),Sunucu.cagir("morning_bulletin").catch(()=>null)]),makaleler.clear();for(const a of n?.articles??[])makaleler.set(a.article_id,a)}const veri=()=>matbaaVerisi(n,b),bultenSatirlari=()=>{
@@ -67,4 +67,4 @@ $("#matbaa-sahne",kap)!==kutu)return;matbaa3bOrnek??=matbaa3bKur(THREE,cizici);c
 "webgl-bagla");$("#matbaa-yukleniyor",kutu)?.classList.add("bitti")}catch(e){if(console.warn("3B matbaa a\xE7\u0131lamad\u0131:",e),kapandi)return;hata3b=!0,tost(\u00E7("3B sahne bu cihazda a\xE7\u0131lamad\u0131;\
  hafif g\xF6r\xFCn\xFCm g\xF6steriliyor."),"layers"),ciz()}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{(olay==="ne\
 ws.article_published"||/^(issue|gov)\./.test(olay))&&tazele()}),b2=Gorunum.dinle(()=>{n&&ciz()}),saat=setInterval(()=>{document.hidden||tazele()},3e5);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),
-birak(),okunuyor&&Seslendirme.dur(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98zzr_matbaa","2026-12-14-88137341-78abc9e");
+birak(),okunuyor&&Seslendirme.dur(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98zzr_matbaa","2026-12-15-03f15595-fb1ece4");

@@ -43,7 +43,8 @@ if (anahtar.startsWith("eyJ")) {
 }
 if (site && !/^https:\/\/[^\s"'<>]+$/.test(site)) hata("SITE_ADRESI https:// ile başlayan bir adres olmalı.");
 
-writeFileSync("site/yapilandirma.json", JSON.stringify({ supabaseUrl: url, anahtar, ortam: "canli" }) + "\n");
+// "oyun": "yeni" → oyuncu bu cihazda seçim yapmadıysa yeni oyun (yatay oyun ekranı) açık gelir (D-321; klasik görünüm Ayarlar'da)
+writeFileSync("site/yapilandirma.json", JSON.stringify({ supabaseUrl: url, anahtar, ortam: "canli", oyun: "yeni" }) + "\n");
 
 let sayfa = readFileSync("site/index.html", "utf8");
 sayfa = site ? sayfa.replaceAll("__SITE_ADRESI__", site) : sayfa.replace(/^.*(__SITE_ADRESI__|og:image:).*\n/gm, "");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-03f15595-fb1ece4 (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/uretim",{async ac(kap){let v=null,gorunus,ilkCizim=!0,secTarif=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("isletme");yerTanis("isletme");let ilkIpucu=null,ipucuDegisti=!1;
 const sahneKart=IsletmeSahnesi.ac();sahneKart.dinle("git",({ne,id})=>{const co=v?.isletmeler.find(x=>x.company_id===id);co&&(ne==="girdi"?aktar(id,"in","girdi"):ne==="cikti"?co.balances.some(b=>b.asset!==
 "CR"&&b.amount-b.held>0)?aktar(id,"out","mal"):tost(\u00E7("Depoda \xE7ekilecek \xFCr\xFCn yok."),"package"):ne==="kasa"?aktar(id,"in","CR"):ne==="ilan"&&ilanAc(id))}),sahneKart.dinle("sec",()=>secimYaz());
@@ -40,6 +40,7 @@ x.asset))}${x.held?" "+\u00E7("(+{n} i\u015Fte)",{n:Number(x.held)}):""}</span>`
 
           ${stoklar.some(x=>x.amount-x.held>0)?`<button type="button" class="dugme ikincil kucuk-d" data-aktar="${esc(co.company_id)}|out|mal">${ikon("package")}${\u00E7("\xDCr\xFCn \xE7ek")}</button>`:
 ""}
+          ${co.recipe_id==="insaat"?`<button type="button" class="dugme altin kucuk-d" data-uretim-insaat>${ikon("hard-hat")}${\u00E7("\u0130haleler ve \u015Fantiyeler")}</button>`:""}
         </div>
         <div class="isletme-ilanlar">
           <div class="op-bas"><div class="op-bas-yazi"><p class="op-ust">${\u00E7("\u0130\u015F ilanlar\u0131")}</p><h3>${co.offers.length?\u00E7("{n} a\xE7\u0131k ilan",{n:co.offers.length}):\u00E7("\
@@ -106,11 +107,11 @@ n>${\u00E7("\xD6nce bir tarif se\xE7.")}</span></div>`;return}if(ad.length<3||ad
 "factory"),secTarif=null,await tazele()}catch(err){yerM.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,d.disabled=!1}});for(const r of $$("input[\
 name=tarif]",kap))r.addEventListener("change",()=>{secTarif=r.value;const a=$("#isletme-arsa .isletme-arsa",kap),t=tarif(secTarif);if(!a||!t)return;a.style.backgroundImage=`url('${isletmeResmi(t.id)}'\
 )`;const y=$(".isletme-arsa-yazi",a);y&&(y.innerHTML=`<small>${esc(\u00E7("Kuraca\u011F\u0131n i\u015Fletme"))}</small>${arsaYazi(t)}`),hareketAzalt||(a.classList.remove("degisti"),a.offsetWidth,a.classList.
-add("degisti"))});for(const b of $$("[data-aktar]",kap))b.onclick=()=>aktar(...b.dataset.aktar.split("|"));for(const b of $$("[data-ilan-ac]",kap))b.onclick=()=>ilanAc(b.dataset.ilanAc);for(const b of $$(
-"[data-ilan-kapat]",kap))b.onclick=()=>islem("job_offer_close",{p_offer_id:b.dataset.ilanKapat},\u00E7("\u0130lan kapand\u0131."));for(const b of $$("[data-sahne-sec]",kap))b.onclick=()=>sahneKart.sec(
-b.dataset.sahneSec);for(const b of $$("[data-isletme-kapat]",kap))b.onclick=()=>pencere({ust:\u00E7("\u0130\u015Fletme"),baslik:\u00E7("\u0130\u015Fletmeyi kapat"),govde:`<p class="aciklama">${\u00E7(
-"A\xE7\u0131k ilanlar kapan\u0131r; kasadaki kredi ve depodaki her \u015Fey senin \xE7antana ge\xE7er. S\xFCren i\u015F varken kapanmaz. Kurulu\u015F bedeli geri gelmez.")}</p>`,dugmeler:[{ad:\u00E7("\
-Vazge\xE7")},{ad:\u00E7("Kapat"),sinif:"mercan",is:()=>islem("company_close",{p_company_id:b.dataset.isletmeKapat},\u00E7("\u0130\u015Fletme kapand\u0131; kasas\u0131 ve deposu \xE7antana ge\xE7ti."))}]})}
+add("degisti"))});for(const b of $$("[data-aktar]",kap))b.onclick=()=>aktar(...b.dataset.aktar.split("|"));for(const b of $$("[data-uretim-insaat]",kap))b.onclick=()=>insaatAc();for(const b of $$("[da\
+ta-ilan-ac]",kap))b.onclick=()=>ilanAc(b.dataset.ilanAc);for(const b of $$("[data-ilan-kapat]",kap))b.onclick=()=>islem("job_offer_close",{p_offer_id:b.dataset.ilanKapat},\u00E7("\u0130lan kapand\u0131."));
+for(const b of $$("[data-sahne-sec]",kap))b.onclick=()=>sahneKart.sec(b.dataset.sahneSec);for(const b of $$("[data-isletme-kapat]",kap))b.onclick=()=>pencere({ust:\u00E7("\u0130\u015Fletme"),baslik:\u00E7(
+"\u0130\u015Fletmeyi kapat"),govde:`<p class="aciklama">${\u00E7("A\xE7\u0131k ilanlar kapan\u0131r; kasadaki kredi ve depodaki her \u015Fey senin \xE7antana ge\xE7er. S\xFCren i\u015F varken kapanmaz. Kurulu\u015F bedeli geri gelmez.")}\
+</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kapat"),sinif:"mercan",is:()=>islem("company_close",{p_company_id:b.dataset.isletmeKapat},\u00E7("\u0130\u015Fletme kapand\u0131; kasas\u0131 ve deposu \xE7antana ge\xE7ti."))}]})}
 function aktar(id,yon,tur){const co=v.isletmeler.find(x=>x.company_id===id),r=tarif(co.recipe_id);if(tur!=="CR"&&v.sahibi(co.region_id)!==v.sahibi(v.o.character.location)){pencere({ust:co.name,baslik:yon===
 "in"?\u00E7("Depoya malzeme koy"):\u00E7("Depodan \xFCr\xFCn \xE7ek"),govde:`<p class="aciklama">${\u00E7("\u0130\u015Fletmen ba\u015Fka bir \xFClkede ({ulke}). Mal bir \xFClkenin i\xE7inde hemen, \xFClkeler aras\u0131nda kargoyla g\
 ider; s\xFCre ve navlun \u015Eehrim \u2192 Depo'da g\xF6r\xFCn\xFCr.",{ulke:esc(ulkeAdi(v.sahibi(co.region_id)))})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kargoyla g\xF6nder"),sinif:"alti\
@@ -142,4 +143,4 @@ $("input[name=ucret]",f).value),yer=adetAl($("input[name=yer]",f).value),cr=kasa
 gerek} kredi gerekir (\u015Fu an {var}).",{net:kr(ucret-Math.floor(ucret*vergiPpm/1e6)),n:yer,gerek:kr(ucret*yer),var:kr(cr.amount-cr.held)}):""};for(const g of $$(".perde input"))g.addEventListener("\
 input",ozetYaz);ozetYaz()}async function islem(fn,args,mesaj){try{await Sunucu.yap(fn,args),tost(mesaj,"factory")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{
 await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^job\./.test(olay)&&tazele()});return()=>{b1(),sahneKart.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_29_uretim","2026-12-14-88137341-78abc9e");
+Parcalar.tamam("ek_29_uretim","2026-12-15-03f15595-fb1ece4");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_22_cephe.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-03f15595-fb1ece4 (ek_22_cephe.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/cephe",{async ac(kap){let a=await Durum.askerlik();const yeniOyun=typeof OyunModu=="object"&&OyunModu.acik;let oturum=null,sonuc=null,secim={kesim:"center",durus:"assault",vurus:0},
 gonderiliyor=!1,bitis=null;const tatbikatKarti=()=>{const d=a.drill,hak=d.daily_limit-d.sessions_last_24h;return oturum?adimKarti():`<section class="kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Tatbikat cephesi \xB7 bota kar\u015F\u0131")}</p><h2 class="b2">${\u00E7("Vurmay\u0131 \xF6\u011Fren")}</h2></div><span class="ik-kutu"\
@@ -124,4 +124,4 @@ ciz(),yeniOyun&&kislaCiz(),anahtar(a.campaigns)!==eskiSayi&&(kampanyalarCiz(),se
 olay})=>{/^nation\.drill_tournament_ended$/.test(olay)&&Millet.cepheCiz(mil)}),b3=Durum.dinle("olay",({olay})=>{/^nation\.patrol_/.test(olay)&&Millet.cepheCiz(mil)}),b4=yeniOyun?Durum.dinle("ulke-olay",
 ({olay})=>{/^country\.war_|^war\.(round_|campaign_)/.test(olay)&&Durum.askerlik().catch(()=>{})}):()=>{},kislaSaat=yeniOyun?setInterval(()=>{!document.hidden&&$("#kisla-ekran",kap)?.dataset.gorunum===
 "kisla"&&(kislaCiz(),kampanyalarCiz())},3e4):null;return()=>{kapandi=!0,kislaSaat&&clearInterval(kislaSaat),b1(),b2(),b3(),b4(),mil._dur?.(),arenaBirak&&arenaBirak(),sahne&&(sahne.kapat(),removeEventListener(
-"resize",boyutDinle),YerRehberi.birak(yr))}}}),Parcalar.tamam("ek_22_cephe","2026-12-14-88137341-78abc9e");
+"resize",boyutDinle),YerRehberi.birak(yr))}}}),Parcalar.tamam("ek_22_cephe","2026-12-15-03f15595-fb1ece4");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-03f15595-fb1ece4 (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/belediye",{async ac(kap){let s=null,bolge=bldBakilan;bldBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac(),oda=BelediyeOdasi.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti(
 "belediye");yerTanis("belediye");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;const sira=sahneSirasiKur();let saatFarki=0;sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#bld-adaylar",kap):$("#bld-oy",kap)??
 $("#bld-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"},duzen={tur:"maraton",gun:"",saat:"15:00",
@@ -63,18 +63,25 @@ clinicRooms&&p.project?.status==="active").map(p=>\u00E7("sa\u011Fl\u0131k oca\u
 eler">
         ${opBasHtml("maket","hammer",\u00E7("Belediye projeleri"),etkin.length?\u00E7("\u015Eehirde \u015Fu an: {liste}",{liste:esc(etkin.join(", "))}):\u00E7("\u015Eehirde \xE7al\u0131\u015Fan proje yok"))}\
 
+        <p class="kucuk">${\u00E7("\xDClkede in\u015Faat \u015Firketi varsa proje ihaleye \xE7\u0131kar: bedel b\xFCt\xE7ede ayr\u0131l\u0131r, en d\xFC\u015F\xFCk teklifi veren \u015Firket yapar, fark b\xFCt\xE7eye d\xF6ner (\u015Eehrim \u2192 \u0130n\u015Faat).")}\
+</p>
         <p class="kucuk">${\u00E7("Kurulu\u015F bedeli b\xFCt\xE7eden yak\u0131l\u0131r; proje {g} g\xFCn i\xE7inde haz\u0131r olur. Bak\u0131m\u0131 her g\xFCn b\xFCt\xE7eden \xF6denir; {n} g\xFCn \xF6denemezse proje ask\u0131ya al\u0131n\u0131r, b\xFCt\xE7e gelince kendili\u011Finden\
  a\xE7\u0131l\u0131r. Etkisi yaln\u0131z bu \u015Fehirde ge\xE7er; 4. seviye i\xE7in 1, 5. seviye i\xE7in 2 \xE7al\u0131\u015Fan proje gerekir.",{g:sayi(Math.max(...liste.map(p=>Number(p.buildDays??1)),
 1)),n:sayi(k.suspendAfterUnpaidDays??3)})}</p>
         <div class="yigin" style="gap:8px;margin-top:8px">${liste.map(p=>{const q=p.project,durum=q?.status??null,yeter=butce>=Number(p.costCr??0);return`<div class="liste-satir" data-bld-proje="${esc(
 p.id)}" data-bld-proje-durum="${esc(durum??"none")}">
-            <span class="liste-ikon ${durum==="active"?"yesil":durum==="suspended"?"mercan":durum==="building"?"altin":""}">${ikon(BLD_PROJE_IKON[p.id]??"hammer")}</span>
+            <span class="liste-ikon ${durum==="active"?"yesil":durum==="suspended"?"mercan":durum==="building"||durum==="contract"||durum==="tender"?"altin":""}">${ikon(BLD_PROJE_IKON[p.id]??"hammer")}\
+</span>
             <div><span class="tur">${durum?esc(BLD_DURUM[durum]??durum):\u00E7("Kurulmad\u0131")}${durum==="building"&&q?.ready_at?` \xB7 ${\u00E7("haz\u0131r: {zaman}",{zaman:esc(saatYaz(q.ready_at))})}`:
-""}${durum==="suspended"?` \xB7 ${\u00E7("{n} g\xFCn \xF6denmedi",{n:sayi(q?.unpaid_days??0)})}`:""}</span>
+""}${durum==="suspended"?` \xB7 ${\u00E7("{n} g\xFCn \xF6denmedi",{n:sayi(q?.unpaid_days??0)})}`:""}${q?.job&&(durum==="tender"||durum==="contract")?` \xB7 <span data-bld-is-durum>${esc(insaatDurumYazi(
+q.job))}</span>`:""}</span>
               <b>${esc(\u00E7v(p.name))}</b>
               <div class="alt">${esc(bldEtki(p))} ${\u00E7("Kurulu\u015F {kr} kr, bak\u0131m {b} kr/g\xFCn, yap\u0131m {g} g\xFCn.",{kr:kr(p.costCr??0),b:kr(p.upkeepCrPerDay??0),g:sayi(p.buildDays??1)})}${q?.
 started_by_name?" "+\u00E7("Ba\u015Flatan: {ad}.",{ad:esc(q.started_by_name)}):""}</div></div>
-            ${s.me_mayor?durum?`<button class="dugme sade kucuk-d" data-bld-iptal="${esc(p.id)}">${ikon("x")}${\u00E7("\u0130ptal")}</button>`:`<button class="dugme ${yeter?"altin":"ikincil"} kucuk-d"\
+            ${q?.job&&(durum==="tender"||durum==="contract")?`<span class="satir" style="gap:6px">${s.me_mayor&&durum==="tender"?`<button class="dugme sade kucuk-d" data-bld-iptal="${esc(p.id)}">${ikon(
+"x")}${\u00E7("\u0130ptal")}</button>`:""}
+                <button class="dugme ikincil kucuk-d" data-bld-insaat="${esc(q.job.id)}">${ikon(durum==="tender"?"gavel":"hard-hat")}${durum==="tender"?\u00E7("\u0130hale"):\u00E7("\u015Eantiye")}</bu\
+tton></span>`:s.me_mayor?durum?`<button class="dugme sade kucuk-d" data-bld-iptal="${esc(p.id)}">${ikon("x")}${\u00E7("\u0130ptal")}</button>`:`<button class="dugme ${yeter?"altin":"ikincil"} kucuk-d"\
  data-bld-baslat="${esc(p.id)}" ${yeter?"":"disabled"}>${ikon("hammer")}${\u00E7("Ba\u015Flat")}</button>`:"<span></span>"}
           </div>`}).join("")}</div>
         ${s.me_mayor&&!liste.every(p=>butce>=Number(p.costCr??0))?`<p class="kucuk" style="margin-top:8px">${\u00E7("B\xFCt\xE7ede {kr} kr var; bedeli bundan y\xFCksek proje ba\u015Flat\u0131lamaz.",{
@@ -258,22 +265,25 @@ election_id,p_candidate:b.dataset.bldOy}),tost(\u00E7("Oyun sand\u0131\u011Fa at
 elediye ba\u015Fkan\u0131"),baslik:\u00E7("Belediye ba\u015Fkanl\u0131\u011F\u0131ndan istifa et"),govde:`<p class="aciklama">${\u00E7("G\xF6revin hemen biter; s\u0131radaki belediye se\xE7iminin adayl\u0131\u011F\u0131 hemen \
 ba\u015Flar.")}</p>`,ad:\u00E7("\u0130stifa et"),sinif:"mercan",ik:"door-open",is:async()=>{await Sunucu.yap("mayor_resign",{}),tost(\u00E7("Belediye ba\u015Fkanl\u0131\u011F\u0131ndan istifa ettin."),
 "door-open")}}));for(const b of $$("[data-bld-baslat]",kap))b.onclick=()=>{const p=(s.projects??[]).find(x=>x.id===b.dataset.bldBaslat);p&&onay({ust:\u00E7("Belediye projesi"),baslik:\u00E7("{proje} p\
-rojesini ba\u015Flat",{proje:\u00E7v(p.name)}),govde:`<p class="aciklama">${\u00E7("B\xFCt\xE7eden {kr} kr yak\u0131l\u0131r; proje {g} g\xFCn sonra haz\u0131r olur ve her g\xFCn {b} kr bak\u0131m \xF6denir. {etki}",
-{kr:kr(p.costCr??0),g:sayi(p.buildDays??1),b:kr(p.upkeepCrPerDay??0),etki:esc(bldEtki(p))})}</p>`,ad:\u00E7("Ba\u015Flat"),ik:"hammer",is:async()=>{await Sunucu.yap("municipal_project_start",{p_kind:p.
-id}),tost(\u00E7("{proje} projesi ba\u015Flad\u0131.",{proje:\u00E7v(p.name)}),"hammer")}})};for(const b of $$("[data-bld-iptal]",kap))b.onclick=()=>{const p=(s.projects??[]).find(x=>x.id===b.dataset.
-bldIptal);p&&onay({ust:\u00E7("Belediye projesi"),baslik:\u00E7("{proje} projesini iptal et",{proje:\u00E7v(p.name)}),govde:`<p class="aciklama">${\u00E7("Projenin etkisi hemen biter; kurulu\u015F bedeli g\
-eri gelmez, bak\u0131m \xF6denmez. Sonra yeniden kurulabilir (bedel yeniden \xF6denir).")}</p>`,ad:\u00E7("\u0130ptal et"),sinif:"mercan",ik:"x",is:async()=>{await Sunucu.yap("municipal_project_cancel",
-{p_kind:p.id}),tost(\u00E7("{proje} projesi iptal edildi.",{proje:\u00E7v(p.name)}),"x")}})};$("#bld-spor-bakim",kap)?.addEventListener("click",()=>onay({ust:\u00E7("Ba\u015Fkentin spor salonu"),baslik:\u00E7(
-"Bak\u0131m yapt\u0131r"),govde:`<p class="aciklama">${\u00E7("{kr} kredi belediye b\xFCt\xE7esinden harcan\u0131r (belediye defterine yaz\u0131l\u0131r); aletler %100 olur.",{kr:kr(s.gym?.cost_cr??0)})}\
-</p>`,ad:\u00E7("Bak\u0131m yapt\u0131r"),ik:"wrench",is:async()=>{await Sunucu.yap("gym_maintain",{p_region:s.region_id}),tost(\u00E7("Aletlerin bak\u0131m\u0131 yap\u0131ld\u0131: %100."),"wrench")}})),
-$("#bld-alici-ara",kap)?.addEventListener("submit",async e=>{if(e.preventDefault(),odeme.q=String(new FormData(e.target).get("q")??"").trim(),odeme.q.length<2){tost(\u00E7("En az 2 harf yaz."),"circle\
--alert");return}try{odeme.sonuc=await Sunucu.cagir("mayor_resident_search",{p_query:odeme.q}),ciz()}catch(err){tost(hataMetni(err),"circle-alert")}});for(const b of $$("[data-bld-alici]",kap))b.onclick=
-()=>{odeme.secilen=odeme.sonuc?.find(x=>x.character_id===b.dataset.bldAlici)??null,ciz()};$("#bld-alici-degis",kap)?.addEventListener("click",()=>{odeme.secilen=null,ciz()});const of=$("#bld-odeme",kap);
-of?.addEventListener("input",()=>{const f=new FormData(of);odeme.tutar=String(f.get("tutar")??""),odeme.amac=String(f.get("amac")??"aid")}),of?.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(
-of),alt=krediAlt(String(f.get("tutar")??""));if(odeme.amac=String(f.get("amac")??"aid"),!alt||alt<=0){tost(\u00E7("Tutar\u0131 kredi olarak yaz (\xF6r. 25 ya da 12,50)."),"circle-alert");return}const kisi=odeme.
-secilen;onay({ust:\u00E7("Belediye b\xFCt\xE7esi"),baslik:\u00E7("\xD6demeyi onayla"),govde:`<p class="aciklama">${\u00E7("{ad} adl\u0131 ki\u015Fiye {kr} kr \xF6denecek ({amac}). \xD6deme herkese a\xE7\u0131k resm\xEE kayda gi\
-rer.",{ad:esc(kisi.name),kr:kr(alt),amac:esc(ozkAmac(odeme.amac))})}</p>`,ad:\u00E7("\xD6de"),ik:"hand-coins",is:async()=>{await Sunucu.yap("mayor_pay",{p_recipient:kisi.character_id,p_amount:alt,p_purpose:odeme.
-amac}),odeme.tutar="",odeme.q="",odeme.secilen=null,odeme.sonuc=null,tost(\u00E7("\xD6deme yap\u0131ld\u0131; resm\xEE kayda girdi."),"hand-coins")}})})}const tazele=tazeleyici(async()=>{await yukle(),
-kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{/^(mayor\.|municipal\.|cityevent\.)/.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||document.visibilityState!=="\
-visible"||(sandik.el.isConnected?tazele():s?.municipality&&oda.el.isConnected&&(s.projects??[]).some(p=>p.project?.status==="building")&&oda.yaz(s,saatFarki))},6e4);return()=>{kapandi=!0,durdur(),b1(),
-clearInterval(saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-14-88137341-78abc9e");
+rojesini ba\u015Flat",{proje:\u00E7v(p.name)}),govde:`<p class="aciklama">${\u00E7("\xDClkede in\u015Faat \u015Firketi varsa i\u015F ihaleye \xE7\u0131kar: {kr} kr b\xFCt\xE7ede ayr\u0131l\u0131r, 12 saat teklif toplan\u0131r, en d\xFC\u015F\xFCk teklifi ver\
+en \u015Firket yapar ve fark b\xFCt\xE7eye d\xF6ner. \u015Eirket yoksa bedel yak\u0131l\u0131r ve proje {g} g\xFCn sonra haz\u0131r olur. Her g\xFCn {b} kr bak\u0131m \xF6denir. {etki}",{kr:kr(p.costCr??
+0),g:sayi(p.buildDays??1),b:kr(p.upkeepCrPerDay??0),etki:esc(bldEtki(p))})}</p>`,ad:\u00E7("Ba\u015Flat"),ik:"hammer",is:async()=>{const r=await Sunucu.yap("municipal_project_start",{p_kind:p.id});tost(
+r?.status==="tender"?\u00E7("{proje} ihaleye \xE7\u0131kt\u0131; teklifler 12 saat toplan\u0131r.",{proje:\u00E7v(p.name)}):\u00E7("{proje} projesi ba\u015Flad\u0131.",{proje:\u00E7v(p.name)}),"hammer")}})};
+for(const b of $$("[data-bld-iptal]",kap))b.onclick=()=>{const p=(s.projects??[]).find(x=>x.id===b.dataset.bldIptal);p&&onay({ust:\u00E7("Belediye projesi"),baslik:\u00E7("{proje} projesini iptal et",
+{proje:\u00E7v(p.name)}),govde:`<p class="aciklama">${p.project?.status==="tender"?\u00E7("\u0130hale iptal edilir; ayr\u0131lan bedel b\xFCt\xE7eye d\xF6ner, verilen teklifler kapan\u0131r."):\u00E7(
+"Projenin etkisi hemen biter; kurulu\u015F bedeli geri gelmez, bak\u0131m \xF6denmez. Sonra yeniden kurulabilir (bedel yeniden \xF6denir).")}</p>`,ad:\u00E7("\u0130ptal et"),sinif:"mercan",ik:"x",is:async()=>{
+await Sunucu.yap("municipal_project_cancel",{p_kind:p.id}),tost(\u00E7("{proje} projesi iptal edildi.",{proje:\u00E7v(p.name)}),"x")}})};for(const b of $$("[data-bld-insaat]",kap))b.onclick=()=>insaatAc(
+b.dataset.bldInsaat);$("#bld-spor-bakim",kap)?.addEventListener("click",()=>onay({ust:\u00E7("Ba\u015Fkentin spor salonu"),baslik:\u00E7("Bak\u0131m yapt\u0131r"),govde:`<p class="aciklama">${\u00E7("\
+{kr} kredi belediye b\xFCt\xE7esinden harcan\u0131r (belediye defterine yaz\u0131l\u0131r); aletler %100 olur.",{kr:kr(s.gym?.cost_cr??0)})}</p>`,ad:\u00E7("Bak\u0131m yapt\u0131r"),ik:"wrench",is:async()=>{
+await Sunucu.yap("gym_maintain",{p_region:s.region_id}),tost(\u00E7("Aletlerin bak\u0131m\u0131 yap\u0131ld\u0131: %100."),"wrench")}})),$("#bld-alici-ara",kap)?.addEventListener("submit",async e=>{if(e.
+preventDefault(),odeme.q=String(new FormData(e.target).get("q")??"").trim(),odeme.q.length<2){tost(\u00E7("En az 2 harf yaz."),"circle-alert");return}try{odeme.sonuc=await Sunucu.cagir("mayor_resident\
+_search",{p_query:odeme.q}),ciz()}catch(err){tost(hataMetni(err),"circle-alert")}});for(const b of $$("[data-bld-alici]",kap))b.onclick=()=>{odeme.secilen=odeme.sonuc?.find(x=>x.character_id===b.dataset.
+bldAlici)??null,ciz()};$("#bld-alici-degis",kap)?.addEventListener("click",()=>{odeme.secilen=null,ciz()});const of=$("#bld-odeme",kap);of?.addEventListener("input",()=>{const f=new FormData(of);odeme.
+tutar=String(f.get("tutar")??""),odeme.amac=String(f.get("amac")??"aid")}),of?.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(of),alt=krediAlt(String(f.get("tutar")??""));if(odeme.
+amac=String(f.get("amac")??"aid"),!alt||alt<=0){tost(\u00E7("Tutar\u0131 kredi olarak yaz (\xF6r. 25 ya da 12,50)."),"circle-alert");return}const kisi=odeme.secilen;onay({ust:\u00E7("Belediye b\xFCt\xE7esi"),
+baslik:\u00E7("\xD6demeyi onayla"),govde:`<p class="aciklama">${\u00E7("{ad} adl\u0131 ki\u015Fiye {kr} kr \xF6denecek ({amac}). \xD6deme herkese a\xE7\u0131k resm\xEE kayda girer.",{ad:esc(kisi.name),
+kr:kr(alt),amac:esc(ozkAmac(odeme.amac))})}</p>`,ad:\u00E7("\xD6de"),ik:"hand-coins",is:async()=>{await Sunucu.yap("mayor_pay",{p_recipient:kisi.character_id,p_amount:alt,p_purpose:odeme.amac}),odeme.
+tutar="",odeme.q="",odeme.secilen=null,odeme.sonuc=null,tost(\u00E7("\xD6deme yap\u0131ld\u0131; resm\xEE kayda girdi."),"hand-coins")}})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});
+await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{/^(mayor\.|municipal\.|cityevent\.|construction\.)/.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||document.visibilityState!=="vi\
+sible"||(sandik.el.isConnected?tazele():s?.municipality&&oda.el.isConnected&&(s.projects??[]).some(p=>p.project?.status==="building")&&oda.yaz(s,saatFarki))},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(
+saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-15-03f15595-fb1ece4");

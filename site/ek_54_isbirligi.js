@@ -1,15 +1,16 @@
-// Civora istemcisi 2026-12-14-88137341-78abc9e (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-03f15595-fb1ece4 (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/isbirligi",{async ac(kap){let v=null,sekme="ortaklar";const akisKart=AkisKarti.ac();akisKart.dinle("sec",async(ad,ulke)=>{ad!=="ortak"||!ulke||(sekme="ortaklar",await tazele(),$(`[d\
-ata-is-ortak="${CSS.escape(ulke)}"]`,kap)?.scrollIntoView({behavior:"smooth",block:"center"}))});let akisVeri=null,akisAn=0,hatId=null,hat=null,kanal=null,kanalVeri=null,elcilikSec=null,sonMesaj=0,kapandi=!1,
-durdur=()=>{},elcilikMod=Gorunum.uc()?"3b":"2b",santiyeMod=Gorunum.uc()?"3b":"2b",elcilikHata=!1,santiyeHata=!1,santiyeOynat=!1;const form={ulke:null,maddeler:new Set(["embassy","trade"]),yardimUlke:null,
+ata-is-ortak="${CSS.escape(ulke)}"]`,kap)?.scrollIntoView({behavior:"smooth",block:"center"}))});let akisVeri=null,akisAn=0,hatId=null,hat=null,sirketler=[],kanal=null,kanalVeri=null,elcilikSec=null,sonMesaj=0,
+kapandi=!1,durdur=()=>{},elcilikMod=Gorunum.uc()?"3b":"2b",santiyeMod=Gorunum.uc()?"3b":"2b",elcilikHata=!1,santiyeHata=!1,santiyeOynat=!1;const form={ulke:null,maddeler:new Set(["embassy","trade"]),yardimUlke:null,
 yardim:"",hatUlke:null,hatKenar:null,hatTur:null,teslimMal:null,teslimAdet:1,bagis:!1,isBirim:1};let teklifQ=null,teklifQAnahtar="";try{const x=JSON.parse(sessionStorage.getItem("civora.isbirligi")??"\
 null");x&&["ortaklar","akis","hatlar","yardim","elcilik"].includes(x.sekme)&&(sekme=x.sekme),x?.hat&&(hatId=x.hat),sessionStorage.removeItem("civora.isbirligi")}catch{}async function yukle(){const[d2,
 ben,kurallar,harita]=await Promise.all([Sunucu.cagir("coop_status"),Sunucu.cagir("coop_me"),Durum.kurallar(),Durum.harita(),Durum.ozet()]);v={d:d2,ben,kurallar,harita},sekme==="akis"&&(akisVeri=await Sunucu.
-cagir("coop_flow").catch(()=>akisVeri),akisAn=Date.now()),hatId&&(hat=await Sunucu.cagir("line_status",{p_line:hatId}).catch(()=>null)),hat||(hatId=null);const kanallar=ben.embassies??[];if(kanal&&!kanallar.
-some(k=>k.partner_id===kanal)&&(kanal=null,kanalVeri=null),sekme==="elcilik"&&!kanal&&kanallar.length&&(kanal=kanallar[0].partner_id),kanal&&sekme==="elcilik"){kanalVeri=await Sunucu.cagir("embassy_hi\
-story",{p_country:kanal,p_limit:60}).catch(()=>null);const son=kanalVeri?.messages?.at(-1);son&&(sonMesaj=Math.max(sonMesaj,Date.parse(son.at)))}await teklifHazirla()}const d=()=>v.d,biz=()=>v.d.country_id,
-kural=()=>v.d.rules,baskan=()=>!!v.d.is_president,hukumet=()=>!!v.d.in_government,yetki=g=>yetkim(g,biz()),rolAdi=()=>baskan()?\u00E7("Ba\u015Fkan"):bakanUnvani(bakanligim(biz())),eskiMaddeler=t=>t.kind===
-"cooperation"?(v.d.partners??[]).find(p=>p.partner===karsi(t)&&p.treaty_id!==t.treaty_id)?.clauses??[]:[],anlasmaYetkili=t=>anlasmaYetkim(t,biz(),eskiMaddeler(t)),acikUlkeler=()=>(v.harita.open_countries??
+cagir("coop_flow").catch(()=>akisVeri),akisAn=Date.now()),hatId&&(hat=await Sunucu.cagir("line_status",{p_line:hatId}).catch(()=>null)),sirketler=hat&&(hat.progress?.materials??[]).some(m=>m.asset==="\
+insaat@1"&&Number(m.left)>0)?((await Sunucu.cagir("construction_board",{}).catch(()=>null))?.companies??[]).filter(c=>Number(c.materials)>0):[],hat||(hatId=null);const kanallar=ben.embassies??[];if(kanal&&
+!kanallar.some(k=>k.partner_id===kanal)&&(kanal=null,kanalVeri=null),sekme==="elcilik"&&!kanal&&kanallar.length&&(kanal=kanallar[0].partner_id),kanal&&sekme==="elcilik"){kanalVeri=await Sunucu.cagir("\
+embassy_history",{p_country:kanal,p_limit:60}).catch(()=>null);const son=kanalVeri?.messages?.at(-1);son&&(sonMesaj=Math.max(sonMesaj,Date.parse(son.at)))}await teklifHazirla()}const d=()=>v.d,biz=()=>v.
+d.country_id,kural=()=>v.d.rules,baskan=()=>!!v.d.is_president,hukumet=()=>!!v.d.in_government,yetki=g=>yetkim(g,biz()),rolAdi=()=>baskan()?\u00E7("Ba\u015Fkan"):bakanUnvani(bakanligim(biz())),eskiMaddeler=t=>t.
+kind==="cooperation"?(v.d.partners??[]).find(p=>p.partner===karsi(t)&&p.treaty_id!==t.treaty_id)?.clauses??[]:[],anlasmaYetkili=t=>anlasmaYetkim(t,biz(),eskiMaddeler(t)),acikUlkeler=()=>(v.harita.open_countries??
 []).filter(u=>u!==biz()).sort((a,b)=>ulkeAdi(a).localeCompare(ulkeAdi(b),DIL.yerel)),karsi=t=>t.country_a===biz()?t.country_b:t.country_a,sayac=()=>v.kurallar?.data?.civic?.diplomacy?.counter??null,karsiOlur=t=>!!sayac()&&
 (sayac().kinds??[]).includes(t.kind)&&Number(t.round??1)<=Number(sayac().maxCounters??0);function kenarlar(ulke){return(v.d.borders??[]).filter(b=>b.partner===ulke)}async function teklifHazirla(){if(!yetki(
 "line")){teklifQ=null;return}const ortaklar=[...new Set((v.d.borders??[]).map(b=>b.partner))];ortaklar.includes(form.hatUlke)||(form.hatUlke=ortaklar[0]??null);const ks=kenarlar(form.hatUlke);ks.some(
@@ -142,10 +143,11 @@ b>
 ikon">${ikon("hammer")}</span>
           <div><span class="tur">${esc(zamanOnce(x.starts_at))}</span><b>${esc(x.name)}</b><div class="alt">${\u00E7("{n} i\u015F birimi \xB7 {kr} kredi",{n:sayi(x.units),kr:kr(x.wage_cr)})}${x.status===
 "cancelled"?" \xB7 "+\u00E7("kapand\u0131"):Date.parse(x.ends_at)>Date.now()?" \xB7 "+\u00E7("\xE7al\u0131\u015F\u0131yor"):""}</div></div></div>`}))].sort((a,b)=>b.t-a.t).slice(0,30),mallar=(p.materials??
-[]).filter(m=>Number(m.left)>0);mallar.some(m=>m.asset===form.teslimMal)||(form.teslimMal=mallar[0]?.asset??null);const mal=mallar.find(m=>m.asset===form.teslimMal),enCok=mal?Math.max(0,Math.min(Number(
-mal.left),Number(me.supplier_max?.[mal.asset]??0)-Number(me.delivered?.[mal.asset]??0),Durum.stok(mal.asset))):0;form.teslimAdet=Math.max(1,Math.min(form.teslimAdet,enCok||1));const gunluk=Math.max(0,
-Number(me.work_max_per_day??4)-Number(me.work_today??0)),enCokIs=Math.min(gunluk,kalanIs,Number(me.work_max_per_day??4));form.isBirim=Math.max(1,Math.min(form.isBirim,enCokIs||1));const calisabilir=l.
-status==="building"&&!engel;return`<section class="kart santiye-kart" id="santiye-kart" data-santiye="${esc(l.line_id)}">
+[]).filter(m=>Number(m.left)>0);mallar.some(m=>m.asset===form.teslimMal)||(form.teslimMal=mallar[0]?.asset??null);const mal=mallar.find(m=>m.asset===form.teslimMal),sirket=mal?.asset==="insaat@1"?sirketler.
+find(c=>c.id===form.sirket)??null:null;sirket||(form.sirket=null);const eldeki=sirket?Number(sirket.materials):mal?Durum.stok(mal.asset):0,enCok=mal?Math.max(0,Math.min(Number(mal.left),Number(me.supplier_max?.[mal.
+asset]??0)-Number(me.delivered?.[mal.asset]??0),eldeki)):0;sirket&&(form.bagis=!1),form.teslimAdet=Math.max(1,Math.min(form.teslimAdet,enCok||1));const gunluk=Math.max(0,Number(me.work_max_per_day??4)-
+Number(me.work_today??0)),enCokIs=Math.min(gunluk,kalanIs,Number(me.work_max_per_day??4));form.isBirim=Math.max(1,Math.min(form.isBirim,enCokIs||1));const calisabilir=l.status==="building"&&!engel;return`\
+<section class="kart santiye-kart" id="santiye-kart" data-santiye="${esc(l.line_id)}">
         <div class="kart-bas"><div><p class="ust-yazi">${esc(hatTurAd(l.kind))} \xB7 ${esc(ulkeAdi(l.country_a))} \u2013 ${esc(ulkeAdi(l.country_b))}</p><h2 class="b2">${esc(hatAdi(l))}</h2></div>
           <span class="satir" style="gap:6px">${Gorunum.webglVar()?`<button class="dugme sade kucuk-d" id="santiye-mod" aria-pressed="${santiyeMod==="2b"}" title="${santiyeMod==="3b"?\u00E7("Hafif g\xF6r\
 \xFCn\xFCme (2B) ge\xE7"):\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${santiyeMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}
@@ -171,10 +173,14 @@ status==="building"&&!engel;return`<section class="kart santiye-kart" id="santiy
 m.asset))} \xB7 ${\u00E7("depoda {n}",{n:sayi(Durum.stok(m.asset))})}</option>`).join("")}</select></label>
                 <label class="alan"><span>${\u00E7("Adet (en \xE7ok {n})",{n:sayi(enCok)})}</span><input name="adet" type="number" inputmode="numeric" min="1" max="${Math.max(1,enCok)}" value="${form.
 teslimAdet}"></label>
-                <label class="radyo"><input type="checkbox" name="bagis" ${form.bagis?"checked":""}><span><b>${\u00E7("Ba\u011F\u0131\u015Fla")}</b><span class="kucuk">${\u00E7("Para almadan ver; kasa\
-daki para i\u015F\xE7ilere ve \xF6teki malzemeye kal\u0131r.")}</span></span></label>
-                <p class="kucuk" id="teslim-bilgi">${form.bagis?\u00E7("Ba\u011F\u0131\u015F: para almazs\u0131n."):\u00E7("Kasadan alaca\u011F\u0131n: {kr} kredi",{kr:kr(form.teslimAdet*Number(mal?.price_cr??
-0))})}</p>
+                ${mal?.asset==="insaat@1"&&sirketler.length?`<label class="alan" id="teslim-sirket"><span>${\u00E7("Nereden")}</span><select name="sirket"><option value="">${\u00E7("Kendi depomdan ({n\
+})",{n:sayi(Durum.stok("insaat@1"))})}</option>
+                  ${sirketler.map(c=>`<option value="${esc(c.id)}" ${c.id===form.sirket?"selected":""}>${esc(\u00E7("{sirket} deposundan ({n})",{sirket:c.name,n:sayi(c.materials)}))}</option>`).join("")}\
+</select></label>`:""}
+                ${sirket?"":`<label class="radyo"><input type="checkbox" name="bagis" ${form.bagis?"checked":""}><span><b>${\u00E7("Ba\u011F\u0131\u015Fla")}</b><span class="kucuk">${\u00E7("Para alma\
+dan ver; kasadaki para i\u015F\xE7ilere ve \xF6teki malzemeye kal\u0131r.")}</span></span></label>`}
+                <p class="kucuk" id="teslim-bilgi">${sirket?\u00E7("\u015Eirketinin kasas\u0131na ge\xE7ecek: {kr} kredi",{kr:kr(form.teslimAdet*Number(mal?.price_cr??0))}):form.bagis?\u00E7("Ba\u011F\u0131\u015F: p\
+ara almazs\u0131n."):\u00E7("Kasadan alaca\u011F\u0131n: {kr} kredi",{kr:kr(form.teslimAdet*Number(mal?.price_cr??0))})}</p>
                 <button class="dugme altin" type="submit" ${calisabilir&&enCok>0?"":"disabled"}>${ikon("package")}${\u00E7("Teslim et")}</button>`:`<p class="bos">${\u00E7("B\xFCt\xFCn malzeme geldi.")}\
 </p>`}
               <div class="form-mesaj"></div>
@@ -336,14 +342,17 @@ t",()=>{const fd=new FormData(fy);form.yardimUlke=String(fd.get("ulke")),form.ya
 fy),b=$("button[type=submit]",fy),tutar=krediAlt(form.yardim);if(!(tutar>0)){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${\u00E7("Tutar\u0131 denetle.")}\
 </span></div>`;return}b.disabled=!0;try{await Sunucu.yap("aid_offer",{p_target_country:form.yardimUlke,p_amount:tutar}),tost(\u00E7("Yard\u0131m teklifi g\xF6nderildi. Yan\u0131t\u0131 al\u0131c\u0131 \xFClkenin ba\u015Fkan\u0131 ya da D\u0131\u015Fi\u015F\
 leri Bakan\u0131 verir."),"send"),form.yardim="",await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></d\
-iv>`,b.disabled=!1}});const ft=$("#teslim-form",kap);ft?.addEventListener("input",e=>{const fd=new FormData(ft),yeniMal=String(fd.get("mal")??form.teslimMal);if(form.bagis=fd.get("bagis")==="on",form.
-teslimAdet=Math.max(1,Number(fd.get("adet"))||1),yeniMal!==form.teslimMal){form.teslimMal=yeniMal,ciz();return}const mal=(hat?.progress?.materials??[]).find(m=>m.asset===form.teslimMal),bilgi=$("#tesl\
-im-bilgi",ft);bilgi&&(bilgi.textContent=form.bagis?\u00E7("Ba\u011F\u0131\u015F: para almazs\u0131n."):\u00E7("Kasadan alaca\u011F\u0131n: {kr} kredi",{kr:kr(form.teslimAdet*Number(mal?.price_cr??0))}))}),
-ft?.addEventListener("submit",async e=>{e.preventDefault();const yer=$(".form-mesaj",ft),b=$("button[type=submit]",ft),mal=(hat?.progress?.materials??[]).find(m=>m.asset===form.teslimMal);if(!mal)return;
-const beklenen=form.bagis?0:form.teslimAdet*Number(mal.price_cr);b.disabled=!0;try{const r=await Sunucu.yap("line_deliver",{p_line:hat.line_id,p_asset:mal.asset,p_qty:form.teslimAdet,p_donate:form.bagis,
-p_expected_cr:beklenen});tost(Number(r.paid_cr)?\u00E7("{n} {urun} teslim ettin; {kr} kredi ald\u0131n.",{n:sayi(r.qty),urun:varlikAdi(r.asset),kr:kr(r.paid_cr)}):\u00E7("{n} {urun} ba\u011F\u0131\u015Flad\u0131n. Te\u015Fekk\
-\xFCrler!",{n:sayi(r.qty),urun:varlikAdi(r.asset)}),"package"),santiyeOynat=!0,Durum.ozet().catch(()=>{}),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon(
-"circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,b.disabled=!1}});const fw=$("#is-form",kap);fw?.addEventListener("change",()=>{form.isBirim=Number(new FormData(fw).get("birim"))||1}),fw?.addEventListener(
+iv>`,b.disabled=!1}});const ft=$("#teslim-form",kap);ft?.addEventListener("input",e=>{const fd=new FormData(ft),yeniMal=String(fd.get("mal")??form.teslimMal);form.bagis=fd.get("bagis")==="on",form.teslimAdet=
+Math.max(1,Number(fd.get("adet"))||1);const yeniSirket=String(fd.get("sirket")??"")||null;if(yeniMal!==form.teslimMal||yeniSirket!==(form.sirket??null)){form.teslimMal=yeniMal,form.sirket=yeniSirket,ciz();
+return}const mal=(hat?.progress?.materials??[]).find(m=>m.asset===form.teslimMal),bilgi=$("#teslim-bilgi",ft);bilgi&&(bilgi.textContent=form.sirket?\u00E7("\u015Eirketinin kasas\u0131na ge\xE7ecek: {kr} kredi",
+{kr:kr(form.teslimAdet*Number(mal?.price_cr??0))}):form.bagis?\u00E7("Ba\u011F\u0131\u015F: para almazs\u0131n."):\u00E7("Kasadan alaca\u011F\u0131n: {kr} kredi",{kr:kr(form.teslimAdet*Number(mal?.price_cr??
+0))}))}),ft?.addEventListener("submit",async e=>{e.preventDefault();const yer=$(".form-mesaj",ft),b=$("button[type=submit]",ft),mal=(hat?.progress?.materials??[]).find(m=>m.asset===form.teslimMal);if(!mal)
+return;const beklenen=form.bagis?0:form.teslimAdet*Number(mal.price_cr);b.disabled=!0;try{const sirketten=mal.asset==="insaat@1"&&form.sirket?form.sirket:null,r=sirketten?await Sunucu.yap("line_delive\
+r_company",{p_line:hat.line_id,p_company:sirketten,p_asset:mal.asset,p_qty:form.teslimAdet,p_expected_cr:form.teslimAdet*Number(mal.price_cr)}):await Sunucu.yap("line_deliver",{p_line:hat.line_id,p_asset:mal.
+asset,p_qty:form.teslimAdet,p_donate:form.bagis,p_expected_cr:beklenen});tost(sirketten?\u00E7("{n} {urun} \u015Firketinden teslim edildi; kasas\u0131na {kr} kredi ge\xE7ti.",{n:sayi(r.qty),urun:varlikAdi(
+r.asset),kr:kr(r.paid_cr)}):Number(r.paid_cr)?\u00E7("{n} {urun} teslim ettin; {kr} kredi ald\u0131n.",{n:sayi(r.qty),urun:varlikAdi(r.asset),kr:kr(r.paid_cr)}):\u00E7("{n} {urun} ba\u011F\u0131\u015Flad\u0131n. Te\u015Fekk\xFCr\
+ler!",{n:sayi(r.qty),urun:varlikAdi(r.asset)}),"package"),santiyeOynat=!0,Durum.ozet().catch(()=>{}),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("c\
+ircle-alert")}<span>${esc(hataMetni(err))}</span></div>`,b.disabled=!1}});const fw=$("#is-form",kap);fw?.addEventListener("change",()=>{form.isBirim=Number(new FormData(fw).get("birim"))||1}),fw?.addEventListener(
 "submit",async e=>{e.preventDefault();const yer=$(".form-mesaj",fw),b=$("button[type=submit]",fw);b.disabled=!0;try{const r=await Sunucu.yap("line_work",{p_line:hat.line_id,p_units:form.isBirim,p_expected_wage:form.
 isBirim*Number(hat.wage_cr)});tost(\u00E7("\u015Eantiyede \xE7al\u0131\u015F\u0131yorsun: {n} birim, {kr} kredi hesab\u0131na ge\xE7ti. Biti\u015F {zaman}.",{n:sayi(r.units),kr:kr(r.wage_cr),zaman:saatYaz(
 r.ends_at)}),"hammer"),santiyeOynat=!0,Durum.ozet().catch(()=>{}),await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu" style="margin-top:12px">${ikon("circle-alert")}<span>${esc(hataMetni(
@@ -376,4 +385,4 @@ test(olay)&&tazele()}),b4=Durum.dinle("olay",({olay,yuk})=>{if(olay==="chat.mess
 kanal)?tazele():sekme==="ortaklar"&&elcilik3bOrnek?.durumYaz?.(elcilikDurumu());return}/^coop\./.test(olay)&&tazele()}),b5=Gorunum.dinle(()=>{const e=Gorunum.uc()&&!elcilikHata?"3b":"2b",s=Gorunum.uc()&&
 !santiyeHata?"3b":"2b";(e!==elcilikMod||s!==santiyeMod)&&v&&(elcilikMod=e,santiyeMod=s,ciz())}),akisSaat=setInterval(async()=>{if(!(kapandi||sekme!=="akis"||document.hidden||!akisKart.el.isConnected||
 Date.now()-akisAn<55e3)){akisAn=Date.now();try{akisVeri=await Sunucu.cagir("coop_flow"),akisKart.yaz({biz:biz(),status:v.d,akis:akisVeri})}catch{}}},15e3);return()=>{kapandi=!0,durdur(),clearInterval(
-akisSaat),b1(),b2(),b3(),b4(),b5(),elcilikBirak(),santiyeBirak(),akisKart.kapat()}}}),Parcalar.tamam("ek_54_isbirligi","2026-12-14-88137341-78abc9e");
+akisSaat),b1(),b2(),b3(),b4(),b5(),elcilikBirak(),santiyeBirak(),akisKart.kapat()}}}),Parcalar.tamam("ek_54_isbirligi","2026-12-15-03f15595-fb1ece4");
