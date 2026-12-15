@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (ek_98w_parti.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (ek_98w_parti.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/parti",{async ac(kap){let v=null,durdur=()=>{},uyeGoster=50,istekGoster=30,bagisTaslak="",bagisOdak=!1;const merkez=PartiMerkezi.ac(),liderIsaret={e:null,id:null};let ittifakSira=null,
 ittifakSiraAnahtar=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("parti");yerTanis("parti");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;async function yukle(){const[p,liste,kurallar,,g,r]=await Promise.
 all([Sunucu.cagir("my_party"),Sunucu.cagir("parties").catch(()=>null),Durum.kurallar(),Durum.ozet(),Sunucu.cagir("alliances").catch(()=>null),Sunucu.cagir("rallies").catch(()=>null),partiRenkleriYukle()]);
@@ -115,7 +115,7 @@ const ist=v.liste?.my_request;kap.innerHTML=`<div class="sayfa yer-ekran parti-y
             <p class="aciklama">${\u00E7("Bir partinin \xFCyesi de\u011Filsin.")}</p></div></div>
           ${YerRehberi.html("riza",riza,yr)}
           <div class="parti-bos-sahne" aria-hidden="true"></div>
-          <div class="izgara iki yer-paneller parti-paneller">
+          <div class="izgara iki yer-paneller parti-paneller">${siyasetYerleriHtml("parti")}
             <div class="yigin"><section class="op" id="parti-yok">${opBas("parti","users-round",\u00E7("Parti"),\u00E7("Bir partin yok"))}
               ${ist?`<div class="bilgi-kutusu" id="istegim">${ikon("hourglass")}<span>${\u00E7("\xDCyelik iste\u011Fin {parti} partisinde bekliyor; parti ba\u015Fkan\u0131 karar verecek. Karar \xE7\u0131kmazsa {zaman} d\xFC\u015Fer.",
 {parti:esc(ist.party??""),zaman:esc(saatYaz(ist.expires_at))})}</span></div>`:""}
@@ -135,7 +135,7 @@ style="--bolum:${PARTI_BOLUM}">
           <span class="cip" style="${partiCipBicem(p.name)}">${ikon("users-round")}${p.join_policy==="approval"?\u00E7("onayl\u0131 \xFCyelik"):\u00E7("\xFCyelik a\xE7\u0131k")}</span></div>
         ${YerRehberi.html("riza",riza,yr)}
         <div id="parti-merkezi-yer"></div>
-        <div class="izgara iki yer-paneller parti-paneller">
+        <div class="izgara iki yer-paneller parti-paneller">${siyasetYerleriHtml("parti")}
           <div class="yigin">${ittifakPaneli(v.g,{p,ben:benimKimlik(),sira:ittifakSira})}${mitingPaneli(v.r)}${liderSecimHtml(p,lider)}${kasaHtml(p)}</div>
           <div class="yigin">${ozetHtml(p,lider)}${renkHtml(p,lider)}${uyelikHtml(p,lider)}${uyelerHtml(p,lider)}</div>
         </div></div>`,$("#parti-merkezi-yer",kap).replaceWith(merkez.el),merkez.yaz(p),bagla(p,lider),kayma){const yp=$(".yer-paneller",kap);yp&&(yp.scrollTop=kayma)}yerUstBagla(kap),YerRehberi.bagla(
@@ -196,4 +196,4 @@ $("#parti-ayril",kap)?.addEventListener("click",()=>pencere({ust:\u00E7("Parti")
 {ad:\u00E7("Ayr\u0131l"),sinif:"mercan",is:()=>islem("party_leave",{},\u00E7("Partiden ayr\u0131ld\u0131n."),"door-open")}]}))}async function islem(fn,args,mesaj,ik){try{await Sunucu.yap(fn,args),tost(
 mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("parti-olay",()=>tazele()),b2=Durum.
 dinle("olay",({olay})=>{/^party\./.test(olay)&&tazele()}),b3=Durum.dinle("ulke-olay",({olay})=>{/^(party\.|election\.(alliance|candidacy_opened|voting_opened))/.test(olay)&&tazele()});return()=>{durdur(),
-b1(),b2(),b3(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),merkez.kapat()}}}),Parcalar.tamam("ek_98w_parti","2026-12-15-6bd683f3-393a5fe");
+b1(),b2(),b3(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),merkez.kapat()}}}),Parcalar.tamam("ek_98w_parti","2026-12-15-c45d154e-88073f7");

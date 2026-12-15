@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/ayarlar",{async ac(kap){const[liste,silme,dog,guven]=await Promise.all([Sunucu.cagir("my_feedback").catch(()=>null),Sunucu.cagir("account_deletion_status").catch(()=>null),Sunucu.cagir(
 "verification_status").catch(()=>null),Sunucu.cagir("trust_status").catch(()=>null)]),email=Sunucu.Giris.kullanici?.email??"",misafir=Sunucu.Giris.misafirMi,gbler=Array.isArray(liste)?liste:liste?.items??
 [],bekleyenSilme=silme?.status==="pending",baslangicKarti=()=>{const o=Durum.v.ozet?.onboarding;if(!o||typeof Rehber!="object")return"";const rol=o.role?Rehber.ROL[o.role]:null;return`<section class="\
@@ -137,11 +137,8 @@ v>
           </section>
           ${baslangicKarti()}
           <section class="kart" id="oyun-kart">
-            <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Yeni oyun")}</p><h2 class="b2">${\u00E7("Ya\u015Fayan \u015Fehir")}</h2></div><span class="ik-kutu">${ikon("trees")}</span></div>
-            <label class="radyo"><input type="checkbox" id="oyun-ayar" ${typeof OyunModu=="object"&&OyunModu.acik?"checked":""}>
-              <span><b>${\u00E7("Yeni oyunu a\xE7")}</b><span class="kucuk">${\u00E7("Meydan tam ekran olur: telefon yatay, kamera karakterinin arkas\u0131ndan; parmak koluyla y\xFCr\xFCr, kap\u0131lardan girersin. K\
-apat\u0131rsan klasik g\xF6r\xFCn\xFCme (dikey, sekmeli) d\xF6nersin.")}</span></span></label>
-            <label class="radyo" style="margin-top:10px"><input type="checkbox" id="mini-kolay" ${typeof CekicOyunu=="object"&&CekicOyunu.kolay?"checked":""}>
+            <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Oyun")}</p><h2 class="b2">${\u00E7("Ya\u015Fayan \u015Fehir")}</h2></div><span class="ik-kutu">${ikon("trees")}</span></div>
+            <label class="radyo"><input type="checkbox" id="mini-kolay" ${typeof CekicOyunu=="object"&&CekicOyunu.kolay?"checked":""}>
               <span><b>${\u00E7("Mini oyunlar: kolay")}</b><span class="kucuk">${hareketAzalt?\u00E7("Hareketi azaltm\u0131\u015Fs\u0131n; kolay ayar \xF6nerilir. Ye\u015Fil b\xF6lge geni\u015F, h\u0131z sabit; iyi i\u015F primi en \xE7ok %10."):
 \u00E7('Ye\u015Fil b\xF6lge geni\u015F, h\u0131z sabit; iyi i\u015F primi en \xE7ok %10. "Karakterim oynas\u0131n" her zaman var.')}</span></span></label>
           </section>
@@ -153,10 +150,7 @@ apat\u0131rsan klasik g\xF6r\xFCn\xFCme (dikey, sekmeli) d\xF6nersin.")}</span><
           <section class="kart">
             <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("ekran::G\xF6r\xFCn\xFCm")}</p><h2 class="b2">${\u00E7("Harita ve 3B")}</h2></div><span class="ik-kutu">${ikon("layers")}</span></di\
 v>
-            <div class="radyo-liste" id="gorunum-secim">${[["oto",\u00E7("Otomatik"),\u00E7("Telefonuna g\xF6re se\xE7ilir; telefon zorlan\u0131rsa hafif g\xF6r\xFCn\xFCme ge\xE7er.")],["3b",\u00E7("3\
-B"),\u00E7("Her zaman 3B. Pili daha \xE7ok harcar.")],["2b",\u00E7("Hafif (2B)"),\u00E7("D\xFCz harita; en az pil. Oyunun her i\u015Fi aynen oynan\u0131r.")]].map(([k,ad,a])=>`<label class="radyo"><in\
-put type="radio" name="gorunum" value="${k}" ${Gorunum.secim===k?"checked":""}>
-              <span><b>${ad}</b><span class="kucuk">${a}</span></span></label>`).join("")}</div>
+            <p class="aciklama" id="gorunum-tek">${\u00E7("Oyun 3B oynan\u0131r; telefonun zorlan\u0131rsa g\xF6r\xFCnt\xFCn\xFCn kalitesi kendili\u011Finden d\xFC\u015Fer.")}</p>
             ${Gorunum.webglVar()?"":`<p class="kucuk" style="margin-top:8px">${\u00E7("Bu cihazda 3B \xE7izim a\xE7\u0131lam\u0131yor; hafif g\xF6r\xFCn\xFCm kullan\u0131l\u0131r.")}</p>`}
             <label class="radyo" style="margin-top:10px"><input type="checkbox" id="toren-ayar" ${Toren.acik()?"checked":""}>
               <span><b>${\u00E7("T\xF6renler")}</b><span class="kucuk">${\u00E7("Seviye ya da r\xFCtbe atlay\u0131nca, ba\u015Fkan ya da milletvekili olunca k\u0131sa t\xF6ren; oy verince zarf\u0131n sand\u0131\u011Fa d\xFC\u015F\xFC\u015F\xFC; \xFClken bir \
@@ -218,9 +212,7 @@ catch(()=>{}),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){telHata(f,telMet
 orm",kap).hidden=!0,$("#telefon-form",kap).hidden=!1}),$("#topluluk-kurallar",kap).onclick=()=>toplulukKurallari({kabul:!Durum.v.ozet?.character?.terms_accepted}),$("#moderasyon-kayitlarim",kap).onclick=
 ()=>yaptirimlarimAc(),$("#dil-secim",kap).addEventListener("change",async e=>{await Promise.all([Sunucu.cagir("locale_set",{p_locale:e.target.value}).catch(()=>{}),Sunucu.Giris.dilYaz(e.target.value)]),
 DIL.ayarla(e.target.value)}),$("#mini-kolay",kap)?.addEventListener("change",e=>{CekicOyunu.kolayAyarla(e.target.checked),tost(e.target.checked?\u00E7("Mini oyunlar kolay ayarda."):\u00E7("Mini oyunla\
-r ola\u011Fan ayarda."),"hammer")}),$("#oyun-ayar",kap)?.addEventListener("change",e=>{OyunModu.ayarla(e.target.checked),tost(e.target.checked?\u00E7("Yeni oyun a\xE7\u0131k; meydana ge\xE7iliyor."):\u00E7(
-"Klasik g\xF6r\xFCn\xFCm se\xE7ildi."),"trees"),e.target.checked&&Kabuk.git("meydan/meydan")}),$("#gorunum-secim",kap).addEventListener("change",e=>{Gorunum.ayarla(e.target.value),tost(\u00E7("G\xF6r\xFCn\xFCm\
- kaydedildi."),"layers")}),$("#yazi-secim",kap).addEventListener("change",e=>{YaziBoyu.ayarla(e.target.value),tost(\u00E7("Yaz\u0131 boyu kaydedildi."),"zoom-in")}),$("#toren-ayar",kap).addEventListener(
+r ola\u011Fan ayarda."),"hammer")}),$("#yazi-secim",kap).addEventListener("change",e=>{YaziBoyu.ayarla(e.target.value),tost(\u00E7("Yaz\u0131 boyu kaydedildi."),"zoom-in")}),$("#toren-ayar",kap).addEventListener(
 "change",e=>{Toren.ayarla(e.target.checked),tost(e.target.checked?\u00E7("T\xF6renler a\xE7\u0131k."):\u00E7("T\xF6renler kapal\u0131."),"party-popper")}),$("#titresim-ayar",kap).addEventListener("cha\
 nge",e=>{Titresim.ayarla(e.target.checked),tost(e.target.checked?\u00E7("Titre\u015Fim a\xE7\u0131k."):\u00E7("Titre\u015Fim kapal\u0131."),"volume-2"),e.target.checked&&Titresim.titret("hafif")}),$("\
 #ortam-secim",kap).addEventListener("change",e=>{Ses.ayarlaOrtam(e.target.value),tost(e.target.value==="kapali"?\u00E7("Ortam sesi kapal\u0131."):\u00E7("Ortam sesi kaydedildi."),"volume-2")}),$("#muz\
@@ -250,4 +242,4 @@ s="aciklama">${\u00E7("Karakterin, mesajlar\u0131n ve ki\u015Fisel verilerin sil
 {ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Silme talebini g\xF6nder"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("account_deletion_request",{p_confirm:onay}),tost(\u00E7("Silme talebin al\u0131nd\u0131."),
 "circle-alert"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){if(err.kod==="REAUTH_REQUIRED"){tost(\u00E7("G\xFCvenlik i\xE7in \xE7\u0131k\u0131\u015F yap\u0131p yeniden giri\u015F yap, sonra tekrar dene."),
 "lock");return}tost(hataMetni(err),"circle-alert")}}}]}),document.getElementById("silme-onay")?.addEventListener("input",e=>{onay=e.target.value})});const b1=Durum.dinle("ozet",()=>{const k=$("#baslan\
-gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-15-6bd683f3-393a5fe");
+gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-15-c45d154e-88073f7");

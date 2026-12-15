@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (ek_38_gorunus_ekran.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (ek_38_gorunus_ekran.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/gorunum",{async ac(kap){const evden=GiyinmeKosesi.evden;GiyinmeKosesi.evden=!1;let v=null,secim=null,mod=null,hata3b=!1,kapandi=!1,gonderiliyor=!1,rutbeSayisi=12,magaza=null,gardirop=null;
 async function yukle(){const[l,kurallar,m,w]=await Promise.all([Sunucu.cagir("my_look"),Durum.kurallar(),Sunucu.cagir("store_view").catch(()=>null),Sunucu.cagir("wardrobe").catch(()=>null)]);v=l,magaza=
 m,gardirop=w,rutbeSayisi=kurallar?.data?.combat?.war2?.ranks?.length??12,secim=gorunusTaslak?.kimlik===v.character_id?{...gorunusTaslak.look}:{...kayitli()},giysiEsle()}function giysiEsle(){for(const alan of[
@@ -18,7 +18,7 @@ k??null)!==(kayitli().forma?.k??null),sahipler=yuva=>(magaza?.products??[]).filt
             <div class="figur-2b" id="figur-2b" hidden></div>
           </div>
           <div class="satir figur-alt"><span class="kucuk" id="figur-ipucu"></span>
-            <button class="dugme sade kucuk-d" id="figur-mod">${ikon("layers")}<span id="figur-mod-yazi">${\u00E7("2B")}</span></button></div>
+            <button data-gorunum-dugme class="dugme sade kucuk-d" id="figur-mod">${ikon("layers")}<span id="figur-mod-yazi">${\u00E7("2B")}</span></button></div>
           <div class="figur-eylemler" id="figur-eylemler" hidden>
             <button type="button" class="figur-eylem-ac" id="figur-eylem-ac" aria-expanded="false">${ikon("person-standing")}<span>${\u00E7("Hareketler")}</span>${ikon("chevron-down")}</button>
             <p class="ust-yazi">${\u00E7("Hareketler")}</p>
@@ -194,4 +194,4 @@ sahneEl&&Uc.cizici.renderer.domElement.remove(),mod="2b",sahneEl.dataset.mod="2b
 $("#figur-mod",kap).onclick=()=>{hata3b=!1,Gorunum.ayarla(mod==="3b"?"2b":"3b")},await modKur();const b0=Gorunum.dinle(()=>{kapandi||(hata3b=!1,modKur())}),b1=Durum.dinle("olay",({olay})=>{if(/^(boutique\.|hobby\.completed|garment\.gift)/.
 test(olay)){Sunucu.cagir("wardrobe").then(w=>{kapandi||!w||(gardirop=w,gardiropCiz())}).catch(()=>{});return}/^(war\.|progress\.)/.test(olay)&&Sunucu.cagir("my_look").then(l=>{kapandi||(v=l,giysiEsle(),
 degistir())}).catch(()=>{})});return()=>{kapandi=!0,b0(),b1();for(const x of["eylemBitti","kiyafet","kilit"])figur3bOrnek?.dinle(x,null);sahneBirak()}}}),Parcalar.tamam("ek_38_gorunus_ekran","2026-12-\
-15-6bd683f3-393a5fe");
+15-c45d154e-88073f7");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (ek_39_golge.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (ek_39_golge.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/golge",{async ac(kap){let v=null,k=null,p=null,vg=null,sc=null,sekme="kacak";try{const s=sessionStorage.getItem("civora.golge");["kara","kolluk","vurgun","sicil"].includes(s)&&(sekme=
 s)}catch{}let durdur=()=>{},varisDeneme=0,sinirMod=Gorunum.uc()?"3b":"2b",sinirHata=!1,kapandi=!1,sinirSaat=0,karakolMod=Gorunum.uc()?"3b":"2b",karakolHata=!1,karakolSaat=0,masaMod=Gorunum.uc()?"3b":"\
 2b",masaHata=!1,vgBekleT=0,mahkemeMod=Gorunum.uc()?"3b":"2b",mahkemeHata=!1,scBekleT=0;const scSayac={n:0},davadaGorulen=new Set,vgSayac={n:0},yoldaGorulen=new Set,planlandaGorulen=new Set,oynanan=new Set;
@@ -49,8 +49,8 @@ status]??"yolda",yazi=durum==="yolda"?\u00E7("Y\xFCk {ulke} g\xFCmr\xFC\u011F\xF
 "satildi"?\u00E7("Bariyer kalkt\u0131: y\xFCk ge\xE7ti ve kara al\u0131c\u0131ya sat\u0131ld\u0131."):durum==="yakalandi"?\u00E7("G\xFCmr\xFCkte yakaland\u0131n: y\xFCk ve ceza {ulke} hazinesine ge\xE7ti.",
 {ulke:esc(ulkeAdi(s.customs_country_id))}):\u00E7("Geri d\xF6nd\xFCn; y\xFCk sende kald\u0131.");return`<section class="kart sinir-kart" id="sinir-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("S\u0131n\u0131r kap\u0131s\u0131")}</p><h2 class="b2">${esc(bolgeAdi(s.from))} \u2192 ${esc(bolgeAdi(s.to))}</h2></div>
-          ${Gorunum.webglVar()?`<button class="dugme sade kucuk-d" id="sinir-mod" aria-pressed="${sinirMod==="2b"}" title="${sinirMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7("3B g\xF6\
-r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${sinirMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
+          ${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="sinir-mod" aria-pressed="${sinirMod==="2b"}" title="${sinirMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):
+\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${sinirMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
         <div class="sinir-sahne sahne3b" id="sinir-sahne" data-mod="${sinirMod}" data-durum="${durum}">
           ${sinirMod==="3b"?`<div class="yukleniyor${sinir3bOrnek?" bitti":""}" id="sinir-yukleniyor"><div class="yukleniyor-ic"><img src="img/amblem.png" alt=""><span>${\u00E7("S\u0131n\u0131r kap\u0131s\u0131 a\xE7\u0131l\u0131yor\u2026")}\
 </span></div></div>`:""}
@@ -114,8 +114,8 @@ p.on_duty.gendarme),ulkeRenk:ulkeRenk(p.country_id),gozalti:karakolGozalti(),ken
  tarihinde biter.",{zaman:esc(saatYaz(d.ends_at))}):\u00E7("Bu b\xF6lgede \u015Fu an {p} polis ve {j} jandarma n\xF6bette.",{p:sayi(p.on_duty.police),j:sayi(p.on_duty.gendarme)})+" "+\u00E7("Son 24 sa\
 atin devriyesi: polis {p}, jandarma {j}.",{p:devriyeSure(p.patrol.police_minutes),j:devriyeSure(p.patrol.gendarme_minutes)});return`<section class="kart karakol-kart" id="karakol-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Karakol")}</p><h2 class="b2">${esc(bolgeAdi(p.location))}</h2></div>
-          ${Gorunum.webglVar()?`<button class="dugme sade kucuk-d" id="karakol-mod" aria-pressed="${karakolMod==="2b"}" title="${karakolMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7(
-"3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${karakolMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
+          ${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="karakol-mod" aria-pressed="${karakolMod==="2b"}" title="${karakolMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):
+\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${karakolMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
         <div class="karakol-sahne sahne3b" id="karakol-sahne" data-mod="${karakolMod}" data-gozalti="${d?1:0}">
           ${karakolMod==="3b"?`<div class="yukleniyor${karakol3bOrnek?" bitti":""}" id="karakol-yukleniyor"><div class="yukleniyor-ic"><img src="img/amblem.png" alt=""><span>${\u00E7("Karakol a\xE7\u0131l\u0131yor\
 \u2026")}</span></div></div>`:""}
@@ -362,8 +362,8 @@ x.status==="failed"?\u00E7("Vurgun bast\u0131r\u0131ld\u0131: polis ekibi yakala
 ef}. \xD6d\xFCl {kr} kredi; planlay\u0131p arkada\u015Flar\u0131n\u0131 \xE7a\u011F\u0131r\u0131rs\u0131n.",{hedef:esc(VG_HEDEF[hedef]),kr:kr(vg.rule.targets[hedef].rewardCr)});return`<section class="\
 kart masa-kart" id="masa-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Planlama masas\u0131")}</p><h2 class="b2">${esc(VG_HEDEF[hedef])} \xB7 ${esc(bolgeAdi(x?.region_id??vg.location))}</h2></div>
-          ${Gorunum.webglVar()?`<button class="dugme sade kucuk-d" id="masa-mod" aria-pressed="${masaMod==="2b"}" title="${masaMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7("3B g\xF6r\xFCn\
-\xFCme ge\xE7")}">${ikon("layers")}${masaMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
+          ${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="masa-mod" aria-pressed="${masaMod==="2b"}" title="${masaMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):
+\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${masaMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
         <div class="masa-sahne sahne3b" id="masa-sahne" data-mod="${masaMod}" data-durum="${esc(x?.status??"bos")}">
           ${masaMod==="3b"?`<div class="yukleniyor${masa3bOrnek?" bitti":""}" id="masa-yukleniyor"><div class="yukleniyor-ic"><img src="img/amblem.png" alt=""><span>${\u00E7("Planlama masas\u0131 a\xE7\u0131l\u0131yor\u2026")}\
 </span></div></div>`:""}
@@ -551,8 +551,8 @@ ahkemesinde {n} dosya yarg\u0131\xE7 bekliyor.",{ulke:esc(ulkeAdi(sc.court.count
 mahkeme-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Mahkeme salonu")}</p><h2 class="b2">${a?`${esc(SC_TUR[a.kind]??a.kind)} \xB7 ${esc(ulkeAdi(a.country_id))}`:esc(ulkeAdi(sc.court.country_id))}\
 </h2></div>
-          ${Gorunum.webglVar()?`<button class="dugme sade kucuk-d" id="mahkeme-mod" aria-pressed="${mahkemeMod==="2b"}" title="${mahkemeMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7(
-"3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${mahkemeMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
+          ${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="mahkeme-mod" aria-pressed="${mahkemeMod==="2b"}" title="${mahkemeMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):
+\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${mahkemeMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
         <div class="mahkeme-sahne sahne3b" id="mahkeme-sahne" data-mod="${mahkemeMod}" data-durum="${esc(a?.status??"bos")}">
           ${mahkemeMod==="3b"?`<div class="yukleniyor${mahkeme3bOrnek?" bitti":""}" id="mahkeme-yukleniyor"><div class="yukleniyor-ic"><img src="img/amblem.png" alt=""><span>${\u00E7("Mahkeme salonu a\
 \xE7\u0131l\u0131yor\u2026")}</span></div></div>`:""}
@@ -851,4 +851,4 @@ test(olay)&&(varisDeneme=0,tazele())}),b2=Gorunum.dinle(()=>{const yeni=Gorunum.
 uc()&&!mahkemeHata?"3b":"2b";(yeni!==sinirMod||yeniKarakol!==karakolMod||yeniMasa!==masaMod||yeniMahkeme!==mahkemeMod)&&v&&(sinirMod=yeni,karakolMod=yeniKarakol,masaMod=yeniMasa,mahkemeMod=yeniMahkeme,
 ciz())});return sokakSaat=setInterval(()=>{document.hidden||sekme!=="kara"||!k||Sunucu.cagir("city_pulse").then(x=>{kapandi||!x||(nabiz=x,sokak.yaz({k,nabiz,run:v.run}))}).catch(()=>{})},6e4),()=>{kapandi=
 !0,durdur(),b1(),b2(),clearInterval(sinirSaat),clearInterval(karakolSaat),clearInterval(sokakSaat),clearTimeout(vgBekleT),clearTimeout(scBekleT),sinirBirak(),karakolBirak(),masaBirak(),mahkemeBirak(),
-sokak.kapat()}}}),Parcalar.tamam("ek_39_golge","2026-12-15-6bd683f3-393a5fe");
+sokak.kapat()}}}),Parcalar.tamam("ek_39_golge","2026-12-15-c45d154e-88073f7");

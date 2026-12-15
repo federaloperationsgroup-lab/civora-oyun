@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (uc_94_meydan3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (uc_94_meydan3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydan3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.3,1e3);let w=1,h=1,
 kirli=!0,kapEl=null,etiketKap=null,gorunur=!0,gozcu=null,kaliteAdi=typeof Gorunum=="object"?Gorunum.kalite():"orta";const hareketAzalt=matchMedia("(prefers-reduced-motion: reduce)").matches;let simge=null,
 simgeAnahtar="",saygi=null,simgePus=()=>{},sehirK=null,sehirP=null,sehirAnahtar="",sehirEvler=[],evYafta={},evYer=new Map,sehirIsletmeler=[],atolyeYer=new Map;const SAYGI_YUKSEL=13,SAYGI_FOV=20,SAYGI_ALT=12;
@@ -68,7 +68,7 @@ alin.position.set(0,1.9+yuk,-20.4),meclisGrup.add(alin);const tab=tuvalDoku(512,
 {metalness:.5,roughness:.4}),0,4.8,-17.95)),S.havuzKat>=2){const k=golgeli(new THREE.Mesh(new THREE.SphereGeometry(3.2,28,14,0,Math.PI*2,0,Math.PI/2),M("#7FA6A0",{roughness:.45,metalness:.25})));k.position.
 set(0,1.2+yuk+.2,-23.4),meclisGrup.add(k,silindir(3.3,3.3,.8,mermer,0,1.2+yuk-.5,-23.4,28)),kubbe=k}else kubbe=null;meclisBayrak.g.position.set(0,1.9+yuk+2.6,-21.2),meclisGrup.add(meclisBayrak.g)}function meclisAdYaz(){
 if(!meclisTabela)return;const g=meclisTabela.g;g.clearRect(0,0,512,96),g.fillStyle="#5A4E3A",g.font="bold 58px Georgia, 'Times New Roman', serif",g.textAlign="center",g.textBaseline="middle",g.fillText(
-\u00E7("MECL\u0130S").toLocaleUpperCase(DIL.yerel),256,52),meclisTabela.t.needsUpdate=!0}const ekran=new THREE.Group;ekran.add(kutu(.14,1.4,.14,M("#3A3F45",{metalness:.4,roughness:.5}),-1.1,0,0),kutu(
+\u00E7("S\u0130YASET").toLocaleUpperCase(DIL.yerel),256,52),meclisTabela.t.needsUpdate=!0}const ekran=new THREE.Group;ekran.add(kutu(.14,1.4,.14,M("#3A3F45",{metalness:.4,roughness:.5}),-1.1,0,0),kutu(
 .14,1.4,.14,M("#3A3F45",{metalness:.4,roughness:.5}),1.1,0,0)),ekran.add(kutu(3.2,1.9,.16,M("#22262B",{roughness:.5}),0,1.3,0));const ekranYazi=tuvalDoku(512,288),ekranYuz=new THREE.Mesh(new THREE.PlaneGeometry(
 2.96,1.66),new THREE.MeshBasicMaterial({map:ekranYazi.t,toneMapped:!1}));ekranYuz.position.set(0,2.25,.085),ekran.add(ekranYuz),ekran.position.set(Y.kayitlar.x,.02,Y.kayitlar.z),sahne.add(tikla(ekran,
 "ekran"));let ekranAnahtar=null;function ekranCiz(){const k=JSON.stringify([d.kayitlar,d.ulke,DIL.kod]);if(k===ekranAnahtar)return;ekranAnahtar=k;const g=ekranYazi.g;g.fillStyle="#0F1A24",g.fillRect(0,
@@ -744,4 +744,4 @@ sevincBitis||uzgunBitis&&performance.now()>=uzgunBitis)&&(sevincBitis=uzgunBitis
 t),tepkiGuncelle(),rehberleriYaz(t,gdt),!hareketAzalt){kalabalik.guncelle(t);for(const[i,b]of[...bayraklar,devletBayrak,meclisBayrak,...damalilar].entries())b.g.visible!==!1&&dalga(b,t+i*.7,.6);susGrup.
 visible&&balonlar.forEach((b,j)=>{b.visible&&(b.position.y=b.userData.y0+Math.sin(t*1.3+j)*.05)}),(d.hava==="yagmur"||d.hava==="kar")&&havaYaz(t),kuslar.count&&kuslarYaz(t);for(const f of fiskiyeler)f.
 scale.y=1+Math.sin(t*5)*.06}etiketKonumla(),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}};return sinamaYaz({meydan3b:api,meydanYer:MEYDAN_YER}),api}Parcalar.tamam("uc_94_meydan3b","2026-12-1\
-5-6bd683f3-393a5fe");
+5-c45d154e-88073f7");

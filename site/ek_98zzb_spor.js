@@ -1,13 +1,18 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/spor",{async ac(kap){let v=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,gorunus,secilen=null,rekorSekme="sehir";const siralama={country:null,world:null},siralamaHata={country:null,
 world:null},salon=SporSalonu.ac(),ben=()=>Durum.v.ozet?.character??{},R=()=>sporKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.scrollIntoView({behavior:hareketAzalt?
-"auto":"smooth",block:"start"});salon.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="alet"){git(me().active?"#spor-antrenman":`#spor-kart-${id}`);return}if(ad==="tablo"){git("#\
-spor-rekor");return}if(ad==="aletler"){git("#spor-aletler");return}if(ad==="antrenor"){git("#spor-antrenorler");return}git("#spor-seviye")});const antrenorler=()=>v?.gym?.trainers??[],seciliAntrenor=()=>{
-const t=antrenorler().find(x=>x.trainer_id===secilen);return t&&!t.me&&t.here&&Number(t.left)>0?t:null},oranlar=antrenor=>({antrenor,proje:Number(v?.gym?.project_ppm??0),durum:v?.gym?.equipment?Number(
-v.gym.equipment.condition_ppm):null});async function yukle(){try{const[x,bak]=await Promise.all([Sunucu.cagir("gym"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Durum.kurallar().catch(
-()=>null)]);v=x,gorunus===void 0&&(gorunus=bak?.look??null),saatFarki=v?.server_time?Date.parse(v.server_time)-Date.now():saatFarki,hata=null}catch(e){hata=e}}function sureliHtml(a){const bas=Date.parse(
-a.starts_at),son2=Date.parse(a.ends_at),oran=Math.max(0,Math.min(1,(simdi()-bas)/Math.max(1,son2-bas))),kalan=Math.max(0,Math.ceil((son2-simdi())/1e3)),arkadas=(v.gym?.trainees??[]).filter(x=>x.partner&&
-!x.me);return`<section class="kart" id="spor-antrenman" data-spor-sure="${esc(a.kind)}">
+"auto":"smooth",block:"start"}),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".spor-paneller",kap);if(!yerModu()||
+!p){salon.odak(-1,1);return}const sol=p.getBoundingClientRect().left-12,ust=($(".yer-ust",kap)?.getBoundingClientRect().bottom??0)+6;salon.odak(-1,Math.max(-.3,Math.min(1,sol/Math.max(1,innerWidth)*2-
+1)),1-2*ust/Math.max(1,innerHeight))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function aletOdakla(tur){const a=me().active,hedef=(a?null:$(`#spor-kart-${CSS.escape(tur)}`,kap))??
+$("#spor-antrenman",kap);if(hedef){hedef.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),hedef.classList.remove("vurgu-yan"),hedef.offsetWidth,hedef.classList.add("vurgu-yan"),$(
+a?"#spor-vazgec":`[data-spor-basla='${CSS.escape(tur)}']`,hedef)?.focus({preventScroll:!0});for(const b of $$("[data-spor-alet]",kap))b.setAttribute("aria-pressed",String(b.dataset.sporAlet===(a?.kind??
+tur)))}}salon.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="alet"&&yerModu()){aletOdakla(id);return}if(ad==="alet"){git(me().active?"#spor-antrenman":`#spor-kart-${id}`);return}
+if(ad==="tablo"){git("#spor-rekor");return}if(ad==="aletler"){git("#spor-aletler");return}if(ad==="antrenor"){git("#spor-antrenorler");return}git("#spor-seviye")});const antrenorler=()=>v?.gym?.trainers??
+[],seciliAntrenor=()=>{const t=antrenorler().find(x=>x.trainer_id===secilen);return t&&!t.me&&t.here&&Number(t.left)>0?t:null},oranlar=antrenor=>({antrenor,proje:Number(v?.gym?.project_ppm??0),durum:v?.
+gym?.equipment?Number(v.gym.equipment.condition_ppm):null});async function yukle(){try{const[x,bak]=await Promise.all([Sunucu.cagir("gym"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,
+Durum.kurallar().catch(()=>null)]);v=x,gorunus===void 0&&(gorunus=bak?.look??null),saatFarki=v?.server_time?Date.parse(v.server_time)-Date.now():saatFarki,hata=null}catch(e){hata=e}}function sureliHtml(a){
+const bas=Date.parse(a.starts_at),son2=Date.parse(a.ends_at),oran=Math.max(0,Math.min(1,(simdi()-bas)/Math.max(1,son2-bas))),kalan=Math.max(0,Math.ceil((son2-simdi())/1e3)),arkadas=(v.gym?.trainees??[]).
+filter(x=>x.partner&&!x.me);return`<section class="kart" id="spor-antrenman" data-spor-sure="${esc(a.kind)}">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("S\xFCren antrenman\u0131n")} \xB7 ${esc(bolgeAdi(a.region_id))}</p>
           <h2 class="b2">${ikon(sporIkon(a.kind))} ${esc(sporAdi(a.kind))}</h2></div><span class="cip deniz">${\u00E7("S\xFCr\xFCyor")}</span></div>
         <div class="cubuk deniz" style="margin-top:4px"><i id="spor-ilerleme" style="width:${(oran*100).toFixed(1)}%"></i></div>
@@ -244,9 +249,17 @@ section class="kart" id="spor-kurallar"><div class="kart-bas"><div><p class="ust
 >${ikon("book-open")}</span></div>
         <div class="liste">${maddeler.map(([ik,x])=>`<div class="liste-satir"><span class="liste-ikon">${ikon(ik)}</span><div><div class="alt" style="margin:0">${esc(x)}</div></div><span></span></div>`).
 join("")}</div>
-      </section>`}function ciz(){if(kapandi)return;if(hata&&!v){kap.innerHTML=`<div class="sayfa"><div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(hata))}</span></div>
-          <button class="dugme ikincil" style="margin-top:14px" id="spor-yeniden">${\u00E7("Yeniden dene")}</button></div>`,$("#spor-yeniden",kap).onclick=()=>tazele();return}const burada=!!v.gym;kap.
-innerHTML=`<div class="sayfa" data-spor-bolge="${esc(v.gym?.region_id??"")}">
+      </section>`}function ciz(){if(kapandi)return;if(hata&&!v){kap.innerHTML=`<div class="sayfa spor-hata">${typeof yerUstHtml=="function"?yerUstHtml({ust:\u00E7("Spor salonu"),ad:\u00E7("Spor salonu"),
+kapi:""}):""}
+          <div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(hata))}</span></div>
+          <button class="dugme ikincil" style="margin-top:14px" id="spor-yeniden">${\u00E7("Yeniden dene")}</button></div>`,$("#spor-yeniden",kap).onclick=()=>tazele(),typeof yerUstBagla=="function"&&
+yerUstBagla(kap);return}const burada=!!v.gym,a=me().active,kayma=$(".spor-paneller",kap)?.scrollTop??0,kisayol=`<nav class="ev-isler is-yerler spor-alet-kisa" aria-label="${esc(\u00E7("Salonun aletler\
+i"))}">${SPOR_ALETLERI.map(x=>`<button type="button"
+          class="ev-is is-yer spor-alet${a&&a.kind!==x.tur?" kilitli":""}" data-spor-alet="${x.tur}" aria-pressed="${a?.kind===x.tur}">${ikon(sporIkon(x.tur))}<span><b>${esc(sporAdi(x.tur))}</b>
+          <small>${esc(a?.kind===x.tur?\u00E7("Antrenman\u0131n s\xFCr\xFCyor"):x.ad)}</small></span></button>`).join("")}</nav>`;if(kap.innerHTML=`<div class="sayfa yer-ekran spor-yer-ekran" data-spo\
+r-bolge="${esc(v.gym?.region_id??"")}">
+        ${typeof yerUstHtml=="function"?yerUstHtml({ust:burada?\u00E7("Spor salonu \xB7 {sehir}",{sehir:bolgeAdi(v.gym.region_id)}):\u00E7("Spor salonu"),ad:burada?a?\u00E7("{tur} antrenman\u0131n s\xFCr\xFCyor",
+{tur:sporAdi(a.kind)}):\u00E7("Aletler seni bekliyor"):\u00E7("Yoldas\u0131n"),kapi:""}):""}
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("\u015Eehrim")}</p><h1 class="b1">${esc(burada?\u00E7("{sehir} spor salonu",{sehir:bolgeAdi(v.gym.region_id)}):\u00E7("Spor salonu"))}<\
 /h1>
           <p class="aciklama">${\u00E7("Kuvvet, kardiyo, boks ve esneklik. Atletik seviyen y\xFCkseldik\xE7e v\xFCcudun g\xFC\xE7lenir, i\u015Flerin k\u0131sal\u0131r, yar\u0131\u015Flarda h\u0131zlan\u0131rs\u0131n.")}\
@@ -254,38 +267,40 @@ innerHTML=`<div class="sayfa" data-spor-bolge="${esc(v.gym?.region_id??"")}">
           <div class="oneri-dugmeler">${kareSahneDugmeHtml("gym",v.gym?.region_id)}<span class="cip ${burada?"yesil":""}" id="spor-burada">${ikon("map-pin")}${esc(burada?\u00E7("\u015Eehirdesin"):\u00E7(
 "Yoldas\u0131n"))}</span></div></div>
         <div id="spor-salon-yer"></div>
-        <div class="izgara iki spor-izgara" style="margin-top:20px">
+        <div class="izgara iki spor-izgara yer-paneller spor-paneller" style="margin-top:20px">
+          ${burada?kisayol:""}
           <div class="yigin">${antrenmanHtml()}${sonucHtml()}${uyelikHtml()}${antrenorlerHtml()}${salondakilerHtml()}</div>
           <div class="yigin">${seviyeHtml()}${aletlerHtml()}${antrenorlugumHtml()}${faydaHtml()}${rekorHtml()}${gecmisHtml()}${kurallarHtml()}</div>
-        </div></div>`,$("#spor-salon-yer",kap)?.replaceWith(salon.el),salon.yaz({v,ben:{id:ben().id,ad:ben().name,gorunus,ulke:ben().citizenship},saatFarki}),bagla()}async function isle(fn,basari){if(!mesgul){
-mesgul=!0;try{const y=await fn();if(kapandi)return;basari?.(y),Durum.ozet().catch(()=>{}),await yukle()}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=!1,kapandi||
-ciz()}}}function bagla(){for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-spor-kisi]",kap))b.onclick=()=>profilAc(b.dataset.sporKisi);for(const b of $$(
-"[data-spor-basla]",kap))b.onclick=()=>{const tur=b.dataset.sporBasla,t=seciliAntrenor();isle(()=>Sunucu.yap("gym_start",t?{p_kind:tur,p_trainer:t.trainer_id}:{p_kind:tur}),()=>{tost(t?\u00E7("{tur} a\
-ntrenman\u0131 antren\xF6r\xFCnle ba\u015Flad\u0131: {dk} dakika.",{tur:sporAdi(tur),dk:sayi(R().session?.minutes??20)}):\u00E7("{tur} antrenman\u0131 ba\u015Flad\u0131: {dk} dakika. Salonda aletinin ba\u015F\u0131ndas\u0131n.",
-{tur:sporAdi(tur),dk:sayi(R().session?.minutes??20)}),sporIkon(tur)),secilen=null,salon.oyna("basla")})};for(const b of $$("[data-spor-antrenor-sec]",kap))b.onclick=()=>{secilen=b.dataset.sporAntrenorSec||
-null,ciz(),secilen&&(git("#spor-antrenman"),tost(\u00E7("Antren\xF6r\xFCn se\xE7ildi; antrenman\u0131 ba\u015Flat\u0131nca yan\u0131nda olur."),"whistle"))};const ab=$("#spor-antrenor-birak",kap);ab&&
-(ab.onclick=()=>{secilen=null,ciz()});const uo=$("#spor-uye-ol",kap);uo&&(uo.onclick=()=>{const u=R().membership;pencere({ust:\u00E7("Salon \xFCyeli\u011Fi"),baslik:\u00E7("{n} g\xFCnl\xFCk \xFCyelik",
-{n:sayi(u?.days??7)}),govde:`<p class="aciklama">${esc(\u00E7("{kr} kredi \xF6dersin; {g} g\xFCn boyunca {sehir} salonunda seanslar \xFCcretsiz. Ba\u015Fka \u015Fehirlerin salonunda ge\xE7mez.",{kr:kr(
-u?.feeCr??0),g:sayi(u?.days??7),sehir:bolgeAdi(v.gym?.region_id)}))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\xDCye ol"),sinif:"altin",ikon:"ticket",is:()=>isle(()=>Sunucu.yap("gym_members\
-hip_buy",{}),y=>tost(\u00E7("\xDCyesin: {zaman} itibar\u0131yla biter; seanslar \xFCcretsiz.",{zaman:saatYaz(y?.membership?.ends_at??Date.now())}),"ticket"))}]})});const af=$("#spor-antrenor-form",kap);
-af&&(af.onsubmit=e=>{e.preventDefault();const ucret=krediAlt(new FormData(af).get("ucret")),en=Number(R().trainer?.feeMaxCr??200);if(!Number.isFinite(ucret)||ucret<0||ucret>en){tost(\u00E7("\xDCcret 0 il\
-e {en} kredi aras\u0131nda olmal\u0131.",{en:kr(en)}),"circle-alert");return}isle(()=>Sunucu.yap("gym_trainer_open",{p_fee:ucret}),()=>tost(\u00E7("Antren\xF6rl\xFC\u011F\xFCn a\xE7\u0131k: seans ba\u015F\u0131na {kr} kredi.",
-{kr:kr(ucret)}),"whistle"))});const ak=$("#spor-antrenor-kapat",kap);ak&&(ak.onclick=()=>pencere({ust:\u00E7("Antren\xF6rl\xFCk"),baslik:\u00E7("Antren\xF6rl\xFC\u011F\xFC kapat"),govde:`<p class="aci\
-klama">${esc(\u00E7("Yeni \xF6\u011Frenci almazs\u0131n. S\xFCren \xF6\u011Frenci seanslar\u0131 s\xFCrer; \xFCcretleri bitince sana ge\xE7er."))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("K\
-apat"),sinif:"mercan",ikon:"x",is:()=>isle(()=>Sunucu.yap("gym_trainer_close",{}),()=>tost(\u00E7("Antren\xF6rl\xFC\u011F\xFCn kapand\u0131."),"whistle"))}]}));const bk=$("#spor-bakim",kap);bk&&(bk.onclick=
-()=>{const e=R().equipment,k=v.gym?.keeper??{};pencere({ust:\u00E7("Salonun aletleri"),baslik:\u00E7("Bak\u0131m yapt\u0131r"),govde:`<p class="aciklama">${esc(k.role==="mayor"?\u00E7("{kr} kredi bele\
-diye b\xFCt\xE7esinden harcan\u0131r (belediye defterine yaz\u0131l\u0131r); aletler %100 olur.",{kr:kr(e?.maintenanceCr??0)}):\u00E7("{kr} kredi \xFClkenin hazinesinden harcan\u0131r; aletler %100 olur.",
-{kr:kr(e?.maintenanceCr??0)}))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Bak\u0131m yapt\u0131r"),sinif:"altin",ikon:"wrench",is:()=>isle(()=>Sunucu.yap("gym_maintain",{p_region:v.gym?.region_id}),
-()=>tost(\u00E7("Aletlerin bak\u0131m\u0131 yap\u0131ld\u0131: %100."),"wrench"))}]})});for(const b of $$("[data-spor-rekor-sekme]",kap))b.onclick=()=>{rekorSekme=b.dataset.sporRekorSekme;const kapsam=rekorSekme===
-"ulke"?"country":rekorSekme==="dunya"?"world":null;ciz(),kapsam&&siralamaYukle(kapsam)};const vz=$("#spor-vazgec",kap);vz&&(vz.onclick=()=>{const a=me().active;a&&pencere({ust:sporAdi(a.kind),baslik:\u00E7(
-"Antrenmandan vazge\xE7"),govde:`<p class="aciklama">${esc(\u00E7("\xDCcret ve erzak geri d\xF6ner; bug\xFCnk\xFC hakk\u0131ndan say\u0131lmaz. Bu seanstan puan ve rekor gelmez."))}</p>`,dugmeler:[{ad:\u00E7(
-"Devam et")},{ad:\u00E7("Vazge\xE7"),sinif:"mercan",ikon:"x",is:()=>isle(()=>Sunucu.yap("gym_cancel",{}),y=>tost(y?.closed?.status==="done"?\u00E7("Antrenman\u0131n zaten bitmi\u015Fti; sonucun a\u015Fa\u011F\u0131da."):
-\u00E7("Antrenmandan vazge\xE7tin; \xFCcret ve erzak geri d\xF6nd\xFC."),"x"))}]})})}function sayacYaz(){const el=$("#spor-kalan",kap),a=me().active;if(!el||!a)return;const bas=Date.parse(a.starts_at),
-son2=Date.parse(a.ends_at),kalan=Math.max(0,Math.ceil((son2-simdi())/1e3));el.textContent=kalan>0?\u00E7("{sure} kald\u0131",{sure:sporSure(kalan)}):\u00E7("Bitiyor; sonucun birazdan gelir.");const i=$(
-"#spor-ilerleme",kap);i&&(i.style.width=`${(Math.max(0,Math.min(1,(simdi()-bas)/Math.max(1,son2-bas)))*100).toFixed(1)}%`)}async function siralamaYukle(kapsam){try{siralama[kapsam]=await Sunucu.cagir(
-"gym_ranking",{p_scope:kapsam}),siralamaHata[kapsam]=null}catch(e){siralamaHata[kapsam]=e}!kapandi&&!mesgul&&!document.querySelector(".perde")&&(rekorSekme==="ulke"?"country":rekorSekme==="dunya"?"wor\
-ld":null)===kapsam&&ciz()}const tazele=tazeleyici(async()=>{await yukle();const kapsam=rekorSekme==="ulke"?"country":rekorSekme==="dunya"?"world":null;kapsam&&await siralamaYukle(kapsam).catch(()=>{}),
-!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});if(await yukle(),!kap.isConnected)return salon.kapat(),()=>{};ciz();const b1=Durum.dinle("olay",({olay,yuk})=>{/^gym\./.test(olay)&&tazele().
-then(()=>{olay==="gym.completed"&&!kapandi&&salon.oyna(yuk?.data?.record_taken||yuk?.data?.city_record?"rekor":"bitti")})});let son=Date.now();const saat=setInterval(()=>{if(kapandi||document.hidden)return;
-sayacYaz();const a=me().active,bitti=a&&Date.parse(a.ends_at)<=simdi();Date.now()-son>=(bitti?1e4:3e4)&&(son=Date.now(),tazele())},1e3);return()=>{kapandi=!0,b1(),clearInterval(saat),salon.kapat()}}}),
-Parcalar.tamam("ek_98zzb_spor","2026-12-15-6bd683f3-393a5fe");
+        </div></div>`,$("#spor-salon-yer",kap)?.replaceWith(salon.el),salon.yaz({v,ben:{id:ben().id,ad:ben().name,gorunus,ulke:ben().citizenship},saatFarki}),kayma){const yp=$(".spor-paneller",kap);yp&&
+(yp.scrollTop=kayma)}typeof yerUstBagla=="function"&&yerUstBagla(kap),bagla(),requestAnimationFrame(odakYaz)}async function isle(fn,basari){if(!mesgul){mesgul=!0;try{const y=await fn();if(kapandi)return;
+basari?.(y),Durum.ozet().catch(()=>{}),await yukle()}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=!1,kapandi||ciz()}}}function bagla(){for(const b of $$("[data\
+-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-spor-alet]",kap))b.onclick=()=>aletOdakla(b.dataset.sporAlet);for(const b of $$("[data-spor-kisi]",kap))b.onclick=()=>profilAc(
+b.dataset.sporKisi);for(const b of $$("[data-spor-basla]",kap))b.onclick=()=>{const tur=b.dataset.sporBasla,t=seciliAntrenor();isle(()=>Sunucu.yap("gym_start",t?{p_kind:tur,p_trainer:t.trainer_id}:{p_kind:tur}),
+()=>{tost(t?\u00E7("{tur} antrenman\u0131 antren\xF6r\xFCnle ba\u015Flad\u0131: {dk} dakika.",{tur:sporAdi(tur),dk:sayi(R().session?.minutes??20)}):\u00E7("{tur} antrenman\u0131 ba\u015Flad\u0131: {dk} dakika. Salon\
+da aletinin ba\u015F\u0131ndas\u0131n.",{tur:sporAdi(tur),dk:sayi(R().session?.minutes??20)}),sporIkon(tur)),secilen=null,salon.oyna("basla")})};for(const b of $$("[data-spor-antrenor-sec]",kap))b.onclick=
+()=>{secilen=b.dataset.sporAntrenorSec||null,ciz(),secilen&&(git("#spor-antrenman"),tost(\u00E7("Antren\xF6r\xFCn se\xE7ildi; antrenman\u0131 ba\u015Flat\u0131nca yan\u0131nda olur."),"whistle"))};const ab=$(
+"#spor-antrenor-birak",kap);ab&&(ab.onclick=()=>{secilen=null,ciz()});const uo=$("#spor-uye-ol",kap);uo&&(uo.onclick=()=>{const u=R().membership;pencere({ust:\u00E7("Salon \xFCyeli\u011Fi"),baslik:\u00E7(
+"{n} g\xFCnl\xFCk \xFCyelik",{n:sayi(u?.days??7)}),govde:`<p class="aciklama">${esc(\u00E7("{kr} kredi \xF6dersin; {g} g\xFCn boyunca {sehir} salonunda seanslar \xFCcretsiz. Ba\u015Fka \u015Fehirlerin salonunda ge\xE7mez.",
+{kr:kr(u?.feeCr??0),g:sayi(u?.days??7),sehir:bolgeAdi(v.gym?.region_id)}))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\xDCye ol"),sinif:"altin",ikon:"ticket",is:()=>isle(()=>Sunucu.yap("gym_\
+membership_buy",{}),y=>tost(\u00E7("\xDCyesin: {zaman} itibar\u0131yla biter; seanslar \xFCcretsiz.",{zaman:saatYaz(y?.membership?.ends_at??Date.now())}),"ticket"))}]})});const af=$("#spor-antrenor-fo\
+rm",kap);af&&(af.onsubmit=e=>{e.preventDefault();const ucret=krediAlt(new FormData(af).get("ucret")),en=Number(R().trainer?.feeMaxCr??200);if(!Number.isFinite(ucret)||ucret<0||ucret>en){tost(\u00E7("\xDC\
+cret 0 ile {en} kredi aras\u0131nda olmal\u0131.",{en:kr(en)}),"circle-alert");return}isle(()=>Sunucu.yap("gym_trainer_open",{p_fee:ucret}),()=>tost(\u00E7("Antren\xF6rl\xFC\u011F\xFCn a\xE7\u0131k: seans ba\u015F\u0131na {kr} kredi\
+.",{kr:kr(ucret)}),"whistle"))});const ak=$("#spor-antrenor-kapat",kap);ak&&(ak.onclick=()=>pencere({ust:\u00E7("Antren\xF6rl\xFCk"),baslik:\u00E7("Antren\xF6rl\xFC\u011F\xFC kapat"),govde:`<p class="\
+aciklama">${esc(\u00E7("Yeni \xF6\u011Frenci almazs\u0131n. S\xFCren \xF6\u011Frenci seanslar\u0131 s\xFCrer; \xFCcretleri bitince sana ge\xE7er."))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7(
+"Kapat"),sinif:"mercan",ikon:"x",is:()=>isle(()=>Sunucu.yap("gym_trainer_close",{}),()=>tost(\u00E7("Antren\xF6rl\xFC\u011F\xFCn kapand\u0131."),"whistle"))}]}));const bk=$("#spor-bakim",kap);bk&&(bk.
+onclick=()=>{const e=R().equipment,k=v.gym?.keeper??{};pencere({ust:\u00E7("Salonun aletleri"),baslik:\u00E7("Bak\u0131m yapt\u0131r"),govde:`<p class="aciklama">${esc(k.role==="mayor"?\u00E7("{kr} kr\
+edi belediye b\xFCt\xE7esinden harcan\u0131r (belediye defterine yaz\u0131l\u0131r); aletler %100 olur.",{kr:kr(e?.maintenanceCr??0)}):\u00E7("{kr} kredi \xFClkenin hazinesinden harcan\u0131r; aletler %100 ol\
+ur.",{kr:kr(e?.maintenanceCr??0)}))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Bak\u0131m yapt\u0131r"),sinif:"altin",ikon:"wrench",is:()=>isle(()=>Sunucu.yap("gym_maintain",{p_region:v.gym?.
+region_id}),()=>tost(\u00E7("Aletlerin bak\u0131m\u0131 yap\u0131ld\u0131: %100."),"wrench"))}]})});for(const b of $$("[data-spor-rekor-sekme]",kap))b.onclick=()=>{rekorSekme=b.dataset.sporRekorSekme;
+const kapsam=rekorSekme==="ulke"?"country":rekorSekme==="dunya"?"world":null;ciz(),kapsam&&siralamaYukle(kapsam)};const vz=$("#spor-vazgec",kap);vz&&(vz.onclick=()=>{const a=me().active;a&&pencere({ust:sporAdi(
+a.kind),baslik:\u00E7("Antrenmandan vazge\xE7"),govde:`<p class="aciklama">${esc(\u00E7("\xDCcret ve erzak geri d\xF6ner; bug\xFCnk\xFC hakk\u0131ndan say\u0131lmaz. Bu seanstan puan ve rekor gelmez."))}\
+</p>`,dugmeler:[{ad:\u00E7("Devam et")},{ad:\u00E7("Vazge\xE7"),sinif:"mercan",ikon:"x",is:()=>isle(()=>Sunucu.yap("gym_cancel",{}),y=>tost(y?.closed?.status==="done"?\u00E7("Antrenman\u0131n zaten bitmi\u015Ft\
+i; sonucun a\u015Fa\u011F\u0131da."):\u00E7("Antrenmandan vazge\xE7tin; \xFCcret ve erzak geri d\xF6nd\xFC."),"x"))}]})})}function sayacYaz(){const el=$("#spor-kalan",kap),a=me().active;if(!el||!a)return;
+const bas=Date.parse(a.starts_at),son2=Date.parse(a.ends_at),kalan=Math.max(0,Math.ceil((son2-simdi())/1e3));el.textContent=kalan>0?\u00E7("{sure} kald\u0131",{sure:sporSure(kalan)}):\u00E7("Bitiyor; \
+sonucun birazdan gelir.");const i=$("#spor-ilerleme",kap);i&&(i.style.width=`${(Math.max(0,Math.min(1,(simdi()-bas)/Math.max(1,son2-bas)))*100).toFixed(1)}%`)}async function siralamaYukle(kapsam){try{
+siralama[kapsam]=await Sunucu.cagir("gym_ranking",{p_scope:kapsam}),siralamaHata[kapsam]=null}catch(e){siralamaHata[kapsam]=e}!kapandi&&!mesgul&&!document.querySelector(".perde")&&(rekorSekme==="ulke"?
+"country":rekorSekme==="dunya"?"world":null)===kapsam&&ciz()}const tazele=tazeleyici(async()=>{await yukle();const kapsam=rekorSekme==="ulke"?"country":rekorSekme==="dunya"?"world":null;kapsam&&await siralamaYukle(
+kapsam).catch(()=>{}),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});if(await yukle(),!kap.isConnected)return salon.kapat(),removeEventListener("resize",boyutDinle),()=>{};ciz();const b1=Durum.
+dinle("olay",({olay,yuk})=>{/^gym\./.test(olay)&&tazele().then(()=>{olay==="gym.completed"&&!kapandi&&salon.oyna(yuk?.data?.record_taken||yuk?.data?.city_record?"rekor":"bitti")})});let son=Date.now();
+const saat=setInterval(()=>{if(kapandi||document.hidden)return;sayacYaz();const a=me().active,bitti=a&&Date.parse(a.ends_at)<=simdi();Date.now()-son>=(bitti?1e4:3e4)&&(son=Date.now(),tazele())},1e3);return()=>{
+kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-15-c45d154e-88073f7");

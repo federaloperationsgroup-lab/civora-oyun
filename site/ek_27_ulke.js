@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ozet",{async ac(kap){let o=null,g=null,isb=null,hk=null,cs=null,yv=null,ek=null;const baskent=BaskentSahnesi.ac();baskent.dinle("sec",ad=>{const rota={meclis:"ulke/meclis",kisla:"ul\
 ke/cephe",depo:"sehir/is",hazine:"ulke/ekonomi"}[ad];rota&&Kabuk.git(rota)});async function yukle(){[o,g,isb,hk,cs,ek,yv]=await Promise.all([Sunucu.cagir("country_overview"),Sunucu.cagir("customs").catch(
 ()=>null),Sunucu.cagir("coop_status").catch(()=>null),Sunucu.cagir("movement_status").catch(()=>null),Sunucu.cagir("capital_scene").catch(()=>null),Sunucu.cagir("seizure_status").catch(()=>null),Sunucu.
@@ -365,7 +365,7 @@ rly"?\u00E7("Ola\u011Fan\xFCst\xFC se\xE7im"):\u00E7("Ba\u015Fkan ve meclis se\x
           ${e?`<span class="cip ${e.stage==="voting"||e.stage==="runoff"?"altin":""}">${ikon("calendar")}${esc(asamaAd)}</span>`:""}</div>
         ${YerRehberi.html("riza",riza,yr)}
         ${sahne==="sandik"?'<div id="sandik-yer"></div>':sahne==="gece"?'<div id="secim-gecesi-yer"></div>':'<div class="secim-bos-sahne" aria-hidden="true"></div>'}
-        <div class="izgara iki yer-paneller secim-paneller">
+        <div class="izgara iki yer-paneller secim-paneller">${siyasetYerleriHtml("secim")}
           <div class="yigin">
             ${ogreticiBandi(e)}
             ${e?.kind==="early"?olaganustuBandi(e):""}
@@ -543,7 +543,7 @@ r.bakan&&(r.vergi||r.gumruk||r.vatandaslik)?\u00E7("{unvan}s\u0131n: bakanl\u013
         </div>
         ${YerRehberi.html("riza",riza,yr)}
         <div id="meclis-salon-yer"></div>
-        <div class="izgara iki yer-paneller meclis-paneller">
+        <div class="izgara iki yer-paneller meclis-paneller">${siyasetYerleriHtml("meclis")}
           ${meclisBuyuklukHtml({seats:toplam,dolu,active:o.parliament.active_voters??null,forecast:o.parliament.forecast??null,alt:yasa})}
           ${typeof meclisBaskaniHtml=="function"?meclisBaskaniHtml(v.sb,{sec:mbSec}):""}
           ${acik.length?acik.map((m,i)=>oylamaKarti(m,r,{i,n:acik.length})).join(""):`<section class="op meclis-oylama-yok"><p class="op-not">${ikon("gavel")}<span>${\u00E7("\u015Eu an a\xE7\u0131k oylama yok.")}${dolu<
@@ -711,4 +711,4 @@ swords",govde:`<p class="aciklama">${\u00E7("Sald\u0131r\u0131 <b>{koken}</b> b\
 yap("campaign_declare",{p_authorization:yetki,p_target_region:hedef,p_origin_region:koken});tost(\u00E7("Sava\u015F ilan edildi. \u0130lk tur: {zaman}.",{zaman:saatYaz(s.first_round_at)}),"swords"),Durum.
 askerlik().catch(()=>{}),await tazele()}})}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{olay==="parliament.motion_voted"&&
 salon.oy(yuk?.data),/^(parliament\.|office\.|tax\.|citizenship\.policy|country\.war_)/.test(olay)&&tazele()});return()=>{durdur(),b1(),salon.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_27_ulke","2026-12-15-6bd683f3-393a5fe");
+Parcalar.tamam("ek_27_ulke","2026-12-15-c45d154e-88073f7");

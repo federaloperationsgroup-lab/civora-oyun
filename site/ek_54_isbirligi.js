@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/isbirligi",{async ac(kap){let v=null,sekme="ortaklar";const akisKart=AkisKarti.ac();akisKart.dinle("sec",async(ad,ulke)=>{ad!=="ortak"||!ulke||(sekme="ortaklar",await tazele(),$(`[d\
 ata-is-ortak="${CSS.escape(ulke)}"]`,kap)?.scrollIntoView({behavior:"smooth",block:"center"}))});let akisVeri=null,akisAn=0,hatId=null,hat=null,sirketler=[],kanal=null,kanalVeri=null,elcilikSec=null,sonMesaj=0,
 kapandi=!1,durdur=()=>{},elcilikMod=Gorunum.uc()?"3b":"2b",santiyeMod=Gorunum.uc()?"3b":"2b",elcilikHata=!1,santiyeHata=!1,santiyeOynat=!1;const form={ulke:null,maddeler:new Set(["embassy","trade"]),yardimUlke:null,
@@ -47,8 +47,8 @@ map(t=>({ulke:t.partner,savas:!!t.at_war}));return ortaklar.some(o=>o.ulke===elc
 "{n} \xFClkeyle b\xFCy\xFCkel\xE7ilik. Bayraklar iki ba\u015Fkentte dalgalan\u0131yor.",{n:sayi(e.ortaklar.length)}):\u00E7("Hen\xFCz b\xFCy\xFCkel\xE7ilik yok. B\xFCy\xFCkel\xE7ilik maddeli bir i\u015Fbirli\u011Fi anla\u015Fmas\u0131yla iki\
  ba\u015Fkentte kar\u015F\u0131l\u0131kl\u0131 el\xE7ilik a\xE7\u0131l\u0131r.");return`<section class="kart elcilik-kart" id="elcilik-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("B\xFCy\xFCkel\xE7ilik")}</p><h2 class="b2">${ortak?esc(ulkeAdi(ortak.ulke)):esc(ulkeAdi(biz()))}</h2></div>
-          ${Gorunum.webglVar()?`<button class="dugme sade kucuk-d" id="elcilik-mod" aria-pressed="${elcilikMod==="2b"}" title="${elcilikMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7(
-"3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${elcilikMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
+          ${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="elcilik-mod" aria-pressed="${elcilikMod==="2b"}" title="${elcilikMod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):
+\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${elcilikMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
         <div class="elcilik-sahne sahne3b" id="elcilik-sahne" data-mod="${elcilikMod}">
           ${elcilikMod==="3b"?`<div class="yukleniyor${elcilik3bOrnek?" bitti":""}" id="elcilik-yukleniyor"><div class="yukleniyor-ic"><img src="img/amblem.png" alt=""><span>${\u00E7("B\xFCy\xFCkel\xE7ilik a\xE7\u0131\
 l\u0131yor\u2026")}</span></div></div>`:""}
@@ -149,8 +149,8 @@ asset]??0)-Number(me.delivered?.[mal.asset]??0),eldeki)):0;sirket&&(form.bagis=!
 Number(me.work_today??0)),enCokIs=Math.min(gunluk,kalanIs,Number(me.work_max_per_day??4));form.isBirim=Math.max(1,Math.min(form.isBirim,enCokIs||1));const calisabilir=l.status==="building"&&!engel;return`\
 <section class="kart santiye-kart" id="santiye-kart" data-santiye="${esc(l.line_id)}">
         <div class="kart-bas"><div><p class="ust-yazi">${esc(hatTurAd(l.kind))} \xB7 ${esc(ulkeAdi(l.country_a))} \u2013 ${esc(ulkeAdi(l.country_b))}</p><h2 class="b2">${esc(hatAdi(l))}</h2></div>
-          <span class="satir" style="gap:6px">${Gorunum.webglVar()?`<button class="dugme sade kucuk-d" id="santiye-mod" aria-pressed="${santiyeMod==="2b"}" title="${santiyeMod==="3b"?\u00E7("Hafif g\xF6r\
-\xFCn\xFCme (2B) ge\xE7"):\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${santiyeMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}
+          <span class="satir" style="gap:6px">${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="santiye-mod" aria-pressed="${santiyeMod==="2b"}" title="${santiyeMod==="3b"?
+\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${santiyeMod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}
             <button class="dugme sade kucuk-d" id="santiye-kapat" aria-label="${\u00E7("Kapat")}">${ikon("x")}</button></span></div>
         <div class="santiye-sahne sahne3b" id="santiye-sahne" data-mod="${santiyeMod}" data-durum="${esc(l.status)}">
           ${santiyeMod==="3b"?`<div class="yukleniyor${santiye3bOrnek?" bitti":""}" id="santiye-yukleniyor"><div class="yukleniyor-ic"><img src="img/amblem.png" alt=""><span>${\u00E7("\u015Eantiye a\xE7\u0131l\u0131yor\
@@ -385,4 +385,4 @@ test(olay)&&tazele()}),b4=Durum.dinle("olay",({olay,yuk})=>{if(olay==="chat.mess
 kanal)?tazele():sekme==="ortaklar"&&elcilik3bOrnek?.durumYaz?.(elcilikDurumu());return}/^coop\./.test(olay)&&tazele()}),b5=Gorunum.dinle(()=>{const e=Gorunum.uc()&&!elcilikHata?"3b":"2b",s=Gorunum.uc()&&
 !santiyeHata?"3b":"2b";(e!==elcilikMod||s!==santiyeMod)&&v&&(elcilikMod=e,santiyeMod=s,ciz())}),akisSaat=setInterval(async()=>{if(!(kapandi||sekme!=="akis"||document.hidden||!akisKart.el.isConnected||
 Date.now()-akisAn<55e3)){akisAn=Date.now();try{akisVeri=await Sunucu.cagir("coop_flow"),akisKart.yaz({biz:biz(),status:v.d,akis:akisVeri})}catch{}}},15e3);return()=>{kapandi=!0,durdur(),clearInterval(
-akisSaat),b1(),b2(),b3(),b4(),b5(),elcilikBirak(),santiyeBirak(),akisKart.kapat()}}}),Parcalar.tamam("ek_54_isbirligi","2026-12-15-6bd683f3-393a5fe");
+akisSaat),b1(),b2(),b3(),b4(),b5(),elcilikBirak(),santiyeBirak(),akisKart.kapat()}}}),Parcalar.tamam("ek_54_isbirligi","2026-12-15-c45d154e-88073f7");

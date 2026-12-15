@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-6bd683f3-393a5fe (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-c45d154e-88073f7 (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/belediye",{async ac(kap){let s=null,bolge=bldBakilan;bldBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac(),oda=BelediyeOdasi.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti(
 "belediye");yerTanis("belediye");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;const sira=sahneSirasiKur();let saatFarki=0;sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#bld-adaylar",kap):$("#bld-oy",kap)??
 $("#bld-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"},duzen={tur:"maraton",gun:"",saat:"15:00",
@@ -206,7 +206,8 @@ innerHTML=`<div class="sayfa sayfa-dar yer-ekran bld-yer-ekran bld-yok-ekran" id
           <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Belediye")}</p><h1 class="b1">${esc(bolgeAdi(s.region_id))}</h1>
           <p class="aciklama">${\u00E7("Belediye ba\u015Fkan\u0131 yaln\u0131z ba\u015Fkentte se\xE7ilir; bu \u015Fehir ba\u015Fkent de\u011Fil.")}</p></div></div>
           ${YerRehberi.html("riza",riza2,yr)}
-          <div class="yer-paneller bld-paneller"><section class="op bld-op">${opBasHtml("belediye","landmark",\u00E7("Belediye"),\u00E7("Bu \u015Fehir ba\u015Fkent de\u011Fil"))}
+          <div class="yer-paneller bld-paneller">${siyasetYerleriHtml("belediye")}<section class="op bld-op">${opBasHtml("belediye","landmark",\u00E7("Belediye"),\u00E7("Bu \u015Fehir ba\u015Fkent de\u011Fil"))}\
+
             <p class="op-not">${ikon("info")}<span>${\u00E7("Belediye ba\u015Fkan\u0131 yaln\u0131z ba\u015Fkentte se\xE7ilir; bu \u015Fehir ba\u015Fkent de\u011Fil.")}</span></p>
             <div class="satir"><button class="dugme ikincil" id="bld-baskente">${ikon("landmark")}${\u00E7("\xDClkemin ba\u015Fkentinin belediyesi")}</button></div></section></div></div>`,$("#bld-bask\
 ente",kap)?.addEventListener("click",()=>{bolge=null,tazele()}),yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza2.eylem)});return}const sv=bldSandikVerisi(s),m=s.mayor,cip=m?[\u00E7(
@@ -220,7 +221,7 @@ ss="sayfa yer-ekran bld-yer-ekran" id="bld-ekran" data-bld-bolge-ekran="${esc(s.
           <span class="cip ${cip[1]}" id="bld-cip">${ikon(cip[2])}${esc(cip[0])}</span></div>
         ${YerRehberi.html("riza",riza,yr)}
         <div class="bld-sahneler"><div id="bld-oda-yer"></div>${sv?'<div id="bld-sandik-yer"></div>':""}</div>
-        <div class="izgara iki yer-paneller bld-paneller">
+        <div class="izgara iki yer-paneller bld-paneller">${siyasetYerleriHtml("belediye")}
           <div class="yigin">${baskanKarti()}${secimKarti()}${odemeKarti()}</div>
           <div class="yigin">${projeKarti()}${sporKarti()}${sponsorKarti()}${etkinlikKarti()}${defterKarti()}${kurallarKarti()}</div>
         </div></div>`,$("#bld-oda-yer",kap)?.replaceWith(oda.el),sira.ekle(oda),oda.yaz(s,saatFarki);const sy=$("#bld-sandik-yer",kap);if(sy&&sv?(sy.replaceWith(sandik.el),sira.ekle(sandik),sandik.yaz(
@@ -286,4 +287,4 @@ kr:kr(alt),amac:esc(ozkAmac(odeme.amac))})}</p>`,ad:\u00E7("\xD6de"),ik:"hand-co
 tutar="",odeme.q="",odeme.secilen=null,odeme.sonuc=null,tost(\u00E7("\xD6deme yap\u0131ld\u0131; resm\xEE kayda girdi."),"hand-coins")}})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});
 await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{/^(mayor\.|municipal\.|cityevent\.|construction\.)/.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||document.visibilityState!=="vi\
 sible"||(sandik.el.isConnected?tazele():s?.municipality&&oda.el.isConnected&&(s.projects??[]).some(p=>p.project?.status==="building")&&oda.yaz(s,saatFarki))},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(
-saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-15-6bd683f3-393a5fe");
+saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-15-c45d154e-88073f7");
