@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-4582a1df-d67dc9c (uc_94_meydan3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-3abf1619-cb8f051 (uc_94_meydan3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydan3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.3,1e3);let w=1,h=1,
 kirli=!0,kapEl=null,etiketKap=null,gorunur=!0,gozcu=null,kaliteAdi=typeof Gorunum=="object"?Gorunum.kalite():"orta";const hareketAzalt=matchMedia("(prefers-reduced-motion: reduce)").matches;let simge=null,
 simgeAnahtar="",saygi=null,simgePus=()=>{},sehirK=null,sehirP=null,sehirAnahtar="",sehirEvler=[],evYafta={},evYer=new Map,sehirIsletmeler=[],atolyeYer=new Map;const SAYGI_YUKSEL=13,SAYGI_FOV=20,SAYGI_ALT=12;
@@ -744,4 +744,4 @@ sevincBitis||uzgunBitis&&performance.now()>=uzgunBitis)&&(sevincBitis=uzgunBitis
 t),tepkiGuncelle(),rehberleriYaz(t,gdt),!hareketAzalt){kalabalik.guncelle(t);for(const[i,b]of[...bayraklar,devletBayrak,meclisBayrak,...damalilar].entries())b.g.visible!==!1&&dalga(b,t+i*.7,.6);susGrup.
 visible&&balonlar.forEach((b,j)=>{b.visible&&(b.position.y=b.userData.y0+Math.sin(t*1.3+j)*.05)}),(d.hava==="yagmur"||d.hava==="kar")&&havaYaz(t),kuslar.count&&kuslarYaz(t);for(const f of fiskiyeler)f.
 scale.y=1+Math.sin(t*5)*.06}etiketKonumla(),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}};return sinamaYaz({meydan3b:api,meydanYer:MEYDAN_YER}),api}Parcalar.tamam("uc_94_meydan3b","2026-12-1\
-5-4582a1df-d67dc9c");
+5-3abf1619-cb8f051");
