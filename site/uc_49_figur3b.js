@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-49641e7e-06731e3 (uc_49_figur3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-35990cdd-b572ba0 (uc_49_figur3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const FIGUR_KALCA=.62,FIGUR_BEDEN={ince:{gen:.84,der:.88,kol:.9,bacak:.9,ara:.92,boyun:.92},orta:{gen:1,der:1,kol:1,bacak:1,ara:1,boyun:1},iri:{gen:1.2,der:1.16,kol:1.16,bacak:1.16,ara:1.12,boyun:1.14}};
 function figurIfade(Y,keyif){return keyif==="happy"?{...Y,agiz:"gulumse",agizR:Math.max(Y.agizR??.07,.092),yanak:Math.max(Y.yanak??0,.62),kasA:Math.max(Y.kasA??0,.16)}:keyif==="good"&&["duz","kucuk","\
 sert"].includes(Y.agiz)?{...Y,agiz:"gulumse",yanak:Math.max(Y.yanak??0,.38)}:Y}const figurKeyfi=y=>y?.keyif!=null?y.keyif:y?.anahtar&&typeof Durum=="object"&&y.anahtar===Durum.v?.ozet?.character?.id?Durum.
@@ -335,4 +335,4 @@ d0,aynaBak=null,kapEl&&(kapEl.dataset.ayna="0")),kirli=!0}else figur.rotation.y=
 (a.giysi.rotation.z=0,a.salla=0):a.giysi.rotation.z=.2*Math.exp(-2.6*s)*Math.sin(9*s),kirli=!0}const p=fp.parcalar;if(!p)return;const canli=simdi<canliBitis&&!hareketAzalt;if(oynayan||canli||p.kirliPoz){
 if(p.kirliPoz=!1,oynayan){const E=EYLEM[oynayan.ad],gecen=(simdi-oynayan.t0)/1e3;gecen>=E.sure?(oynayan=null,fp.dinlen(),kapEl&&(kapEl.dataset.eylem=""),dinleyici.eylemBitti?.()):fp.pozla(oynayan.ad,gecen/
 E.sure,gecen,hareketAzalt),p.kirliPoz=!0}else tutulan?fp.pozla(tutulan.ad,tutulan.u,tutulan.t):fp.dinlen();canli&&(fp.canli(t),p.kirliPoz=!0),kirli=!0}},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}
-Parcalar.tamam("uc_49_figur3b","2026-12-15-49641e7e-06731e3");
+Parcalar.tamam("uc_49_figur3b","2026-12-15-35990cdd-b572ba0");

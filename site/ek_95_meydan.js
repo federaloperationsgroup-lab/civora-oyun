@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-49641e7e-06731e3 (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-15-35990cdd-b572ba0 (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("meydan/meydan",{async ac(kap){let sc=null,d=null,kapandi=!1,yer=null,dinleBirak=null,sonTellal,hedefeDonuldu=!1;const kart=MeydanSahnesi.ac();kart.oyunKamerasi(!0);let oyunEk=null;const benimUlke=()=>Durum.
 v.ozet?.character?.citizenship??null;let ms=null,kanalBirak=null,kalp=null,kalpMs=0,durumZaman=null,sonEylem=0,giriyor=null,dbEylem=!1;const kisiler=new Map,yuruS={son:0,pencere:0,n:0,bekleyen:null,zaman:null},
 kol={v:[0,0],aktif:!1,zaman:null,gonderZaman:null,engel:!1};let benYerel=null;const benimki=()=>ms?kisiler.get(ms.presence_id)??null:null;let evcilim=null;const YAKIN_NEDEN={friend:\u00E7("Arkada\u015F\u0131n"),
@@ -393,8 +393,8 @@ son+Number(w.moveMinMs??600)+60-simdi))}async function yuruGonder(){const h=yuru
 {veritabani:dbEylem}),dbEylem=!1}catch(e){e?.kod==="WALK_NOT_IN_SQUARE"?meydanaGir():(tost(hataMetni(e),"footprints"),durumIste())}}}const KOL_ARA=1650,KOL_ADIM=120,KOL_ILERI=1.6,kolSinir=()=>Number(ms?.
 rule?.movesPerMinute??40)-2;function sunucuyaYer(x,z){const w=ms?.rule??{},simdi=Date.now();return simdi-yuruS.pencere>=6e4&&(yuruS.pencere=simdi,yuruS.n=0),yuruS.n>=kolSinir()||simdi-yuruS.son<Number(
 w.moveMinMs??600)+60?!1:(clearTimeout(yuruS.zaman),yuruS.hedef=[x,z],yuruS.bekleyen=[x,z],yuruGonder(),!0)}function yerelYer(x,z){kart.yuru(ms.presence_id,x,z,!0,!1),benYerel={t:Date.now(),veri:{x,z,emote:null,
-emote_target:null}};const once=benimki();once&&Object.assign(once,benYerel.veri)}function kolDegisti(vx,vy){kol.v=[vx,vy];const aktif=Math.hypot(vx,vy)>0;aktif&&!kol.aktif?(kol.aktif=!0,kart.kolda(!0),
-clearTimeout(kol.gonderZaman),kolAdim()):!aktif&&kol.aktif&&(kol.aktif=!1,kart.kolda(!1),kolBirakti())}function kolAdim(){if(clearTimeout(kol.zaman),kol.zaman=null,!kol.aktif||kapandi||(kol.zaman=setTimeout(
+emote_target:null}};const once=benimki();once&&Object.assign(once,benYerel.veri)}function kolDegisti(vx,vy){kol.v=[vx,vy];const aktif=Math.hypot(vx,vy)>0;aktif&&!kol.aktif?(kol.aktif=!0,clearTimeout(kol.
+gonderZaman),kolAdim()):!aktif&&kol.aktif&&(kol.aktif=!1,kart.kolda(!1),kolBirakti())}function kolAdim(){if(clearTimeout(kol.zaman),kol.zaman=null,!kol.aktif||kapandi||(kart.kolda(!0),kol.zaman=setTimeout(
 kolAdim,KOL_ADIM),!ms||kol.engel))return;const ben=kart.kendiYer();if(!ben)return;const[dx,dz]=kart.kolYonu(kol.v[0],kol.v[1]);if(!dx&&!dz)return;if(kursuDurum?.speaking||sokakCaliyor()){kol.engel=!0,
 yuruIste(Math.round(ben.x*100),Math.round(ben.z*100));return}const alan=meydanAlani(ms.rule),sk=binik()?surusKurali():null,hizM=benHiz(),sehirde=!!kart.sehir&&typeof kart.yurunurHedef=="function",hedefFn=(x,z)=>sehirde?
 kart.yurunurHedef(x,z,[ben.x,ben.z]):sk?meydanSurusHedef(x,z,alan,sk.sokaklar,[ben.x,ben.z]):meydanHedef(x,z,alan),ileri=sk?Math.min(4,KOL_ILERI*hizM/2.2):KOL_ILERI,[hx,hz]=hedefFn(ben.x+dx*ileri,ben.
@@ -478,4 +478,4 @@ w"&&(yeniPaylasim(),akisGecikmeli())}),saat=setInterval(()=>{document.hidden||ta
 gecikme),clearTimeout(akisGecikme),b1(),b2(),b3(),dinleBirak?.(),kart.kapat(),clearInterval(yakinSaat),b4?.(),b5?.(),b6?.(),clearTimeout(kol.zaman),clearTimeout(kol.gonderZaman),kart.kolda(!1),kart.hedefOk(
 null),kart.rehberGorev(null),oyunEk?.birak(),oyunEk=null,telefonBirak?.(),telefonBirak=null,typeof Telefon=="object"&&Telefon.acik&&Telefon.kapat(),clearInterval(kalp),clearTimeout(durumZaman),clearTimeout(
 yuruS.zaman),clearTimeout(kapiNiyet?.zaman),clearInterval(kursuSaat),clearTimeout(kursuYurutZaman),clearInterval(sokakSaat),clearTimeout(sokakZaman),SahneMuzik.durdur(),document.removeEventListener("v\
-isibilitychange",gorunurluk),kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan","2026-12-15-49641e7e-06731e3");
+isibilitychange",gorunurluk),kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan","2026-12-15-35990cdd-b572ba0");

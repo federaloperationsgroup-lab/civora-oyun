@@ -8913,6 +8913,29 @@ body.yeni-oyun [data-gorunum-dugme] { display: none !important; }
 @container (max-height: 166px) { .kare-tur-kanatlar { display: none; } }
 @container (max-height: 120px) { .kare-tur-ust { display: none; } }
 @container (max-height: 95px) { .kare-tur-oyuncu > span { display: none; } }
+/* Meydan açılırken ve bağlantı geri gelirken aynı kart yerinde kalır. */
+.meydan-sahne #meydan-yukleniyor { position: absolute; inset: 0; z-index: 7; place-items: center; overflow: hidden;
+  pointer-events: auto; background: radial-gradient(ellipse at 50% 62%, #f6daa4 0%, #bfd2cd 52%, #739cab 100%); }
+#meydan-yukleniyor[hidden], #meydan-son-kare[hidden], #meydan-yeniden-dene[hidden] { display: none !important; }
+#meydan-yukleniyor > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.meydan-durum { z-index: 1; display: grid; justify-items: center; gap: 12px; color: #fff9e8; background: rgb(31 43 51 / 94%);
+  max-width: min(85%, 360px); padding: 16px 22px; border-radius: var(--r-m); box-shadow: 0 5px 22px rgb(35 36 39 / 25%); font-weight: 700; }
+#meydan-yeniden-dene { min-height: 48px; min-width: 128px; }
+
+/* Meydan etiketlerinde boşluğu ve kuyruğu çakışma hesabı ayırır. Yafta gece de opaktır. */
+.meydan-etiketler :is(.meydan-ad, .meydan-balon, .meydan-kapi) { margin-top: 0; }
+.meydan-etiketler .meydan-kapi { background: #FFF9ED; color: #2A2721; transition: none; }
+.meydan-etiketler .meydan-kapi.kilitli { background: #E9E4D9; color: #45403A; }
+.meydan-etiketler .meydan-kapi small { font-size: 0.6875rem; color: #403C36; }
+.meydan-etiketler .meydan-cay-adi { font-size: 0.75rem; font-weight: 700; }
+.meydan-etiketler .meydan-rehber { background: #19483F; }
+.meydan-etiketler[data-yazi="yunan"] .meydan-kapi b,
+.meydan-etiketler[data-yazi="kiyi"] .meydan-kapi b { font: 700 0.75rem Georgia, serif; }
+.meydan-etiketler[data-yazi="kiyi"] .meydan-kapi b { font-style: italic; }
+/* Tek görünümde kopya adı Meydandakiler listesini açar. */
+button.meydan-kopya { pointer-events: auto; cursor: pointer; min-height: 44px; padding: 5px 14px; font-family: inherit; border: 1px solid #ffffff80; }
+button.meydan-kopya::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 2px 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+button.meydan-kopya:focus-visible { outline: 3px solid var(--altin); outline-offset: 2px; }
 
 /* Telefonun içindeki eski ekranlar (D-291): dar ekranın kuralları, .tel-eski önekiyle (tools/istemci/tel_dar.ts) */
 .tel-eski .dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
