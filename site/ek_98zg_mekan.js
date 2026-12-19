@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-35990cdd-b572ba0 (ek_98zg_mekan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-19-f46fec03-ecd13238 (ek_98zg_mekan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/mekanlar",{async ac(kap){let r=null,hata=null;const bildiri=mekanBildiri;mekanBildiri=null,await Durum.kurallar().catch(()=>null);async function yukle(){try{r=await MekanYolu.burada(),
 hata=null}catch(e){hata=e}}function ciz(){if(hata&&!r){kap.innerHTML=`<div class="sayfa"><div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(hata))}</span></div>
           <button class="dugme ikincil" style="margin-top:14px" id="mekan-yeniden">${\u00E7("Yeniden dene")}</button></div>`,$("#mekan-yeniden",kap).onclick=()=>tazele();return}const sis=r.system,venues=r.
@@ -105,7 +105,8 @@ yesterday,dk=Math.floor(Number(t.staff_seconds??0)/60),esik=Number(m.operated_mi
         <div class="bilgi-izgara">
           <div><small>${\u00E7("Sat\u0131\u015F")}</small><b>${esc(\u00E7("{n} sipari\u015F \xB7 {kr} kredi",{n:sayi(t.sales_count??0),kr:kr(t.sales_cr??0)}))}</b></div>
           <div><small>${\u00E7("\u0130\u015Fletme")}</small><b>${esc(dk>=esik?\u00E7("Bug\xFCn i\u015Fletildi"):\u00E7("{n} / {m} dakika",{n:dk,m:esik}))}</b></div>
-          <div><small>${\u00E7("\u0130\xE7eride")}</small><b>${esc(\u00E7("{n} / {m} ki\u015Fi",{n:sayi(v2.people??0),m:sayi(v2.capacity??0)}))}</b></div>
+          <div><small>${\u00E7("\u0130\xE7eride")}</small><b>${esc(Number(v2.salons??0)>1?\u00E7("{n} ki\u015Fi \xB7 {s} salonda",{n:sayi(v2.people??0),s:sayi(v2.salons)}):\u00E7("{n} / {m} ki\u015Fi",
+{n:sayi(v2.people??0),m:sayi(v2.capacity??0)}))}</b></div>
           <div><small>${\u00E7("\xC7ekicilik")}</small><b>${esc(\u00E7("{a} / {b}",{a:sayi(v2.ambiance??0),b:sayi(m.decor_max??0)}))}</b></div>
         </div>
         <p class="kucuk">${d?esc(\u00E7("D\xFCn: {s} sipari\u015F ({kr} kredi); sim\xFClasyon m\xFC\u015Fterisi {m} ki\u015Fi, {p} kredi (vergiden sonra {n}); gider {g} kredi.",{s:sayi(d.sales_count??
@@ -301,4 +302,4 @@ name,govde:`<p class="aciklama">${\u00E7("Mek\xE2n kapan\u0131r ve geri a\xE7\u0
 {ad:\u00E7("Kapat"),sinif:"mercan",ikon:"x",is:()=>mekanIsle(null,async()=>{await MekanYolu.kapat(v.venue_id),tost(\u00E7("Mek\xE2n\u0131n kapand\u0131: {ad}.",{ad:v.name}),"x"),Durum.ozet().catch(()=>{});
 try{sessionStorage.removeItem("civora.mekanim")}catch{}Kabuk.git("sehir/mekanlar")})}]})})}const tazele=tazeleyici(async()=>{await yukle(),ciz()}),arkaTazele=tazeleyici(async()=>{if(await yukle(),kirli){
 bekleyen=!0;return}ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^venue\./.test(olay)&&tazeleIste()}),saat=setInterval(()=>{!document.hidden&&!$(":focus",kap)&&tazeleIste()},6e4);
-return()=>{b1(),clearInterval(saat),kap.removeEventListener("input",degisti),kap.removeEventListener("change",degisti)}}}),Parcalar.tamam("ek_98zg_mekan","2026-12-15-35990cdd-b572ba0");
+return()=>{b1(),clearInterval(saat),kap.removeEventListener("input",degisti),kap.removeEventListener("change",degisti)}}}),Parcalar.tamam("ek_98zg_mekan","2026-12-19-f46fec03-ecd13238");

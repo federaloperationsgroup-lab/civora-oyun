@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-15-35990cdd-b572ba0 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-19-f46fec03-ecd13238 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DUNYA={ulkeler:{AFG:{ad:"Afganistan",en:"Afghanistan",baskent:"AFG-01",tz:"Asia/Kabul",renk:"#7F9FCB",iso2:"AF"},DEU:{ad:"Almanya",en:"Germany",baskent:"DEU-01",tz:"Europe/Berlin",renk:"#D9A441",
 iso2:"DE"},USA:{ad:"Amerika Birle\u015Fik Devletleri",en:"United States of America",baskent:"USA-01",tz:"America/New_York",renk:"#79A86F",iso2:"US"},AGO:{ad:"Angola",baskent:"AGO-01",tz:"Africa/Luanda",
 renk:"#79A86F",iso2:"AO"},ARG:{ad:"Arjantin",en:"Argentina",baskent:"ARG-01",tz:"America/Argentina/Buenos_Aires",renk:"#7F9FCB",iso2:"AR"},ALB:{ad:"Arnavutluk",en:"Albania",baskent:"ALB-01",tz:"Europe\
@@ -1678,7 +1678,7 @@ vitrin.kapat()}}});function kurallariKabul(){toplulukKurallari({kabul:!0})}const
 id,bolgeAdi=id=>DUNYA.bolgeler?.[id]?.ad??id,KESIM={left:{ad:\u00E7("Sol kanat"),agirlik:3},center:{ad:\u00E7("Merkez"),agirlik:4},right:{ad:\u00E7("Sa\u011F kanat"),agirlik:3}},DURUS={assault:{ad:\u00E7(
 "Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan manevra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>\u00E7("%{n}",
 {n:Math.round(Number(ppm)/1e4)}),CEPHE_IZLE="izle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7("Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},
-SURUM="2026-12-15-35990cdd-b572ba0";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
+SURUM="2026-12-19-f46fec03-ecd13238";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
 ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7(
 "\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7(
 "\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),is:\u00E7("\xDCret, i\u015F\xE7i \xE7al\u0131\u015Ft\u0131r"),model:"cal\
@@ -11603,11 +11603,11 @@ yer="${esc(zs.space)}"${staff()?` data-rol="${esc(v.role)}"`:""}>
           <div class="meydan-etiketler oda-etiketler" id="mekan-etiketler"${mod==="3b"?"":" hidden"}></div>
         </div>
         ${duzen?araclarHtml():`<div class="mekan-ic" id="mekan-ic">${icHtml()}</div>`}
-      </section>`,bagla(),mod==="2b"&&plan2b(),sahneBagla()}const ustYazi=()=>{const v=V();return salon()?[v.system?\u00E7("\u015Eehrin kahvehanesi"):MEKAN_TUR[v.kind]??v.kind,bolgeAdi(v.region_id),!v.
-system&&v.owner&&v.role!=="owner"?\u00E7("sahibi {ad}",{ad:v.owner}):null,v.status==="suspended"?MEKAN_DURUM.suspended:null].filter(Boolean).join(" \xB7 "):[\u00E7("Otel odas\u0131"),v.name??"",bolgeAdi(
-v.region_id)].filter(Boolean).join(" \xB7 ")},baslik=()=>duzen?\u00E7("Dekoru d\xFCzenliyorsun"):salon()?mekanAdi(V()):zs.room_mine?\u00E7("Odan ({n}. oda)",{n:Number(String(zs.space).slice(5))}):\u00E7(
-"{ad} adl\u0131 konu\u011Fun odas\u0131",{ad:zs.room_guest??""});function etkinlikHtml(){const e=salon()?V().event:null;if(!e)return"";const canli=e.status==="live",ilgi=Number(e.interested??0);return`\
-<div class="mekan-etkinlik${canli?" canli":""}" data-etkinlik="${esc(e.status)}">${ikon(MEKAN_ETKINLIK_IK[e.kind]??"calendar")}
+      </section>`,bagla(),mod==="2b"&&plan2b(),sahneBagla()}const ustYazi=()=>{const v=V();return salon()?[v.system?\u00E7("\u015Eehrin kahvehanesi"):MEKAN_TUR[v.kind]??v.kind,Number(zs?.salon)>1?\u00E7(
+"{n}. salon",{n:Number(zs.salon)}):null,bolgeAdi(v.region_id),!v.system&&v.owner&&v.role!=="owner"?\u00E7("sahibi {ad}",{ad:v.owner}):null,v.status==="suspended"?MEKAN_DURUM.suspended:null].filter(Boolean).
+join(" \xB7 "):[\u00E7("Otel odas\u0131"),v.name??"",bolgeAdi(v.region_id)].filter(Boolean).join(" \xB7 ")},baslik=()=>duzen?\u00E7("Dekoru d\xFCzenliyorsun"):salon()?mekanAdi(V()):zs.room_mine?\u00E7(
+"Odan ({n}. oda)",{n:Number(String(zs.space).slice(5))}):\u00E7("{ad} adl\u0131 konu\u011Fun odas\u0131",{ad:zs.room_guest??""});function etkinlikHtml(){const e=salon()?V().event:null;if(!e)return"";const canli=e.
+status==="live",ilgi=Number(e.interested??0);return`<div class="mekan-etkinlik${canli?" canli":""}" data-etkinlik="${esc(e.status)}">${ikon(MEKAN_ETKINLIK_IK[e.kind]??"calendar")}
         <span><b>${esc(MEKAN_ETKINLIK[e.kind]??e.kind)}</b> \xB7 ${canli?esc(\u00E7("\u015Fimdi s\xFCr\xFCyor; {saat} bitiyor",{saat:saatKisa(e.ends_at)})):esc(\u00E7("{zaman} ba\u015Fl\u0131yor",{zaman:saatYaz(
 e.starts_at)}))}${ilgi?" \xB7 "+esc(\u00E7("{n} ki\u015Fi ilgileniyor",{n:sayi(ilgi)})):""}</span>
         ${canli||staff()?"":`<button class="dugme ${e.mine?"":"ikincil"} kucuk-d" data-mekan-ilgi="${esc(e.event_id)}" aria-pressed="${!!e.mine}">${ikon("bell")}${e.mine?\u00E7("\u0130lgileniyorsun"):
@@ -15692,4 +15692,4 @@ ene ba\u011Fl\u0131 de\u011Fildir.")}</p>
       <button class="dugme ikincil kucuk-d" data-git="sehir/spor">${ikon("dumbbell")}${\u00E7("Spor salonu")}</button>
       <button class="dugme sade kucuk-d" data-git="hayat/ayarlar">${ikon("settings")}${\u00E7("G\xF6r\xFCn\xFC\u015F\xFCm sabit kals\u0131n")}</button>
     </div>
-  </section>`}Parcalar.tamam("app","2026-12-15-35990cdd-b572ba0");
+  </section>`}Parcalar.tamam("app","2026-12-19-f46fec03-ecd13238");
