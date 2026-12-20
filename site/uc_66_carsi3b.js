@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-20-8991114e-70611b1b (uc_66_carsi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-63d0ac32-0ddbcf14 (uc_66_carsi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function carsi3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,90);let w=1,h=1,
 kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={urunler:[],secili:null,alisveris:[],kamyon:null,musteri:0,gece:0};const dinleyici={},etkinMi=()=>cizici.etkin===api,M=(renk,ek={})=>new THREE.MeshStandardMaterial(
 {color:renk,roughness:.8,...ek}),golgeli=m=>(m.castShadow=!0,m.receiveShadow=!0,m),kutu=(gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=golgeli(new THREE.Mesh(new THREE.BoxGeometry(gx,gy,gz),mat));return m.position.
@@ -117,4 +117,4 @@ durumYaz(y){d={...d,...y},yaz()},kalite(k){gunes.castShadow=k!=="dusuk",kirli=!0
 Math.min(.95,ust));y[0]===odakX[0]&&y[1]===odakX[1]&&u===odakUst||(odakX=y,odakUst=u,kameraKur())},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.
 ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(gorunur){if(hareketAzalt||(kalabalik.guncelle(t),fiskiye.scale.set(1,1+Math.sin(t*5)*.15,1),bayrak.rotation.y=Math.sin(t*3)*.25),benGuncelle(
 dt,t),tepkiGuncelle(performance.now()),kamyon.visible){const u=hareketAzalt?1:Math.min(1,(performance.now()-kamyonBas)/3e3);kamyon.position.lerpVectors(KAMYON_GEL,KAMYON_DUR,1-Math.pow(1-u,3))}kirli=!0}},
-cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_66_carsi3b","2026-12-20-8991114e-70611b1b");
+cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_66_carsi3b","2026-12-20-63d0ac32-0ddbcf14");

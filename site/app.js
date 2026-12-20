@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-20-8991114e-70611b1b (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-63d0ac32-0ddbcf14 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DUNYA={ulkeler:{AFG:{ad:"Afganistan",en:"Afghanistan",baskent:"AFG-01",tz:"Asia/Kabul",renk:"#7F9FCB",iso2:"AF"},DEU:{ad:"Almanya",en:"Germany",baskent:"DEU-01",tz:"Europe/Berlin",renk:"#D9A441",
 iso2:"DE"},USA:{ad:"Amerika Birle\u015Fik Devletleri",en:"United States of America",baskent:"USA-01",tz:"America/New_York",renk:"#79A86F",iso2:"US"},AGO:{ad:"Angola",baskent:"AGO-01",tz:"Africa/Luanda",
 renk:"#79A86F",iso2:"AO"},ARG:{ad:"Arjantin",en:"Argentina",baskent:"ARG-01",tz:"America/Argentina/Buenos_Aires",renk:"#7F9FCB",iso2:"AR"},ALB:{ad:"Arnavutluk",en:"Albania",baskent:"ALB-01",tz:"Europe\
@@ -1678,7 +1678,7 @@ vitrin.kapat()}}});function kurallariKabul(){toplulukKurallari({kabul:!0})}const
 id,bolgeAdi=id=>DUNYA.bolgeler?.[id]?.ad??id,KESIM={left:{ad:\u00E7("Sol kanat"),agirlik:3},center:{ad:\u00E7("Merkez"),agirlik:4},right:{ad:\u00E7("Sa\u011F kanat"),agirlik:3}},DURUS={assault:{ad:\u00E7(
 "Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan manevra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>\u00E7("%{n}",
 {n:Math.round(Number(ppm)/1e4)}),CEPHE_IZLE="izle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7("Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},
-SURUM="2026-12-20-8991114e-70611b1b";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
+SURUM="2026-12-20-63d0ac32-0ddbcf14";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
 ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7(
 "\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7(
 "\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),is:\u00E7("\xDCret, i\u015F\xE7i \xE7al\u0131\u015Ft\u0131r"),model:"cal\
@@ -2760,8 +2760,8 @@ all>${v.yener}</small></span></button>`).join("")}</div>
 {n:Number(W().hitsPerTick)})}${uc?" "+\u00E7("Sahadaki askerler bu turda vuru\u015F yapan oyunculard\u0131r. Di\u011Fer oyuncular\u0131n vuru\u015Flar\u0131 be\u015F saniyeye yay\u0131l\u0131r."):""}<\
 /p>`}
         <div id="spiker-yer"></div>
-        ${seyir?"":onarKarti()}`,S.ekip.bagla(t.round_id,seyir?null:benimTaraf(),S.cepheKural),spikerYerles(),baglaArena(),katilBagla(),emirCiz(),emirUygula(!1),guncelle(),tahtaCiz(),sahneBagla(),!S.kaydirildi&&
-(seyir||S.front?.at_front)&&(S.kaydirildi=!0,$("#arena",yer)?.scrollIntoView({block:"start",behavior:hareketAzalt?"auto":"smooth"}))};const bagimsizlik=()=>S.front?.independence??null,direnisMi=()=>!!S.
+        ${seyir?"":onarKarti()}`,S.ekip.bagla(t.round_id,seyir?null:benimTaraf(),S.cepheKural),spikerYerles(),baglaArena(),katilBagla(),emirCiz(),emirUygula(!1),guncelle(),bantlariKur(),tahtaCiz(),sahneBagla(),
+!S.kaydirildi&&(seyir||S.front?.at_front)&&(S.kaydirildi=!0,$("#arena",yer)?.scrollIntoView({block:"start",behavior:hareketAzalt?"auto":"smooth"}))};const bagimsizlik=()=>S.front?.independence??null,direnisMi=()=>!!S.
 snap?.resistance_id,direnis=()=>S.front?.resistance??null;function katilKarti(){const dr=direnis();if(dr&&dr.join_code==null&&benimTaraf()==="attacker")return`<section class="kart" style="margin-botto\
 m:12px" id="ar-drn-katil"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Yerel direni\u015F")}</p>
             <h3 class="b3">${\u00E7("Direni\u015F deposundan pay almak i\xE7in direni\u015Fe kat\u0131l.")}</h3></div><span class="ik-kutu">${ikon("package")}</span></div>
@@ -2854,25 +2854,26 @@ yer);if(!el||hareketAzalt)return;const h=document.createElement("span");h.classN
 ar-2b-kesim[data-kesim]",yer))b.addEventListener("pointerdown",e=>{e.preventDefault(),kesimSec(b.dataset.kesim),vur()}),b.addEventListener("click",e=>{klavyeTiki(e)&&(kesimSec(b.dataset.kesim),vur())});
 $("#ar-vur",yer).addEventListener("pointerdown",e=>{e.preventDefault(),vur()}),$("#ar-vur",yer).addEventListener("click",e=>{klavyeTiki(e)&&vur()});for(const b of $$("[data-durus]",yer))b.addEventListener(
 "click",()=>durusSec(b.dataset.durus));$("#ar-ye",yer).addEventListener("click",ye),$("#yol-git",yer)?.addEventListener("click",yolaCik),$("#yol-teklif",yer)&&teklifGoster();for(const b of $$("[data-o\
-nar]",yer))b.onclick=()=>onar(Number(b.dataset.onar));$("#ar-silah-sec",yer)?.addEventListener("click",silahSec),$("#ar-karakter",yer)?.addEventListener("click",karakterOynasin)}let dakikaSaat=null,sonucSaat=null,
-sonDakikaBandi=null;function dakikaBandi(n){if(izleyici())return;const el=$("#ar-dakika",yer);if(!el||sonDakikaBandi===`${S.tickTur}:${n}`)return;sonDakikaBandi=`${S.tickTur}:${n}`;const p=kesimPaylari(),
-cekismeli=KESIMLER.filter(k=>CepheHis.cekismeli(bizPay(p[k])));el.innerHTML=`<b>${\u00E7("Dakika {n}/{toplam}",{n,toplam:Number(S.kural.ticksPerRound)})}</b>
+nar]",yer))b.onclick=()=>onar(Number(b.dataset.onar));$("#ar-silah-sec",yer)?.addEventListener("click",silahSec),$("#ar-karakter",yer)?.addEventListener("click",karakterOynasin)}const bantlar={};function bantGoster(id,html,ms,veri2={}){
+clearTimeout(bantlar[id]?.saat),bantlar[id]={html,veri:veri2,bitis:performance.now()+ms,saat:null},bantKur(id)}function bantKur(id){const b=bantlar[id],el=$("#"+id,yer);if(!b||!el)return;clearTimeout(
+b.saat);const kalan=b.bitis-performance.now();if(kalan<=0){delete bantlar[id];return}el.innerHTML=b.html,Object.assign(el.dataset,b.veri),el.hidden=!1,el.classList.remove("cik"),b.saat=setTimeout(()=>{
+$("#"+id,yer)?.classList.add("cik"),b.saat=setTimeout(()=>{const e=$("#"+id,yer);e&&(e.hidden=!0),bantlar[id]===b&&delete bantlar[id]},320)},kalan)}function bantlariKur(){for(const id of Object.keys(bantlar))
+bantKur(id)}function bantlariBirak(){for(const b of Object.values(bantlar))clearTimeout(b.saat)}let sonDakikaBandi=null;function dakikaBandi(n){if(izleyici()||!$("#ar-dakika",yer)||sonDakikaBandi===`${S.
+tickTur}:${n}`)return;sonDakikaBandi=`${S.tickTur}:${n}`;const p=kesimPaylari(),cekismeli=KESIMLER.filter(k=>CepheHis.cekismeli(bizPay(p[k])));bantGoster("ar-dakika",`<b>${\u00E7("Dakika {n}/{toplam}",
+{n,toplam:Number(S.kural.ticksPerRound)})}</b>
         <span>${cekismeli.length?\u00E7("\xC7eki\u015Fmeli kanat: {kanat}. Birli\u011Fini yerle\u015Ftir, sald\u0131r\u0131 emrini dakika bitmeden ver.",{kanat:cekismeli.map(k=>KESIM_AD2[k]).join(", ")}):
-\u00E7("Birli\u011Fini bir kanada yerle\u015Ftir, sald\u0131r\u0131 emrini dakika bitmeden ver.")}</span>`,el.hidden=!1,el.classList.remove("cik"),clearTimeout(dakikaSaat),dakikaSaat=setTimeout(()=>{el.
-classList.add("cik"),dakikaSaat=setTimeout(()=>{el.hidden=!0},320)},2600)}function karakterOynasin(){if(izleyici()||S.kapandi||!tur())return;if(S.front&&!S.front.basic_training_done){tost(\u00E7("\xD6nce\
- tatbikatta temel e\u011Fitimi tamamla."),"target");return}if(S.front&&!S.front.at_front){tost(\u00E7("Vurmak i\xE7in cepheye gitmelisin."),"route");return}const hak=W().hitsPerTick-S.tickVurus-S.bekleyen,
-enerjiHak=Math.floor(enerjiSimdi()/Math.max(1,W().energy.perHit))-S.bekleyen,n=Math.min(hak,enerjiHak);if(hak<=0){S.durumMetni=NEDEN.limit,S.uyari=!0,guncelle();return}if(n<=0){S.durumMetni=NEDEN.energy,
-S.uyari=!0,guncelle();return}if(lojistikYok()&&S.tickVurus===0){tost(NEDEN.logistics,"truck");return}S.kuyruk.length||(S.ilkBekleyen=Date.now()),kuyrugaKoy(n),S.sonDokunus=Date.now(),S.durumMetni=\u00E7(
-"Karakterin {n} vuru\u015F att\u0131: {kanat}, {durus}.",{n,kanat:KESIM_AD2[S.kesim],durus:DURUS2[S.durus].ad}),S.uyari=!1,S.his.vur(S.kesim,arenaVurusEfekti(),W().hitsPerTick-hak,n,W().hitsPerTick),gonder(),
-guncelle()}function dakikaSonucu(d){if(izleyici())return;const el=$("#ar-sonuc",yer);if(!el)return;const kazan=bizPay(Number(d.slice_x10)/10)>=5e5,sv=S.sonVurus&&S.sonVurus.tur===tur()?.round_id&&Number(
-S.sonVurus.dk)===Number(d.tick)?S.sonVurus:null;el.dataset.kazandi=kazan?"1":"0",el.innerHTML=`<b>${kazan?\u00E7("{n}. dakika bizim",{n:Number(d.tick)}):\u00E7("{n}. dakika onlar\u0131n",{n:Number(d.tick)})}\
-</b>
+\u00E7("Birli\u011Fini bir kanada yerle\u015Ftir, sald\u0131r\u0131 emrini dakika bitmeden ver.")}</span>`,2600)}function karakterOynasin(){if(izleyici()||S.kapandi||!tur())return;if(S.front&&!S.front.
+basic_training_done){tost(\u00E7("\xD6nce tatbikatta temel e\u011Fitimi tamamla."),"target");return}if(S.front&&!S.front.at_front){tost(\u00E7("Vurmak i\xE7in cepheye gitmelisin."),"route");return}const hak=W().
+hitsPerTick-S.tickVurus-S.bekleyen,enerjiHak=Math.floor(enerjiSimdi()/Math.max(1,W().energy.perHit))-S.bekleyen,n=Math.min(hak,enerjiHak);if(hak<=0){S.durumMetni=NEDEN.limit,S.uyari=!0,guncelle();return}
+if(n<=0){S.durumMetni=NEDEN.energy,S.uyari=!0,guncelle();return}if(lojistikYok()&&S.tickVurus===0){tost(NEDEN.logistics,"truck");return}S.kuyruk.length||(S.ilkBekleyen=Date.now()),kuyrugaKoy(n),S.sonDokunus=
+Date.now(),S.durumMetni=\u00E7("Karakterin {n} vuru\u015F att\u0131: {kanat}, {durus}.",{n,kanat:KESIM_AD2[S.kesim],durus:DURUS2[S.durus].ad}),S.uyari=!1,S.his.vur(S.kesim,arenaVurusEfekti(),W().hitsPerTick-
+hak,n,W().hitsPerTick),gonder(),guncelle()}function dakikaSonucu(d){if(izleyici()||!$("#ar-sonuc",yer))return;const kazan=bizPay(Number(d.slice_x10)/10)>=5e5,sv=S.sonVurus&&S.sonVurus.tur===tur()?.round_id&&
+Number(S.sonVurus.dk)===Number(d.tick)?S.sonVurus:null;bantGoster("ar-sonuc",`<b>${kazan?\u00E7("{n}. dakika bizim",{n:Number(d.tick)}):\u00E7("{n}. dakika onlar\u0131n",{n:Number(d.tick)})}</b>
         <span class="ar-sonuc-kanatlar">${KESIMLER.map(k=>{const p=bizPay(Number(d.sectors?.[k]??5e5));return`<i data-kanat="${k}" data-bizim="${p>=5e5?"1":"0"}">${esc(KESIM_KISA[k])} ${\u00E7("%{n}",
 {n:Math.round(p/1e4)})}</i>`}).join("")}</span>
-        ${sv?`<small>${esc(\u00E7("Senin: {sonuc}",{sonuc:sv.metin}))}</small>`:""}`,el.hidden=!1,el.classList.remove("cik"),clearTimeout(sonucSaat),sonucSaat=setTimeout(()=>{el.classList.add("cik"),sonucSaat=
-setTimeout(()=>{el.hidden=!0},320)},4500),typeof Ses=="object"&&kazan&&Ses.efekt?.("alkis",{ozel:!0})}function silahSec(){const a=S.asker;if(!a)return;const simdiki=a.weapon_max==null?"":String(a.weapon_max),
-silahlar=[...a.weapons??[]].sort((x,y)=>Number(y.quality)-Number(x.quality)),satir=(deger,baslik,altyazi,simge)=>`<button type="button" class="ilk-adim secenek-satir" data-silah="${deger}" aria-presse\
-d="${String(deger===simdiki)}">
+        ${sv?`<small>${esc(\u00E7("Senin: {sonuc}",{sonuc:sv.metin}))}</small>`:""}`,4500,{kazandi:kazan?"1":"0"}),typeof Ses=="object"&&kazan&&Ses.efekt?.("alkis",{ozel:!0})}function silahSec(){const a=S.
+asker;if(!a)return;const simdiki=a.weapon_max==null?"":String(a.weapon_max),silahlar=[...a.weapons??[]].sort((x,y)=>Number(y.quality)-Number(x.quality)),satir=(deger,baslik,altyazi,simge)=>`<button ty\
+pe="button" class="ilk-adim secenek-satir" data-silah="${deger}" aria-pressed="${String(deger===simdiki)}">
           <span class="ozet-ikon" style="background:var(--kagit-3)">${ikon(simge)}</span><span><b>${baslik}</b><span class="kucuk">${altyazi}</span></span>${deger===simdiki?ikon("check"):""}</button>`,
 govde=`<p class="aciklama">${\u00E7("Se\xE7im bir \xFCst s\u0131n\u0131rd\u0131r: daha iyi silah\u0131n olsa da bu kaliteden yukar\u0131s\u0131 kullan\u0131lmaz; s\u0131n\u0131r\u0131n alt\u0131nda eldeki en iyisi kullan\u0131l\u0131r. Silahs\u0131z vuru\u015F m\xFChimmat harcamaz am\
 a g\xFC\xE7 d\xFC\u015Fer.")}</p>
@@ -2949,23 +2950,23 @@ e)}},250),tahtaSaat=setInterval(()=>{tur()&&tahta().then(()=>{tahtaCiz(),spikerY
 async()=>{if(!(tur()||document.hidden||!karargah.el.isConnected))try{S.sahne=await Sunucu.cagir("front_scene",{p_campaign:kampanyaId}),karargah.yaz({fs:S.sahne,benim:benimTaraf()})}catch{}},6e4),b1=Sunucu.
 Canli.dinle("public:campaign",canli),b2=Durum.dinle("olay",({olay})=>{/^travel\./.test(olay)&&yenile()}),b3=Durum.dinle("ulke-olay",({olay,yuk})=>{/^country\.war_/.test(olay)&&yuk?.data?.campaign_id===
 kampanyaId&&yenile()}),b4=Gorunum.dinle(()=>{const yeni=Gorunum.uc()&&!hata3b?"3b":"2b";yeni!==mod&&(mod=yeni,ciz())});return()=>{S.bekleyen&&tur()&&gonder(),clearInterval(zaman),clearInterval(tahtaSaat),
-clearInterval(yedek),clearInterval(karargahSaat),sayac(),b1(),b2(),b3(),b4(),clearTimeout(dakikaSaat),clearTimeout(sonucSaat),birlikBirak?.(),birlikBirak=null,karargah.kapat(),spiker.kapat(),S.his.dur(),
-S.ekip.dur(),turSonuKapat?.(),S.kapandi=!0,ekranKapandi=!0,sahneBirak()}}return{ac}})(),spikerKurali=()=>typeof Durum<"u"&&Durum.v?.kurallar?.data?.commentary||SPIKER_KURALI,SPIKER_ONCELIK={half:1,flip:2,
-final:3,swing:4,streak:5,close:6,crowd:7,quiet:8},SPIKER_KESIMLER=["left","center","right"];function spikerOrtalama(toplamX10,dakika){const ort=Math.floor(toplamX10/(dakika*10));return toplamX10>dakika*
-5e6?{side:"attacker",share:ort}:toplamX10<dakika*5e6?{side:"defender",share:1e6-ort}:{share:5e5}}function spikerSahip(k,pay){return pay===5e5?null:pay>=5e5+k.flipMarginPpm?"attacker":pay<=5e5-k.flipMarginPpm?
-"defender":null}function spikerTur(k,x){const satirlar=[{kind:"round_open",round:x.round,tick:0,a:x.score.a,d:x.score.d}],sahip={left:null,center:null,right:null},sonPay={left:null,center:null,right:null};
-let onceki=null,seriTaraf=null,seri=0,enCok=0,toplam=0,sayi2=0;for(const t of x.ticks){toplam+=t.sliceX10,sayi2+=1;const aday=[];t.plans>0&&SPIKER_KESIMLER.forEach((kesim,i)=>{const pay=t[kesim];if(pay===
-5e5)return;const yeni=spikerSahip(k,pay),son=sonPay[kesim];if(yeni&&sahip[kesim]&&yeni!==sahip[kesim])aday.push({p:SPIKER_ONCELIK.flip,s:i,satir:{kind:"flip",sector:kesim,side:yeni,share:yeni==="attac\
-ker"?pay:1e6-pay}});else if(son!==null&&Math.abs(pay-son)>=k.swingPpm){const yan=pay>son?"attacker":"defender";aday.push({p:SPIKER_ONCELIK.swing,s:i,satir:{kind:"swing",sector:kesim,side:yan,share:yan===
-"attacker"?pay:1e6-pay,delta:Math.abs(pay-son)}})}yeni&&(sahip[kesim]=yeni),sonPay[kesim]=pay});const kazanan=t.sliceX10>5e6?"attacker":t.sliceX10<5e6?"defender":null;if(kazanan&&kazanan===seriTaraf?seri+=
-1:(seriTaraf=kazanan,seri=kazanan?1:0),kazanan&&seri>=k.streakMin&&seri%k.streakMin===0&&aday.push({p:SPIKER_ONCELIK.streak,s:0,satir:{kind:"streak",side:kazanan,n:seri}}),t.plans>0&&Math.abs(t.sliceX10-
-5e6)<=k.closePpm*10){const yan=t.sliceX10>=5e6?"attacker":"defender",ap=Math.floor(t.sliceX10/10);aday.push({p:SPIKER_ONCELIK.close,s:0,satir:{kind:"close",side:yan,share:yan==="attacker"?ap:1e6-ap}})}
-k.crowd.some(e=>e>enCok&&e<=t.plans)&&aday.push({p:SPIKER_ONCELIK.crowd,s:0,satir:{kind:"crowd",n:t.plans}}),enCok=Math.max(enCok,t.plans),t.plans===0&&(!onceki||onceki.plans>0)&&aday.push({p:SPIKER_ONCELIK.
-quiet,s:0,satir:{kind:"quiet"}}),t.tick===Math.floor(x.ticksPerRound/2)&&aday.push({p:SPIKER_ONCELIK.half,s:0,satir:{kind:"half",...spikerOrtalama(toplam,sayi2)}}),x.ticksPerRound-t.tick===k.finalTicks&&
-aday.push({p:SPIKER_ONCELIK.final,s:0,satir:{kind:"final",n:k.finalTicks,...spikerOrtalama(toplam,sayi2)}}),aday.sort((p,q)=>p.p-q.p||p.s-q.s);for(const a of aday.slice(0,k.maxPerTick))satirlar.push({
-round:x.round,tick:t.tick,...a.satir});onceki=t}return satirlar}function spikerTurSonu(x){const ort=Math.floor(x.totalX10/(x.ticksPerRound*10)),quorum=!(x.winner==="defender"&&x.totalX10>x.ticksPerRound*
-5e6);return{kind:"round_closed",round:x.round,tick:x.ticksPerRound,side:x.winner,share:x.winner==="attacker"?ort:1e6-ort,quorum,a:x.score.a,d:x.score.d}}function spikerSavasSonu(x){const side=x.status===
-"attacker_won"?"attacker":x.status==="defender_won"?"defender":void 0;return{kind:"campaign_closed",round:x.round,tick:x.ticksPerRound,status:x.status,...side?{side}:{},a:x.score.a,d:x.score.d}}function spikerLider(onceki,top,round,tick){
+clearInterval(yedek),clearInterval(karargahSaat),sayac(),b1(),b2(),b3(),b4(),bantlariBirak(),birlikBirak?.(),birlikBirak=null,karargah.kapat(),spiker.kapat(),S.his.dur(),S.ekip.dur(),turSonuKapat?.(),
+S.kapandi=!0,ekranKapandi=!0,sahneBirak()}}return{ac}})(),spikerKurali=()=>typeof Durum<"u"&&Durum.v?.kurallar?.data?.commentary||SPIKER_KURALI,SPIKER_ONCELIK={half:1,flip:2,final:3,swing:4,streak:5,close:6,
+crowd:7,quiet:8},SPIKER_KESIMLER=["left","center","right"];function spikerOrtalama(toplamX10,dakika){const ort=Math.floor(toplamX10/(dakika*10));return toplamX10>dakika*5e6?{side:"attacker",share:ort}:
+toplamX10<dakika*5e6?{side:"defender",share:1e6-ort}:{share:5e5}}function spikerSahip(k,pay){return pay===5e5?null:pay>=5e5+k.flipMarginPpm?"attacker":pay<=5e5-k.flipMarginPpm?"defender":null}function spikerTur(k,x){
+const satirlar=[{kind:"round_open",round:x.round,tick:0,a:x.score.a,d:x.score.d}],sahip={left:null,center:null,right:null},sonPay={left:null,center:null,right:null};let onceki=null,seriTaraf=null,seri=0,
+enCok=0,toplam=0,sayi2=0;for(const t of x.ticks){toplam+=t.sliceX10,sayi2+=1;const aday=[];t.plans>0&&SPIKER_KESIMLER.forEach((kesim,i)=>{const pay=t[kesim];if(pay===5e5)return;const yeni=spikerSahip(
+k,pay),son=sonPay[kesim];if(yeni&&sahip[kesim]&&yeni!==sahip[kesim])aday.push({p:SPIKER_ONCELIK.flip,s:i,satir:{kind:"flip",sector:kesim,side:yeni,share:yeni==="attacker"?pay:1e6-pay}});else if(son!==
+null&&Math.abs(pay-son)>=k.swingPpm){const yan=pay>son?"attacker":"defender";aday.push({p:SPIKER_ONCELIK.swing,s:i,satir:{kind:"swing",sector:kesim,side:yan,share:yan==="attacker"?pay:1e6-pay,delta:Math.
+abs(pay-son)}})}yeni&&(sahip[kesim]=yeni),sonPay[kesim]=pay});const kazanan=t.sliceX10>5e6?"attacker":t.sliceX10<5e6?"defender":null;if(kazanan&&kazanan===seriTaraf?seri+=1:(seriTaraf=kazanan,seri=kazanan?
+1:0),kazanan&&seri>=k.streakMin&&seri%k.streakMin===0&&aday.push({p:SPIKER_ONCELIK.streak,s:0,satir:{kind:"streak",side:kazanan,n:seri}}),t.plans>0&&Math.abs(t.sliceX10-5e6)<=k.closePpm*10){const yan=t.
+sliceX10>=5e6?"attacker":"defender",ap=Math.floor(t.sliceX10/10);aday.push({p:SPIKER_ONCELIK.close,s:0,satir:{kind:"close",side:yan,share:yan==="attacker"?ap:1e6-ap}})}k.crowd.some(e=>e>enCok&&e<=t.plans)&&
+aday.push({p:SPIKER_ONCELIK.crowd,s:0,satir:{kind:"crowd",n:t.plans}}),enCok=Math.max(enCok,t.plans),t.plans===0&&(!onceki||onceki.plans>0)&&aday.push({p:SPIKER_ONCELIK.quiet,s:0,satir:{kind:"quiet"}}),
+t.tick===Math.floor(x.ticksPerRound/2)&&aday.push({p:SPIKER_ONCELIK.half,s:0,satir:{kind:"half",...spikerOrtalama(toplam,sayi2)}}),x.ticksPerRound-t.tick===k.finalTicks&&aday.push({p:SPIKER_ONCELIK.final,
+s:0,satir:{kind:"final",n:k.finalTicks,...spikerOrtalama(toplam,sayi2)}}),aday.sort((p,q)=>p.p-q.p||p.s-q.s);for(const a of aday.slice(0,k.maxPerTick))satirlar.push({round:x.round,tick:t.tick,...a.satir});
+onceki=t}return satirlar}function spikerTurSonu(x){const ort=Math.floor(x.totalX10/(x.ticksPerRound*10)),quorum=!(x.winner==="defender"&&x.totalX10>x.ticksPerRound*5e6);return{kind:"round_closed",round:x.
+round,tick:x.ticksPerRound,side:x.winner,share:x.winner==="attacker"?ort:1e6-ort,quorum,a:x.score.a,d:x.score.d}}function spikerSavasSonu(x){const side=x.status==="attacker_won"?"attacker":x.status===
+"defender_won"?"defender":void 0;return{kind:"campaign_closed",round:x.round,tick:x.ticksPerRound,status:x.status,...side?{side}:{},a:x.score.a,d:x.score.d}}function spikerLider(onceki,top,round,tick){
 const b=top[0];return!b||onceki===null||b.id===onceki?null:{kind:"leader",round,tick,side:b.side,id:b.id}}function spikerSavas(k,g){const satirlar=[];let a=0,d=0;for(const r of[...g.rounds??[]].sort((p,q)=>p.
 round_no-q.round_no))r.status==="closed"&&(r.winner==="attacker"||r.winner==="defender")?(r.winner==="attacker"?a+=1:d+=1,satirlar.push(spikerTurSonu({round:Number(r.round_no),ticksPerRound:g.ticksPerRound,
 winner:r.winner,totalX10:Number(r.total_x10),score:{a,d}}))):g.open&&Number(g.open.round_no)===Number(r.round_no)&&satirlar.push(...spikerTur(k,{round:Number(r.round_no),ticksPerRound:g.ticksPerRound,
@@ -15695,4 +15696,4 @@ ene ba\u011Fl\u0131 de\u011Fildir.")}</p>
       <button class="dugme ikincil kucuk-d" data-git="sehir/spor">${ikon("dumbbell")}${\u00E7("Spor salonu")}</button>
       <button class="dugme sade kucuk-d" data-git="hayat/ayarlar">${ikon("settings")}${\u00E7("G\xF6r\xFCn\xFC\u015F\xFCm sabit kals\u0131n")}</button>
     </div>
-  </section>`}Parcalar.tamam("app","2026-12-20-8991114e-70611b1b");
+  </section>`}Parcalar.tamam("app","2026-12-20-63d0ac32-0ddbcf14");

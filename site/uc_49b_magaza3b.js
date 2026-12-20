@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-20-8991114e-70611b1b (uc_49b_magaza3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-63d0ac32-0ddbcf14 (uc_49b_magaza3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function magaza3bAraclar(THREE){const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.7,...ek}),golge=m=>(m.castShadow=!0,m.receiveShadow=!0,m);return{M,kutu:(gx,gy,gz,mat,x=0,y=0,z=0)=>{
 const m=golge(new THREE.Mesh(new THREE.BoxGeometry(gx,gy,gz),mat));return m.position.set(x,y+gy/2,z),m},silindir:(r1,r2,y0,boy,mat,x=0,z=0,n=14)=>{const m=golge(new THREE.Mesh(new THREE.CylinderGeometry(
 r1,r2,boy,n),mat));return m.position.set(x,y0+boy/2,z),m},kure:(r,mat,x=0,y=0,z=0,n=14)=>{const m=golge(new THREE.Mesh(new THREE.SphereGeometry(r,n,Math.max(6,n-4)),mat));return m.position.set(x,y,z),
@@ -97,4 +97,4 @@ esya_bust:(g,A,THREE)=>{const k=new THREE.Group;return k.add(A.kutu(.42,.98,.42,
 const k=new THREE.Group;return k.add(A.kutu(.6,.5,.5,A.M("#6B4423"),0,0,0)),g.position.y=.5,k.add(g),k},esya_semaver:(g,A,THREE)=>{const k=new THREE.Group;k.add(A.kutu(.6,.5,.5,A.M("#8B6B4A"),0,0,0)),
 g.scale.setScalar(.6),g.position.set(0,.5,.02),k.add(g);const buhar=new THREE.Object3D;return buhar.name="buhar",buhar.position.set(-.19,.97,-.06),k.add(buhar),k}},magazaModelAdi=id=>MAGAZA_MODEL_ADI[id]??
 id;function magazaModelEk(THREE,id,g){const f=MAGAZA_MODEL_EK[id];return f&&f(g,magaza3bAraclar(THREE),THREE)||g}function magazaEsya3b(THREE,id,urun){const yap=MAGAZA_ESYA_3B[id];if(!yap)return null;const d=urun?.
-data??{};return yap(magaza3bAraclar(THREE),d.color??"#8E6A4A",d.color2??"#2B2724",THREE)}Parcalar.tamam("uc_49b_magaza3b","2026-12-20-8991114e-70611b1b");
+data??{};return yap(magaza3bAraclar(THREE),d.color??"#8E6A4A",d.color2??"#2B2724",THREE)}Parcalar.tamam("uc_49b_magaza3b","2026-12-20-63d0ac32-0ddbcf14");
