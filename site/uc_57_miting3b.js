@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-20-54adfb25-45d4d5ee (uc_57_miting3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-54adfb25-a8266f52 (uc_57_miting3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const MITING_EN=60;function miting3bKur(THREE,cizici,birlestir){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(30,1,.1,120);let w=1,h=1,kirli=!0,
 ciz=!1,kaliteAdi=typeof Gorunum=="object"?Gorunum.kalite():"orta",d={anahtar:"",ulke:null,durum:"yok",imza:0,esik:5,sebep:"other",yanit:!1,imzaladim:!1,sandik:!1,parti:null,konu:null,hatip:!1},odakX=[
 -1,1],odakY=[-1,1];const azHareket=()=>matchMedia("(prefers-reduced-motion: reduce)").matches,M=(renk2,ek={})=>new THREE.MeshStandardMaterial({color:renk2,roughness:.85,...ek}),kutu=(gx,gy,gz,mat,x=0,y=0,z=0)=>{
@@ -63,4 +63,4 @@ max(.2,(odakX[1]-odakX[0])/2),mer=(odakX[0]+odakX[1])/2;kamera.clearViewOffset()
 const x=[Math.max(-1,x0),Math.min(1,x1)],y=[Math.max(-1,y0),Math.min(1,y1)];x[0]===odakX[0]&&x[1]===odakX[1]&&y[0]===odakY[0]&&y[1]===odakY[1]||(odakX=x,odakY=y,kameraKur())},kalite(k){const modelDegisti=k===
 "dusuk"!=(kaliteAdi==="dusuk");kaliteAdi=k,gunes.castShadow=k!=="dusuk",modelDegisti&&mitingModelGeldi(),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(){
 if(anim){const s=(performance.now()-anim)/1e3,guc=s<2.6?1:Math.max(0,1-(s-2.6)/1.2);kalabalikYaz(s,d.durum==="basarisiz"?0:guc),konfetiYaz(d.durum==="basarili"?s:-1);for(const[i,b]of bayraklar.entries())
-dalga(b,s+i*.7,.6+.4*guc);s>4.6&&(anim=0,kalabalikYaz(0,0),konfetiYaz(-1)),kirli=!0}ciz=kirli,kirli=!1},cizilmeli(){return ciz}}}Parcalar.tamam("uc_57_miting3b","2026-12-20-54adfb25-45d4d5ee");
+dalga(b,s+i*.7,.6+.4*guc);s>4.6&&(anim=0,kalabalikYaz(0,0),konfetiYaz(-1)),kirli=!0}ciz=kirli,kirli=!1},cizilmeli(){return ciz}}}Parcalar.tamam("uc_57_miting3b","2026-12-20-54adfb25-a8266f52");
