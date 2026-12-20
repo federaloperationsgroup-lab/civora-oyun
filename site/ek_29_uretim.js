@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-20-63d0ac32-0ddbcf14 (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-54adfb25-45d4d5ee (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/uretim",{async ac(kap){let v=null,gorunus,ilkCizim=!0,secTarif=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("isletme");yerTanis("isletme");let ilkIpucu=null,ipucuDegisti=!1;
 const sahneKart=IsletmeSahnesi.ac();sahneKart.dinle("git",({ne,id})=>{const co=v?.isletmeler.find(x=>x.company_id===id);co&&(ne==="girdi"?aktar(id,"in","girdi"):ne==="cikti"?co.balances.some(b=>b.asset!==
 "CR"&&b.amount-b.held>0)?aktar(id,"out","mal"):tost(\u00E7("Depoda \xE7ekilecek \xFCr\xFCn yok."),"package"):ne==="kasa"?aktar(id,"in","CR"):ne==="ilan"&&ilanAc(id))}),sahneKart.dinle("sec",()=>secimYaz());
@@ -21,7 +21,8 @@ includes(r.id)?" \xB7 "+\u00E7("b\xF6lge avantaj\u0131 +%{n}",{n:Number(avantaj)
           <p><button class="baglanti" type="button" data-isletme-kapat="${esc(co.company_id)}">${ikon("x")} ${\u00E7("\u0130\u015Fletmeyi kapat")}</button></p>`,{etiket:\u00E7("\u0130\u015Fletmenin ayr\u0131nt\u0131s\u0131")});
 return`<section class="op isletme-kart" data-isletme="${esc(co.company_id)}">
         <div class="op-bas"><img class="op-resim" src="${esc(isletmeResmi(co.recipe_id))}" alt="" loading="lazy">
-          <div class="op-bas-yazi"><p class="op-ust">${esc(tarifAdi({data:{economy:v.ek}},co.recipe_id))} \xB7 ${esc(bolgeAdi(co.region_id))}</p><h2>${esc(co.name)}</h2></div>
+          <div class="op-bas-yazi"><p class="op-ust">${esc(tarifAdi({data:{economy:v.ek}},co.recipe_id))} \xB7 ${esc(bolgeAdi(co.region_id))}${isletmeYeri(co)?" \xB7 "+esc(isletmeYeri(co)):""}</p><h2>${esc(
+co.name)}</h2></div>
           ${coklu?`<button type="button" class="op-kucuk-dugme isletme-sahnede" data-sahne-sec="${esc(co.company_id)}" aria-pressed="${sahnede}"
             aria-label="${esc(\u00E7("Sahnede g\xF6ster: {ad}",{ad:co.name}))}" title="${esc(\u00E7("Sahnede g\xF6ster"))}">${ikon("eye")}</button>`:""}
           ${b.dugme}</div>
@@ -143,4 +144,4 @@ $("input[name=ucret]",f).value),yer=adetAl($("input[name=yer]",f).value),cr=kasa
 gerek} kredi gerekir (\u015Fu an {var}).",{net:kr(ucret-Math.floor(ucret*vergiPpm/1e6)),n:yer,gerek:kr(ucret*yer),var:kr(cr.amount-cr.held)}):""};for(const g of $$(".perde input"))g.addEventListener("\
 input",ozetYaz);ozetYaz()}async function islem(fn,args,mesaj){try{await Sunucu.yap(fn,args),tost(mesaj,"factory")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{
 await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^job\./.test(olay)&&tazele()});return()=>{b1(),sahneKart.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_29_uretim","2026-12-20-63d0ac32-0ddbcf14");
+Parcalar.tamam("ek_29_uretim","2026-12-20-54adfb25-45d4d5ee");

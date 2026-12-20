@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-20-63d0ac32-0ddbcf14 (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-54adfb25-45d4d5ee (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("meydan/meydan",{async ac(kap){let sc=null,d=null,kapandi=!1,yer=null,dinleBirak=null,sonTellal,hedefeDonuldu=!1;const kart=MeydanSahnesi.ac();kart.oyunKamerasi(!0);let oyunEk=null;const benimUlke=()=>Durum.
 v.ozet?.character?.citizenship??null;let ms=null,kanalBirak=null,kalp=null,kalpMs=0,durumZaman=null,sonEylem=0,giriyor=null,dbEylem=!1;const kisiler=new Map,yuruS={son:0,pencere:0,n:0,bekleyen:null,zaman:null},
 kol={v:[0,0],aktif:!1,zaman:null,gonderZaman:null,engel:!1};let benYerel=null;const benimki=()=>ms?kisiler.get(ms.presence_id)??null:null;let evcilim=null;const YAKIN_NEDEN={friend:\u00E7("Arkada\u015F\u0131n"),
@@ -255,6 +255,7 @@ isletmeler.find(x=>x.company_id===id);if(!co)return;const kurallar=Durum.v.kural
           <div><small>${esc(\u00E7("\xDCr\xFCn"))}</small><b>${r?esc(varlikAdi(`${r.out[0]}@${r.quality??1}`)):"\u2014"}</b></div>
           <div><small>${esc(\u00E7("A\xE7\u0131k i\u015F yeri"))}</small><b>${sayi(co.open_slots??0)}</b></div>
           ${co.mine?`<div><small>${esc(\u00E7("\u015Eu an \xE7al\u0131\u015Fan"))}</small><b>${sayi(co.workers_now??0)}</b></div>`:""}
+          ${isletmeYeri(co)?`<div><small>${esc(\u00E7("Yeri"))}</small><b>${esc(isletmeYeri(co))}</b></div>`:""}
         </div>`;pencere({ust:[tarifAdi(kurallar,co.recipe_id),TUR_AD[co.kind]??co.kind,co.mine?\u00E7("senin"):""].filter(Boolean).join(" \xB7 "),baslik:co.name,govde,dugmeler:[...co.mine?[{ad:\u00E7(
 "\u0130\u015Fletmeme git"),ikon:"factory",sinif:"altin",is:()=>Kabuk.git("sehir/uretim")}]:[],...!co.mine&&Number(co.open_slots)>0?[{ad:\u00E7("\u0130\u015F ilanlar\u0131na bak"),ikon:"briefcase-busin\
 ess",sinif:"altin",is:()=>Kabuk.git("sehir/is")}]:[],{ad:\u00E7("Kapat")}]})}function evYanimda(ben){if(!ben||ben.yuruyor||sehirEv.bolge!==d?.bolge)return null;let en=null;for(const h of sehirEv.evler){
@@ -478,4 +479,4 @@ w"&&(yeniPaylasim(),akisGecikmeli())}),saat=setInterval(()=>{document.hidden||ta
 gecikme),clearTimeout(akisGecikme),b1(),b2(),b3(),dinleBirak?.(),kart.kapat(),clearInterval(yakinSaat),b4?.(),b5?.(),b6?.(),clearTimeout(kol.zaman),clearTimeout(kol.gonderZaman),kart.kolda(!1),kart.hedefOk(
 null),kart.rehberGorev(null),oyunEk?.birak(),oyunEk=null,telefonBirak?.(),telefonBirak=null,typeof Telefon=="object"&&Telefon.acik&&Telefon.kapat(),clearInterval(kalp),clearTimeout(durumZaman),clearTimeout(
 yuruS.zaman),clearTimeout(kapiNiyet?.zaman),clearInterval(kursuSaat),clearTimeout(kursuYurutZaman),clearInterval(sokakSaat),clearTimeout(sokakZaman),SahneMuzik.durdur(),document.removeEventListener("v\
-isibilitychange",gorunurluk),kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan","2026-12-20-63d0ac32-0ddbcf14");
+isibilitychange",gorunurluk),kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan","2026-12-20-54adfb25-45d4d5ee");
