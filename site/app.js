@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-19-b7a5f817-958b4523 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-8991114e-70611b1b (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DUNYA={ulkeler:{AFG:{ad:"Afganistan",en:"Afghanistan",baskent:"AFG-01",tz:"Asia/Kabul",renk:"#7F9FCB",iso2:"AF"},DEU:{ad:"Almanya",en:"Germany",baskent:"DEU-01",tz:"Europe/Berlin",renk:"#D9A441",
 iso2:"DE"},USA:{ad:"Amerika Birle\u015Fik Devletleri",en:"United States of America",baskent:"USA-01",tz:"America/New_York",renk:"#79A86F",iso2:"US"},AGO:{ad:"Angola",baskent:"AGO-01",tz:"Africa/Luanda",
 renk:"#79A86F",iso2:"AO"},ARG:{ad:"Arjantin",en:"Argentina",baskent:"ARG-01",tz:"America/Argentina/Buenos_Aires",renk:"#7F9FCB",iso2:"AR"},ALB:{ad:"Arnavutluk",en:"Albania",baskent:"ALB-01",tz:"Europe\
@@ -1678,7 +1678,7 @@ vitrin.kapat()}}});function kurallariKabul(){toplulukKurallari({kabul:!0})}const
 id,bolgeAdi=id=>DUNYA.bolgeler?.[id]?.ad??id,KESIM={left:{ad:\u00E7("Sol kanat"),agirlik:3},center:{ad:\u00E7("Merkez"),agirlik:4},right:{ad:\u00E7("Sa\u011F kanat"),agirlik:3}},DURUS={assault:{ad:\u00E7(
 "Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan manevra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>\u00E7("%{n}",
 {n:Math.round(Number(ppm)/1e4)}),CEPHE_IZLE="izle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7("Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},
-SURUM="2026-12-19-b7a5f817-958b4523";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
+SURUM="2026-12-20-8991114e-70611b1b";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
 ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7(
 "\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7(
 "\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),is:\u00E7("\xDCret, i\u015F\xE7i \xE7al\u0131\u015Ft\u0131r"),model:"cal\
@@ -3335,27 +3335,30 @@ send",govde:`<p class="aciklama">${\u00E7("\u0130lk mesaj\u0131n istek olarak gi
 throw new Error(\u00E7("Mesaj bo\u015F olamaz."));const r=await Sunucu.yap("dm_request",{p_to:kimlik,p_body:metin});tost(\u00E7("Mesaj\u0131n g\xF6nderildi."),"send"),r?.thread_id&&Konusma.konusmaAc(r.
 thread_id)}})}Kabuk.gecikmeli("meydan/akis","ek_30_meydan"),Kabuk.gecikmeli("meydan/arkadas","ek_30_meydan");const MAHALLE={merkez:\u00E7("\xC7ar\u015F\u0131 Mahallesi"),ic:\u00E7("Kavakl\u0131 Mahallesi"),
 ara:\u00E7("Ba\u011Flar Mahallesi"),kenar:\u00E7("Yeni Mahalle")},MAHALLE_TUR={merkez:\u00E7("Merkez"),ic:\u00E7("\u0130\xE7 mahalle"),ara:\u00E7("Ara mahalle"),kenar:\u00E7("\u015Eehrin kenar\u0131")},
-evAdres=h=>\u00E7("{mahalle}, No. {no}",{mahalle:MAHALLE[h.zone]??h.zone,no:Number(h.no)}),evOzellik=h=>`${\u00E7("{n} katl\u0131",{n:Number(h.floors)})}${h.garden?", "+\u00E7("bah\xE7eli"):""}`,krediVar=()=>Durum.
-v.ozet?.balances?.find(b=>b.asset==="CR")?.spendable??0;function mekanBant(resim,ust,baslik,aciklama,sag=""){return`<section class="mekan-bant">
+daireMi=h=>h?.kind==="flat"&&h.building_no!=null,evAdres=h=>daireMi(h)?\u00E7("{mahalle}, {b}. Apartman, Daire {d}",{mahalle:MAHALLE[h.zone]??h.zone,b:Number(h.building_no),d:Number(h.flat_no)}):\u00E7(
+"{mahalle}, No. {no}",{mahalle:MAHALLE[h.zone]??h.zone,no:Number(h.no)}),evOzellik=h=>daireMi(h)?\u00E7("daire, {k}. kat",{k:Number(h.floor)}):`${\u00E7("{n} katl\u0131",{n:Number(h.floors)})}${h.garden?
+", "+\u00E7("bah\xE7eli"):""}`,krediVar=()=>Durum.v.ozet?.balances?.find(b=>b.asset==="CR")?.spendable??0;function mekanBant(resim,ust,baslik,aciklama,sag=""){return`<section class="mekan-bant">
     <img src="img/${resim}.webp" srcset="img/${resim}_k.webp 768w, img/${resim}.webp 1536w" sizes="(max-width: 860px) 100vw, 1300px" alt="">
     <div class="mekan-bant-ic"><div><p class="ust-yazi">${esc(ust)}</p><h2 class="b1">${esc(baslik)}</h2>${aciklama?`<p class="aciklama">${esc(aciklama)}</p>`:""}</div>${sag}</div>
-  </section>`}function evSatinAlSor(x,ev,kurallar,{once,sonra}={}){if(!x)return;if(ev.house){pencere({ust:\u00E7("Ev sat\u0131n al"),baslik:evAdres(x),govde:`<p class="aciklama">${\u00E7("Karakter ba\u015F\
-\u0131na bir ev: yenisini almak i\xE7in \xF6nce evini ({adres}) sat.",{adres:esc(evAdres(ev.house))})}</p>`});return}const gun=kurallar.data.city.housing.moveCooldownDays,tasinir=x.region_id!==ev.residence_region_id,
-kredi=krediVar();pencere({ust:\u00E7("Ev sat\u0131n al"),baslik:evAdres(x),govde:`
+  </section>`}function evSatinAlSor(x,ev,kurallar,{once,sonra}={}){if(!x)return;if(ev.house){pencere({ust:daireMi(x)?\u00E7("Daire sat\u0131n al"):\u00E7("Ev sat\u0131n al"),baslik:evAdres(x),govde:`<\
+p class="aciklama">${\u00E7("Karakter ba\u015F\u0131na bir ev: yenisini almak i\xE7in \xF6nce evini ({adres}) sat.",{adres:esc(evAdres(ev.house))})}</p>`});return}const gun=kurallar.data.city.housing.
+moveCooldownDays,tasinir=x.region_id!==ev.residence_region_id,kredi=krediVar();pencere({ust:daireMi(x)?\u00E7("Daire sat\u0131n al"):\u00E7("Ev sat\u0131n al"),baslik:evAdres(x),govde:`
       <div class="bilgi-izgara">
         <div><small>${\u00E7("\u015Eehir")}</small><b>${esc(bolgeAdi(x.region_id))}</b></div>
         <div><small>${\u00E7("Mahalle")}</small><b>${esc(MAHALLE_TUR[x.zone]??x.zone)}</b></div>
-        <div><small>${\u00E7("Ev")}</small><b>${esc(evOzellik(x))}</b></div>
+        <div><small>${daireMi(x)?\u00E7("Konut"):\u00E7("Ev")}</small><b>${esc(evOzellik(x))}</b></div>
         <div><small>${\u00E7("Sat\u0131c\u0131")}</small><b>${x.seller==="city"?\u00E7("\u015Eehir"):esc(x.owner_name??\u00E7("Bir oyuncu"))}</b></div>
       </div>
       <p class="aciklama">${\u00E7("Fiyat: <b>{kr} kredi</b>.",{kr:kr(x.price)})} ${x.seller==="city"?\u00E7("Bedel sisteme gider (yak\u0131l\u0131r)."):\u00E7("Bedel sat\u0131c\u0131ya ge\xE7er; vergi ve hizmet b\
 edeli sat\u0131c\u0131n\u0131n pay\u0131ndan d\xFC\u015F\xFCl\xFCr.")}</p>
-      ${tasinir?`<div class="yasa-bant">${ikon("map-pin-house")}<span>${\u00E7("Bu ev ikamet etti\u011Fin \u015Fehirde de\u011Fil: al\u0131nca {sehir} \u015Fehrine ta\u015F\u0131nm\u0131\u015F olursun ({n} g\xFCnde bir).",
+      ${tasinir?`<div class="yasa-bant">${ikon("map-pin-house")}<span>${daireMi(x)?\u00E7("Bu daire ikamet etti\u011Fin \u015Fehirde de\u011Fil: al\u0131nca {sehir} \u015Fehrine ta\u015F\u0131nm\u0131\u015F olursun ({n} g\xFCnde bir).",
+{sehir:esc(bolgeAdi(x.region_id)),n:Number(gun)}):\u00E7("Bu ev ikamet etti\u011Fin \u015Fehirde de\u011Fil: al\u0131nca {sehir} \u015Fehrine ta\u015F\u0131nm\u0131\u015F olursun ({n} g\xFCnde bir).",
 {sehir:esc(bolgeAdi(x.region_id)),n:Number(gun)})}</span></div>`:""}
-      ${kredi<x.price?`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("Kasanda {kr} kredi var; bu eve yetmiyor.",{kr:kr(kredi)})}</span></div>`:""}`,dugmeler:[{ad:\u00E7("Vazge\xE7")},
-{ad:\u00E7("Sat\u0131n al"),sinif:"altin",ikon:"key-round",is:async()=>{once?.();try{await Sunucu.yap("house_buy",{p_house:x.house_id,p_expected_price:x.price}),tost(\u00E7("Ev art\u0131k senin: {adres}.",
-{adres:evAdres(x)}),"key-round")}catch(e){tost(hataMetni(e),"circle-alert")}await sonra?.()}}]})}const gelisimCubugu=(ad,deger,hedef,sinif="")=>`<div><div class="satir ara kucuk"><span>${esc(ad)}</spa\
-n>
+      ${kredi<x.price?`<div class="hata-kutusu">${ikon("circle-alert")}<span>${daireMi(x)?\u00E7("Kasanda {kr} kredi var; bu daireye yetmiyor.",{kr:kr(kredi)}):\u00E7("Kasanda {kr} kredi var; bu eve y\
+etmiyor.",{kr:kr(kredi)})}</span></div>`:""}`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Sat\u0131n al"),sinif:"altin",ikon:"key-round",is:async()=>{once?.();try{daireMi(x)?await Sunucu.yap("flat_\
+buy",{p_building_no:Number(x.building_no),p_flat_no:Number(x.flat_no),p_expected_price:x.price}):await Sunucu.yap("house_buy",{p_house:x.house_id,p_expected_price:x.price}),tost(\u00E7("Ev art\u0131k senin\
+: {adres}.",{adres:evAdres(x)}),"key-round")}catch(e){tost(hataMetni(e),"circle-alert")}await sonra?.()}}]})}const gelisimCubugu=(ad,deger,hedef,sinif="")=>`<div><div class="satir ara kucuk"><span>${esc(
+ad)}</span>
     <b class="sayisal">${sayi(deger)} / ${sayi(hedef)}</b></div>
   <div class="cubuk ${sinif}" style="margin-top:6px"><i style="width:${Math.min(100,Math.round(deger/Math.max(1,hedef)*100))}%"></i></div></div>`;Kabuk.gecikmeli("sehir/ev","ek_31_sehir");function kenarSayisi(bas,son){
 if(bas===son)return 0;const gorulen=new Set([bas]);let katman=[bas];for(let n=1;katman.length&&n<80;n++){const yeni=[];for(const b of katman)for(const k of DUNYA.bolgeler[b]?.komsu??[])if(!gorulen.has(
@@ -15692,4 +15695,4 @@ ene ba\u011Fl\u0131 de\u011Fildir.")}</p>
       <button class="dugme ikincil kucuk-d" data-git="sehir/spor">${ikon("dumbbell")}${\u00E7("Spor salonu")}</button>
       <button class="dugme sade kucuk-d" data-git="hayat/ayarlar">${ikon("settings")}${\u00E7("G\xF6r\xFCn\xFC\u015F\xFCm sabit kals\u0131n")}</button>
     </div>
-  </section>`}Parcalar.tamam("app","2026-12-19-b7a5f817-958b4523");
+  </section>`}Parcalar.tamam("app","2026-12-20-8991114e-70611b1b");

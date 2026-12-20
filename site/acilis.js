@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-19-b7a5f817-958b4523 (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-8991114e-70611b1b (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const IKON={activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />',anchor:'<path d="M12 6v16" /> <path d="m1\
 9 13 2-1a9 9 0 0 1-18 0l2 1" /> <path d="M9 11h6" /> <circle cx="12" cy="4" r="2" />',anvil:'<path d="M7 10H6a4 4 0 0 1-4-4 1 1 0 0 1 1-1h4" /> <path d="M7 5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1 7 7 0 0 1-7\
  7H8a1 1 0 0 1-1-1z" /> <path d="M9 12v5" /> <path d="M15 12v5" /> <path d="M5 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1" />',armchair:'<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-\
@@ -297,7 +297,7 @@ TANITIM_DOSYALARI={video:"tanitim/tanitim.e37e95c9672307ad.mp4",poster:"tanitim/
 kod&&location.reload()}}}})();function \u00E7(metin,d){let s=metin.includes("::")?metin.replace(/^[a-z_]+::/,""):metin;if(DIL.kod!=="tr"){const k=DIL.katalog[metin];typeof k=="string"?s=k:k&&typeof k==
 "object"&&(s=k[DIL.cogul.select(Number(d?.n??(typeof d?.kr=="string"?d.kr.replace(/[^\d.-]/g,""):0)))]??k.other??metin)}return d?s.replace(/\{(\w+)\}/g,(m,a)=>a in d?typeof d[a]=="number"?d[a].toLocaleString(
 DIL.yerel):String(d[a]??""):m):s}const \u00E7v=(metin,d)=>metin==null?"":\u00E7(String(metin),d),veri=x=>x,listeYaz=l=>new Intl.ListFormat(DIL.yerel,{type:"conjunction"}).format(l.map(String));function dunyaAdlariniDileUydur(dunya){
-if(DIL.kod==="en"&&dunya)for(const grup of[dunya.ulkeler,dunya.bolgeler])for(const x of Object.values(grup??{}))x.en&&(x.ad=x.en)}const Parcalar=(()=>{const SURUM="2026-12-19-b7a5f817-958b4523";let dunyaYolu=null,
+if(DIL.kod==="en"&&dunya)for(const grup of[dunya.ulkeler,dunya.bolgeler])for(const x of Object.values(grup??{}))x.en&&(x.ad=x.en)}const Parcalar=(()=>{const SURUM="2026-12-20-8991114e-70611b1b";let dunyaYolu=null,
 yeniSurum=null,sonDenetim=0,denetimSozu=null;const sozler=new Map;function surumBulundu(s){if(!(typeof s!="string"||!s||s===SURUM||s===yeniSurum)){yeniSurum=s;try{dispatchEvent(new CustomEvent("civora\
 -surum",{detail:{surum:s}}))}catch{}}}function denetle({zorla=!1}={}){if(denetimSozu)return denetimSozu;if(!zorla&&Date.now()-sonDenetim<6e4)return Promise.resolve(yeniSurum);sonDenetim=Date.now();try{
 denetimSozu=fetch(`surum.json?t=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>(surumBulundu(j?.surum),yeniSurum),()=>yeniSurum).finally(()=>{denetimSozu=null})}catch{return denetimSozu=
@@ -670,28 +670,28 @@ e."),v.message??"",r.durum)):new SunucuHatasi(v.code??"HATA_"+r.durum,\u00E7("Be
 etion_preview account_deletion_status album_summary alliances anthem_for anthem_songs appeal_quote article_ref_options autonomy_resident_search autonomy_status band_card_of band_chat_history band_get \
 bank_statement black_market black_market_listing_quote black_market_quote board_get board_leaders board_mine board_ratings_of board_replay board_season boards_here body bond_with bonds_me boutique by_\
 election_status cabinet_candidates cabinet_view campaign_snapshot campaigns capital_scene career_of character_options character_search chat_history chat_overview citizenship_applications citizenship_p\
-review citizenship_status city city_companies city_concerts city_pulse cityevent_get cityevents clinic club club_league club_match clubs coalition_status comments company_live company_sponsorships con\
-cert_clubs concert_get contracts_me coop_flow coop_map coop_me coop_status country_compare country_hall country_history country_overview country_taxes culture_ranking cup customs daily_issue depot_sta\
-tus diplomacy_history diplomacy_tables dm_history dm_threads economy_balance economy_board economy_place economy_places election_scene election_status embassy_history ep_get ep_list events_since fame_\
-board fame_of fashionweek federation festival_view follows football football_invitable football_match football_neighborhood football_of football_team_invitable friend_suggestions friends friends_photo\
- front_roster front_roster_priority front_scene front_snapshot front_status gift_count gifts_me goods_quote gossip gov_announcements group_get group_history groups guide_gift gym gym_of gym_ranking he\
-ist heist_plan_quote heist_status hobbies home_layout home_parties home_visit_state homes_nearby inbox job_offers languages_of lawyers lessons life_scene line_quote line_status logistics_me looks mark\
-et_orders market_overview market_pulse market_quote market_sell_quote mayor_resident_search me_overview medals media_career media_overview media_profile military_overview minigame_me mod_log mod_overv\
-iew mod_pending mod_player mod_player_search mod_queue mod_report mod_trust mod_trust_player mood mood_history morning_bulletin motions movement_status municipal_status music_overview my_blocks my_com\
-panies my_feedback my_home my_locale my_look my_market_orders my_mentions my_newspaper my_party my_sanctions my_work nation_status national_team newcomers_history news_feed newspaper_get newspapers oc\
-cupation_overview occupation_region offices offices_of ops_status parties party_chat_history party_colors party_get party_tombala pet_photos pets pets_of photo_album photo_candidates photo_feed pilot_\
-info place_chat_history police_quote police_status postcards president_office procurement_deliveries procurement_list promise_sources push_status rallies realtime_can_listen record_status repair_statu\
-s room_ticket round_summary rules season_champions season_film season_night season_rankings season_status season_summary season_titles_of seizure_status shadow_quote shadow_status signings_here skins \
-sleep social_settings soldier souvenirs speaker_status square_blocks square_close_people square_feed square_get square_profile square_scene square_state square_thread square_trends state_stock_status \
-states station_board store_view stream_get streams_live studio_view tax_audits today tour_get tour_quote trade_receipts training_scene travel_quote travel_status treasury_report treaties trust_status \
-unit_card_of unit_chat_history unit_front unit_get unit_mine units vacation_status vehicles vehicles_of venue_stage_requestable venue_stage_songs venue_state video_feed video_sources war_board war_res\
-ults war_targets wardrobe watch_status welcome_back world_map world_pulse".split(" ")),NESIL_DISI=new Set(["ping","stream_ping","missions","onboarding","venue_get","venues_here","verification_status",
-"contest_status","contest_results","chambers","chamber_hall","signing_options","mentor_board","life_journal","album","article_get","photo_get","video_get"]);let okumaNesli=0;const okunan=new Map,kopya=v=>v===
-null||typeof v!="object"?v:typeof structuredClone=="function"?structuredClone(v):JSON.parse(JSON.stringify(v));function cagir(fn,args={}){if("p_idempotency_key"in args)return cagirTek(fn,args);if(!OKUMA_ISLEVLERI.
-has(fn))return NESIL_DISI.has(fn)?cagirTek(fn,args):cagirTek(fn,args).finally(()=>{okumaNesli++});const imza=oturumKusagi+"|"+okumaNesli+"|"+fn+"|"+JSON.stringify(args),suren=okunan.get(imza);if(suren)
-return suren.katilan++,suren.p.then(kopya);const kayit={katilan:0,p:null};return kayit.p=cagirTek(fn,args).finally(()=>{okunan.get(imza)===kayit&&okunan.delete(imza)}),okunan.set(imza,kayit),kayit.p.then(
-v=>kayit.katilan?kopya(v):v)}const ucusta=new Map;function yap(fn,args={}){const imza=oturumKusagi+"|"+fn+"|"+JSON.stringify(args),suren=ucusta.get(imza);if(suren)return suren;if(!dispatchEvent(new CustomEvent(
-"civora:yazma",{cancelable:!0,detail:{fn}})))return Promise.reject(new SunucuHatasi("CLIENT_REFUSED",\u00E7("\u0130\u015Flem kendili\u011Finden ba\u015Flat\u0131lmad\u0131; d\xFC\u011Fmeye yeniden bas."),
+review citizenship_status city city_companies city_concerts city_flats city_pulse cityevent_get cityevents clinic club club_league club_match clubs coalition_status comments company_live company_spons\
+orships concert_clubs concert_get contracts_me coop_flow coop_map coop_me coop_status country_compare country_hall country_history country_overview country_taxes culture_ranking cup customs daily_issu\
+e depot_status diplomacy_history diplomacy_tables dm_history dm_threads economy_balance economy_board economy_place economy_places election_scene election_status embassy_history ep_get ep_list events_\
+since fame_board fame_of fashionweek federation festival_view follows football football_invitable football_match football_neighborhood football_of football_team_invitable friend_suggestions friends fr\
+iends_photo front_roster front_roster_priority front_scene front_snapshot front_status gift_count gifts_me goods_quote gossip gov_announcements group_get group_history groups guide_gift gym gym_of gym\
+_ranking heist heist_plan_quote heist_status hobbies home_layout home_parties home_visit_state homes_nearby inbox job_offers languages_of lawyers lessons life_scene line_quote line_status logistics_me\
+ looks market_orders market_overview market_pulse market_quote market_sell_quote mayor_resident_search me_overview medals media_career media_overview media_profile military_overview minigame_me mod_lo\
+g mod_overview mod_pending mod_player mod_player_search mod_queue mod_report mod_trust mod_trust_player mood mood_history morning_bulletin motions movement_status municipal_status music_overview my_bl\
+ocks my_companies my_feedback my_home my_locale my_look my_market_orders my_mentions my_newspaper my_party my_sanctions my_work nation_status national_team newcomers_history news_feed newspaper_get ne\
+wspapers occupation_overview occupation_region offices offices_of ops_status parties party_chat_history party_colors party_get party_tombala pet_photos pets pets_of photo_album photo_candidates photo_\
+feed pilot_info place_chat_history police_quote police_status postcards president_office procurement_deliveries procurement_list promise_sources push_status rallies realtime_can_listen record_status r\
+epair_status room_ticket round_summary rules season_champions season_film season_night season_rankings season_status season_summary season_titles_of seizure_status shadow_quote shadow_status signings_\
+here skins sleep social_settings soldier souvenirs speaker_status square_blocks square_close_people square_feed square_get square_profile square_scene square_state square_thread square_trends state_st\
+ock_status states station_board store_view stream_get streams_live studio_view tax_audits today tour_get tour_quote trade_receipts training_scene travel_quote travel_status treasury_report treaties tr\
+ust_status unit_card_of unit_chat_history unit_front unit_get unit_mine units vacation_status vehicles vehicles_of venue_stage_requestable venue_stage_songs venue_state video_feed video_sources war_bo\
+ard war_results war_targets wardrobe watch_status welcome_back world_map world_pulse".split(" ")),NESIL_DISI=new Set(["ping","stream_ping","missions","onboarding","venue_get","venues_here","verificati\
+on_status","contest_status","contest_results","chambers","chamber_hall","signing_options","mentor_board","life_journal","album","article_get","photo_get","video_get"]);let okumaNesli=0;const okunan=new Map,
+kopya=v=>v===null||typeof v!="object"?v:typeof structuredClone=="function"?structuredClone(v):JSON.parse(JSON.stringify(v));function cagir(fn,args={}){if("p_idempotency_key"in args)return cagirTek(fn,
+args);if(!OKUMA_ISLEVLERI.has(fn))return NESIL_DISI.has(fn)?cagirTek(fn,args):cagirTek(fn,args).finally(()=>{okumaNesli++});const imza=oturumKusagi+"|"+okumaNesli+"|"+fn+"|"+JSON.stringify(args),suren=okunan.
+get(imza);if(suren)return suren.katilan++,suren.p.then(kopya);const kayit={katilan:0,p:null};return kayit.p=cagirTek(fn,args).finally(()=>{okunan.get(imza)===kayit&&okunan.delete(imza)}),okunan.set(imza,
+kayit),kayit.p.then(v=>kayit.katilan?kopya(v):v)}const ucusta=new Map;function yap(fn,args={}){const imza=oturumKusagi+"|"+fn+"|"+JSON.stringify(args),suren=ucusta.get(imza);if(suren)return suren;if(!dispatchEvent(
+new CustomEvent("civora:yazma",{cancelable:!0,detail:{fn}})))return Promise.reject(new SunucuHatasi("CLIENT_REFUSED",\u00E7("\u0130\u015Flem kendili\u011Finden ba\u015Flat\u0131lmad\u0131; d\xFC\u011Fmeye yeniden bas."),
 fn));const p=cagir(fn,{p_idempotency_key:anahtar(),...args}).then(r=>{try{dispatchEvent(new CustomEvent("civora:yazildi",{detail:{fn}}))}catch(e){console.error(e)}return r},e=>{throw/^INSUFFICIENT_(STOCK|FUNDS|FOOD)$/.
 test(String(e?.kod??""))&&dispatchEvent(new CustomEvent("civora:bayat",{detail:{fn,kod:e.kod}})),e}).finally(()=>{okumaNesli++,ucusta.get(imza)===p&&ucusta.delete(imza)});return ucusta.set(imza,p),p}const bildir=(fn,args={})=>cagir(
 fn,{p_idempotency_key:anahtar(),...args}),Canli=(()=>{let ws=null,ref=0,kalp=null,kalpBekleyen=null,yoklama=null,sonDuyulan=0,kopusAn=null,kopanSagir=!1,yenidenZaman=null;const KALP_MS=Number(globalThis.
@@ -1510,7 +1510,7 @@ Giris.sonlanmaHatasi){const kusak=Sunucu.Giris.kusak;return Sunucu.Giris.oturum|
 giris({hata:\u00E7("Oturumun sona erdi; yeniden giri\u015F yap.")})),!0)}function acilisHatasi(metin){$("#uygulama").innerHTML=`<div class="baslangic"><img src="img/amblem.png" alt="" width="72" heigh\
 t="72">
       <p>${esc(metin)}</p><button class="dugme ikincil" type="button" id="acilis-yenile">${\u00E7("Yeniden dene")}</button></div>`,$("#acilis-yenile").addEventListener("click",()=>location.reload())}function parcaBoyutu(){
-return({"app":849305,"en":505912})}const mb=n=>\u00E7("{n} MB",{n:(Number(n||0)/1048576).toLocaleString(DIL.yerel,{minimumFractionDigits:1,maximumFractionDigits:1})});function yavasIlerleme(){const t0=Date.now(),
+return({"app":849466,"en":506411})}const mb=n=>\u00E7("{n} MB",{n:(Number(n||0)/1048576).toLocaleString(DIL.yerel,{minimumFractionDigits:1,maximumFractionDigits:1})});function yavasIlerleme(){const t0=Date.now(),
 zaman=setInterval(()=>{const kap=$("#baslangic");if(!kap||Parcalar.hazir("app")){clearInterval(zaman);return}const sn=Math.round((Date.now()-t0)/1e3);if(sn<10)return;const B=parcaBoyutu(),liste=[...DIL.
 kod==="en"?[["en",\u00E7("Dil katalo\u011Fu")]]:[],["app",\u00E7("Oyun dosyas\u0131")]],toplam=liste.reduce((t,[a])=>t+Number(B?.[a]??0),0)||1,oran=Math.round(liste.reduce((t,[a])=>t+(Parcalar.hazir(a)?
 Number(B?.[a]??0):0),0)/toplam*100);let yer=$("#baslangic-ilerleme",kap);yer||(yer=document.createElement("div"),yer.id="baslangic-ilerleme",yer.className="baslangic-ilerleme",yer.innerHTML=`<p>${\u00E7(

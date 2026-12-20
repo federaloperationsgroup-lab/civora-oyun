@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-19-b7a5f817-958b4523 (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-20-8991114e-70611b1b (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/kabine",{async ac(kap){let k=null,durdur=()=>{},kapandi=!1,secili=null,adaylar=null,arama={q:"",sonuc:null},vurgu=null,defterSuz="",defterTum=!1;const sahne=KabineSahne.ac(),yr=YerRehberi.
 durum(),tanisti=yerTanisti("kabine");yerTanis("kabine");let ilkCizim=!0,ilkIpucu=null,ipucuDegisti=!1;async function yukle(){[k]=await Promise.all([Sunucu.cagir("cabinet_view"),Durum.ozet()]),secili&&
 (!k.enabled||k.role!=="president"||(k.ministries??[]).some(x=>x.ministry===secili&&(x.minister||x.offer)))&&(secili=null,arama={q:"",sonuc:null})}function rizaSozu(){const ic=kabineRizaSozu(k);if(ilkIpucu??=
@@ -141,4 +141,4 @@ kayma)}yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza.eylem)
 ()=>setTimeout(tazele,1500))}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{(/^cabinet\./.test(olay)||/^office\.(ended|installed)$/.
 test(olay)||/^parliament\.motion_(opened|voted|closed)$/.test(olay)&&(yuk?.data?.kind==="censure"||(k?.censures??[]).some(g=>g.motion_id===yuk?.data?.motion_id)))&&tazele()}),b2=Durum.dinle("olay",({olay})=>{
 /^cabinet\./.test(olay)&&tazele()});return()=>{kapandi=!0,durdur(),b1(),b2(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),sahne.kapat()}}}),Parcalar.tamam("ek_98zzib_kabine","2026-12-\
-19-b7a5f817-958b4523");
+20-8991114e-70611b1b");
