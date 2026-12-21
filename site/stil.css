@@ -1877,33 +1877,19 @@ a.deger { color: inherit; text-decoration: none; }
 .un-sira { font-weight: 800; font-size: 1.0625rem; width: 40px; height: 40px; border-radius: 12px; }
 .un-liste .liste-satir.ben { box-shadow: inset 3px 0 0 var(--altin); }
 
-/* ---------- İşbirliği (D-107, coop-1.0.0): ortaklar, maddeler, büyükelçilik ve şantiye (3B ya da 2B) ---------- */
+/* ---------- İşbirliği (D-107, coop-1.0.0): ortaklar, maddeler, büyükelçilik (3B; D-375: 2B'si kalktı) ve şantiye (3B ya da 2B) ---------- */
 .is-maddeler { display: grid; gap: 8px; }
 .is-madde { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px; border-radius: 12px; background: var(--kagit-2); }
 .is-madde .kucuk { margin: 2px 0 0; }
 .elcilik-sahne, .santiye-sahne { height: 240px; margin-top: 10px; border-radius: var(--r-m); touch-action: pan-y; overflow: hidden;
   background: radial-gradient(120% 100% at 50% 0%, #EAF1F2 0%, #D7E3D2 55%, #BFD0B3 100%); }
 .santiye-sahne { background: radial-gradient(120% 100% at 50% 0%, #F1ECDF 0%, #DCD3BC 55%, #C7BA98 100%); }
-.elcilik-sahne[data-mod="2b"], .santiye-sahne[data-mod="2b"] { height: auto; background: var(--kagit-2); }
-.elcilik-sahne .yukleniyor, .santiye-sahne .yukleniyor { background: radial-gradient(ellipse at 50% 40%, #F1EBDD, #D9CCB2 70%); z-index: 1; }
+.santiye-sahne[data-mod="2b"] { height: auto; background: var(--kagit-2); }
+.santiye-sahne .yukleniyor { background: radial-gradient(ellipse at 50% 40%, #F1EBDD, #D9CCB2 70%); z-index: 1; }
+.elcilik-sahne > .sahne-kapak { background: radial-gradient(120% 100% at 50% 0%, #EAF1F2 0%, #D7E3D2 55%, #BFD0B3 100%); }   /* D-375: 2B yok; kapak sahnenin renginde */
 @media (max-width: 860px) { .elcilik-sahne, .santiye-sahne { height: 200px; } }
-.elcilik-2b, .santiye-2b { padding: 8px; }
-.elcilik-2b svg, .santiye-2b svg { display: block; width: 100%; height: auto; border-radius: 10px; }
-.elcilik2b-gok { fill: #DCE9EC; }
-.elcilik2b-zemin { fill: #8FAE6F; }
-.elcilik2b-basamak { fill: #D9CCB2; }
-.elcilik2b-duvar { fill: #EFE6D4; stroke: #D9CCB2; stroke-width: 1; }
-.elcilik2b-kolon { fill: #F7F2E6; stroke: #D9CCB2; stroke-width: 0.8; }
-.elcilik2b-alinlik { fill: #EFE6D4; stroke: #CDBFA3; stroke-width: 1.2; }
-.elcilik2b-kapi { fill: #4E3826; }
-.elcilik2b-kapi.kapali { fill: #2F2B28; }
-.elcilik2b-lamba { fill: #E9E1CF; stroke: #CDBFA3; stroke-width: 1; }
-.elcilik2b-lamba.yanik { fill: #FFD27A; filter: drop-shadow(0 0 4px #FFD27A); }
-.elcilik2b-direk { stroke: #B8B3AA; stroke-width: 2.5; }
-.elcilik2b-direk.bos { stroke-dasharray: 3 3; }
-.elcilik2b-bayrak { stroke: rgba(0, 0, 0, 0.25); stroke-width: 0.8; }
-.elcilik2b-serit { fill: rgba(255, 255, 255, 0.9); }
-.elcilik2b-cit { fill: #2F2B28; }
+.santiye-2b { padding: 8px; }
+.santiye-2b svg { display: block; width: 100%; height: auto; border-radius: 10px; }
 .santiye2b-gok { fill: #EFE9DA; }
 .santiye2b-arazi { opacity: 0.6; }
 .santiye2b-sinir { stroke: #FFF6E4; stroke-width: 2; stroke-dasharray: 3 3; }
@@ -3825,8 +3811,6 @@ div.mekan-istekler .liste-satir .satir { gap: 6px; flex-wrap: wrap; justify-cont
 .saglik-sahne > .sahne-kapak { background: #DCE6E2; }
 .sinif-sahne { height: 400px; margin-top: 12px; border-radius: var(--r-m); background: #E8E0D0; touch-action: pan-y; }
 .sinif-sahne > .sahne-kapak { background: #E8E0D0; }
-/* Hobi ekranının 2B kişileri bu kıpırtıyı kullanır */
-@keyframes saglik2b-bekle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px) rotate(-1.5deg); } }
 @media (max-width: 860px) { .saglik-sahne, .sinif-sahne { height: 280px; } }
 .saglik-engel { color: var(--mercan-2); font-weight: 600; }
 .saglik-nobet .liste-ikon .avatar, .ders-satir .liste-ikon .avatar { width: 100%; height: 100%; }
@@ -3892,18 +3876,9 @@ div.mekan-istekler .liste-satir .satir { gap: 6px; flex-wrap: wrap; justify-cont
 .hobi-2b { position: absolute; inset: 0; display: grid; }
 .hobi-2b[hidden] { display: none; }
 .hobi-sahne[data-mod="2b"] { height: auto; aspect-ratio: 700 / 380; }
-.hobi2b-tik, .hobi2b-kisi { cursor: pointer; }
-.hobi2b-kisi.ben .govde { stroke: var(--altin); stroke-width: 2.5px; }
-.hobi2b-kisi.bekler { animation: saglik2b-bekle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.hobi2b-kisi.okur { animation: saglik2b-bekle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.hobi2b-kisi.karistirir { animation: hobi2b-karistir 1.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.hobi2b-kisi.alkislar { animation: hobi2b-sevin 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.hobi2b-buhar { animation: hobi2b-buhar 1.8s ease-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes hobi2b-karistir { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(3deg) translateY(-1px); } }
-@keyframes hobi2b-sevin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@keyframes hobi2b-buhar { 0% { transform: translateY(6px) scaleY(0.7); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: translateY(-14px) scaleY(1.1); opacity: 0; } }
+.hobi-sahne > .sahne-kapak { background: #EEE6D6; }   /* D-375: hobi ve evcil hayvan köşesinde 2B yok; kapak sahnenin renginde */
+.hobi2b-tik { cursor: pointer; }
 @media (max-width: 860px) { .hobi-sahne { height: 280px; } }
-@media (prefers-reduced-motion: reduce) { .hobi2b-kisi, .hobi2b-buhar { animation: none; } }
 .hobi-haklar { display: inline-flex; gap: 6px; align-items: center; }
 .hobi-hak { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--altin-2); background: transparent; }
 .hobi-hak.dolu { background: var(--altin); border-color: var(--altin); }
@@ -4284,12 +4259,6 @@ button.okey-tas { cursor: pointer; }
 .liste-ikon.giysi-mini { padding: 2px; }
 .liste-ikon.giysi-mini svg { width: 26px; height: 36px; }
 #butik-kapsam .secim-cip .ik { width: 15px; height: 15px; }
-.hobi2b-igne { animation: hobi2b-igne 0.24s steps(2) infinite; }
-.hobi2b-kisi.diker { animation: saglik2b-bekle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.hobi2b-kisi.diker .hobi2b-eller { animation: hobi2b-it 1.1s ease-in-out infinite; }
-@keyframes hobi2b-igne { 0% { transform: translateY(0); } 100% { transform: translateY(3px); } }
-@keyframes hobi2b-it { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
-@media (prefers-reduced-motion: reduce) { .hobi2b-igne, .hobi2b-kisi.diker, .hobi2b-kisi.diker .hobi2b-eller { animation: none; } }
 
 /* ---------- Evcil hayvan (D-151): hayvan kartı, barınak, köşenin 2B'si ---------- */
 .evcil-kart .kart-bas { align-items: flex-start; }
@@ -4318,16 +4287,11 @@ button.okey-tas { cursor: pointer; }
 .hayvan2b-zipla .hayvan2b-kuyruk { animation-duration: 0.35s; }
 .hayvan2b-yuvarlan { animation: hayvan2b-yuvarlan 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 70%; }
 .hayvan2b-pati { animation: hayvan2b-pati 0.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0% 50%; }
-.evcil2b-kalp { animation: evcil2b-kalp 1.4s ease-out infinite; }
-.evcil2b-top-yuvarlan { animation: evcil2b-top 0.9s ease-in-out infinite alternate; }
-#evcil-2b svg, #evcil-yukleniyor svg { width: 100%; height: auto; }
 @keyframes hayvan2b-kuyruk { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
 @keyframes hayvan2b-zipla { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes hayvan2b-yuvarlan { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
 @keyframes hayvan2b-pati { 0% { transform: rotate(0); } 100% { transform: rotate(-25deg); } }
-@keyframes evcil2b-kalp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-18px); opacity: 0; } }
-@keyframes evcil2b-top { 0% { transform: translateX(-10px); } 100% { transform: translateX(10px); } }
-@media (prefers-reduced-motion: reduce) { .hayvan2b-kuyruk, .hayvan2b-zipla, .hayvan2b-yuvarlan, .hayvan2b-pati, .evcil2b-kalp, .evcil2b-top-yuvarlan { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hayvan2b-kuyruk, .hayvan2b-zipla, .hayvan2b-yuvarlan, .hayvan2b-pati { animation: none; } }
 @media (max-width: 520px) { .evcil-cubuklar > div { grid-template-columns: 56px minmax(0, 1fr) 42px; } .evcil-resim { width: 76px; height: 62px; } .evcil-resim svg { width: 70px; height: 56px; } }
 /* Evcil hayvanın kalanı (D-209): kuş (şakır, kanat çırpar) ve balık (yüzer), meydanda yürüyüş notu, meydandaki hayvanın kartı, 2B
    meydanda sahibinin yanındaki hayvan (sevilince zıplar, kalbi görünür) */
