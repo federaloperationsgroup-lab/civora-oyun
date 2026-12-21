@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-21-45240624-2f9688b9 (uc_98x_belediye3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-21-7037b556-25d9d9bf (uc_98x_belediye3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const BLD_KASA={yigin:[15,9],sikke:8},BLD_MAKET_YER={yol:[-1.34,-.52],egitim:[1.34,-.52],kultur:[-1.34,.5],hizmet:[1.34,.5],spor:[0,.82],saglik:[0,-.86]},BLD_MAKET_KAIDE={spor:[.72,.5],saglik:[.72,.5]},
 BLD_MAKET_ARKA_LEVHA=new Set(["saglik"]),BLD_MAKET_OLCEK=.36,BLD_DURUM_RENK={none:"#A9A79F",building:"#D9A548",active:"#2F8F62",suspended:"#C65A3B"};function bldProjeModeli(THREE,tur,renk="#C65A3B"){const g=new THREE.
 Group,parcalar=[],canli=[];let oyna=()=>{},yuk=1,ayak=[1.5,1.1];const ekle=(geo,r,x,y,z,ek={})=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:r,roughness:ek.parlak?.35:.82,metalness:ek.
@@ -135,4 +135,4 @@ gozcu.observe(kapEl)),yaz()},durumYaz(y){d={...d,...y},yaz()},kalite(k){isik.cas
 Math.min(1,x1)],y=[Math.max(-1,y0),Math.min(1,y1)];x[0]===odakX[0]&&x[1]===odakX[1]&&y[0]===odakY[0]&&y[1]===odakY[1]||(odakX=x,odakY=y,kameraKur())},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){
 acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),saatYazdir(),kirli=!0)},guncelle(dt,t){if(gorunur){if(saatYazdir(),!hareketAzalt){baskan.guncelle(t);for(const tur of BLD_PROJE_SIRA){
 const y=yerler[tur],u=y.model.userData;u.durum==="active"&&u.oyna(t+y.faz),y.vinc.visible&&(y.vinc.userData.ust.rotation.y=Math.sin(t*.35+y.faz)*1.2)}}kirli=!0}},cizilmeli(){const x=kirli;return kirli=
-!1,x}};return yaz(),api}Parcalar.tamam("uc_98x_belediye3b","2026-12-21-45240624-2f9688b9");
+!1,x}};return yaz(),api}Parcalar.tamam("uc_98x_belediye3b","2026-12-21-7037b556-25d9d9bf");

@@ -5248,12 +5248,7 @@ ul.liste, ol.liste { list-style: none; margin: 0; padding: 0; }
 /* Liman ve istasyon (D-171; T-59 (4)) */
 .ist-kart { margin-top: 20px; }
 .ist-sahne { height: 340px; margin-top: 12px; border-radius: var(--r-m); background: #CFE3EC; touch-action: pan-y; }
-.ist-sahne .yukleniyor.ist-on { display: grid; place-items: stretch; padding: 0; background: #CFE3EC; z-index: 1; }
-.ist-sahne .yukleniyor.ist-on svg, .ist-2b svg { width: 100%; height: 100%; }
-.ist-2b { position: absolute; inset: 0; display: grid; }
-.ist-2b[hidden] { display: none; }
-.ist2b-tabela-bas { font: 800 11px Figtree, system-ui, sans-serif; fill: #E3B23C; letter-spacing: .06em; }
-.ist2b-tabela { font: 600 11px ui-monospace, Menlo, Consolas, monospace; fill: #E9F1EF; }
+.ist-sahne > .sahne-kapak { background: #CFE3EC; }   /* D-369: 2B yok; kapak sahnenin renginde */
 .ist-ozet { margin-top: 8px; }
 .ist-tabela { margin-top: 10px; gap: 14px; }
 .ist-tabela > div { min-width: 0; }
