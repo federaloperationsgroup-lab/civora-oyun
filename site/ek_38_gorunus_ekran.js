@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-21-cd2d61b3-4d26dda9 (ek_38_gorunus_ekran.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-21-03b2664d-44a92974 (ek_38_gorunus_ekran.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/gorunum",{async ac(kap){const evden=GiyinmeKosesi.evden;GiyinmeKosesi.evden=!1;let v=null,secim=null,kapandi=!1,gonderiliyor=!1,kapak=null,bekliyor=!1,rutbeSayisi=12,magaza=null,gardirop=null;
 async function yukle(){const[l,kurallar,m,w]=await Promise.all([Sunucu.cagir("my_look"),Durum.kurallar(),Sunucu.cagir("store_view").catch(()=>null),Sunucu.cagir("wardrobe").catch(()=>null)]);v=l,magaza=
 m,gardirop=w,rutbeSayisi=kurallar?.data?.combat?.war2?.ranks?.length??12,secim=gorunusTaslak?.kimlik===v.character_id?{...gorunusTaslak.look}:{...kayitli()},giysiEsle()}function giysiEsle(){for(const alan of[
@@ -185,4 +185,4 @@ e),kapandi)return;sahneBirak(),k.durum("hata")}finally{bekliyor=!1,kapandi||ipuc
 "Giyinme k\xF6\u015Fesi"),acilis:\u00E7("Fig\xFCr haz\u0131rlan\u0131yor\u2026"),dene:()=>sahneBagla()}),await sahneBagla();const b0=Gorunum.dinle(()=>{kapandi||(Gorunum.uc()?etkin3b()||sahneBagla():(sahneBirak(),
 kapak.durum("hata"),ipucuCiz()))}),b1=Durum.dinle("olay",({olay})=>{if(/^(boutique\.|hobby\.completed|garment\.gift)/.test(olay)){Sunucu.cagir("wardrobe").then(w=>{kapandi||!w||(gardirop=w,gardiropCiz())}).
 catch(()=>{});return}/^(war\.|progress\.)/.test(olay)&&Sunucu.cagir("my_look").then(l=>{kapandi||(v=l,giysiEsle(),degistir())}).catch(()=>{})});return()=>{kapandi=!0,b0(),b1();for(const x of["eylemBit\
-ti","kiyafet","kilit"])figur3bOrnek?.dinle(x,null);sahneBirak()}}}),Parcalar.tamam("ek_38_gorunus_ekran","2026-12-21-cd2d61b3-4d26dda9");
+ti","kiyafet","kilit"])figur3bOrnek?.dinle(x,null);sahneBirak()}}}),Parcalar.tamam("ek_38_gorunus_ekran","2026-12-21-03b2664d-44a92974");
