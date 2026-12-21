@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-21-b098fce5-02c8c67e (uc_25d_penalti3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-21-ef6cb6e0-a8985250 (uc_25d_penalti3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function penalti3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,90),KALE={en:3,boy:2,derin:1.1},NOKTA=6,TOP_R=.11;
 let w=1,h=1,kirli=!0,kapEl=null;const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.8,...ek}),golgeli=m=>(m.castShadow=!0,m.receiveShadow=!0,m),tuval=(gen,yuk,ciz)=>{const c=document.
 createElement("canvas");c.width=gen,c.height=yuk,ciz(c.getContext("2d"));const t=new THREE.CanvasTexture(c);return t.colorSpace=THREE.SRGBColorSpace,t};sahne.background=new THREE.Color("#BFD9EC"),sahne.
@@ -73,4 +73,4 @@ hx,sx,yumusak(s)),Math.max(TOP_R,karis(hy,sy,s)+zip),karis(hz,sz,a.sonuc==="gol"
 (kayHedef.x-kay.x)*k,kay.y+=(kayHedef.y-kay.y)*k,Math.abs(kay.x-kayHedef.x)<.002&&Math.abs(kay.y-kayHedef.y)<.002&&(kay={...kayHedef}),kaydirUygula()}let yukHedef=0;if(atis){const g=simdi-atis.t0;yukHedef=
 hareketAzalt?g>=atis.tk?1:0:yumusak((g-(atis.tk-.3))/.8)}(Math.abs(yukselis-yukHedef)>.001||sars>.01||sars)&&(yukselis=atis||hareketAzalt?yukHedef:yukselis+(yukHedef-yukselis)*(1-Math.exp(-dt/.35)),Math.
 abs(yukselis-yukHedef)<=.001&&(yukselis=yukHedef),sars>.01?(kamYaz(v3.set((Math.random()-.5)*.03*sars,(Math.random()-.5)*.03*sars,0)),sars*=Math.exp(-dt/.08)):(sars=0,kamYaz())),kapEl&&Object.assign(kapEl.
-dataset,{mod,sonuc:atis?.sonuc??""}),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c},olay:null};return api}Parcalar.tamam("uc_25d_penalti3b","2026-12-21-b098fce5-02c8c67e");
+dataset,{mod,sonuc:atis?.sonuc??""}),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c},olay:null};return api}Parcalar.tamam("uc_25d_penalti3b","2026-12-21-ef6cb6e0-a8985250");

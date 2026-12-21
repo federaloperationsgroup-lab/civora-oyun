@@ -1885,140 +1885,29 @@ img { max-width: 100%; display: block; }
 a.deger { color: inherit; text-decoration: none; }
 .deger.d-gozalti .ik { color: var(--mercan); }
 
-/* ---------- Sınır kapısı (D-099 C1-8): kaçak yükün gümrükten geçişi, 3B ya da 2B ---------- */
+/* ---------- Sınır kapısı (D-099 C1-8): kaçak yükün gümrükten geçişi, 3B (D-371: 2B'si kalktı; kapak SahneKapak) ---------- */
 .sinir-sahne { height: 240px; margin-top: 10px; border-radius: var(--r-m); touch-action: pan-y; overflow: hidden;
   background: radial-gradient(120% 100% at 50% 0%, #EAF2F0 0%, #D9E6E2 55%, #C7D6CF 100%); }
-.sinir-sahne[data-mod="2b"] { height: auto; background: var(--kagit-2); }
-.sinir-sahne .yukleniyor { background: radial-gradient(ellipse at 50% 40%, #EAF2F0, #CCDAD3 70%); z-index: 1; }
+.sinir-sahne > .sahne-kapak { background: radial-gradient(ellipse at 50% 40%, #EAF2F0, #CCDAD3 70%); }
 @media (max-width: 860px) { .sinir-sahne { height: 200px; } }
-.sinir-2b { padding: 8px; }
-.sinir-2b svg { display: block; width: 100%; height: auto; border-radius: 10px; }
-.sinir2b-cizgi { stroke: #F7F1E4; stroke-width: 2; stroke-dasharray: 6 5; }
-.sinir2b-yol { fill: #5E5A55; }
-.sinir2b-serit { stroke: #EFE6CF; stroke-width: 1.5; stroke-dasharray: 10 8; }
-.sinir2b-kulube { fill: #E9DFC9; stroke: #B5523A; stroke-width: 2; }
-.sinir2b-yazi { font-size: 0.5rem; font-weight: 800; fill: #23395B; letter-spacing: 0.06em; }
-.sinir2b-lamba { stroke: rgba(0, 0, 0, 0.25); stroke-width: 1; }
-.sinir2b-direk { fill: #8F887A; }
-.sinir2b-bariyer { stroke: #C2412D; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 6 4; }
-.sinir2b-kasa { fill: #6B5A48; }
-.sinir2b-sandik { fill: #B07A44; stroke: #8A5A30; stroke-width: 1; }
-.sinir2b-kabin { fill: #C65A3B; }
-.sinir2b-polis { fill: #F4F1EA; stroke: #2F5FA8; stroke-width: 2; }
-.sinir2b-cakar .kirmizi { fill: #E04040; animation: sinir-cakar 0.9s steps(1) infinite; }
-.sinir2b-cakar .mavi { fill: #3B6FE0; animation: sinir-cakar 0.9s steps(1) infinite reverse; }
-@keyframes sinir-cakar { 0% { opacity: 1; } 50% { opacity: 0.2; } }
-@media (prefers-reduced-motion: reduce) { .sinir2b-cakar .kirmizi, .sinir2b-cakar .mavi { animation: none; } }
 
-/* ---------- Karakol (D-105, shadow-1.3.0): nöbetteki görevliler ve gözaltı sayacı, 3B ya da 2B ---------- */
+/* ---------- Karakol (D-105, shadow-1.3.0): nöbetteki görevliler ve gözaltı sayacı, 3B (D-371: 2B'si kalktı) ---------- */
 .karakol-sahne { height: 240px; margin-top: 10px; border-radius: var(--r-m); touch-action: pan-y; overflow: hidden;
   background: radial-gradient(120% 100% at 50% 0%, #F1EBDD 0%, #E3D8C3 55%, #D2C4AA 100%); }
-.karakol-sahne[data-mod="2b"] { height: auto; background: var(--kagit-2); }
-.karakol-sahne .yukleniyor { background: radial-gradient(ellipse at 50% 40%, #F1EBDD, #D9CCB2 70%); z-index: 1; }
+.karakol-sahne > .sahne-kapak { background: radial-gradient(ellipse at 50% 40%, #F1EBDD, #D9CCB2 70%); }
 @media (max-width: 860px) { .karakol-sahne { height: 200px; } }
-.karakol-2b { padding: 8px; }
-.karakol-2b svg { display: block; width: 100%; height: auto; border-radius: 10px; }
-.karakol2b-zemin { fill: #D9C7A6; }
-.karakol2b-yol { fill: #5E5A55; }
-.karakol2b-serit { stroke: #EFE6CF; stroke-width: 1.5; stroke-dasharray: 10 8; }
-.karakol2b-taban { fill: #BFAE93; }
-.karakol2b-cerceve { fill: none; stroke: #EDE4D2; stroke-width: 4; }
-.karakol2b-duvar { stroke: #EDE4D2; stroke-width: 4; }
-.karakol2b-tabela { fill: #23395B; }
-.karakol2b-yazi { font-size: 0.5rem; font-weight: 800; fill: #F7F1E4; letter-spacing: 0.06em; }
-.karakol2b-masa { fill: #8A6A4A; }
-.karakol2b-ten { fill: #D8A982; }
-.karakol2b-parmaklik { stroke: #4A4F55; stroke-width: 2; }
-.karakol2b-bank { fill: #7A5A3C; }
-.karakol2b-kadran { fill: #F7F1E4; stroke: #23395B; stroke-width: 2.5; }
-.karakol2b-kalan { fill: none; stroke: #E07560; stroke-width: 3; }
-.karakol2b-ibre { stroke: #C2412D; stroke-width: 2; stroke-linecap: round; }
-.karakol2b-araba { fill: #F4F1EA; stroke: #2F5FA8; stroke-width: 1.5; }
-.karakol2b-serit-mavi { fill: #2F5FA8; }
-.karakol2b-lamba.kirmizi { fill: #E04040; opacity: 0.35; }
-.karakol2b-lamba.mavi { fill: #3B6FE0; opacity: 0.35; }
-.karakol2b-lamba.yanik.kirmizi { opacity: 1; animation: sinir-cakar 0.9s steps(1) infinite; }
-.karakol2b-lamba.yanik.mavi { opacity: 1; animation: sinir-cakar 0.9s steps(1) infinite reverse; }
-@media (prefers-reduced-motion: reduce) { .karakol2b-lamba.yanik { animation: none; } }
-.karakol2b-direk { fill: #8F887A; }
 
-/* ---------- Vurgun (D-105, shadow-1.4.0): planlama masası (kum masası maketi), 3B ya da 2B ---------- */
+/* ---------- Vurgun (D-105, shadow-1.4.0): planlama masası (kum masası maketi), 3B (D-371: 2B'si kalktı) ---------- */
 .masa-sahne { height: 240px; margin-top: 10px; border-radius: var(--r-m); touch-action: pan-y; overflow: hidden;
   background: radial-gradient(120% 100% at 50% 0%, #EFE7D8 0%, #DCCDB2 55%, #C9B693 100%); }
-.masa-sahne[data-mod="2b"] { height: auto; background: var(--kagit-2); }
-.masa-sahne .yukleniyor { background: radial-gradient(ellipse at 50% 40%, #EFE7D8, #D3C2A2 70%); z-index: 1; }
+.masa-sahne > .sahne-kapak { background: radial-gradient(ellipse at 50% 40%, #EFE7D8, #D3C2A2 70%); }
 @media (max-width: 860px) { .masa-sahne { height: 200px; } }
-.masa-2b { padding: 8px; }
-.masa-2b svg { display: block; width: 100%; height: auto; border-radius: 10px; }
-.masa2b-ahsap { fill: #7A5536; }
-.masa2b-kil { fill: #D9C7A6; }
-.masa2b-yol { fill: #6A655E; }
-.masa2b-serit { stroke: #EFE6CF; stroke-width: 1.5; stroke-dasharray: 8 7; }
-.masa2b-blok { fill: #EADFCB; stroke: #CDBB98; stroke-width: 1; }
-.masa2b-dukkan { fill: #C9B48F; stroke: #A8936D; stroke-width: 1.5; }
-.masa2b-tente { fill: #8C2F2F; }
-.masa2b-kasa { fill: #3A3F45; }
-.masa2b-kol { fill: none; stroke: #C9A227; stroke-width: 1.5; }
-.masa2b-depo { fill: #A7B0AE; stroke: #6F7A77; stroke-width: 2; }
-.masa2b-kapi { fill: #5E6B66; }
-.masa2b-kapi-cizgi { stroke: #4A5551; stroke-width: 1; }
-.masa2b-rampa { fill: #8F887A; }
-.masa2b-zirhli { fill: #4A5056; }
-.masa2b-zirhli-kabin { fill: #5D646B; }
-.masa2b-altin { fill: #D9AE2B; stroke: #A9831C; stroke-width: 0.8; }
-.masa2b-piyon circle:first-child { stroke: rgba(0, 0, 0, 0.3); stroke-width: 1; }
-.masa2b-piyon-bas { fill: rgba(255, 255, 255, 0.75); }
-.masa2b-piyon.cagrili { opacity: 0.4; }
-.masa2b-piyon.cagrili circle:first-child { stroke-dasharray: 2 2; }
-.masa2b-direk { stroke: #5A4C3A; stroke-width: 1.2; }
-.masa2b-bayrak { fill: #C2412D; }
-.masa2b-kacis { fill: #2E5E3E; stroke: #3E8E5A; stroke-width: 1.5; }
-.masa2b-far { fill: #E8F7D0; opacity: 0.5; }
-.masa2b-far.yanik { fill: #BFF2A0; opacity: 1; }
-.masa2b-kacis-g.oynat { animation: masa-kacis 2.6s ease-out; }
-@keyframes masa-kacis { from { transform: translateX(-28px); } to { transform: translateX(0); } }
-.masa2b-polis { fill: #F4F1EA; stroke: #2F5FA8; stroke-width: 1.5; }
-.masa2b-serit-mavi { fill: #2F5FA8; }
-.masa2b-lamba.kirmizi { fill: #E04040; opacity: 0.35; }
-.masa2b-lamba.mavi { fill: #3B6FE0; opacity: 0.35; }
-.masa2b-lamba.yanik.kirmizi { opacity: 1; animation: sinir-cakar 0.9s steps(1) infinite; }
-.masa2b-lamba.yanik.mavi { opacity: 1; animation: sinir-cakar 0.9s steps(1) infinite reverse; }
-@media (prefers-reduced-motion: reduce) { .masa2b-lamba.yanik, .masa2b-kacis-g.oynat { animation: none; } }
 
-/* ---------- Sicil (D-105, shadow-1.5.0): mahkeme salonu (maket), 3B ya da 2B ---------- */
+/* ---------- Sicil (D-105, shadow-1.5.0): mahkeme salonu (maket), 3B (D-371: 2B'si kalktı) ---------- */
 .mahkeme-sahne { height: 240px; margin-top: 10px; border-radius: var(--r-m); touch-action: pan-y; overflow: hidden;
   background: radial-gradient(120% 100% at 50% 0%, #F1EADB 0%, #DED0B5 55%, #C8B391 100%); }
-.mahkeme-sahne[data-mod="2b"] { height: auto; background: var(--kagit-2); }
-.mahkeme-sahne .yukleniyor { background: radial-gradient(ellipse at 50% 40%, #F1EADB, #D5C3A1 70%); z-index: 1; }
+.mahkeme-sahne > .sahne-kapak { background: radial-gradient(ellipse at 50% 40%, #F1EADB, #D5C3A1 70%); }
 @media (max-width: 860px) { .mahkeme-sahne { height: 200px; } }
-.mahkeme-2b { padding: 8px; }
-.mahkeme-2b svg { display: block; width: 100%; height: auto; border-radius: 10px; }
-.mahkeme2b-duvar { fill: #E6DCC8; }
-.mahkeme2b-parke { fill: #B78B5E; }
-.mahkeme2b-amblem { fill: none; stroke: #C9A227; stroke-width: 2.5; }
-.mahkeme2b-kol { stroke: #C9A227; stroke-width: 2; }
-.mahkeme2b-kefe { fill: #C9A227; }
-.mahkeme2b-terazi { transform-origin: 160px 22px; }
-.mahkeme2b-terazi.egik { transform: rotate(9deg); }
-.mahkeme2b-kursu { fill: #6E4A2E; stroke: #4E3320; stroke-width: 2; }
-.mahkeme2b-masa { fill: #6E4A2E; }
-.mahkeme2b-dosya { fill: #D9B979; stroke: #A98B4F; stroke-width: 0.8; }
-.mahkeme2b-muhur { fill: #C2412D; }
-.mahkeme2b-kagit { fill: #F3EEE2; }
-.mahkeme2b-masa-lamba { fill: #FFD98A; }
-.mahkeme2b-lamba { fill: #D8D2C4; stroke: #4E3320; stroke-width: 1; }
-.mahkeme2b-lamba.yesil { fill: #3E8E5A; }
-.mahkeme2b-lamba.kirmizi { fill: #C2412D; }
-.mahkeme2b-lamba.oynat { animation: mahkeme-lamba 1.2s ease-out 1.5s backwards; }
-@keyframes mahkeme-lamba { from { opacity: 0; } to { opacity: 1; } }
-.mahkeme2b-tokmak { fill: #4E3320; transform-origin: 192px 72px; }
-.mahkeme2b-tokmak.oynat { animation: mahkeme-tokmak 0.5s ease-in-out 3; }
-@keyframes mahkeme-tokmak { 50% { transform: rotate(-35deg); } }
-.mahkeme2b-bas { fill: #E8C9A8; }
-.mahkeme2b-bas-koyu { fill: #3A3530; }
-.mahkeme2b-kisi path { stroke: rgba(0, 0, 0, 0.3); stroke-width: 1; }
-.mahkeme2b-halka { fill: none; stroke: #E6B422; stroke-width: 2.5; }
-@media (prefers-reduced-motion: reduce) { .mahkeme2b-lamba.oynat, .mahkeme2b-tokmak.oynat { animation: none; } }
 
 /* ---------- Şöhret ve dedikodu (C-13; fame-1.0.0): şehrin tanınanları ---------- */
 .un-liste { list-style: none; margin: 0; padding: 0; }

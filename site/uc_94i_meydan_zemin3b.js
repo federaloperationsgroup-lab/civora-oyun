@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-21-b098fce5-02c8c67e (uc_94i_meydan_zemin3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-21-ef6cb6e0-a8985250 (uc_94i_meydan_zemin3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydanZeminPaleti(bolge,ulke){const takim=sehirTakimi(bolge,ulke)?.takim??"",ege=takim.startsWith("gr_");return ege?{ege,toprak:"#d1b28e",kenar:"#507391",sir:"#8cc4c5",tas:takim==="gr_atina"?
 ["#d4c9b8","#d1bda3","#e8d6c0","#ebdfce","#cdbaa8"]:takim==="gr_selanik"?["#bbc1bd","#cbbfb7","#d1d0c8","#c2b4a3","#e1d6c7"]:["#d7d8d3","#cacdc4","#b9c3c6","#d6ccba","#ebe4d9"]}:takim==="tr_istanbul"?
 {ege,toprak:"#c49d76",kenar:"#963f30",sir:"#468788",tas:["#cab39d","#c4b4a0","#d9c2a8","#b5aba0","#d5c8b7"]}:takim==="tr_ankara"?{ege,toprak:"#c9936b",kenar:"#8c483b",sir:"#eab36b",tas:["#ca9e86","#de\
@@ -47,4 +47,4 @@ taban(bx,bz,1.45,.66,-a)}}for(const[x,z]of MEYDAN_MASA)taban(x,z,.81,1.32);for(c
 Y.pano.en*.7,.82),taban(Y.bufe.x,Y.bufe.z,2.4,1.7),taban(Y.havuz.x,Y.havuz.z,5.4,5.4);for(const[x,z]of[[0,-15.6],[21.2,0],[-21.2,0]])leke(g,x,z,x?3:37,x?34:3.8,"#503e32",.38)}let son="";function yaz(d,kalite){
 const yagis=d.havaGuclu?1:.9;hava.value.set(d.gece??0,d.hava==="yagmur"?yagis:0,d.hava==="kar"?yagis:0),mat.envMapIntensity=d.hava==="yagmur"?1.04:.58;const boyut=kalite==="yuksek"?2048:kalite==="orta"?
 1536:1024,seviye=meydanSeviye(d.seviye),ulke=typeof DUNYA=="object"&&DUNYA?.bolgeler?.[d.bolge]?.ulke||d.ulke,anahtar=`${d.bolge}|${ulke}|${seviye.tas}|${boyut}`;anahtar!==son&&(doku.anisotropy=kalite===
-"dusuk"?1:4,dose(tuval(doku,boyut),meydanZeminPaleti(d.bolge,ulke),r(d.bolge||ulke||"meydan"),seviye),son=anahtar)}return{yaz}}Parcalar.tamam("uc_94i_meydan_zemin3b","2026-12-21-b098fce5-02c8c67e");
+"dusuk"?1:4,dose(tuval(doku,boyut),meydanZeminPaleti(d.bolge,ulke),r(d.bolge||ulke||"meydan"),seviye),son=anahtar)}return{yaz}}Parcalar.tamam("uc_94i_meydan_zemin3b","2026-12-21-ef6cb6e0-a8985250");
