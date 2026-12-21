@@ -5050,8 +5050,6 @@ div.lig-kisi { cursor: default; }
 .ipucu-bant .ik { width: 20px; height: 20px; color: var(--altin-2); }
 .ipucu-bant .dugme { min-height: 32px; }
 .ipucu-bant .dugme .ik { width: 16px; height: 16px; color: inherit; }
-.cihaz-bant { grid-template-columns: 20px minmax(0, 1fr) auto auto; background: var(--lacivert-acik); color: var(--lacivert); }
-.cihaz-bant .ik { color: var(--lacivert); }
 .yardim-dugme {
   position: fixed; z-index: 59;
   left: max(14px, env(safe-area-inset-left, 0px));
@@ -5068,8 +5066,6 @@ div.lig-kisi { cursor: default; }
   .yardim-dugme { bottom: calc(var(--alt-h) + 16px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; }
   body.konusma-acik .yardim-dugme, body:has(.arena .ar-alt) .yardim-dugme, body:has(.futbol-karar) .yardim-dugme { display: none; }
   .ipucu-bant { grid-template-columns: 20px minmax(0, 1fr) auto; }
-  .cihaz-bant { grid-template-columns: 20px minmax(0, 1fr) auto; }
-  .cihaz-bant [data-uc-dene] { grid-column: 2; grid-row: 2; justify-self: start; }   /* kapatma düğmesi sağ üstte, ipucu bandındaki gibi (D-257) */
 }
 
 /* ---------- Oyun gününün bitişi (T-49): üst bantta kalan süre ---------- */
@@ -9228,8 +9224,6 @@ button.meydan-kopya:focus-visible { outline: 3px solid var(--altin); outline-off
 .tel-eski .gorev-satir > .dugme, .tel-eski .gorev-satir > .cip { margin-left: auto; }
 .tel-eski .yardim-dugme { bottom: calc(var(--alt-h) + 16px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; }
 .tel-eski .ipucu-bant { grid-template-columns: 20px minmax(0, 1fr) auto; }
-.tel-eski .cihaz-bant { grid-template-columns: 20px minmax(0, 1fr) auto; }
-.tel-eski .cihaz-bant [data-uc-dene] { grid-column: 2; grid-row: 2; justify-self: start; }
 .tel-eski .gun-sonu { padding: 4px 7px; font-size: 0.75rem; }
 .tel-eski .ust-surec { padding: 4px 7px 5px; font-size: 0.75rem; }
 .tel-eski .ust-surec .surec-sayi { display: none; }
