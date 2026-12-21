@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-21-c4a6bf7d-2751401f (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-21-f235ea10-f94221f2 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DUNYA={ulkeler:{AFG:{ad:"Afganistan",en:"Afghanistan",baskent:"AFG-01",tz:"Asia/Kabul",renk:"#7F9FCB",iso2:"AF"},DEU:{ad:"Almanya",en:"Germany",baskent:"DEU-01",tz:"Europe/Berlin",renk:"#D9A441",
 iso2:"DE"},USA:{ad:"Amerika Birle\u015Fik Devletleri",en:"United States of America",baskent:"USA-01",tz:"America/New_York",renk:"#79A86F",iso2:"US"},AGO:{ad:"Angola",baskent:"AGO-01",tz:"Africa/Luanda",
 renk:"#79A86F",iso2:"AO"},ARG:{ad:"Arjantin",en:"Argentina",baskent:"ARG-01",tz:"America/Argentina/Buenos_Aires",renk:"#7F9FCB",iso2:"AR"},ALB:{ad:"Arnavutluk",en:"Albania",baskent:"ALB-01",tz:"Europe\
@@ -410,236 +410,238 @@ ri.js":[],"67_carsi.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_66_carsi3b","uc
 72_baskent3b.js":["uc_61_kalabalik3b","uc_72_baskent3b"],"72_baskent3b_veri.js":[],"73_baskent.js":["uc_61_kalabalik3b","uc_72_baskent3b"],"74_sandik3b.js":["uc_61_kalabalik3b","uc_74_sandik3b"],"74_s\
 andik3b_veri.js":[],"75_sandik.js":["uc_61_kalabalik3b","uc_74_sandik3b"],"76_karargah3b.js":["uc_61_kalabalik3b","uc_76_karargah3b"],"76_karargah3b_veri.js":[],"77_karargah.js":["uc_61_kalabalik3b","\
 uc_76_karargah3b"],"78_diplomasi3b.js":["uc_61_kalabalik3b","uc_78_diplomasi3b"],"78_diplomasi3b_veri.js":[],"79_diplomasi_salonu.js":["uc_61_kalabalik3b","uc_78_diplomasi3b"],"80_akis3b.js":["uc_80_a\
-kis3b"],"80_akis3b_veri.js":[],"81_akis.js":["uc_80_akis3b"],"82_terzi3b.js":["uc_82_terzi3b"],"83_terzi.js":[],"84_egitim3b.js":["uc_49_figur3b","uc_49b_magaza3b","uc_61_kalabalik3b","uc_82_terzi3b",
-"uc_84_egitim3b"],"84_egitim3b_veri.js":[],"85_egitim_sahasi.js":["uc_49_figur3b","uc_49b_magaza3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_84_egitim3b"],"86_toren3b.js":["uc_49_figur3b","uc_82_terzi3\
-b","uc_86_toren3b"],"86a_zafer3b.js":["uc_61_kalabalik3b","uc_86a_zafer3b"],"86a_zafer3b_veri.js":[],"87_toren.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_86_toren3b","uc_86a_zafer3b"],
-"88_foto3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_88_foto3b"],"89_foto.js":["uc_49_figur3b","uc_82_terzi3b","uc_88_foto3b"],"90_darbe.js":[],"91_ozerklik.js":[],"92_bagimsizlik.js":[],"93_konusma.js":[],
-"93a_meydan_yer.js":[],"93c_simge_veri.js":[],"93d_sehir_plan.js":[],"93e_sehir_trafik.js":[],"94_meydan3b.js":["uc_49_figur3b","uc_49a_hayvan3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_94_meydan3b","\
-uc_94c_anitkabir3b","uc_94e_sehir3b","uc_94f_trafik3b","uc_94g_meydan_birlesim3b","uc_94h_meydan_cephe3b","uc_94i_meydan_zemin3b","uc_94j_meydan_bahce3b","uc_94k_meydan_yasam3b","uc_98zt_arac3b"],"94c\
-_anitkabir3b.js":["uc_94c_anitkabir3b"],"94e_sehir3b.js":["uc_94e_sehir3b","uc_94f_trafik3b"],"94f_trafik3b.js":["uc_94f_trafik3b"],"94g_meydan_birlesim3b.js":["uc_94g_meydan_birlesim3b"],"94h_meydan_\
-cephe3b.js":["uc_94h_meydan_cephe3b"],"94i_meydan_zemin3b.js":["uc_94i_meydan_zemin3b"],"94j_meydan_bahce3b.js":["uc_94j_meydan_bahce3b"],"94k_meydan_yasam3b.js":["uc_94k_meydan_yasam3b"],"95_meydan.j\
-s":["uc_49_figur3b","uc_49a_hayvan3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_94_meydan3b","uc_94c_anitkabir3b","uc_94e_sehir3b","uc_94f_trafik3b","uc_94g_meydan_birlesim3b","uc_94h_meydan_cephe3b","u\
-c_94i_meydan_zemin3b","uc_94j_meydan_bahce3b","uc_94k_meydan_yasam3b","uc_98zt_arac3b"],"95a_oyun.js":[],"95b_anit.js":[],"95b_telefon.js":[],"95z_oda_yol.js":[],"96_meydan_yol.js":[],"97_ev_yol.js":[],
-"98_misafir.js":[],"98a_birlik3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b"],"98a_birlik3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3\
-b"],"98b_birlik.js":[],"98c_isgal.js":[],"98d_koalisyon.js":[],"98e_ezgi.js":[],"98f_prova3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98f_prova3b"],"98f_prova3b_v\
-eri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98f_prova3b"],"98g_muzik.js":[],"98h_konser3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik\
-3b","uc_98h_konser3b"],"98h_konser3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98h_konser3b"],"98i_sahne.js":[],"98j_medya.js":[],"98k_kare.js":["uc_49_figur3\
-b","uc_49a_hayvan3b","uc_82_terzi3b"],"98l_kanal.js":[],"98m_turne.js":[],"98n_ep.js":[],"98o_studyo3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98o_studyo3b"],"98o_studyo3b_veri.js":["uc_49_figur3b","\
-uc_82_terzi3b","uc_98o_studyo3b"],"98p_studyo.js":[],"98q_festival.js":[],"98r1_esya_onizleme.js":["uc_49_figur3b","uc_49b_magaza3b","uc_49c_esya3b","uc_82_terzi3b"],"98r_magaza.js":[],"98s_belediye.j\
-s":[],"98t_insaat.js":[],"98t_kabin3b.js":["uc_98t_kabin3b"],"98t_kabin3b_veri.js":[],"98u_kabin.js":["uc_98t_kabin3b"],"98v_parti3b.js":["uc_61_kalabalik3b","uc_98v_parti3b"],"98v_parti3b_veri.js":[],
-"98w1_ittifak.js":["uc_57_miting3b"],"98w_parti.js":["uc_61_kalabalik3b","uc_98v_parti3b"],"98x_belediye3b.js":["uc_61_kalabalik3b","uc_98x_belediye3b"],"98x_belediye3b_veri.js":[],"98y_belediye_oda.j\
-s":["uc_61_kalabalik3b","uc_98x_belediye3b"],"98z_sosyal.js":[],"98zb_moderasyon.js":[],"98zc_depo.js":[],"98zc_rehber.js":[],"98zcb_hamle.js":[],"98zd_ekonomi3b.js":["uc_61_kalabalik3b","uc_98zd_ekon\
-omi3b"],"98zd_ekonomi3b_veri.js":[],"98zd_sezon.js":[],"98ze_ekonomi.js":["uc_61_kalabalik3b","uc_98zd_ekonomi3b"],"98zf_mekan_yol.js":[],"98zg_mekan.js":[],"98zh_mekan_ic.js":["uc_44_oda3b","uc_49_fi\
-gur3b","uc_49a_hayvan3b","uc_49b_magaza3b","uc_82_terzi3b","uc_98zzzf_tahta3b"],"98zi_ev_partisi.js":[],"98zj_saglik3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zj_saglik3b"],"98z\
-j_saglik3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zj_saglik3b"],"98zk_saglik.js":[],"98zl_sinif3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zl_sinif3b"],
-"98zl_sinif3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zl_sinif3b"],"98zm_dersler.js":[],"98zn_keyif.js":[],"98zo_hobi3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zo_hobi3b"],
-"98zo_hobi3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zo_hobi3b"],"98zp_hobi.js":[],"98zq_masa_kural.js":[],"98zr_masa.js":[],"98zs_oyunlar.js":[],"98zt_arac3b.js":["uc_49_figur3b","uc_82_terzi\
-3b","uc_98zt_arac3b"],"98zt_arac3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zt_arac3b"],"98zu_araclar.js":[],"98zv_butik.js":[],"98zv_butik3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zv_butik\
-3b"],"98zv_butik3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zv_butik3b"],"98zw_evcil3b.js":["uc_49_figur3b","uc_49a_hayvan3b","uc_82_terzi3b","uc_98zw_evcil3b"],"98zw_evcil3b_veri.js":["uc_49_f\
-igur3b","uc_49a_hayvan3b","uc_82_terzi3b","uc_98zw_evcil3b"],"98zx_evcil.js":[],"98zy_etkinlik3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zt_arac3b","uc_98zy_etkinlik3b"],"98zy_e\
-tkinlik3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zt_arac3b","uc_98zy_etkinlik3b"],"98zz_etkinlik.js":[],"98zza_spor3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zza_spor3b"],
-"98zza_spor3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zza_spor3b"],"98zzb_spor.js":[],"98zzc_futbol3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zzc_futbol3b","uc_98zze_stadyum3b"],"98zzc_futb\
-ol3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zzc_futbol3b","uc_98zze_stadyum3b"],"98zzd_futbol.js":[],"98zze_stadyum3b.js":["uc_98zze_stadyum3b"],"98zzf_kulup.js":[],"98zzg_kupa.js":[],"98zzg_\
-mahalle_ligi.js":[],"98zzh_millet.js":["uc_98zzl_muze3b"],"98zzi_makam3b.js":["uc_61_kalabalik3b","uc_98zzi_makam3b"],"98zzi_makam3b_veri.js":[],"98zzia_kabine3b.js":["uc_61_kalabalik3b","uc_98zzia_ka\
-bine3b"],"98zzia_kabine3b_veri.js":[],"98zzib_kabine.js":["uc_61_kalabalik3b","uc_98zzia_kabine3b"],"98zzj_makam.js":["uc_61_kalabalik3b","uc_98zzi_makam3b"],"98zzk_film.js":[],"98zzl_muze3b.js":["uc_\
-98zzl_muze3b"],"98zzl_muze3b_veri.js":[],"98zzm_gece3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zzm_gece3b"],"98zzm_gece3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zzm_gece3b"],"98zzn_istasyo\
-n3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zt_arac3b","uc_98zzn_istasyon3b"],"98zzn_istasyon3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zt_arac3b","u\
-c_98zzn_istasyon3b"],"98zzo_album.js":[],"98zzp_gundem.js":[],"98zzq_matbaa3b.js":["uc_61_kalabalik3b","uc_98zzq_matbaa3b"],"98zzq_matbaa3b_veri.js":[],"98zzr_matbaa.js":["uc_61_kalabalik3b","uc_98zzq\
-_matbaa3b"],"98zzs_odasalon3b.js":["uc_61_kalabalik3b","uc_98zzs_odasalon3b"],"98zzs_odasalon3b_veri.js":[],"98zzt_odalar.js":["uc_61_kalabalik3b","uc_98zzs_odasalon3b"],"98zzu_usta.js":[],"98zzv_imza\
-.js":[],"98zzw_yarisma3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98h_konser3b","uc_98zzw_yarisma3b"],"98zzw_yarisma3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3\
-b","uc_82_terzi3b","uc_98a_birlik3b","uc_98h_konser3b","uc_98zzw_yarisma3b"],"98zzx_yarisma.js":[],"98zzy_kartpostal.js":[],"98zzzc_tombala.js":[],"98zzze_masa_izle.js":["uc_98zzzf_tahta3b"],"98zzzf_t\
-ahta3b.js":["uc_98zzzf_tahta3b"],"98zzzg_pilot.js":[],"98zzzh_kisla.js":["uc_61_kalabalik3b","uc_98zzzh_kisla3b"],"98zzzh_kisla3b.js":["uc_61_kalabalik3b","uc_98zzzh_kisla3b"],"98zzzh_kisla3b_veri.js":[],
+kis3b"],"80_akis3b_veri.js":[],"81_akis.js":["uc_80_akis3b"],"82_terzi3b.js":["uc_82_terzi3b"],"84_egitim3b.js":["uc_49_figur3b","uc_49b_magaza3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_84_egitim3b"],
+"84_egitim3b_veri.js":[],"85_egitim_sahasi.js":["uc_49_figur3b","uc_49b_magaza3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_84_egitim3b"],"86_toren3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_86_toren3b"],
+"86a_zafer3b.js":["uc_61_kalabalik3b","uc_86a_zafer3b"],"86a_zafer3b_veri.js":[],"87_toren.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_86_toren3b","uc_86a_zafer3b"],"88_foto3b.js":["u\
+c_49_figur3b","uc_82_terzi3b","uc_88_foto3b"],"89_foto.js":["uc_49_figur3b","uc_82_terzi3b","uc_88_foto3b"],"90_darbe.js":[],"91_ozerklik.js":[],"92_bagimsizlik.js":[],"93_konusma.js":[],"93a_meydan_y\
+er.js":[],"93c_simge_veri.js":[],"93d_sehir_plan.js":[],"93e_sehir_trafik.js":[],"94_meydan3b.js":["uc_49_figur3b","uc_49a_hayvan3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_94_meydan3b","uc_94c_anitka\
+bir3b","uc_94e_sehir3b","uc_94f_trafik3b","uc_94g_meydan_birlesim3b","uc_94h_meydan_cephe3b","uc_94i_meydan_zemin3b","uc_94j_meydan_bahce3b","uc_94k_meydan_yasam3b","uc_98zt_arac3b"],"94c_anitkabir3b.\
+js":["uc_94c_anitkabir3b"],"94e_sehir3b.js":["uc_94e_sehir3b","uc_94f_trafik3b"],"94f_trafik3b.js":["uc_94f_trafik3b"],"94g_meydan_birlesim3b.js":["uc_94g_meydan_birlesim3b"],"94h_meydan_cephe3b.js":[
+"uc_94h_meydan_cephe3b"],"94i_meydan_zemin3b.js":["uc_94i_meydan_zemin3b"],"94j_meydan_bahce3b.js":["uc_94j_meydan_bahce3b"],"94k_meydan_yasam3b.js":["uc_94k_meydan_yasam3b"],"95_meydan.js":["uc_49_fi\
+gur3b","uc_49a_hayvan3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_94_meydan3b","uc_94c_anitkabir3b","uc_94e_sehir3b","uc_94f_trafik3b","uc_94g_meydan_birlesim3b","uc_94h_meydan_cephe3b","uc_94i_meydan_\
+zemin3b","uc_94j_meydan_bahce3b","uc_94k_meydan_yasam3b","uc_98zt_arac3b"],"95a_oyun.js":[],"95b_anit.js":[],"95b_telefon.js":[],"95z_oda_yol.js":[],"96_meydan_yol.js":[],"97_ev_yol.js":[],"98_misafir\
+.js":[],"98a_birlik3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b"],"98a_birlik3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b"],"98b_bi\
+rlik.js":[],"98c_isgal.js":[],"98d_koalisyon.js":[],"98e_ezgi.js":[],"98f_prova3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98f_prova3b"],"98f_prova3b_veri.js":["u\
+c_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98f_prova3b"],"98g_muzik.js":[],"98h_konser3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98h\
+_konser3b"],"98h_konser3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98h_konser3b"],"98i_sahne.js":[],"98j_medya.js":[],"98k_kare.js":["uc_49_figur3b","uc_49a_\
+hayvan3b","uc_82_terzi3b"],"98l_kanal.js":[],"98m_turne.js":[],"98n_ep.js":[],"98o_studyo3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98o_studyo3b"],"98o_studyo3b_veri.js":["uc_49_figur3b","uc_82_terzi\
+3b","uc_98o_studyo3b"],"98p_studyo.js":[],"98q_festival.js":[],"98r1_esya_onizleme.js":["uc_49_figur3b","uc_49b_magaza3b","uc_49c_esya3b","uc_82_terzi3b"],"98r_magaza.js":[],"98s_belediye.js":[],"98t_\
+insaat.js":[],"98t_kabin3b.js":["uc_98t_kabin3b"],"98t_kabin3b_veri.js":[],"98u_kabin.js":["uc_98t_kabin3b"],"98v_parti3b.js":["uc_61_kalabalik3b","uc_98v_parti3b"],"98v_parti3b_veri.js":[],"98w1_itti\
+fak.js":["uc_57_miting3b"],"98w_parti.js":["uc_61_kalabalik3b","uc_98v_parti3b"],"98x_belediye3b.js":["uc_61_kalabalik3b","uc_98x_belediye3b"],"98x_belediye3b_veri.js":[],"98y_belediye_oda.js":["uc_61\
+_kalabalik3b","uc_98x_belediye3b"],"98z_sosyal.js":[],"98zb_moderasyon.js":[],"98zc_depo.js":[],"98zc_rehber.js":[],"98zcb_hamle.js":[],"98zd_ekonomi3b.js":["uc_61_kalabalik3b","uc_98zd_ekonomi3b"],"9\
+8zd_ekonomi3b_veri.js":[],"98zd_sezon.js":[],"98ze_ekonomi.js":["uc_61_kalabalik3b","uc_98zd_ekonomi3b"],"98zf_mekan_yol.js":[],"98zg_mekan.js":[],"98zh_mekan_ic.js":["uc_44_oda3b","uc_49_figur3b","uc\
+_49a_hayvan3b","uc_49b_magaza3b","uc_82_terzi3b","uc_98zzzf_tahta3b"],"98zi_ev_partisi.js":[],"98zj_saglik3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zj_saglik3b"],"98zj_saglik3b\
+_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zj_saglik3b"],"98zk_saglik.js":[],"98zl_sinif3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zl_sinif3b"],"98zl_s\
+inif3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zl_sinif3b"],"98zm_dersler.js":[],"98zn_keyif.js":[],"98zo_hobi3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zo_hobi3b"],"98z\
+o_hobi3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zo_hobi3b"],"98zp_hobi.js":[],"98zq_masa_kural.js":[],"98zr_masa.js":[],"98zs_oyunlar.js":[],"98zt_arac3b.js":["uc_49_figur3b","uc_82_terzi3b",
+"uc_98zt_arac3b"],"98zt_arac3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zt_arac3b"],"98zu_araclar.js":[],"98zv_butik.js":[],"98zv_butik3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zv_butik3b"],
+"98zv_butik3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zv_butik3b"],"98zw_evcil3b.js":["uc_49_figur3b","uc_49a_hayvan3b","uc_82_terzi3b","uc_98zw_evcil3b"],"98zw_evcil3b_veri.js":["uc_49_figur3\
+b","uc_49a_hayvan3b","uc_82_terzi3b","uc_98zw_evcil3b"],"98zx_evcil.js":[],"98zy_etkinlik3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zt_arac3b","uc_98zy_etkinlik3b"],"98zy_etkinl\
+ik3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zt_arac3b","uc_98zy_etkinlik3b"],"98zz_etkinlik.js":[],"98zza_spor3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zza_spor3b"],"9\
+8zza_spor3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zza_spor3b"],"98zzb_spor.js":[],"98zzc_futbol3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zzc_futbol3b","uc_98zze_stadyum3b"],"98zzc_futbol\
+3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zzc_futbol3b","uc_98zze_stadyum3b"],"98zzd_futbol.js":[],"98zze_stadyum3b.js":["uc_98zze_stadyum3b"],"98zzf_kulup.js":[],"98zzg_kupa.js":[],"98zzg_ma\
+halle_ligi.js":[],"98zzh_millet.js":["uc_98zzl_muze3b"],"98zzi_makam3b.js":["uc_61_kalabalik3b","uc_98zzi_makam3b"],"98zzi_makam3b_veri.js":[],"98zzia_kabine3b.js":["uc_61_kalabalik3b","uc_98zzia_kabi\
+ne3b"],"98zzia_kabine3b_veri.js":[],"98zzib_kabine.js":["uc_61_kalabalik3b","uc_98zzia_kabine3b"],"98zzj_makam.js":["uc_61_kalabalik3b","uc_98zzi_makam3b"],"98zzk_film.js":[],"98zzl_muze3b.js":["uc_98\
+zzl_muze3b"],"98zzl_muze3b_veri.js":[],"98zzm_gece3b.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zzm_gece3b"],"98zzm_gece3b_veri.js":["uc_49_figur3b","uc_82_terzi3b","uc_98zzm_gece3b"],"98zzn_istasyon3\
+b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zt_arac3b","uc_98zzn_istasyon3b"],"98zzn_istasyon3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98zt_arac3b","uc_\
+98zzn_istasyon3b"],"98zzo_album.js":[],"98zzp_gundem.js":[],"98zzq_matbaa3b.js":["uc_61_kalabalik3b","uc_98zzq_matbaa3b"],"98zzq_matbaa3b_veri.js":[],"98zzr_matbaa.js":["uc_61_kalabalik3b","uc_98zzq_m\
+atbaa3b"],"98zzs_odasalon3b.js":["uc_61_kalabalik3b","uc_98zzs_odasalon3b"],"98zzs_odasalon3b_veri.js":[],"98zzt_odalar.js":["uc_61_kalabalik3b","uc_98zzs_odasalon3b"],"98zzu_usta.js":[],"98zzv_imza.j\
+s":[],"98zzw_yarisma3b.js":["uc_49_figur3b","uc_61_kalabalik3b","uc_82_terzi3b","uc_98a_birlik3b","uc_98h_konser3b","uc_98zzw_yarisma3b"],"98zzw_yarisma3b_veri.js":["uc_49_figur3b","uc_61_kalabalik3b",
+"uc_82_terzi3b","uc_98a_birlik3b","uc_98h_konser3b","uc_98zzw_yarisma3b"],"98zzx_yarisma.js":[],"98zzy_kartpostal.js":[],"98zzzc_tombala.js":[],"98zzze_masa_izle.js":["uc_98zzzf_tahta3b"],"98zzzf_taht\
+a3b.js":["uc_98zzzf_tahta3b"],"98zzzg_pilot.js":[],"98zzzh_kisla.js":["uc_61_kalabalik3b","uc_98zzzh_kisla3b"],"98zzzh_kisla3b.js":["uc_61_kalabalik3b","uc_98zzzh_kisla3b"],"98zzzh_kisla3b_veri.js":[],
 "98zzzi_yolculuk_yer.js":[],"98zzzj_vucut.js":[],"99_baslat.js":[]},MODEL_DOSYALARI={akis_gemi:"model/akis_gemi.97e8e33af3b7f7ad.glb",akis_ucak:"model/akis_ucak.4c22dfc622e696c4.glb",amfi:"model/study\
 o_amfi.353c91f3ac83dd71.glb",ank_aslan_cifti:"model/ank_aslan_cifti.8a98ff6a973b8b98.glb",ank_inonu_lahdi:"model/ank_inonu_lahdi.24d38c6196584961.glb",ank_kale:"model/ank_kale.355d8e2536af0c28.glb",ank_kule:"\
 model/ank_kule.13c8b2f66e64aa9d.glb",ath_akropol:"model/ath_akropol.70d7a91990e5895e.glb",atolye_araba:"model/atolye_araba.de402f92ba01a9df.glb",atolye_raf:"model/atolye_raf.8ef4ce6f1664733c.glb",atolye_tezgah:"\
 model/atolye_tezgah.3839b9cae553dd42.glb",ayna:"model/ev_ayna.0f4aa31ca7cc01bb.glb",bar_masasi:"model/mekan_bar_masasi.1c15b7a6042517bc.glb",belediye_kasa:"model/belediye_kasa.530022047f79ed3b.glb",belediye_maket_masasi:"\
-model/belediye_maket_masasi.c75597e84ce4ea1c.glb",buzdolabi:"model/ev_buzdolabi.830de92c2b56392e.glb",calisma_masasi:"model/ev_calisma_masasi.ebdc330380873690.glb",carsi_tezgah:"model/carsi_tezgah.680\
-7bf431f514bc0.glb",davul:"model/studyo_davul.1b185701c17df04c.glb",diplomasi_masa:"model/diplomasi_masa.88e3b4585ac1ddf5.glb",diplomasi_sandalye:"model/diplomasi_sandalye.81d28ed8f1b57692.glb",dj:"mod\
-el/mekan_dj.1e04f1f34d6b62f8.glb",egitim_mevzi:"model/egitim_mevzi.6f19e047a6764342.glb",esya_ayakli_saat:"model/magaza_ayakli_saat.6de319fe13780fa8.glb",esya_bonsai:"model/magaza_bonsai.f9ed45fceadc9\
-ece.glb",esya_bust:"model/magaza_bust.626307d3b24609ab.glb",esya_cini_pano:"model/magaza_cini_pano.31f84921e599819f.glb",esya_deri_koltuk:"model/magaza_deri_koltuk.c739cf08e7976dd1.glb",esya_gitar:"mo\
-del/magaza_gitar.74195da912205ebc.glb",esya_gramofon:"model/magaza_gramofon.5a2abb082a67a62b.glb",esya_hamak:"model/magaza_hamak.203f68a9170bf969.glb",esya_kadife_kanepe:"model/magaza_kadife_kanepe.93\
-ea1a3050404c64.glb",esya_palmiye:"model/magaza_palmiye.594fb89d18a8a9f9.glb",esya_plak:"model/magaza_plak.fcfc99527df6aa4d.glb",esya_sandik:"model/magaza_sandik.0730f3483f46cfee.glb",esya_satranc:"mod\
-el/magaza_satranc.3e3fd913ea719c2b.glb",esya_teleskop:"model/magaza_teleskop.73c1aa2c0e42b175.glb",gardirop:"model/ev_gardirop.a18757b828ebd6b9.glb",gr_apartman:"model/gr_apartman.db3fa5702c6880fe.glb",
-gr_atolye:"model/gr_atolye.c8ac5da3ab505c90.glb",gr_belediye:"model/gr_belediye.0ca40461017d6a74.glb",gr_cesme:"model/gr_cesme.6edfc6882f7f8ec3.glb",gr_dukkan:"model/gr_dukkan.3474c282e8db468a.glb",gr_ev_kiklad:"\
-model/gr_ev_kiklad.c9bce01959da5296.glb",gr_ev_neoklasik:"model/gr_ev_neoklasik.c15012b80b4330b1.glb",gr_ev_tas_koy:"model/gr_ev_tas_koy.bef5bb2ef7bfe565.glb",gr_istasyon:"model/gr_istasyon.7bc888687a\
-4c59c3.glb",gr_kafenio:"model/gr_kafenio.1a9772d20084bcf1.glb",gr_kilise:"model/gr_kilise.fbcbd96f22b5d506.glb",gr_kisla:"model/gr_kisla.7529b1dad39ba747.glb",gr_meclis:"model/gr_meclis.9e77bd2de2c924\
-e5.glb",gr_okul:"model/gr_okul.26016daa21f7d58e.glb",gr_pansiyon:"model/gr_pansiyon.8d38aed021851208.glb",gr_pazar:"model/gr_pazar.64011c7b9a2010ae.glb",gr_taverna:"model/gr_taverna.2e1977dbcfa0bf81.g\
-lb",gr_yel_degirmeni:"model/gr_yel_degirmeni.38cd88425c43a030.glb",isletme_ambar:"model/isletme_ambar.d2699d2233647318.glb",isletme_ekmek_rafi:"model/isletme_ekmek_rafi.323e060e0620d005.glb",isletme_firin:"\
-model/isletme_firin.adbce7d4b0107242.glb",isletme_ocak:"model/isletme_ocak.6909995b08b86733.glb",isletme_ors:"model/isletme_ors.b06353deda4ff13c.glb",isletme_vagon:"model/isletme_vagon.931a1d8c5d79ed0\
-a.glb",ist_cami_buyuk:"model/ist_cami_buyuk.2d5656893c77313a.glb",ist_carsi_kapisi:"model/ist_carsi_kapisi.183643bd3b19ac51.glb",ist_galata_kulesi:"model/ist_galata_kulesi.84fd0dc6c132d6a6.glb",ist_kiz_kulesi:"\
-model/ist_kiz_kulesi.973ba85d13b8a8e3.glb",ist_tramvay:"model/ist_tramvay.dace9266902dfc6e.glb",ist_vapur:"model/ist_vapur.7be3ba174e342536.glb",ist_yali:"model/ist_yali.4c2d6407a1ca07f4.glb",istasyon_bina:"\
-model/istasyon_bina.2c2fa277241c241b.glb",istasyon_lokomotif:"model/istasyon_lokomotif.c8b4d9cdef86832d.glb",istasyon_vagon:"model/istasyon_vagon.2510f8be82398d17.glb",istasyon_vapur:"model/istasyon_v\
-apur.432c574654c5bd08.glb",kahve_masasi:"model/mekan_kahve_masasi.ab81039ceea30025.glb",kanepe:"model/ev_kanepe.35cf1d513ef0b32a.glb",karakol_araba:"model/karakol_araba.9f839ee26561df38.glb",karakol_masa:"\
-model/karakol_masa.55da6df131ed261c.glb",kitaplik:"model/ev_kitaplik.b3712477ad6a1553.glb",klavye:"model/studyo_klavye.fd20a96ff44da85a.glb",koltuk:"model/ev_koltuk.660af37a5c038e21.glb",konusma_kursusu:"\
-model/konusma_kursusu.7cb6305d3061f336.glb",mahkeme_avukat:"model/mahkeme_avukat.cd54b8378507881a.glb",mahkeme_katip:"model/mahkeme_katip.d8c275179828ceb7.glb",mahkeme_kursu:"model/mahkeme_kursu.c9e07\
-3778ed4eb21.glb",mahkeme_sira:"model/mahkeme_sira.ecb47bec779f5767.glb",makam_masa:"model/makam_masa.fe8da5f9d274db72.glb",meclis_baskanlik_masasi:"model/meclis_baskanlik_masasi.3eb39f2716a7de17.glb",
-meclis_sirasi:"model/meclis_sirasi.c619e1c182150ca0.glb",meydan_bank:"model/meydan_bank.a5c2c5a73707f4bb.glb",meydan_bufe:"model/meydan_bufe.d1e03d36b3ce7680.glb",meydan_cay_masasi:"model/meydan_cay_m\
-asasi.705a2f4f012ad21d.glb",meydan_cesme:"model/meydan_cesme.3d769755df6390df.glb",meydan_cicekci:"model/meydan_cicekci.35a301e950b20719.glb",meydan_ciceklik:"model/meydan_ciceklik.d6a0e8cebe80994d.gl\
-b",meydan_cinar:"model/meydan_cinar.d3f95cb1f28596d7.glb",meydan_cop:"model/meydan_cop.ea85f66931c298a4.glb",meydan_cumba:"model/meydan_cumba.95341703019ab2be.glb",meydan_demir_balkon:"model/meydan_de\
-mir_balkon.159e8070d5fccd9a.glb",meydan_dondurmaci:"model/meydan_dondurmaci.27c21702bd53cefe.glb",meydan_fener:"model/meydan_fener.e39b6ade0a9b9f90.glb",meydan_fiskiye:"model/meydan_fiskiye.a438f4b0b4\
-57168e.glb",meydan_guvercin:"model/meydan_guvercin.071a235ff71d008b.glb",meydan_ihlamur:"model/meydan_ihlamur.885534b1bc4954ab.glb",meydan_kestaneci:"model/meydan_kestaneci.f62dbcc1fbb85e4a.glb",meydan_kursu:"\
-model/meydan_kursu.cf9eafdc0e3cb449.glb",meydan_sarman:"model/meydan_sarman.4e623256afce98b7.glb",meydan_semaver:"model/meydan_semaver.fbaebf2e5267bb23.glb",meydan_seritli_tente:"model/meydan_seritli_\
-tente.7d9167e62c63d9c3.glb",meydan_servi:"model/meydan_servi.72551068f9ae22ec.glb",meydan_simit:"model/meydan_simit.e71a8ff02339269a.glb",meydan_smokin:"model/meydan_smokin.4a7c9d4648a637ae.glb",meydan_zeytin:"\
-model/meydan_zeytin.f26001bc0eb9ec0c.glb",minder:"model/ev_minder.73e0dfb6eebb7b6d.glb",oy_kabini:"model/oy_kabini.c567d731774aab9b.glb",parti_kasasi:"model/parti_kasasi.02174032b08c283d.glb",piyano:"\
-model/ev_piyano.7d1dae822f92eaa8.glb",resepsiyon:"model/mekan_resepsiyon.4fe9c41cc2e8e9d5.glb",saglik_bekleme:"model/saglik_bekleme.65f756a87b500819.glb",saglik_danisma:"model/saglik_danisma.4c502f8aa\
-787806a.glb",saglik_dolap:"model/saglik_dolap.7b1bea6a6da424c0.glb",saglik_masa:"model/saglik_masa.e3b522e84b092df2.glb",saglik_sedye:"model/saglik_sedye.51138dc6f1527b9d.glb",sahne:"model/mekan_sahne\
-.fbc14718ab3517d3.glb",saksi:"model/ev_saksi.5dec281b828342f7.glb",sandalye:"model/ev_sandalye.ca169233fa15a53a.glb",sandik_masasi:"model/sandik_masasi.2aa8bfe03ec51808.glb",sedir:"model/ev_sedir.c98b\
-8efb6f0ef9e0.glb",sehpa:"model/ev_sehpa.e241eda5cc4f4e3d.glb",sel_beyaz_kule:"model/sel_beyaz_kule.64d29ec19dd0bd8c.glb",ses_masasi:"model/studyo_ses_masasi.c914393b049a22e4.glb",sinif_ogretmen:"model\
-/sinif_ogretmen.52626c017c018b33.glb",sinif_sira:"model/sinif_sira.afaf3e2e3fefd5b9.glb",sinir_kulube:"model/sinir_kulube.578508611b244cf5.glb",soba:"model/ev_soba.198643546faba805.glb",somine:"model/\
-ev_somine.dd70a98827c932e1.glb",spor_dambil:"model/spor_dambil.7cd860b70f28384d.glb",spor_halter:"model/spor_halter.09354907d93c8521.glb",spor_kosu_bandi:"model/spor_kosu_bandi.9324ae1e81ab3695.glb",spor_plaka:"\
-model/spor_plaka.92ac5106b66d227c.glb",tabure:"model/mekan_tabure.10671a9588012bc6.glb",tavla_masasi:"model/mekan_tavla_masasi.478b0bb542b5ffb3.glb",televizyon:"model/ev_televizyon.1acab949eac868bf.gl\
-b",tezgah:"model/mekan_tezgah.b638ab511356a884.glb",tr_apartman:"model/tr_apartman.4871781f73add238.glb",tr_atolye:"model/tr_atolye.f36125c1732c8e7e.glb",tr_belediye:"model/tr_belediye.4250cd306619901\
-7.glb",tr_cami:"model/tr_cami.a26c366a821a20df.glb",tr_cay_bahcesi:"model/tr_cay_bahcesi.e0f99a1be8f06ab9.glb",tr_cesme:"model/tr_cesme.90f36862091084d1.glb",tr_dukkan_sirasi:"model/tr_dukkan_sirasi.b\
-c4f38027fe6e965.glb",tr_ev_ahsap_osmanli:"model/tr_ev_ahsap_osmanli.f62c2147d5f55605.glb",tr_ev_ege_beyaz:"model/tr_ev_ege_beyaz.6038ab3314a08601.glb",tr_ev_koy:"model/tr_ev_koy.346b0672a72a17f3.glb",
-tr_ev_tas_cumbali:"model/tr_ev_tas_cumbali.26de0b42292d6e89.glb",tr_hamam:"model/tr_hamam.921caf178e29abff.glb",tr_istasyon:"model/tr_istasyon.36c2d42b74706412.glb",tr_kahvehane:"model/tr_kahvehane.d3\
-05a6756d8d257e.glb",tr_kisla:"model/tr_kisla.dfc1f3b989b498a4.glb",tr_konak:"model/tr_konak.b7a378a5d87a13e8.glb",tr_meclis:"model/tr_meclis.a2f58c0fa31f52f8.glb",tr_okul:"model/tr_okul.f8623378ecd0d2\
-16.glb",tr_pansiyon:"model/tr_pansiyon.55d98d7a47ad28b7.glb",tr_pazar_tezgah:"model/tr_pazar_tezgah.ebfd84b48d9f0178.glb",vitrin:"model/ev_vitrin_g2.e42e05932457b204.glb",yatak_cift:"model/ev_yatak_ci\
-ft.beab95d1b6726bd0.glb",yatak_tek:"model/ev_yatak_tek_alcak.6498dbd87468bef5.glb",yemek_masasi:"model/ev_yemek_masasi.b3527ee641b2d3d7.glb",yol_kamyon:"model/yol_kamyon.eebdb9d8faf899a2.glb",yolculuk_otobus:"\
-model/yolculuk_otobus.de0c0931b5ce1e93.glb",ank_aslan_cifti_uzak:"model/ank_aslan_cifti_uzak.30948b48ebe84936.glb",ank_aslan_cifti_cokuzak:"model/ank_aslan_cifti_cokuzak.dc8cd87962161319.glb",ank_inonu_lahdi_uzak:"\
-model/ank_inonu_lahdi_uzak.1cfaef27c5556048.glb",ank_inonu_lahdi_cokuzak:"model/ank_inonu_lahdi_cokuzak.326f39311204d712.glb",ank_kale_uzak:"model/ank_kale_uzak.614c4ef0ab10dbfe.glb",ank_kale_cokuzak:"\
-model/ank_kale_cokuzak.d8f4fcf5bcc00ebd.glb",ank_kule_uzak:"model/ank_kule_uzak.cb7cb6d3dc9a81e1.glb",ank_kule_cokuzak:"model/ank_kule_cokuzak.727de1c01f0aa35d.glb",ath_akropol_uzak:"model/ath_akropol\
-_uzak.a7a4547cdfcfab2a.glb",ath_akropol_cokuzak:"model/ath_akropol_cokuzak.9b7c0a1a1a4c2dc6.glb",gr_apartman_uzak:"model/gr_apartman_uzak.f40c07bced3729a5.glb",gr_apartman_cokuzak:"model/gr_apartman_c\
-okuzak.0bd202d67675b2ce.glb",gr_atolye_uzak:"model/gr_atolye_uzak.2a33f8a6c9864e6e.glb",gr_atolye_cokuzak:"model/gr_atolye_cokuzak.9e3cdb79df715d3c.glb",gr_belediye_uzak:"model/gr_belediye_uzak.4c7552\
-268274c77f.glb",gr_belediye_cokuzak:"model/gr_belediye_cokuzak.5f27fa9937cebc37.glb",gr_cesme_uzak:"model/gr_cesme_uzak.d31ec02b328d71a6.glb",gr_cesme_cokuzak:"model/gr_cesme_cokuzak.4075adf4cf980fc5.\
-glb",gr_dukkan_uzak:"model/gr_dukkan_uzak.ee3fc4cb25dba30d.glb",gr_dukkan_cokuzak:"model/gr_dukkan_cokuzak.5446bf80fc28a5d8.glb",gr_ev_kiklad_uzak:"model/gr_ev_kiklad_uzak.1e13709cb391e093.glb",gr_ev_kiklad_cokuzak:"\
-model/gr_ev_kiklad_cokuzak.40092093102f71e0.glb",gr_ev_neoklasik_uzak:"model/gr_ev_neoklasik_uzak.678ca69c4bef72dc.glb",gr_ev_neoklasik_cokuzak:"model/gr_ev_neoklasik_cokuzak.14438170366442b9.glb",gr_ev_tas_koy_uzak:"\
-model/gr_ev_tas_koy_uzak.2b59064c53cb650f.glb",gr_ev_tas_koy_cokuzak:"model/gr_ev_tas_koy_cokuzak.b9b21c26f6ccac62.glb",gr_istasyon_uzak:"model/gr_istasyon_uzak.53df0b5a213d3338.glb",gr_istasyon_cokuzak:"\
-model/gr_istasyon_cokuzak.abf45c9bd36c480b.glb",gr_kafenio_uzak:"model/gr_kafenio_uzak.2acfd2b798f58593.glb",gr_kafenio_cokuzak:"model/gr_kafenio_cokuzak.acb7356d88aceb82.glb",gr_kilise_uzak:"model/gr\
-_kilise_uzak.95963eb5f6412149.glb",gr_kilise_cokuzak:"model/gr_kilise_cokuzak.0289b0d4a6ad681d.glb",gr_kisla_uzak:"model/gr_kisla_uzak.c63d7176b049c666.glb",gr_kisla_cokuzak:"model/gr_kisla_cokuzak.0c\
-912e895d350a89.glb",gr_meclis_uzak:"model/gr_meclis_uzak.0bc3dadbeeea294a.glb",gr_meclis_cokuzak:"model/gr_meclis_cokuzak.6312ee06905c66f2.glb",gr_okul_uzak:"model/gr_okul_uzak.7d1887431c05911f.glb",gr_okul_cokuzak:"\
-model/gr_okul_cokuzak.fd1433d094b89973.glb",gr_pansiyon_uzak:"model/gr_pansiyon_uzak.c0735ff32df24d36.glb",gr_pansiyon_cokuzak:"model/gr_pansiyon_cokuzak.0ab9025ca4cca269.glb",gr_pazar_uzak:"model/gr_\
-pazar_uzak.2c5939b7b8953299.glb",gr_pazar_cokuzak:"model/gr_pazar_cokuzak.64b1033a7fa7e60b.glb",gr_taverna_uzak:"model/gr_taverna_uzak.cec55577e2630021.glb",gr_taverna_cokuzak:"model/gr_taverna_cokuza\
-k.86692554f7245d93.glb",gr_yel_degirmeni_uzak:"model/gr_yel_degirmeni_uzak.5f7da97b30ac72eb.glb",gr_yel_degirmeni_cokuzak:"model/gr_yel_degirmeni_cokuzak.373cbce8cde82290.glb",ist_cami_buyuk_uzak:"mod\
-el/ist_cami_buyuk_uzak.c228460bb0d12129.glb",ist_cami_buyuk_cokuzak:"model/ist_cami_buyuk_cokuzak.7e9494af9f65d05c.glb",ist_carsi_kapisi_uzak:"model/ist_carsi_kapisi_uzak.90fb406edbaf8cb1.glb",ist_carsi_kapisi_cokuzak:"\
-model/ist_carsi_kapisi_cokuzak.6bb44a148d3c695b.glb",ist_galata_kulesi_uzak:"model/ist_galata_kulesi_uzak.235a0cb72fc105c1.glb",ist_galata_kulesi_cokuzak:"model/ist_galata_kulesi_cokuzak.212aad5bade53\
-dd1.glb",ist_kiz_kulesi_uzak:"model/ist_kiz_kulesi_uzak.fb0a559113b6f057.glb",ist_kiz_kulesi_cokuzak:"model/ist_kiz_kulesi_cokuzak.a5d68c32e726891b.glb",ist_tramvay_uzak:"model/ist_tramvay_uzak.c627e6\
-a81bdc62f1.glb",ist_tramvay_cokuzak:"model/ist_tramvay_cokuzak.3876e3e352bc2635.glb",ist_vapur_uzak:"model/ist_vapur_uzak.51163e137c2ee73f.glb",ist_vapur_cokuzak:"model/ist_vapur_cokuzak.3a1bc81ad964e\
-9be.glb",ist_yali_uzak:"model/ist_yali_uzak.08a8e11cbf46bef1.glb",ist_yali_cokuzak:"model/ist_yali_cokuzak.f7e1a9f8e48ce18b.glb",sel_beyaz_kule_uzak:"model/sel_beyaz_kule_uzak.641500ad8fa6b050.glb",sel_beyaz_kule_cokuzak:"\
-model/sel_beyaz_kule_cokuzak.10453ef05295f906.glb",tr_apartman_uzak:"model/tr_apartman_uzak.d4bf0dea36af109b.glb",tr_apartman_cokuzak:"model/tr_apartman_cokuzak.be44abf5637b5fc4.glb",tr_atolye_uzak:"m\
-odel/tr_atolye_uzak.4571dcd00a58bd37.glb",tr_atolye_cokuzak:"model/tr_atolye_cokuzak.0dd949edc3a3f837.glb",tr_belediye_uzak:"model/tr_belediye_uzak.0387e68cd89a4014.glb",tr_belediye_cokuzak:"model/tr_\
-belediye_cokuzak.f6ca1ceb62e45feb.glb",tr_cami_uzak:"model/tr_cami_uzak.d8de986a43f4303c.glb",tr_cami_cokuzak:"model/tr_cami_cokuzak.5320d5b588d846a8.glb",tr_cay_bahcesi_uzak:"model/tr_cay_bahcesi_uza\
-k.14b06c486f31f832.glb",tr_cay_bahcesi_cokuzak:"model/tr_cay_bahcesi_cokuzak.e994e84f5c2154fd.glb",tr_cesme_uzak:"model/tr_cesme_uzak.1d9ae98fc93172eb.glb",tr_cesme_cokuzak:"model/tr_cesme_cokuzak.83d\
-4a4432d8cd03b.glb",tr_dukkan_sirasi_uzak:"model/tr_dukkan_sirasi_uzak.be879c66ec1f90ad.glb",tr_dukkan_sirasi_cokuzak:"model/tr_dukkan_sirasi_cokuzak.652ba3e609f03e65.glb",tr_ev_ahsap_osmanli_uzak:"mod\
-el/tr_ev_ahsap_osmanli_uzak.835415ddbf84345a.glb",tr_ev_ahsap_osmanli_cokuzak:"model/tr_ev_ahsap_osmanli_cokuzak.d50e3040a17b7d40.glb",tr_ev_ege_beyaz_uzak:"model/tr_ev_ege_beyaz_uzak.bbd334e8216d9fd4\
-.glb",tr_ev_ege_beyaz_cokuzak:"model/tr_ev_ege_beyaz_cokuzak.0bd1e6f2464f778d.glb",tr_ev_koy_uzak:"model/tr_ev_koy_uzak.754b21b289e61863.glb",tr_ev_koy_cokuzak:"model/tr_ev_koy_cokuzak.d22f28681003297\
-f.glb",tr_ev_tas_cumbali_uzak:"model/tr_ev_tas_cumbali_uzak.4605c0d9ea52ddef.glb",tr_ev_tas_cumbali_cokuzak:"model/tr_ev_tas_cumbali_cokuzak.dacf1b04f7f9ef82.glb",tr_hamam_uzak:"model/tr_hamam_uzak.34\
-41f4a52332e7b5.glb",tr_hamam_cokuzak:"model/tr_hamam_cokuzak.25c3241c35287de8.glb",tr_istasyon_uzak:"model/tr_istasyon_uzak.621b41de91da3de5.glb",tr_istasyon_cokuzak:"model/tr_istasyon_cokuzak.e0165b6\
-dbb4c5ad9.glb",tr_kahvehane_uzak:"model/tr_kahvehane_uzak.4313cbee00f027ab.glb",tr_kahvehane_cokuzak:"model/tr_kahvehane_cokuzak.9118b263cd07dfcd.glb",tr_kisla_uzak:"model/tr_kisla_uzak.bf15b838e460bf\
-16.glb",tr_kisla_cokuzak:"model/tr_kisla_cokuzak.19c98db30874f6ff.glb",tr_konak_uzak:"model/tr_konak_uzak.1de0f361f3606ff1.glb",tr_konak_cokuzak:"model/tr_konak_cokuzak.33085a103a88aab6.glb",tr_meclis_uzak:"\
-model/tr_meclis_uzak.00f42c2b917a43cb.glb",tr_meclis_cokuzak:"model/tr_meclis_cokuzak.a26edfa6391c9666.glb",tr_okul_uzak:"model/tr_okul_uzak.af5f2d3628551ddd.glb",tr_okul_cokuzak:"model/tr_okul_cokuza\
-k.891fb4b7156d5879.glb",tr_pansiyon_uzak:"model/tr_pansiyon_uzak.6b6fb8972a2c4612.glb",tr_pansiyon_cokuzak:"model/tr_pansiyon_cokuzak.71c3adf35cf074cd.glb",tr_pazar_tezgah_uzak:"model/tr_pazar_tezgah_\
-uzak.2d794b8a0862c8bc.glb",tr_pazar_tezgah_cokuzak:"model/tr_pazar_tezgah_cokuzak.53b405545bb0ebac.glb"},MODEL_KUTU={ank_aslan_cifti:[2.155,2.6,1.381],ank_inonu_lahdi:[3.915,1.6,2.03],ank_kale:[23.575,
-18,21.778],ank_kule:[77.91,125,77.91],ath_akropol:[39.332,20,39.432],gr_apartman:[12.99,15,8.108],gr_atolye:[6.374,5.5,4.161],gr_belediye:[14.918,11,10.771],gr_cesme:[4.513,4.5,4.515],gr_dukkan:[13.685,
-4.5,4.691],gr_ev_kiklad:[7.153,5.5,7.203],gr_ev_neoklasik:[9.097,11,8.182],gr_ev_tas_koy:[7.021,8,5.469],gr_istasyon:[15.288,6,7.758],gr_kafenio:[6.294,5.5,2.115],gr_kilise:[7.972,9,5.412],gr_kisla:[10.124,
-8,6.208],gr_meclis:[40.392,18,25.532],gr_okul:[13.174,9.5,10.875],gr_pansiyon:[7.973,8,5.391],gr_pazar:[4.752,3.5,4.751],gr_taverna:[6.97,5.5,8.653],gr_yel_degirmeni:[8.672,10,8.673],ist_cami_buyuk:[55.111,
-54.998,44.903],ist_carsi_kapisi:[14.507,13,13.279],ist_galata_kulesi:[31.328,62,31.355],ist_kiz_kulesi:[19.676,26,18.94],ist_tramvay:[7.867,4.6,2.254],ist_vapur:[31.029,14,9.629],ist_yali:[21.654,13,11.935],
-sel_beyaz_kule:[25.836,34,25.832],tr_apartman:[8.708,15,8.726],tr_atolye:[7.754,5.5,9.332],tr_belediye:[14.432,10,8.147],tr_cami:[15.978,20,16.448],tr_cay_bahcesi:[12.217,11,10.78],tr_cesme:[7.709,6.5,
-7.581],tr_dukkan_sirasi:[15.764,5,7.034],tr_ev_ahsap_osmanli:[13.18,11,13.178],tr_ev_ege_beyaz:[7.535,7.5,5.105],tr_ev_koy:[5.657,6,5.176],tr_ev_tas_cumbali:[6.214,8.5,4.945],tr_hamam:[11.327,9,10.989],
-tr_istasyon:[10.937,7,10.944],tr_kahvehane:[12.268,8,5.957],tr_kisla:[17.242,9,15.633],tr_konak:[16.482,12,11.253],tr_meclis:[45.554,21.999,26.094],tr_okul:[9.879,9,6.093],tr_pansiyon:[9.33,10.5,9.023],
-tr_pazar_tezgah:[10.339,3.2,6.882]},TAKIM_VERI={zorunlu:["ev","apartman","pansiyon","dukkan","kahvehane","pazar","atolye","ibadet","cesme","okul","belediye","meclis","kisla","istasyon"],takimlar:{tr_standart:{
-parcalar:{ev:["tr_ev_tas_cumbali","tr_ev_ege_beyaz","tr_ev_ahsap_osmanli","tr_ev_koy"],apartman:["tr_apartman"],konak:["tr_konak"],pansiyon:["tr_pansiyon"],dukkan:["tr_dukkan_sirasi"],kahvehane:["tr_k\
-ahvehane"],pazar:["tr_pazar_tezgah"],atolye:["tr_atolye"],ibadet:["tr_cami"],hamam:["tr_hamam"],cay_bahcesi:["tr_cay_bahcesi"],cesme:["tr_cesme"],okul:["tr_okul"],belediye:["tr_belediye"],meclis:["tr_\
-meclis"],kisla:["tr_kisla"],istasyon:["tr_istasyon"]}},tr_istanbul:{temel:"tr_standart",parcalar:{ev:["tr_ev_ahsap_osmanli","tr_konak","tr_ev_tas_cumbali"],ibadet:["ist_cami_buyuk","tr_cami"],kiyi_evi:[
-"ist_yali"]},simgeler:["ist_galata_kulesi","ist_kiz_kulesi","ist_carsi_kapisi","ist_cami_buyuk"],araclar:["ist_vapur","ist_tramvay"]},tr_ankara:{temel:"tr_standart",simgeler:["ank_kale","ank_kule"],ozel_yerler:[
-"anitkabir"]},gr_standart:{parcalar:{ev:["gr_ev_kiklad","gr_ev_neoklasik","gr_ev_tas_koy"],apartman:["gr_apartman"],pansiyon:["gr_pansiyon"],dukkan:["gr_dukkan"],kahvehane:["gr_kafenio"],lokanta:["gr_\
-taverna"],pazar:["gr_pazar"],atolye:["gr_atolye"],ibadet:["gr_kilise"],cesme:["gr_cesme"],yel_degirmeni:["gr_yel_degirmeni"],okul:["gr_okul"],belediye:["gr_belediye"],meclis:["gr_meclis"],kisla:["gr_k\
-isla"],istasyon:["gr_istasyon"]}},gr_atina:{temel:"gr_standart",simgeler:["ath_akropol"]},gr_selanik:{temel:"gr_standart",simgeler:["sel_beyaz_kule"]}},ulkeler:{TUR:"tr_standart",CYN:"tr_standart",GRC:"\
-gr_standart",CYP:"gr_standart",FRA:"fransa",GBR:"britanya",IRL:"britanya",DEU:"almanya_alpler",AUT:"almanya_alpler",CHE:"almanya_alpler",ITA:"italya",ESP:"iber",PRT:"iber",NLD:"benelux",BEL:"benelux",
-LUX:"benelux",NOR:"iskandinav",SWE:"iskandinav",DNK:"iskandinav",FIN:"iskandinav",ISL:"iskandinav",POL:"orta_avrupa",CZE:"orta_avrupa",SVK:"orta_avrupa",HUN:"orta_avrupa",SVN:"orta_avrupa",HRV:"orta_a\
-vrupa",LTU:"orta_avrupa",LVA:"orta_avrupa",EST:"orta_avrupa",SRB:"balkan",BIH:"balkan",MNE:"balkan",MKD:"balkan",ALB:"balkan",KOS:"balkan",BGR:"balkan",ROU:"balkan",MDA:"balkan",RUS:"dogu_slav",UKR:"d\
-ogu_slav",BLR:"dogu_slav",SAU:"arap_korfez",ARE:"arap_korfez",QAT:"arap_korfez",KWT:"arap_korfez",OMN:"arap_korfez",YEM:"arap_korfez",SYR:"levant",IRQ:"levant",JOR:"levant",LBN:"levant",PSX:"levant",ISR:"\
-levant_israil",EGY:"misir",SDN:"misir",MAR:"magrip",DZA:"magrip",TUN:"magrip",LBY:"magrip",MRT:"magrip",AGO:"afrika_ortak",BDI:"afrika_ortak",BEN:"afrika_ortak",BFA:"afrika_ortak",BWA:"afrika_ortak",CAF:"\
-afrika_ortak",CIV:"afrika_ortak",CMR:"afrika_ortak",COD:"afrika_ortak",COG:"afrika_ortak",CPV:"afrika_ortak",DJI:"afrika_ortak",ERI:"afrika_ortak",ETH:"afrika_ortak",GAB:"afrika_ortak",GHA:"afrika_ort\
-ak",GIN:"afrika_ortak",GMB:"afrika_ortak",GNB:"afrika_ortak",GNQ:"afrika_ortak",KEN:"afrika_ortak",LBR:"afrika_ortak",LSO:"afrika_ortak",MDG:"afrika_ortak",MLI:"afrika_ortak",MOZ:"afrika_ortak",MUS:"a\
-frika_ortak",MWI:"afrika_ortak",NAM:"afrika_ortak",NER:"afrika_ortak",NGA:"afrika_ortak",RWA:"afrika_ortak",SDS:"afrika_ortak",SEN:"afrika_ortak",SLE:"afrika_ortak",SOM:"afrika_ortak",SWZ:"afrika_orta\
-k",TCD:"afrika_ortak",TGO:"afrika_ortak",TZA:"afrika_ortak",UGA:"afrika_ortak",ZAF:"afrika_ortak",ZMB:"afrika_ortak",ZWE:"afrika_ortak",GEO:"kafkasya",ARM:"kafkasya",AZE:"orta_asya",KAZ:"orta_asya",UZB:"\
-orta_asya",TKM:"orta_asya",KGZ:"orta_asya",TJK:"orta_asya",AFG:"orta_asya",IRN:"iran",USA:"kuzey_amerika",CAN:"kuzey_amerika",MEX:"latin_amerika",GTM:"latin_amerika",BLZ:"latin_amerika",HND:"latin_ame\
-rika",SLV:"latin_amerika",NIC:"latin_amerika",CRI:"latin_amerika",PAN:"latin_amerika",CUB:"latin_amerika",DOM:"latin_amerika",HTI:"latin_amerika",JAM:"latin_amerika",BHS:"latin_amerika",TTO:"latin_ame\
-rika",COL:"latin_amerika",VEN:"latin_amerika",GUY:"latin_amerika",SUR:"latin_amerika",ECU:"latin_amerika",PER:"latin_amerika",BOL:"latin_amerika",BRA:"latin_amerika",PRY:"latin_amerika",URY:"latin_ame\
-rika",ARG:"latin_amerika",CHL:"latin_amerika",CHN:"dogu_asya",TWN:"dogu_asya",JPN:"japonya",KOR:"kore",PRK:"kore",THA:"guneydogu_asya",VNM:"guneydogu_asya",KHM:"guneydogu_asya",LAO:"guneydogu_asya",MMR:"\
-guneydogu_asya",PHL:"guneydogu_asya",TLS:"guneydogu_asya",MYS:"malay",IDN:"malay",BRN:"malay",IND:"guney_asya",PAK:"guney_asya",BGD:"guney_asya",NPL:"guney_asya",LKA:"guney_asya",BTN:"guney_asya",AUS:"\
-avustralya",NZL:"avustralya",MNG:"ortak",FJI:"ortak",PNG:"ortak",SLB:"ortak",VUT:"ortak",WSM:"ortak"},bolgeler:{"TUR-MAR":"tr_istanbul","TUR-ICA":"tr_ankara","GRC-01":"gr_atina","GRC-04":"gr_selanik",
-"FRA-01":"fr_paris","GBR-01":"gb_londra","DEU-01":"de_berlin","ITA-01":"it_roma","ESP-01":"es_madrid","PRT-01":"pt_lizbon","BEL-01":"be_bruksel","HUN-01":"hu_budapeste","RUS-01":"ru_moskova","EGY-01":"\
-eg_kahire","EGY-06":"eg_suveys","JOR-02":"jo_petra","ARE-03":"ae_dubai","MAR-01":"ma_rabat","DZA-01":"dz_cezayir","AZE-01":"az_baku","UZB-06":"uz_semerkant","IRN-01":"ir_tahran","USA-01":"us_dogu","CH\
-N-01":"cn_pekin","JPN-01":"jp_kanto","IND-08":"in_agra","AUS-07":"au_sidney","PER-04":"pe_machu_picchu","MEX-03":"mx_yukatan"},simgeler:{ist_galata_kulesi:{bolge:"TUR-MAR",konum:[41.0256,28.9741],boy:62},
-ist_kiz_kulesi:{bolge:"TUR-MAR",konum:[41.0211,29.0041],boy:26},ist_carsi_kapisi:{bolge:"TUR-MAR",konum:[41.0106,28.9707],boy:13},ist_cami_buyuk:{bolge:"TUR-MAR",konum:[41.0162,28.964],boy:55},ank_kale:{
-bolge:"TUR-ICA",konum:[39.9409,32.8641],boy:18},ank_kule:{bolge:"TUR-ICA",konum:[39.8862,32.8558],boy:125},ath_akropol:{bolge:"GRC-01",konum:[37.9715,23.7257],boy:20},sel_beyaz_kule:{bolge:"GRC-04",konum:[
-40.6264,22.9484],boy:34}},ozel_yerler:{anitkabir:{bolge:"TUR-ICA",konum:[39.9254,32.8369],parcalar:["ank_aslan_cifti","ank_inonu_lahdi"],girilmez:!0,saygi_alani:!0}}},MODEL_IKONLARI={amfi:"model/ikon/\
-amfi.c99183d9a5b439a2.webp",ayna:"model/ikon/ayna.f3809140ab24e321.webp",bar_masasi:"model/ikon/bar_masasi.3d94b31d9eb75837.webp",buzdolabi:"model/ikon/buzdolabi.73d571635aeed1b9.webp",calisma_masasi:"\
-model/ikon/calisma_masasi.47f7601875786a63.webp",davul:"model/ikon/davul.f0ea7ea1e4567bef.webp",dj:"model/ikon/dj.90a156925b298d9a.webp",esya_ayakli_saat:"model/ikon/esya_ayakli_saat.aac6b98e469b1107.\
-webp",esya_bonsai:"model/ikon/esya_bonsai.07f4985813cc6dc8.webp",esya_bust:"model/ikon/esya_bust.62f24419b73787f5.webp",esya_cini_pano:"model/ikon/esya_cini_pano.f933b719274c1f79.webp",esya_deri_koltuk:"\
-model/ikon/esya_deri_koltuk.cf42c8b9269297e5.webp",esya_gitar:"model/ikon/esya_gitar.a85ec2fa892fcf6f.webp",esya_gramofon:"model/ikon/esya_gramofon.e626a04f7eff89a1.webp",esya_hamak:"model/ikon/esya_h\
-amak.fc00fb08eda942cd.webp",esya_kadife_kanepe:"model/ikon/esya_kadife_kanepe.412d84c958adf567.webp",esya_palmiye:"model/ikon/esya_palmiye.7f81da262e0ae02d.webp",esya_plak:"model/ikon/esya_plak.1330b7\
-267d21de41.webp",esya_sandik:"model/ikon/esya_sandik.76425597a9352875.webp",esya_satranc:"model/ikon/esya_satranc.b08220e3dd435281.webp",esya_teleskop:"model/ikon/esya_teleskop.1fbd49d544cc2328.webp",
-gardirop:"model/ikon/gardirop.b1556ceefb816d74.webp",kahve_masasi:"model/ikon/kahve_masasi.4163701ccf21493e.webp",kanepe:"model/ikon/kanepe.027b3a4e947c7c21.webp",kitaplik:"model/ikon/kitaplik.4a38103\
-932757346.webp",klavye:"model/ikon/klavye.dfcb5fb2d748bf8d.webp",koltuk:"model/ikon/koltuk.ae0b15220e915a36.webp",minder:"model/ikon/minder.672ccc6a2d0275ae.webp",piyano:"model/ikon/piyano.feffc765406\
-fd7a4.webp",resepsiyon:"model/ikon/resepsiyon.7405b13ddcbc0db3.webp",sahne:"model/ikon/sahne.d1533e3e75f7fd03.webp",saksi:"model/ikon/saksi.8a811c9487368822.webp",sandalye:"model/ikon/sandalye.ed00809\
-1d9b147df.webp",sedir:"model/ikon/sedir.b38af496b4494d21.webp",sehpa:"model/ikon/sehpa.de0fc8fc03a97fb2.webp",ses_masasi:"model/ikon/ses_masasi.29c398de5b306339.webp",soba:"model/ikon/soba.5f811085c22\
-18faf.webp",somine:"model/ikon/somine.3330c99fb20ed198.webp",tabure:"model/ikon/tabure.cee8e505aafcb355.webp",tavla_masasi:"model/ikon/tavla_masasi.37c6560069efee54.webp",televizyon:"model/ikon/televi\
-zyon.2dee72637a0dc512.webp",tezgah:"model/ikon/tezgah.181da50e4693ccf4.webp",vitrin:"model/ikon/vitrin.1d2b840019be7309.webp",yatak_cift:"model/ikon/yatak_cift.c14d650a24c1ee98.webp",yatak_tek:"model/\
-ikon/yatak_tek.5cf10203602a57f0.webp",yemek_masasi:"model/ikon/yemek_masasi.3d8a8661a7f98cca.webp"},KOD_IKONLARI={koli:"model/ikon/kod_koli.77a0d9796fa7c60e.webp",ors:"model/ikon/kod_ors.049041c707fb9\
-63f.webp",sikke:"model/ikon/kod_sikke.f96bf570a668d5f4.webp"},Dunya=(()=>{let hazir=!1;const rotalar=new Set(DUNYA_ROTALARI),ucTuketicileri=new Set(DUNYA_UC_TUKETICILERI);function kur(veri2){if(!hazir){
-dunyaAdlariniDileUydur(veri2);for(const tur of["ulkeler","bolgeler"])for(const[id,taban]of Object.entries(veri2[tur])){const guncel=DUNYA[tur][id];DUNYA[tur][id]=guncel?Object.assign(guncel,{...taban,
-...guncel}):taban}for(const[id,u]of Object.entries(DUNYA.ulkeler)){const d=u.devlet,b=DUNYA.bolgeler[u.baskent];!d?.kuruldu||!b||(d.dagildi?(b.ulke===id&&(b.ulke=d.ayrildigi),b.ulke===d.ayrildigi&&(delete b.
-baskent,delete b.korumali)):b.ulke===id&&(b.baskent=!0,d.korumali?b.korumali=!0:delete b.korumali))}typeof havaOnbellek=="object"&&havaOnbellek.clear(),hazir=!0}}return{kur,yukle:()=>hazir?Promise.resolve():
-Parcalar.dunya(DUNYA_DOSYA),gerekli:rota=>rotalar.has(rota),ucGerekli:kaynak=>!kaynak||ucTuketicileri.has(kaynak),get hazir(){return hazir}}})(),Seslendirme=(()=>{const varMi=()=>typeof speechSynthesis<
-"u"&&typeof SpeechSynthesisUtterance<"u",dil=()=>DIL.kod==="en"?"en-GB":"tr-TR";function ses(){try{const d=dil().slice(0,2);return speechSynthesis.getVoices().find(v=>v.localService&&String(v.lang).toLowerCase().
-startsWith(d))??null}catch{return null}}function oku(metinler,bitince){if(!varMi()||!metinler.length)return!1;const s=ses();return metinler.forEach((m,i)=>{const u=new SpeechSynthesisUtterance(m);u.lang=
-dil(),u.rate=1,s&&(u.voice=s),i===metinler.length-1&&bitince&&(u.onend=u.onerror=bitince);try{speechSynthesis.speak(u)}catch{i===metinler.length-1&&bitince?.()}}),!0}function dur(){if(varMi())try{speechSynthesis.
-cancel()}catch{}}return{varMi,oku,dur}})(),GORUNUS_VARSAYILAN_KURAL=veri({version:"look-1.0.0",skin:TEN,hairColor:SAC,outfitColors:GIYSI,backgrounds:ZEMIN,hairStyles:[{id:"kisa",name:"K\u0131sa"},{id:"\
-uzun",name:"Uzun"},{id:"topuz",name:"Topuz"},{id:"yan",name:"Yana taral\u0131"},{id:"kirpik",name:"K\u0131rp\u0131k"},{id:"kivircik",name:"K\u0131v\u0131rc\u0131k"},{id:"atkuyrugu",name:"At kuyru\u011Fu"},
-{id:"kel",name:"Kel"}],beards:[{id:"yok",name:"Yok"},{id:"biyik",name:"B\u0131y\u0131k"},{id:"sakal",name:"Sakal"}],faces:[{id:"sakin",name:"Sakin"},{id:"gulec",name:"G\xFCle\xE7"},{id:"ciddi",name:"C\
-iddi"},{id:"neseli",name:"Ne\u015Feli"},{id:"dalgin",name:"Dalg\u0131n"},{id:"kararli",name:"Kararl\u0131"}],bodies:[{id:"ince",name:"\u0130nce"},{id:"orta",name:"Orta"},{id:"iri",name:"\u0130ri"}],outfits:[
-{id:"gunluk",name:"G\xFCnl\xFCk",uniform:!1},{id:"takim",name:"Tak\u0131m elbise",uniform:!1},{id:"tulum",name:"\u0130\u015F tulumu",uniform:!1},{id:"kazak",name:"Kazak",uniform:!1},{id:"spor",name:"E\
-\u015Fofman",uniform:!1},{id:"yelek",name:"Yelek",uniform:!1},{id:"uniforma",name:"\xDCniforma",uniform:!0}]}),FIGUR_EYLEMLERI=[{id:"bekle",ad:\u00E7("eylem::Bekle"),ik:"hourglass"},{id:"selamla",ad:\u00E7(
-"eylem::Selamla"),ik:"hand"},{id:"calis",ad:\u00E7("eylem::\xC7al\u0131\u015F"),ik:"hammer"},{id:"egit",ad:\u00E7("eylem::E\u011Fit"),ik:"dumbbell"},{id:"tasi",ad:\u00E7("eylem::Ta\u015F\u0131"),ik:"p\
-ackage"},{id:"taarruz",ad:\u00E7("eylem::Taarruz"),ik:"swords"},{id:"mevzi",ad:\u00E7("eylem::Mevzi"),ik:"shield-half"},{id:"kanat",ad:\u00E7("eylem::Kanat"),ik:"move"},{id:"prova",ad:\u00E7("eylem::P\
-rova"),ik:"guitar"},{id:"sahne",ad:\u00E7("eylem::Sahne"),ik:"mic-vocal"}],gorunusKurali=()=>Durum.v.kurallar?.data?.look??GORUNUS_VARSAYILAN_KURAL,UNIFORMA={kumas:"#55603F",koyu:"#3A4230",kemer:"#3A2\
-E22",sirma:"#E2B54A"};function varsayilanGorunus(ad){const r=rastgele(ozet(ad)^2654435769),i=n=>Math.floor(r()*n),K=GORUNUS_VARSAYILAN_KURAL,ten=i(TEN.length),sacRenk=i(SAC.length),renk=i(GIYSI.length),
-zemin=i(ZEMIN.length),stil=i(5),sakal=stil!==1&&stil!==3&&r()<.28,yuz=K.faces[i(K.faces.length)].id,beden=K.bodies[i(K.bodies.length)].id;return{ten,sacRenk,sac:K.hairStyles[stil].id,sakal:sakal?"saka\
-l":"yok",yuz,beden,kiyafet:"gunluk",renk,zemin}}function rutbeBicimi(sira,sayi2=12){const i=Math.round(Math.max(0,sira)/Math.max(1,sayi2-1)*11);return i<=3?{serit:i,yildiz:0,defne:0}:i<=7?{serit:0,yildiz:i-
-3,defne:0}:{serit:0,yildiz:i===11?4:i-7,defne:i===11?2:1}}const Gorunus=(()=>{const onbellek=new Map,bekleyen=new Set,dinleyici=new Set;let zaman=null;function iste(kimlikler){for(const k of kimlikler)
-k&&!onbellek.has(k)&&bekleyen.add(k);bekleyen.size&&!zaman&&(zaman=setTimeout(getir,40))}async function getir(){zaman=null;const liste=[...bekleyen].slice(0,100);for(const k of liste)bekleyen.delete(k);
-if(liste.length){try{const r=await Sunucu.cagir("looks",{p_ids:liste}),bulunan=new Map((r??[]).map(x=>[x.character_id,x]));for(const k of liste)onbellek.set(k,bulunan.get(k)??null)}catch{for(const k of liste)
-onbellek.set(k,null)}yay(liste),bekleyen.size&&(zaman=setTimeout(getir,40))}}function yay(kimlikler){for(const k of kimlikler)for(const el of document.querySelectorAll(`[data-avatar-kisi="${CSS.escape(
-k)}"]`))el.innerHTML=avatarSvg(el.dataset.avatarAd??"",...avatarSecim(k));for(const f of dinleyici)try{f(kimlikler)}catch(e){console.error(e)}}return{al:k=>onbellek.get(k),iste,yaz(k,kayit){onbellek.set(
-k,kayit),yay([k])},dinle(f){return dinleyici.add(f),()=>dinleyici.delete(f)},yenile(){yay([...new Set([...document.querySelectorAll("[data-avatar-kisi]")].map(el=>el.dataset.avatarKisi))])},temizle(){
-onbellek.clear(),bekleyen.clear()}}})();function avatarSecim(kimlik){const k=kimlik?Gorunus.al(kimlik):null,keyif=kimlik&&kimlik===Durum.v?.ozet?.character?.id?Durum.v.ozet.mood?.level??null:null,ek={
-...keyif?{keyif}:{},...k?.laurel?{defne:k.laurel}:{}};return k?.look?[k.look,{ulke:k.country_id,rutbe:k.rank,...ek}]:[null,ek]}if(typeof Durum=="object"&&typeof Durum.dinle=="function"){let sonKeyif=null;
-Durum.dinle("ozet",o=>{const k=o?.mood?.level??null;if(k===sonKeyif)return;sonKeyif=k;const kimlik=o?.character?.id;kimlik&&document.querySelector(`[data-avatar-kisi="${CSS.escape(kimlik)}"]`)&&Gorunus.
-yenile()})}function avatarKutu(ad,kimlik){return kimlik&&Gorunus.iste([kimlik]),`<span class="avatar" aria-hidden="true"${kimlik?` data-avatar-kisi="${esc(kimlik)}" data-avatar-ad="${esc(ad)}"`:""}>${avatarSvg(
-ad,...avatarSecim(kimlik))}</span>`}function gorunusRenkleri(ad,kimlik){kimlik&&Gorunus.iste([kimlik]);const g=kimlik&&Gorunus.al(kimlik)?.look||varsayilanGorunus(ad),K=gorunusKurali();return[(K.skin??
-TEN)[g.ten]??TEN[0],(K.hairColor??SAC)[g.sacRenk]??SAC[0]]}const MAGAZA_YUVALAR={cerceve:"frame",zemin:"background",desen:"pattern",renk:"color",sapka:"hat",gozluk:"glasses",uniforma:"uniform",silah:"\
-weapon",vurus:"hitfx",sevinc:"celebration"},MAGAZA_YUVA_AD={cerceve:\u00E7("\xC7er\xE7eve"),zemin:\u00E7("Zemin"),desen:\u00E7("Kuma\u015F deseni"),renk:\u00E7("Kuma\u015F rengi"),sapka:\u00E7("\u015Eapka"),
-gozluk:\u00E7("G\xF6zl\xFCk"),uniforma:\u00E7("\xDCniforma"),silah:\u00E7("Silah g\xF6r\xFCn\xFCm\xFC"),vurus:\u00E7("Vuru\u015F efekti"),sevinc:\u00E7("Gol sevinci")},MAGAZA_TURLER=[["cerceve","frame",
-\u00E7("\xC7er\xE7eve"),"circle"],["zemin","background",\u00E7("Zemin"),"image"],["desen","pattern",\u00E7("Kuma\u015F deseni"),"swatch-book"],["renk","color",\u00E7("Kuma\u015F rengi"),"palette"],["s\
-apka","hat",\u00E7("\u015Eapka"),"graduation-cap"],["gozluk","glasses",\u00E7("G\xF6zl\xFCk"),"glasses"],["uniforma","uniform",\u00E7("\xDCniforma"),"shield-half"],["silah","weapon",\u00E7("Silah g\xF6r\xFC\
-n\xFCm\xFC"),"crosshair"],["vurus","hitfx",\u00E7("Vuru\u015F efekti"),"sparkles"],["sahne","stage",\u00E7("Sahne temas\u0131"),"drama"],["amblem","emblem",\u00E7("Amblem"),"flag"],["cikartma","sticke\
-r",\u00E7("\xC7\u0131kartma"),"sticker"],["esya","furniture",\u00E7("Ev e\u015Fyas\u0131"),"sofa"],["sevinc","celebration",\u00E7("Gol sevinci"),"party-popper"],["forma","kit",\u00E7("Forma deseni"),"\
-shirt","kulup"],["arma","crest",\u00E7("Arma s\xFCs\xFC"),"shield","kulup"],["isik","lights",\u00E7("I\u015F\u0131k \u015Fovu"),"lightbulb","kulup"],["dekor","decor",\u00E7("Stadyum dekoru"),"flag-tri\
-angle-right","kulup"],["koreo","tifo",\u00E7("Trib\xFCn koreografisi"),"users-round","kulup"],["mars","anthem",\u00E7("Kul\xFCp mar\u015F\u0131"),"eighth-notes","kulup"]],MAGAZA_KULUP_HEDEF={kit:"club\
-_kit",crest:"club_crest",lights:"club_lights",decor:"club_decor",tifo:"club_tifo",anthem:"club_anthem"},MAGAZA_NADIRLIK={common:\u00E7("S\u0131radan"),rare:\u00E7("Nadir"),epic:\u00E7("Destans\u0131")},
-magazaKurali=()=>Durum.v.kurallar?.data?.store??null,magazaUrun=id=>id?magazaKurali()?.products?.find(p=>p.id===id)??null:null;let magazaKuralIstendi=!1;function magazaKuralIste(){magazaKuralIstendi||
-typeof Durum>"u"||!Sunucu.Giris?.oturum||(magazaKuralIstendi=!0,Durum.kurallar().then(()=>Gorunus.yenile()).catch(()=>{magazaKuralIstendi=!1}))}function gorunusUrunleri(g){const u=g?.urunler,out={};if(!u||
-typeof u!="object")return out;if(!magazaKurali())return Object.values(u).some(x=>typeof x=="string")&&magazaKuralIste(),out;for(const[k,tur]of Object.entries(MAGAZA_YUVALAR)){const p=typeof u[k]=="str\
-ing"?magazaUrun(u[k]):null;p&&p.kind===tur&&(out[k]=p)}return out}const magazaRenk=(r,i=0)=>Array.isArray(r)?r[Math.min(i,r.length-1)]:r;function magazaDolgu(renk,id,aci=90){if(!Array.isArray(renk))return{
-defs:"",fill:renk};const n=renk.length;return{defs:`<linearGradient id="${id}" gradientTransform="rotate(${aci} .5 .5)">${renk.map((r,i)=>`<stop offset="${n===1?0:Math.round(i/(n-1)*100)}%" stop-color\
-="${r}"/>`).join("")}</linearGradient>`,fill:`url(#${id})`}}function magazaZeminDeseni(tur,renk){const c=renk??"rgba(255,255,255,.38)";switch(tur){case"dots":return Array.from({length:36},(_,i)=>`<cir\
-cle cx="${i%6*11+5+Math.floor(i/6)%2*5}" cy="${Math.floor(i/6)*11+4}" r="1.5" fill="${c}"/>`).join("");case"stripes":return`<g stroke="${c}" stroke-width="3.2" opacity=".85">${Array.from({length:12},(_,i)=>`\
-<path d="M${i*12-40} 70L${i*12+30} 0"/>`).join("")}</g>`;case"stars":return[[8,10,1.6],[22,6,1],[40,12,1.4],[55,8,1],[12,30,1],[50,28,1.6],[6,50,1.2],[58,46,1],[30,56,1.1],[44,58,1.4],[18,44,1.3],[36,
-34,.9]].map(([x,y,r])=>`<path d="M${x} ${y-r*2.2}l${r*.7} ${r*1.5}l${r*1.5} ${r*.7}l${-r*1.5} ${r*.7}l${-r*.7} ${r*1.5}l${-r*.7} ${-r*1.5}l${-r*1.5} ${-r*.7}l${r*1.5} ${-r*.7}z" fill="${c}"/>`).join("");case"\
-rays":return`<g fill="${c}" opacity=".55">${Array.from({length:8},(_,i)=>`<path d="M32 32L${(32+60*Math.cos((i*45-8)*Math.PI/180)).toFixed(1)} ${(32+60*Math.sin((i*45-8)*Math.PI/180)).toFixed(1)}L${(32+
-60*Math.cos((i*45+8)*Math.PI/180)).toFixed(1)} ${(32+60*Math.sin((i*45+8)*Math.PI/180)).toFixed(1)}z"/>`).join("")}</g>`;case"grid":return`<g stroke="${c}" stroke-width="1" opacity=".7">${Array.from({
-length:8},(_,i)=>`<path d="M${i*9+1} 0v64M0 ${i*9+1}h64"/>`).join("")}</g>`;case"waves":return`<g fill="none" stroke="${c}" stroke-width="1.6" opacity=".8">${Array.from({length:6},(_,i)=>`<path d="M-4\
- ${i*11+6}q6-4 12 0t12 0t12 0t12 0t12 0t12 0"/>`).join("")}</g>`;default:return""}}function magazaKumasDeseni(tur,id,renk){const c=renk??"rgba(255,255,255,.42)",ic={stripes:`<rect x="0" y="0" width="3\
-" height="8" fill="${c}"/>`,checks:`<rect x="0" y="0" width="4" height="4" fill="${c}"/><rect x="4" y="4" width="4" height="4" fill="${c}"/>`,dots:`<circle cx="2" cy="2" r="1.3" fill="${c}"/><circle c\
-x="6" cy="6" r="1.3" fill="${c}"/>`,camo:`<path d="M0 2q3-3 5 0t3 3q-3 3-5 0T0 2z" fill="${renk??"rgba(60,80,40,.55)"}" opacity="${renk?".7":"1"}"/><path d="M4 6q2-2 4 0v2H3z" fill="${renk??"rgba(120,\
-100,60,.5)"}" opacity="${renk?".45":"1"}"/>`,stars:`<path d="M4 .8l.9 2 2.1.2-1.6 1.4.5 2.1L4 5.4 2.1 6.5l.5-2.1L1 3l2.1-.2z" fill="${c}"/>`,flowers:`<g fill="${c}"><circle cx="4" cy="2.2" r="1"/><cir\
-cle cx="4" cy="5.8" r="1"/><circle cx="2.2" cy="4" r="1"/><circle cx="5.8" cy="4" r="1"/></g><circle cx="4" cy="4" r=".9" fill="#F2C27B"/>`,zigzag:`<path d="M0 6l2-4 2 4 2-4 2 4" fill="none" stroke="${c}\
-" stroke-width="1.1"/>`,herringbone:'<path d="M0 0l4 4M4 4l4-4M0 8l4-4" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.1"/>',tracksuit:`<rect x="1.2" y="0" width="1.1" height="8" fill="${c}"/><r\
-ect x="3.4" y="0" width="1.1" height="8" fill="${c}"/>`}[tur]??"";return`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse">${ic}</pattern>`}function magazaSapkaSvg(p){const c=p.data.
-color??"#C65A3B",c2=p.data.color2??"rgba(0,0,0,.22)",koyu="rgba(0,0,0,.22)";switch(p.data.shape){case"ponpon":case"bere":return`${p.data.shape==="ponpon"?`<circle cx="32" cy="12.8" r="3.1" fill="${c2}\
-"/>`:""}
+model/belediye_maket_masasi.c75597e84ce4ea1c.glb",butik_raf:"model/butik_raf.2a12d3d55d200927.glb",butik_tezgah:"model/butik_tezgah.c1fc48768dfccb23.glb",buzdolabi:"model/ev_buzdolabi.830de92c2b56392e\
+.glb",calisma_masasi:"model/ev_calisma_masasi.ebdc330380873690.glb",carsi_tezgah:"model/carsi_tezgah.6807bf431f514bc0.glb",davul:"model/studyo_davul.1b185701c17df04c.glb",diplomasi_masa:"model/diploma\
+si_masa.88e3b4585ac1ddf5.glb",diplomasi_sandalye:"model/diplomasi_sandalye.81d28ed8f1b57692.glb",dj:"model/mekan_dj.1e04f1f34d6b62f8.glb",egitim_mevzi:"model/egitim_mevzi.6f19e047a6764342.glb",esya_ayakli_saat:"\
+model/magaza_ayakli_saat.6de319fe13780fa8.glb",esya_bonsai:"model/magaza_bonsai.f9ed45fceadc9ece.glb",esya_bust:"model/magaza_bust.626307d3b24609ab.glb",esya_cini_pano:"model/magaza_cini_pano.31f84921\
+e599819f.glb",esya_deri_koltuk:"model/magaza_deri_koltuk.c739cf08e7976dd1.glb",esya_gitar:"model/magaza_gitar.74195da912205ebc.glb",esya_gramofon:"model/magaza_gramofon.5a2abb082a67a62b.glb",esya_hamak:"\
+model/magaza_hamak.203f68a9170bf969.glb",esya_kadife_kanepe:"model/magaza_kadife_kanepe.93ea1a3050404c64.glb",esya_palmiye:"model/magaza_palmiye.594fb89d18a8a9f9.glb",esya_plak:"model/magaza_plak.fcfc\
+99527df6aa4d.glb",esya_sandik:"model/magaza_sandik.0730f3483f46cfee.glb",esya_satranc:"model/magaza_satranc.3e3fd913ea719c2b.glb",esya_teleskop:"model/magaza_teleskop.73c1aa2c0e42b175.glb",gardirop:"m\
+odel/ev_gardirop.a18757b828ebd6b9.glb",gr_apartman:"model/gr_apartman.db3fa5702c6880fe.glb",gr_atolye:"model/gr_atolye.c8ac5da3ab505c90.glb",gr_belediye:"model/gr_belediye.0ca40461017d6a74.glb",gr_cesme:"\
+model/gr_cesme.6edfc6882f7f8ec3.glb",gr_dukkan:"model/gr_dukkan.3474c282e8db468a.glb",gr_ev_kiklad:"model/gr_ev_kiklad.c9bce01959da5296.glb",gr_ev_neoklasik:"model/gr_ev_neoklasik.c15012b80b4330b1.glb",
+gr_ev_tas_koy:"model/gr_ev_tas_koy.bef5bb2ef7bfe565.glb",gr_istasyon:"model/gr_istasyon.7bc888687a4c59c3.glb",gr_kafenio:"model/gr_kafenio.1a9772d20084bcf1.glb",gr_kilise:"model/gr_kilise.fbcbd96f22b5\
+d506.glb",gr_kisla:"model/gr_kisla.7529b1dad39ba747.glb",gr_meclis:"model/gr_meclis.9e77bd2de2c924e5.glb",gr_okul:"model/gr_okul.26016daa21f7d58e.glb",gr_pansiyon:"model/gr_pansiyon.8d38aed021851208.g\
+lb",gr_pazar:"model/gr_pazar.64011c7b9a2010ae.glb",gr_taverna:"model/gr_taverna.2e1977dbcfa0bf81.glb",gr_yel_degirmeni:"model/gr_yel_degirmeni.38cd88425c43a030.glb",isletme_ambar:"model/isletme_ambar.\
+d2699d2233647318.glb",isletme_ekmek_rafi:"model/isletme_ekmek_rafi.323e060e0620d005.glb",isletme_firin:"model/isletme_firin.adbce7d4b0107242.glb",isletme_ocak:"model/isletme_ocak.6909995b08b86733.glb",
+isletme_ors:"model/isletme_ors.b06353deda4ff13c.glb",isletme_vagon:"model/isletme_vagon.931a1d8c5d79ed0a.glb",ist_cami_buyuk:"model/ist_cami_buyuk.2d5656893c77313a.glb",ist_carsi_kapisi:"model/ist_car\
+si_kapisi.183643bd3b19ac51.glb",ist_galata_kulesi:"model/ist_galata_kulesi.84fd0dc6c132d6a6.glb",ist_kiz_kulesi:"model/ist_kiz_kulesi.973ba85d13b8a8e3.glb",ist_tramvay:"model/ist_tramvay.dace9266902df\
+c6e.glb",ist_vapur:"model/ist_vapur.7be3ba174e342536.glb",ist_yali:"model/ist_yali.4c2d6407a1ca07f4.glb",istasyon_bina:"model/istasyon_bina.2c2fa277241c241b.glb",istasyon_lokomotif:"model/istasyon_lok\
+omotif.c8b4d9cdef86832d.glb",istasyon_vagon:"model/istasyon_vagon.2510f8be82398d17.glb",istasyon_vapur:"model/istasyon_vapur.432c574654c5bd08.glb",kahve_masasi:"model/mekan_kahve_masasi.ab81039ceea300\
+25.glb",kanepe:"model/ev_kanepe.35cf1d513ef0b32a.glb",karakol_araba:"model/karakol_araba.9f839ee26561df38.glb",karakol_masa:"model/karakol_masa.55da6df131ed261c.glb",karargah_cadir:"model/karargah_cad\
+ir.d0840e77601f10e7.glb",karargah_ikmal:"model/karargah_ikmal.02c19b76ca3d81a2.glb",karargah_masa:"model/karargah_masa.d201cb3e6ea184b2.glb",kitaplik:"model/ev_kitaplik.b3712477ad6a1553.glb",klavye:"m\
+odel/studyo_klavye.fd20a96ff44da85a.glb",koltuk:"model/ev_koltuk.660af37a5c038e21.glb",konusma_kursusu:"model/konusma_kursusu.7cb6305d3061f336.glb",mahkeme_avukat:"model/mahkeme_avukat.cd54b8378507881\
+a.glb",mahkeme_katip:"model/mahkeme_katip.d8c275179828ceb7.glb",mahkeme_kursu:"model/mahkeme_kursu.c9e073778ed4eb21.glb",mahkeme_sira:"model/mahkeme_sira.ecb47bec779f5767.glb",makam_masa:"model/makam_\
+masa.fe8da5f9d274db72.glb",matbaa_masa:"model/matbaa_masa.a5fbeecc4fd2fef0.glb",meclis_baskanlik_masasi:"model/meclis_baskanlik_masasi.3eb39f2716a7de17.glb",meclis_sirasi:"model/meclis_sirasi.c619e1c1\
+82150ca0.glb",meydan_bank:"model/meydan_bank.a5c2c5a73707f4bb.glb",meydan_bufe:"model/meydan_bufe.d1e03d36b3ce7680.glb",meydan_cay_masasi:"model/meydan_cay_masasi.705a2f4f012ad21d.glb",meydan_cesme:"m\
+odel/meydan_cesme.3d769755df6390df.glb",meydan_cicekci:"model/meydan_cicekci.35a301e950b20719.glb",meydan_ciceklik:"model/meydan_ciceklik.d6a0e8cebe80994d.glb",meydan_cinar:"model/meydan_cinar.d3f95cb\
+1f28596d7.glb",meydan_cop:"model/meydan_cop.ea85f66931c298a4.glb",meydan_cumba:"model/meydan_cumba.95341703019ab2be.glb",meydan_demir_balkon:"model/meydan_demir_balkon.159e8070d5fccd9a.glb",meydan_dondurmaci:"\
+model/meydan_dondurmaci.27c21702bd53cefe.glb",meydan_fener:"model/meydan_fener.e39b6ade0a9b9f90.glb",meydan_fiskiye:"model/meydan_fiskiye.a438f4b0b457168e.glb",meydan_guvercin:"model/meydan_guvercin.0\
+71a235ff71d008b.glb",meydan_ihlamur:"model/meydan_ihlamur.885534b1bc4954ab.glb",meydan_kestaneci:"model/meydan_kestaneci.f62dbcc1fbb85e4a.glb",meydan_kursu:"model/meydan_kursu.cf9eafdc0e3cb449.glb",meydan_sarman:"\
+model/meydan_sarman.4e623256afce98b7.glb",meydan_semaver:"model/meydan_semaver.fbaebf2e5267bb23.glb",meydan_seritli_tente:"model/meydan_seritli_tente.7d9167e62c63d9c3.glb",meydan_servi:"model/meydan_s\
+ervi.72551068f9ae22ec.glb",meydan_simit:"model/meydan_simit.e71a8ff02339269a.glb",meydan_smokin:"model/meydan_smokin.4a7c9d4648a637ae.glb",meydan_zeytin:"model/meydan_zeytin.f26001bc0eb9ec0c.glb",minder:"\
+model/ev_minder.73e0dfb6eebb7b6d.glb",oy_kabini:"model/oy_kabini.c567d731774aab9b.glb",parti_kasasi:"model/parti_kasasi.02174032b08c283d.glb",piyano:"model/ev_piyano.7d1dae822f92eaa8.glb",resepsiyon:"\
+model/mekan_resepsiyon.4fe9c41cc2e8e9d5.glb",saglik_bekleme:"model/saglik_bekleme.65f756a87b500819.glb",saglik_danisma:"model/saglik_danisma.4c502f8aa787806a.glb",saglik_dolap:"model/saglik_dolap.7b1b\
+ea6a6da424c0.glb",saglik_masa:"model/saglik_masa.e3b522e84b092df2.glb",saglik_sedye:"model/saglik_sedye.51138dc6f1527b9d.glb",sahne:"model/mekan_sahne.fbc14718ab3517d3.glb",saksi:"model/ev_saksi.5dec2\
+81b828342f7.glb",sandalye:"model/ev_sandalye.ca169233fa15a53a.glb",sandik_masasi:"model/sandik_masasi.2aa8bfe03ec51808.glb",sedir:"model/ev_sedir.c98b8efb6f0ef9e0.glb",sehpa:"model/ev_sehpa.e241eda5cc\
+4f4e3d.glb",sel_beyaz_kule:"model/sel_beyaz_kule.64d29ec19dd0bd8c.glb",ses_masasi:"model/studyo_ses_masasi.c914393b049a22e4.glb",sinif_ogretmen:"model/sinif_ogretmen.52626c017c018b33.glb",sinif_sira:"\
+model/sinif_sira.afaf3e2e3fefd5b9.glb",sinir_kulube:"model/sinir_kulube.578508611b244cf5.glb",soba:"model/ev_soba.198643546faba805.glb",somine:"model/ev_somine.dd70a98827c932e1.glb",spor_dambil:"model\
+/spor_dambil.7cd860b70f28384d.glb",spor_halter:"model/spor_halter.09354907d93c8521.glb",spor_kosu_bandi:"model/spor_kosu_bandi.9324ae1e81ab3695.glb",spor_plaka:"model/spor_plaka.92ac5106b66d227c.glb",
+tabure:"model/mekan_tabure.10671a9588012bc6.glb",tavla_masasi:"model/mekan_tavla_masasi.478b0bb542b5ffb3.glb",televizyon:"model/ev_televizyon.1acab949eac868bf.glb",terzi_gardirop:"model/terzi_gardirop\
+.73ff153b0ba7caa2.glb",tezgah:"model/mekan_tezgah.b638ab511356a884.glb",tr_apartman:"model/tr_apartman.4871781f73add238.glb",tr_atolye:"model/tr_atolye.f36125c1732c8e7e.glb",tr_belediye:"model/tr_bele\
+diye.4250cd3066199017.glb",tr_cami:"model/tr_cami.a26c366a821a20df.glb",tr_cay_bahcesi:"model/tr_cay_bahcesi.e0f99a1be8f06ab9.glb",tr_cesme:"model/tr_cesme.90f36862091084d1.glb",tr_dukkan_sirasi:"mode\
+l/tr_dukkan_sirasi.bc4f38027fe6e965.glb",tr_ev_ahsap_osmanli:"model/tr_ev_ahsap_osmanli.f62c2147d5f55605.glb",tr_ev_ege_beyaz:"model/tr_ev_ege_beyaz.6038ab3314a08601.glb",tr_ev_koy:"model/tr_ev_koy.34\
+6b0672a72a17f3.glb",tr_ev_tas_cumbali:"model/tr_ev_tas_cumbali.26de0b42292d6e89.glb",tr_hamam:"model/tr_hamam.921caf178e29abff.glb",tr_istasyon:"model/tr_istasyon.36c2d42b74706412.glb",tr_kahvehane:"m\
+odel/tr_kahvehane.d305a6756d8d257e.glb",tr_kisla:"model/tr_kisla.dfc1f3b989b498a4.glb",tr_konak:"model/tr_konak.b7a378a5d87a13e8.glb",tr_meclis:"model/tr_meclis.a2f58c0fa31f52f8.glb",tr_okul:"model/tr\
+_okul.f8623378ecd0d216.glb",tr_pansiyon:"model/tr_pansiyon.55d98d7a47ad28b7.glb",tr_pazar_tezgah:"model/tr_pazar_tezgah.ebfd84b48d9f0178.glb",vitrin:"model/ev_vitrin_g2.e42e05932457b204.glb",yatak_cift:"\
+model/ev_yatak_cift.beab95d1b6726bd0.glb",yatak_tek:"model/ev_yatak_tek_alcak.6498dbd87468bef5.glb",yemek_masasi:"model/ev_yemek_masasi.b3527ee641b2d3d7.glb",yol_kamyon:"model/yol_kamyon.eebdb9d8faf89\
+9a2.glb",yolculuk_otobus:"model/yolculuk_otobus.de0c0931b5ce1e93.glb",ank_aslan_cifti_uzak:"model/ank_aslan_cifti_uzak.30948b48ebe84936.glb",ank_aslan_cifti_cokuzak:"model/ank_aslan_cifti_cokuzak.dc8c\
+d87962161319.glb",ank_inonu_lahdi_uzak:"model/ank_inonu_lahdi_uzak.1cfaef27c5556048.glb",ank_inonu_lahdi_cokuzak:"model/ank_inonu_lahdi_cokuzak.326f39311204d712.glb",ank_kale_uzak:"model/ank_kale_uzak\
+.614c4ef0ab10dbfe.glb",ank_kale_cokuzak:"model/ank_kale_cokuzak.d8f4fcf5bcc00ebd.glb",ank_kule_uzak:"model/ank_kule_uzak.cb7cb6d3dc9a81e1.glb",ank_kule_cokuzak:"model/ank_kule_cokuzak.727de1c01f0aa35d\
+.glb",ath_akropol_uzak:"model/ath_akropol_uzak.a7a4547cdfcfab2a.glb",ath_akropol_cokuzak:"model/ath_akropol_cokuzak.9b7c0a1a1a4c2dc6.glb",gr_apartman_uzak:"model/gr_apartman_uzak.f40c07bced3729a5.glb",
+gr_apartman_cokuzak:"model/gr_apartman_cokuzak.0bd202d67675b2ce.glb",gr_atolye_uzak:"model/gr_atolye_uzak.2a33f8a6c9864e6e.glb",gr_atolye_cokuzak:"model/gr_atolye_cokuzak.9e3cdb79df715d3c.glb",gr_belediye_uzak:"\
+model/gr_belediye_uzak.4c7552268274c77f.glb",gr_belediye_cokuzak:"model/gr_belediye_cokuzak.5f27fa9937cebc37.glb",gr_cesme_uzak:"model/gr_cesme_uzak.d31ec02b328d71a6.glb",gr_cesme_cokuzak:"model/gr_ce\
+sme_cokuzak.4075adf4cf980fc5.glb",gr_dukkan_uzak:"model/gr_dukkan_uzak.ee3fc4cb25dba30d.glb",gr_dukkan_cokuzak:"model/gr_dukkan_cokuzak.5446bf80fc28a5d8.glb",gr_ev_kiklad_uzak:"model/gr_ev_kiklad_uzak\
+.1e13709cb391e093.glb",gr_ev_kiklad_cokuzak:"model/gr_ev_kiklad_cokuzak.40092093102f71e0.glb",gr_ev_neoklasik_uzak:"model/gr_ev_neoklasik_uzak.678ca69c4bef72dc.glb",gr_ev_neoklasik_cokuzak:"model/gr_e\
+v_neoklasik_cokuzak.14438170366442b9.glb",gr_ev_tas_koy_uzak:"model/gr_ev_tas_koy_uzak.2b59064c53cb650f.glb",gr_ev_tas_koy_cokuzak:"model/gr_ev_tas_koy_cokuzak.b9b21c26f6ccac62.glb",gr_istasyon_uzak:"\
+model/gr_istasyon_uzak.53df0b5a213d3338.glb",gr_istasyon_cokuzak:"model/gr_istasyon_cokuzak.abf45c9bd36c480b.glb",gr_kafenio_uzak:"model/gr_kafenio_uzak.2acfd2b798f58593.glb",gr_kafenio_cokuzak:"model\
+/gr_kafenio_cokuzak.acb7356d88aceb82.glb",gr_kilise_uzak:"model/gr_kilise_uzak.95963eb5f6412149.glb",gr_kilise_cokuzak:"model/gr_kilise_cokuzak.0289b0d4a6ad681d.glb",gr_kisla_uzak:"model/gr_kisla_uzak\
+.c63d7176b049c666.glb",gr_kisla_cokuzak:"model/gr_kisla_cokuzak.0c912e895d350a89.glb",gr_meclis_uzak:"model/gr_meclis_uzak.0bc3dadbeeea294a.glb",gr_meclis_cokuzak:"model/gr_meclis_cokuzak.6312ee06905c\
+66f2.glb",gr_okul_uzak:"model/gr_okul_uzak.7d1887431c05911f.glb",gr_okul_cokuzak:"model/gr_okul_cokuzak.fd1433d094b89973.glb",gr_pansiyon_uzak:"model/gr_pansiyon_uzak.c0735ff32df24d36.glb",gr_pansiyon_cokuzak:"\
+model/gr_pansiyon_cokuzak.0ab9025ca4cca269.glb",gr_pazar_uzak:"model/gr_pazar_uzak.2c5939b7b8953299.glb",gr_pazar_cokuzak:"model/gr_pazar_cokuzak.64b1033a7fa7e60b.glb",gr_taverna_uzak:"model/gr_tavern\
+a_uzak.cec55577e2630021.glb",gr_taverna_cokuzak:"model/gr_taverna_cokuzak.86692554f7245d93.glb",gr_yel_degirmeni_uzak:"model/gr_yel_degirmeni_uzak.5f7da97b30ac72eb.glb",gr_yel_degirmeni_cokuzak:"model\
+/gr_yel_degirmeni_cokuzak.373cbce8cde82290.glb",ist_cami_buyuk_uzak:"model/ist_cami_buyuk_uzak.c228460bb0d12129.glb",ist_cami_buyuk_cokuzak:"model/ist_cami_buyuk_cokuzak.7e9494af9f65d05c.glb",ist_carsi_kapisi_uzak:"\
+model/ist_carsi_kapisi_uzak.90fb406edbaf8cb1.glb",ist_carsi_kapisi_cokuzak:"model/ist_carsi_kapisi_cokuzak.6bb44a148d3c695b.glb",ist_galata_kulesi_uzak:"model/ist_galata_kulesi_uzak.235a0cb72fc105c1.g\
+lb",ist_galata_kulesi_cokuzak:"model/ist_galata_kulesi_cokuzak.212aad5bade53dd1.glb",ist_kiz_kulesi_uzak:"model/ist_kiz_kulesi_uzak.fb0a559113b6f057.glb",ist_kiz_kulesi_cokuzak:"model/ist_kiz_kulesi_c\
+okuzak.a5d68c32e726891b.glb",ist_tramvay_uzak:"model/ist_tramvay_uzak.c627e6a81bdc62f1.glb",ist_tramvay_cokuzak:"model/ist_tramvay_cokuzak.3876e3e352bc2635.glb",ist_vapur_uzak:"model/ist_vapur_uzak.51\
+163e137c2ee73f.glb",ist_vapur_cokuzak:"model/ist_vapur_cokuzak.3a1bc81ad964e9be.glb",ist_yali_uzak:"model/ist_yali_uzak.08a8e11cbf46bef1.glb",ist_yali_cokuzak:"model/ist_yali_cokuzak.f7e1a9f8e48ce18b.\
+glb",sel_beyaz_kule_uzak:"model/sel_beyaz_kule_uzak.641500ad8fa6b050.glb",sel_beyaz_kule_cokuzak:"model/sel_beyaz_kule_cokuzak.10453ef05295f906.glb",tr_apartman_uzak:"model/tr_apartman_uzak.d4bf0dea36\
+af109b.glb",tr_apartman_cokuzak:"model/tr_apartman_cokuzak.be44abf5637b5fc4.glb",tr_atolye_uzak:"model/tr_atolye_uzak.4571dcd00a58bd37.glb",tr_atolye_cokuzak:"model/tr_atolye_cokuzak.0dd949edc3a3f837.\
+glb",tr_belediye_uzak:"model/tr_belediye_uzak.0387e68cd89a4014.glb",tr_belediye_cokuzak:"model/tr_belediye_cokuzak.f6ca1ceb62e45feb.glb",tr_cami_uzak:"model/tr_cami_uzak.d8de986a43f4303c.glb",tr_cami_cokuzak:"\
+model/tr_cami_cokuzak.5320d5b588d846a8.glb",tr_cay_bahcesi_uzak:"model/tr_cay_bahcesi_uzak.14b06c486f31f832.glb",tr_cay_bahcesi_cokuzak:"model/tr_cay_bahcesi_cokuzak.e994e84f5c2154fd.glb",tr_cesme_uzak:"\
+model/tr_cesme_uzak.1d9ae98fc93172eb.glb",tr_cesme_cokuzak:"model/tr_cesme_cokuzak.83d4a4432d8cd03b.glb",tr_dukkan_sirasi_uzak:"model/tr_dukkan_sirasi_uzak.be879c66ec1f90ad.glb",tr_dukkan_sirasi_cokuzak:"\
+model/tr_dukkan_sirasi_cokuzak.652ba3e609f03e65.glb",tr_ev_ahsap_osmanli_uzak:"model/tr_ev_ahsap_osmanli_uzak.835415ddbf84345a.glb",tr_ev_ahsap_osmanli_cokuzak:"model/tr_ev_ahsap_osmanli_cokuzak.d50e3\
+040a17b7d40.glb",tr_ev_ege_beyaz_uzak:"model/tr_ev_ege_beyaz_uzak.bbd334e8216d9fd4.glb",tr_ev_ege_beyaz_cokuzak:"model/tr_ev_ege_beyaz_cokuzak.0bd1e6f2464f778d.glb",tr_ev_koy_uzak:"model/tr_ev_koy_uza\
+k.754b21b289e61863.glb",tr_ev_koy_cokuzak:"model/tr_ev_koy_cokuzak.d22f28681003297f.glb",tr_ev_tas_cumbali_uzak:"model/tr_ev_tas_cumbali_uzak.4605c0d9ea52ddef.glb",tr_ev_tas_cumbali_cokuzak:"model/tr_\
+ev_tas_cumbali_cokuzak.dacf1b04f7f9ef82.glb",tr_hamam_uzak:"model/tr_hamam_uzak.3441f4a52332e7b5.glb",tr_hamam_cokuzak:"model/tr_hamam_cokuzak.25c3241c35287de8.glb",tr_istasyon_uzak:"model/tr_istasyon\
+_uzak.621b41de91da3de5.glb",tr_istasyon_cokuzak:"model/tr_istasyon_cokuzak.e0165b6dbb4c5ad9.glb",tr_kahvehane_uzak:"model/tr_kahvehane_uzak.4313cbee00f027ab.glb",tr_kahvehane_cokuzak:"model/tr_kahveha\
+ne_cokuzak.9118b263cd07dfcd.glb",tr_kisla_uzak:"model/tr_kisla_uzak.bf15b838e460bf16.glb",tr_kisla_cokuzak:"model/tr_kisla_cokuzak.19c98db30874f6ff.glb",tr_konak_uzak:"model/tr_konak_uzak.1de0f361f360\
+6ff1.glb",tr_konak_cokuzak:"model/tr_konak_cokuzak.33085a103a88aab6.glb",tr_meclis_uzak:"model/tr_meclis_uzak.00f42c2b917a43cb.glb",tr_meclis_cokuzak:"model/tr_meclis_cokuzak.a26edfa6391c9666.glb",tr_okul_uzak:"\
+model/tr_okul_uzak.af5f2d3628551ddd.glb",tr_okul_cokuzak:"model/tr_okul_cokuzak.891fb4b7156d5879.glb",tr_pansiyon_uzak:"model/tr_pansiyon_uzak.6b6fb8972a2c4612.glb",tr_pansiyon_cokuzak:"model/tr_pansi\
+yon_cokuzak.71c3adf35cf074cd.glb",tr_pazar_tezgah_uzak:"model/tr_pazar_tezgah_uzak.2d794b8a0862c8bc.glb",tr_pazar_tezgah_cokuzak:"model/tr_pazar_tezgah_cokuzak.53b405545bb0ebac.glb"},MODEL_KUTU={ank_aslan_cifti:[
+2.155,2.6,1.381],ank_inonu_lahdi:[3.915,1.6,2.03],ank_kale:[23.575,18,21.778],ank_kule:[77.91,125,77.91],ath_akropol:[39.332,20,39.432],gr_apartman:[12.99,15,8.108],gr_atolye:[6.374,5.5,4.161],gr_belediye:[
+14.918,11,10.771],gr_cesme:[4.513,4.5,4.515],gr_dukkan:[13.685,4.5,4.691],gr_ev_kiklad:[7.153,5.5,7.203],gr_ev_neoklasik:[9.097,11,8.182],gr_ev_tas_koy:[7.021,8,5.469],gr_istasyon:[15.288,6,7.758],gr_kafenio:[
+6.294,5.5,2.115],gr_kilise:[7.972,9,5.412],gr_kisla:[10.124,8,6.208],gr_meclis:[40.392,18,25.532],gr_okul:[13.174,9.5,10.875],gr_pansiyon:[7.973,8,5.391],gr_pazar:[4.752,3.5,4.751],gr_taverna:[6.97,5.5,
+8.653],gr_yel_degirmeni:[8.672,10,8.673],ist_cami_buyuk:[55.111,54.998,44.903],ist_carsi_kapisi:[14.507,13,13.279],ist_galata_kulesi:[31.328,62,31.355],ist_kiz_kulesi:[19.676,26,18.94],ist_tramvay:[7.867,
+4.6,2.254],ist_vapur:[31.029,14,9.629],ist_yali:[21.654,13,11.935],sel_beyaz_kule:[25.836,34,25.832],tr_apartman:[8.708,15,8.726],tr_atolye:[7.754,5.5,9.332],tr_belediye:[14.432,10,8.147],tr_cami:[15.978,
+20,16.448],tr_cay_bahcesi:[12.217,11,10.78],tr_cesme:[7.709,6.5,7.581],tr_dukkan_sirasi:[15.764,5,7.034],tr_ev_ahsap_osmanli:[13.18,11,13.178],tr_ev_ege_beyaz:[7.535,7.5,5.105],tr_ev_koy:[5.657,6,5.176],
+tr_ev_tas_cumbali:[6.214,8.5,4.945],tr_hamam:[11.327,9,10.989],tr_istasyon:[10.937,7,10.944],tr_kahvehane:[12.268,8,5.957],tr_kisla:[17.242,9,15.633],tr_konak:[16.482,12,11.253],tr_meclis:[45.554,21.999,
+26.094],tr_okul:[9.879,9,6.093],tr_pansiyon:[9.33,10.5,9.023],tr_pazar_tezgah:[10.339,3.2,6.882]},TAKIM_VERI={zorunlu:["ev","apartman","pansiyon","dukkan","kahvehane","pazar","atolye","ibadet","cesme",
+"okul","belediye","meclis","kisla","istasyon"],takimlar:{tr_standart:{parcalar:{ev:["tr_ev_tas_cumbali","tr_ev_ege_beyaz","tr_ev_ahsap_osmanli","tr_ev_koy"],apartman:["tr_apartman"],konak:["tr_konak"],
+pansiyon:["tr_pansiyon"],dukkan:["tr_dukkan_sirasi"],kahvehane:["tr_kahvehane"],pazar:["tr_pazar_tezgah"],atolye:["tr_atolye"],ibadet:["tr_cami"],hamam:["tr_hamam"],cay_bahcesi:["tr_cay_bahcesi"],cesme:[
+"tr_cesme"],okul:["tr_okul"],belediye:["tr_belediye"],meclis:["tr_meclis"],kisla:["tr_kisla"],istasyon:["tr_istasyon"]}},tr_istanbul:{temel:"tr_standart",parcalar:{ev:["tr_ev_ahsap_osmanli","tr_konak",
+"tr_ev_tas_cumbali"],ibadet:["ist_cami_buyuk","tr_cami"],kiyi_evi:["ist_yali"]},simgeler:["ist_galata_kulesi","ist_kiz_kulesi","ist_carsi_kapisi","ist_cami_buyuk"],araclar:["ist_vapur","ist_tramvay"]},
+tr_ankara:{temel:"tr_standart",simgeler:["ank_kale","ank_kule"],ozel_yerler:["anitkabir"]},gr_standart:{parcalar:{ev:["gr_ev_kiklad","gr_ev_neoklasik","gr_ev_tas_koy"],apartman:["gr_apartman"],pansiyon:[
+"gr_pansiyon"],dukkan:["gr_dukkan"],kahvehane:["gr_kafenio"],lokanta:["gr_taverna"],pazar:["gr_pazar"],atolye:["gr_atolye"],ibadet:["gr_kilise"],cesme:["gr_cesme"],yel_degirmeni:["gr_yel_degirmeni"],okul:[
+"gr_okul"],belediye:["gr_belediye"],meclis:["gr_meclis"],kisla:["gr_kisla"],istasyon:["gr_istasyon"]}},gr_atina:{temel:"gr_standart",simgeler:["ath_akropol"]},gr_selanik:{temel:"gr_standart",simgeler:[
+"sel_beyaz_kule"]}},ulkeler:{TUR:"tr_standart",CYN:"tr_standart",GRC:"gr_standart",CYP:"gr_standart",FRA:"fransa",GBR:"britanya",IRL:"britanya",DEU:"almanya_alpler",AUT:"almanya_alpler",CHE:"almanya_a\
+lpler",ITA:"italya",ESP:"iber",PRT:"iber",NLD:"benelux",BEL:"benelux",LUX:"benelux",NOR:"iskandinav",SWE:"iskandinav",DNK:"iskandinav",FIN:"iskandinav",ISL:"iskandinav",POL:"orta_avrupa",CZE:"orta_avr\
+upa",SVK:"orta_avrupa",HUN:"orta_avrupa",SVN:"orta_avrupa",HRV:"orta_avrupa",LTU:"orta_avrupa",LVA:"orta_avrupa",EST:"orta_avrupa",SRB:"balkan",BIH:"balkan",MNE:"balkan",MKD:"balkan",ALB:"balkan",KOS:"\
+balkan",BGR:"balkan",ROU:"balkan",MDA:"balkan",RUS:"dogu_slav",UKR:"dogu_slav",BLR:"dogu_slav",SAU:"arap_korfez",ARE:"arap_korfez",QAT:"arap_korfez",KWT:"arap_korfez",OMN:"arap_korfez",YEM:"arap_korfe\
+z",SYR:"levant",IRQ:"levant",JOR:"levant",LBN:"levant",PSX:"levant",ISR:"levant_israil",EGY:"misir",SDN:"misir",MAR:"magrip",DZA:"magrip",TUN:"magrip",LBY:"magrip",MRT:"magrip",AGO:"afrika_ortak",BDI:"\
+afrika_ortak",BEN:"afrika_ortak",BFA:"afrika_ortak",BWA:"afrika_ortak",CAF:"afrika_ortak",CIV:"afrika_ortak",CMR:"afrika_ortak",COD:"afrika_ortak",COG:"afrika_ortak",CPV:"afrika_ortak",DJI:"afrika_ort\
+ak",ERI:"afrika_ortak",ETH:"afrika_ortak",GAB:"afrika_ortak",GHA:"afrika_ortak",GIN:"afrika_ortak",GMB:"afrika_ortak",GNB:"afrika_ortak",GNQ:"afrika_ortak",KEN:"afrika_ortak",LBR:"afrika_ortak",LSO:"a\
+frika_ortak",MDG:"afrika_ortak",MLI:"afrika_ortak",MOZ:"afrika_ortak",MUS:"afrika_ortak",MWI:"afrika_ortak",NAM:"afrika_ortak",NER:"afrika_ortak",NGA:"afrika_ortak",RWA:"afrika_ortak",SDS:"afrika_orta\
+k",SEN:"afrika_ortak",SLE:"afrika_ortak",SOM:"afrika_ortak",SWZ:"afrika_ortak",TCD:"afrika_ortak",TGO:"afrika_ortak",TZA:"afrika_ortak",UGA:"afrika_ortak",ZAF:"afrika_ortak",ZMB:"afrika_ortak",ZWE:"af\
+rika_ortak",GEO:"kafkasya",ARM:"kafkasya",AZE:"orta_asya",KAZ:"orta_asya",UZB:"orta_asya",TKM:"orta_asya",KGZ:"orta_asya",TJK:"orta_asya",AFG:"orta_asya",IRN:"iran",USA:"kuzey_amerika",CAN:"kuzey_amer\
+ika",MEX:"latin_amerika",GTM:"latin_amerika",BLZ:"latin_amerika",HND:"latin_amerika",SLV:"latin_amerika",NIC:"latin_amerika",CRI:"latin_amerika",PAN:"latin_amerika",CUB:"latin_amerika",DOM:"latin_amer\
+ika",HTI:"latin_amerika",JAM:"latin_amerika",BHS:"latin_amerika",TTO:"latin_amerika",COL:"latin_amerika",VEN:"latin_amerika",GUY:"latin_amerika",SUR:"latin_amerika",ECU:"latin_amerika",PER:"latin_amer\
+ika",BOL:"latin_amerika",BRA:"latin_amerika",PRY:"latin_amerika",URY:"latin_amerika",ARG:"latin_amerika",CHL:"latin_amerika",CHN:"dogu_asya",TWN:"dogu_asya",JPN:"japonya",KOR:"kore",PRK:"kore",THA:"gu\
+neydogu_asya",VNM:"guneydogu_asya",KHM:"guneydogu_asya",LAO:"guneydogu_asya",MMR:"guneydogu_asya",PHL:"guneydogu_asya",TLS:"guneydogu_asya",MYS:"malay",IDN:"malay",BRN:"malay",IND:"guney_asya",PAK:"gu\
+ney_asya",BGD:"guney_asya",NPL:"guney_asya",LKA:"guney_asya",BTN:"guney_asya",AUS:"avustralya",NZL:"avustralya",MNG:"ortak",FJI:"ortak",PNG:"ortak",SLB:"ortak",VUT:"ortak",WSM:"ortak"},bolgeler:{"TUR-\
+MAR":"tr_istanbul","TUR-ICA":"tr_ankara","GRC-01":"gr_atina","GRC-04":"gr_selanik","FRA-01":"fr_paris","GBR-01":"gb_londra","DEU-01":"de_berlin","ITA-01":"it_roma","ESP-01":"es_madrid","PRT-01":"pt_li\
+zbon","BEL-01":"be_bruksel","HUN-01":"hu_budapeste","RUS-01":"ru_moskova","EGY-01":"eg_kahire","EGY-06":"eg_suveys","JOR-02":"jo_petra","ARE-03":"ae_dubai","MAR-01":"ma_rabat","DZA-01":"dz_cezayir","A\
+ZE-01":"az_baku","UZB-06":"uz_semerkant","IRN-01":"ir_tahran","USA-01":"us_dogu","CHN-01":"cn_pekin","JPN-01":"jp_kanto","IND-08":"in_agra","AUS-07":"au_sidney","PER-04":"pe_machu_picchu","MEX-03":"mx\
+_yukatan"},simgeler:{ist_galata_kulesi:{bolge:"TUR-MAR",konum:[41.0256,28.9741],boy:62},ist_kiz_kulesi:{bolge:"TUR-MAR",konum:[41.0211,29.0041],boy:26},ist_carsi_kapisi:{bolge:"TUR-MAR",konum:[41.0106,
+28.9707],boy:13},ist_cami_buyuk:{bolge:"TUR-MAR",konum:[41.0162,28.964],boy:55},ank_kale:{bolge:"TUR-ICA",konum:[39.9409,32.8641],boy:18},ank_kule:{bolge:"TUR-ICA",konum:[39.8862,32.8558],boy:125},ath_akropol:{
+bolge:"GRC-01",konum:[37.9715,23.7257],boy:20},sel_beyaz_kule:{bolge:"GRC-04",konum:[40.6264,22.9484],boy:34}},ozel_yerler:{anitkabir:{bolge:"TUR-ICA",konum:[39.9254,32.8369],parcalar:["ank_aslan_cift\
+i","ank_inonu_lahdi"],girilmez:!0,saygi_alani:!0}}},MODEL_IKONLARI={amfi:"model/ikon/amfi.c99183d9a5b439a2.webp",ayna:"model/ikon/ayna.f3809140ab24e321.webp",bar_masasi:"model/ikon/bar_masasi.3d94b31d\
+9eb75837.webp",buzdolabi:"model/ikon/buzdolabi.73d571635aeed1b9.webp",calisma_masasi:"model/ikon/calisma_masasi.47f7601875786a63.webp",davul:"model/ikon/davul.f0ea7ea1e4567bef.webp",dj:"model/ikon/dj.\
+90a156925b298d9a.webp",esya_ayakli_saat:"model/ikon/esya_ayakli_saat.aac6b98e469b1107.webp",esya_bonsai:"model/ikon/esya_bonsai.07f4985813cc6dc8.webp",esya_bust:"model/ikon/esya_bust.62f24419b73787f5.\
+webp",esya_cini_pano:"model/ikon/esya_cini_pano.f933b719274c1f79.webp",esya_deri_koltuk:"model/ikon/esya_deri_koltuk.cf42c8b9269297e5.webp",esya_gitar:"model/ikon/esya_gitar.a85ec2fa892fcf6f.webp",esya_gramofon:"\
+model/ikon/esya_gramofon.e626a04f7eff89a1.webp",esya_hamak:"model/ikon/esya_hamak.fc00fb08eda942cd.webp",esya_kadife_kanepe:"model/ikon/esya_kadife_kanepe.412d84c958adf567.webp",esya_palmiye:"model/ik\
+on/esya_palmiye.7f81da262e0ae02d.webp",esya_plak:"model/ikon/esya_plak.1330b7267d21de41.webp",esya_sandik:"model/ikon/esya_sandik.76425597a9352875.webp",esya_satranc:"model/ikon/esya_satranc.b08220e3d\
+d435281.webp",esya_teleskop:"model/ikon/esya_teleskop.1fbd49d544cc2328.webp",gardirop:"model/ikon/gardirop.b1556ceefb816d74.webp",kahve_masasi:"model/ikon/kahve_masasi.4163701ccf21493e.webp",kanepe:"m\
+odel/ikon/kanepe.027b3a4e947c7c21.webp",kitaplik:"model/ikon/kitaplik.4a38103932757346.webp",klavye:"model/ikon/klavye.dfcb5fb2d748bf8d.webp",koltuk:"model/ikon/koltuk.ae0b15220e915a36.webp",minder:"m\
+odel/ikon/minder.672ccc6a2d0275ae.webp",piyano:"model/ikon/piyano.feffc765406fd7a4.webp",resepsiyon:"model/ikon/resepsiyon.7405b13ddcbc0db3.webp",sahne:"model/ikon/sahne.d1533e3e75f7fd03.webp",saksi:"\
+model/ikon/saksi.8a811c9487368822.webp",sandalye:"model/ikon/sandalye.ed008091d9b147df.webp",sedir:"model/ikon/sedir.b38af496b4494d21.webp",sehpa:"model/ikon/sehpa.de0fc8fc03a97fb2.webp",ses_masasi:"m\
+odel/ikon/ses_masasi.29c398de5b306339.webp",soba:"model/ikon/soba.5f811085c2218faf.webp",somine:"model/ikon/somine.3330c99fb20ed198.webp",tabure:"model/ikon/tabure.cee8e505aafcb355.webp",tavla_masasi:"\
+model/ikon/tavla_masasi.37c6560069efee54.webp",televizyon:"model/ikon/televizyon.2dee72637a0dc512.webp",tezgah:"model/ikon/tezgah.181da50e4693ccf4.webp",vitrin:"model/ikon/vitrin.1d2b840019be7309.webp",
+yatak_cift:"model/ikon/yatak_cift.c14d650a24c1ee98.webp",yatak_tek:"model/ikon/yatak_tek.5cf10203602a57f0.webp",yemek_masasi:"model/ikon/yemek_masasi.3d8a8661a7f98cca.webp"},KOD_IKONLARI={koli:"model/\
+ikon/kod_koli.77a0d9796fa7c60e.webp",ors:"model/ikon/kod_ors.049041c707fb963f.webp",sikke:"model/ikon/kod_sikke.f96bf570a668d5f4.webp"},Dunya=(()=>{let hazir=!1;const rotalar=new Set(DUNYA_ROTALARI),ucTuketicileri=new Set(
+DUNYA_UC_TUKETICILERI);function kur(veri2){if(!hazir){dunyaAdlariniDileUydur(veri2);for(const tur of["ulkeler","bolgeler"])for(const[id,taban]of Object.entries(veri2[tur])){const guncel=DUNYA[tur][id];
+DUNYA[tur][id]=guncel?Object.assign(guncel,{...taban,...guncel}):taban}for(const[id,u]of Object.entries(DUNYA.ulkeler)){const d=u.devlet,b=DUNYA.bolgeler[u.baskent];!d?.kuruldu||!b||(d.dagildi?(b.ulke===
+id&&(b.ulke=d.ayrildigi),b.ulke===d.ayrildigi&&(delete b.baskent,delete b.korumali)):b.ulke===id&&(b.baskent=!0,d.korumali?b.korumali=!0:delete b.korumali))}typeof havaOnbellek=="object"&&havaOnbellek.
+clear(),hazir=!0}}return{kur,yukle:()=>hazir?Promise.resolve():Parcalar.dunya(DUNYA_DOSYA),gerekli:rota=>rotalar.has(rota),ucGerekli:kaynak=>!kaynak||ucTuketicileri.has(kaynak),get hazir(){return hazir}}})(),
+Seslendirme=(()=>{const varMi=()=>typeof speechSynthesis<"u"&&typeof SpeechSynthesisUtterance<"u",dil=()=>DIL.kod==="en"?"en-GB":"tr-TR";function ses(){try{const d=dil().slice(0,2);return speechSynthesis.
+getVoices().find(v=>v.localService&&String(v.lang).toLowerCase().startsWith(d))??null}catch{return null}}function oku(metinler,bitince){if(!varMi()||!metinler.length)return!1;const s=ses();return metinler.
+forEach((m,i)=>{const u=new SpeechSynthesisUtterance(m);u.lang=dil(),u.rate=1,s&&(u.voice=s),i===metinler.length-1&&bitince&&(u.onend=u.onerror=bitince);try{speechSynthesis.speak(u)}catch{i===metinler.
+length-1&&bitince?.()}}),!0}function dur(){if(varMi())try{speechSynthesis.cancel()}catch{}}return{varMi,oku,dur}})(),GORUNUS_VARSAYILAN_KURAL=veri({version:"look-1.0.0",skin:TEN,hairColor:SAC,outfitColors:GIYSI,
+backgrounds:ZEMIN,hairStyles:[{id:"kisa",name:"K\u0131sa"},{id:"uzun",name:"Uzun"},{id:"topuz",name:"Topuz"},{id:"yan",name:"Yana taral\u0131"},{id:"kirpik",name:"K\u0131rp\u0131k"},{id:"kivircik",name:"\
+K\u0131v\u0131rc\u0131k"},{id:"atkuyrugu",name:"At kuyru\u011Fu"},{id:"kel",name:"Kel"}],beards:[{id:"yok",name:"Yok"},{id:"biyik",name:"B\u0131y\u0131k"},{id:"sakal",name:"Sakal"}],faces:[{id:"sakin",
+name:"Sakin"},{id:"gulec",name:"G\xFCle\xE7"},{id:"ciddi",name:"Ciddi"},{id:"neseli",name:"Ne\u015Feli"},{id:"dalgin",name:"Dalg\u0131n"},{id:"kararli",name:"Kararl\u0131"}],bodies:[{id:"ince",name:"\u0130\
+nce"},{id:"orta",name:"Orta"},{id:"iri",name:"\u0130ri"}],outfits:[{id:"gunluk",name:"G\xFCnl\xFCk",uniform:!1},{id:"takim",name:"Tak\u0131m elbise",uniform:!1},{id:"tulum",name:"\u0130\u015F tulumu",
+uniform:!1},{id:"kazak",name:"Kazak",uniform:!1},{id:"spor",name:"E\u015Fofman",uniform:!1},{id:"yelek",name:"Yelek",uniform:!1},{id:"uniforma",name:"\xDCniforma",uniform:!0}]}),FIGUR_EYLEMLERI=[{id:"\
+bekle",ad:\u00E7("eylem::Bekle"),ik:"hourglass"},{id:"selamla",ad:\u00E7("eylem::Selamla"),ik:"hand"},{id:"calis",ad:\u00E7("eylem::\xC7al\u0131\u015F"),ik:"hammer"},{id:"egit",ad:\u00E7("eylem::E\u011Fit"),
+ik:"dumbbell"},{id:"tasi",ad:\u00E7("eylem::Ta\u015F\u0131"),ik:"package"},{id:"taarruz",ad:\u00E7("eylem::Taarruz"),ik:"swords"},{id:"mevzi",ad:\u00E7("eylem::Mevzi"),ik:"shield-half"},{id:"kanat",ad:\u00E7(
+"eylem::Kanat"),ik:"move"},{id:"prova",ad:\u00E7("eylem::Prova"),ik:"guitar"},{id:"sahne",ad:\u00E7("eylem::Sahne"),ik:"mic-vocal"}],gorunusKurali=()=>Durum.v.kurallar?.data?.look??GORUNUS_VARSAYILAN_KURAL,
+UNIFORMA={kumas:"#55603F",koyu:"#3A4230",kemer:"#3A2E22",sirma:"#E2B54A"};function varsayilanGorunus(ad){const r=rastgele(ozet(ad)^2654435769),i=n=>Math.floor(r()*n),K=GORUNUS_VARSAYILAN_KURAL,ten=i(TEN.
+length),sacRenk=i(SAC.length),renk=i(GIYSI.length),zemin=i(ZEMIN.length),stil=i(5),sakal=stil!==1&&stil!==3&&r()<.28,yuz=K.faces[i(K.faces.length)].id,beden=K.bodies[i(K.bodies.length)].id;return{ten,
+sacRenk,sac:K.hairStyles[stil].id,sakal:sakal?"sakal":"yok",yuz,beden,kiyafet:"gunluk",renk,zemin}}function rutbeBicimi(sira,sayi2=12){const i=Math.round(Math.max(0,sira)/Math.max(1,sayi2-1)*11);return i<=
+3?{serit:i,yildiz:0,defne:0}:i<=7?{serit:0,yildiz:i-3,defne:0}:{serit:0,yildiz:i===11?4:i-7,defne:i===11?2:1}}const Gorunus=(()=>{const onbellek=new Map,bekleyen=new Set,dinleyici=new Set;let zaman=null;
+function iste(kimlikler){for(const k of kimlikler)k&&!onbellek.has(k)&&bekleyen.add(k);bekleyen.size&&!zaman&&(zaman=setTimeout(getir,40))}async function getir(){zaman=null;const liste=[...bekleyen].slice(
+0,100);for(const k of liste)bekleyen.delete(k);if(liste.length){try{const r=await Sunucu.cagir("looks",{p_ids:liste}),bulunan=new Map((r??[]).map(x=>[x.character_id,x]));for(const k of liste)onbellek.
+set(k,bulunan.get(k)??null)}catch{for(const k of liste)onbellek.set(k,null)}yay(liste),bekleyen.size&&(zaman=setTimeout(getir,40))}}function yay(kimlikler){for(const k of kimlikler)for(const el of document.
+querySelectorAll(`[data-avatar-kisi="${CSS.escape(k)}"]`))el.innerHTML=avatarSvg(el.dataset.avatarAd??"",...avatarSecim(k));for(const f of dinleyici)try{f(kimlikler)}catch(e){console.error(e)}}return{
+al:k=>onbellek.get(k),iste,yaz(k,kayit){onbellek.set(k,kayit),yay([k])},dinle(f){return dinleyici.add(f),()=>dinleyici.delete(f)},yenile(){yay([...new Set([...document.querySelectorAll("[data-avatar-k\
+isi]")].map(el=>el.dataset.avatarKisi))])},temizle(){onbellek.clear(),bekleyen.clear()}}})();function avatarSecim(kimlik){const k=kimlik?Gorunus.al(kimlik):null,keyif=kimlik&&kimlik===Durum.v?.ozet?.character?.
+id?Durum.v.ozet.mood?.level??null:null,ek={...keyif?{keyif}:{},...k?.laurel?{defne:k.laurel}:{}};return k?.look?[k.look,{ulke:k.country_id,rutbe:k.rank,...ek}]:[null,ek]}if(typeof Durum=="object"&&typeof Durum.
+dinle=="function"){let sonKeyif=null;Durum.dinle("ozet",o=>{const k=o?.mood?.level??null;if(k===sonKeyif)return;sonKeyif=k;const kimlik=o?.character?.id;kimlik&&document.querySelector(`[data-avatar-ki\
+si="${CSS.escape(kimlik)}"]`)&&Gorunus.yenile()})}function avatarKutu(ad,kimlik){return kimlik&&Gorunus.iste([kimlik]),`<span class="avatar" aria-hidden="true"${kimlik?` data-avatar-kisi="${esc(kimlik)}\
+" data-avatar-ad="${esc(ad)}"`:""}>${avatarSvg(ad,...avatarSecim(kimlik))}</span>`}function gorunusRenkleri(ad,kimlik){kimlik&&Gorunus.iste([kimlik]);const g=kimlik&&Gorunus.al(kimlik)?.look||varsayilanGorunus(
+ad),K=gorunusKurali();return[(K.skin??TEN)[g.ten]??TEN[0],(K.hairColor??SAC)[g.sacRenk]??SAC[0]]}const MAGAZA_YUVALAR={cerceve:"frame",zemin:"background",desen:"pattern",renk:"color",sapka:"hat",gozluk:"\
+glasses",uniforma:"uniform",silah:"weapon",vurus:"hitfx",sevinc:"celebration"},MAGAZA_YUVA_AD={cerceve:\u00E7("\xC7er\xE7eve"),zemin:\u00E7("Zemin"),desen:\u00E7("Kuma\u015F deseni"),renk:\u00E7("Kuma\
+\u015F rengi"),sapka:\u00E7("\u015Eapka"),gozluk:\u00E7("G\xF6zl\xFCk"),uniforma:\u00E7("\xDCniforma"),silah:\u00E7("Silah g\xF6r\xFCn\xFCm\xFC"),vurus:\u00E7("Vuru\u015F efekti"),sevinc:\u00E7("Gol s\
+evinci")},MAGAZA_TURLER=[["cerceve","frame",\u00E7("\xC7er\xE7eve"),"circle"],["zemin","background",\u00E7("Zemin"),"image"],["desen","pattern",\u00E7("Kuma\u015F deseni"),"swatch-book"],["renk","colo\
+r",\u00E7("Kuma\u015F rengi"),"palette"],["sapka","hat",\u00E7("\u015Eapka"),"graduation-cap"],["gozluk","glasses",\u00E7("G\xF6zl\xFCk"),"glasses"],["uniforma","uniform",\u00E7("\xDCniforma"),"shield\
+-half"],["silah","weapon",\u00E7("Silah g\xF6r\xFCn\xFCm\xFC"),"crosshair"],["vurus","hitfx",\u00E7("Vuru\u015F efekti"),"sparkles"],["sahne","stage",\u00E7("Sahne temas\u0131"),"drama"],["amblem","em\
+blem",\u00E7("Amblem"),"flag"],["cikartma","sticker",\u00E7("\xC7\u0131kartma"),"sticker"],["esya","furniture",\u00E7("Ev e\u015Fyas\u0131"),"sofa"],["sevinc","celebration",\u00E7("Gol sevinci"),"part\
+y-popper"],["forma","kit",\u00E7("Forma deseni"),"shirt","kulup"],["arma","crest",\u00E7("Arma s\xFCs\xFC"),"shield","kulup"],["isik","lights",\u00E7("I\u015F\u0131k \u015Fovu"),"lightbulb","kulup"],[
+"dekor","decor",\u00E7("Stadyum dekoru"),"flag-triangle-right","kulup"],["koreo","tifo",\u00E7("Trib\xFCn koreografisi"),"users-round","kulup"],["mars","anthem",\u00E7("Kul\xFCp mar\u015F\u0131"),"eig\
+hth-notes","kulup"]],MAGAZA_KULUP_HEDEF={kit:"club_kit",crest:"club_crest",lights:"club_lights",decor:"club_decor",tifo:"club_tifo",anthem:"club_anthem"},MAGAZA_NADIRLIK={common:\u00E7("S\u0131radan"),
+rare:\u00E7("Nadir"),epic:\u00E7("Destans\u0131")},magazaKurali=()=>Durum.v.kurallar?.data?.store??null,magazaUrun=id=>id?magazaKurali()?.products?.find(p=>p.id===id)??null:null;let magazaKuralIstendi=!1;
+function magazaKuralIste(){magazaKuralIstendi||typeof Durum>"u"||!Sunucu.Giris?.oturum||(magazaKuralIstendi=!0,Durum.kurallar().then(()=>Gorunus.yenile()).catch(()=>{magazaKuralIstendi=!1}))}function gorunusUrunleri(g){
+const u=g?.urunler,out={};if(!u||typeof u!="object")return out;if(!magazaKurali())return Object.values(u).some(x=>typeof x=="string")&&magazaKuralIste(),out;for(const[k,tur]of Object.entries(MAGAZA_YUVALAR)){
+const p=typeof u[k]=="string"?magazaUrun(u[k]):null;p&&p.kind===tur&&(out[k]=p)}return out}const magazaRenk=(r,i=0)=>Array.isArray(r)?r[Math.min(i,r.length-1)]:r;function magazaDolgu(renk,id,aci=90){if(!Array.
+isArray(renk))return{defs:"",fill:renk};const n=renk.length;return{defs:`<linearGradient id="${id}" gradientTransform="rotate(${aci} .5 .5)">${renk.map((r,i)=>`<stop offset="${n===1?0:Math.round(i/(n-
+1)*100)}%" stop-color="${r}"/>`).join("")}</linearGradient>`,fill:`url(#${id})`}}function magazaZeminDeseni(tur,renk){const c=renk??"rgba(255,255,255,.38)";switch(tur){case"dots":return Array.from({length:36},
+(_,i)=>`<circle cx="${i%6*11+5+Math.floor(i/6)%2*5}" cy="${Math.floor(i/6)*11+4}" r="1.5" fill="${c}"/>`).join("");case"stripes":return`<g stroke="${c}" stroke-width="3.2" opacity=".85">${Array.from({
+length:12},(_,i)=>`<path d="M${i*12-40} 70L${i*12+30} 0"/>`).join("")}</g>`;case"stars":return[[8,10,1.6],[22,6,1],[40,12,1.4],[55,8,1],[12,30,1],[50,28,1.6],[6,50,1.2],[58,46,1],[30,56,1.1],[44,58,1.4],
+[18,44,1.3],[36,34,.9]].map(([x,y,r])=>`<path d="M${x} ${y-r*2.2}l${r*.7} ${r*1.5}l${r*1.5} ${r*.7}l${-r*1.5} ${r*.7}l${-r*.7} ${r*1.5}l${-r*.7} ${-r*1.5}l${-r*1.5} ${-r*.7}l${r*1.5} ${-r*.7}z" fill="${c}\
+"/>`).join("");case"rays":return`<g fill="${c}" opacity=".55">${Array.from({length:8},(_,i)=>`<path d="M32 32L${(32+60*Math.cos((i*45-8)*Math.PI/180)).toFixed(1)} ${(32+60*Math.sin((i*45-8)*Math.PI/180)).
+toFixed(1)}L${(32+60*Math.cos((i*45+8)*Math.PI/180)).toFixed(1)} ${(32+60*Math.sin((i*45+8)*Math.PI/180)).toFixed(1)}z"/>`).join("")}</g>`;case"grid":return`<g stroke="${c}" stroke-width="1" opacity="\
+.7">${Array.from({length:8},(_,i)=>`<path d="M${i*9+1} 0v64M0 ${i*9+1}h64"/>`).join("")}</g>`;case"waves":return`<g fill="none" stroke="${c}" stroke-width="1.6" opacity=".8">${Array.from({length:6},(_,i)=>`\
+<path d="M-4 ${i*11+6}q6-4 12 0t12 0t12 0t12 0t12 0t12 0"/>`).join("")}</g>`;default:return""}}function magazaKumasDeseni(tur,id,renk){const c=renk??"rgba(255,255,255,.42)",ic={stripes:`<rect x="0" y=\
+"0" width="3" height="8" fill="${c}"/>`,checks:`<rect x="0" y="0" width="4" height="4" fill="${c}"/><rect x="4" y="4" width="4" height="4" fill="${c}"/>`,dots:`<circle cx="2" cy="2" r="1.3" fill="${c}\
+"/><circle cx="6" cy="6" r="1.3" fill="${c}"/>`,camo:`<path d="M0 2q3-3 5 0t3 3q-3 3-5 0T0 2z" fill="${renk??"rgba(60,80,40,.55)"}" opacity="${renk?".7":"1"}"/><path d="M4 6q2-2 4 0v2H3z" fill="${renk??
+"rgba(120,100,60,.5)"}" opacity="${renk?".45":"1"}"/>`,stars:`<path d="M4 .8l.9 2 2.1.2-1.6 1.4.5 2.1L4 5.4 2.1 6.5l.5-2.1L1 3l2.1-.2z" fill="${c}"/>`,flowers:`<g fill="${c}"><circle cx="4" cy="2.2" r\
+="1"/><circle cx="4" cy="5.8" r="1"/><circle cx="2.2" cy="4" r="1"/><circle cx="5.8" cy="4" r="1"/></g><circle cx="4" cy="4" r=".9" fill="#F2C27B"/>`,zigzag:`<path d="M0 6l2-4 2 4 2-4 2 4" fill="none"\
+ stroke="${c}" stroke-width="1.1"/>`,herringbone:'<path d="M0 0l4 4M4 4l4-4M0 8l4-4" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.1"/>',tracksuit:`<rect x="1.2" y="0" width="1.1" height="8" fi\
+ll="${c}"/><rect x="3.4" y="0" width="1.1" height="8" fill="${c}"/>`}[tur]??"";return`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse">${ic}</pattern>`}function magazaSapkaSvg(p){
+const c=p.data.color??"#C65A3B",c2=p.data.color2??"rgba(0,0,0,.22)",koyu="rgba(0,0,0,.22)";switch(p.data.shape){case"ponpon":case"bere":return`${p.data.shape==="ponpon"?`<circle cx="32" cy="12.8" r="3\
+.1" fill="${c2}"/>`:""}
       <path d="M19.8 28.2c-1.2-9.4 4.6-15.6 12.2-15.6s13.4 6.2 12.2 15.6c-2.4-3.6-6.6-5.4-12.2-5.4s-9.8 1.8-12.2 5.4z" fill="${c}"/>
       <path d="M19.4 26.2q12.6-4.8 25.2 0l.4 3q-13-4.2-26 0z" fill="${c}" style="filter:brightness(.86)"/>`;case"kasket":return`<path d="M20 25.4c.4-7.8 5.4-12.2 12-12.2s11.6 4.4 12 12.2z" fill="${c}"\
 />
@@ -1690,7 +1692,7 @@ vitrin.kapat()}}});function kurallariKabul(){toplulukKurallari({kabul:!0})}const
 id,bolgeAdi=id=>DUNYA.bolgeler?.[id]?.ad??id,KESIM={left:{ad:\u00E7("Sol kanat"),agirlik:3},center:{ad:\u00E7("Merkez"),agirlik:4},right:{ad:\u00E7("Sa\u011F kanat"),agirlik:3}},DURUS={assault:{ad:\u00E7(
 "Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan manevra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>\u00E7("%{n}",
 {n:Math.round(Number(ppm)/1e4)}),CEPHE_IZLE="izle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7("Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},
-SURUM="2026-12-21-c4a6bf7d-2751401f";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
+SURUM="2026-12-21-f235ea10-f94221f2";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
 ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7(
 "\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7(
 "\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),is:\u00E7("\xDCret, i\u015F\xE7i \xE7al\u0131\u015Ft\u0131r"),model:"cal\
@@ -5328,106 +5330,69 @@ status==="defender_won"?"savunan":null,kazanan=fetih==="saldiran"?"attacker":fet
 aras\u0131"),alt:""};return{arazi:fs?.terrain??"ova",hedef:fs?.target_region_id??null,hedefAd:fs?.target_region_id?bolgeAdi(fs.target_region_id):"",renk:bizimUlke?ulkeRenk(bizimUlke):"#87938C",kod:bizimUlke??
 "",saldiranRenk:fs?.attacker_country_id?ulkeRenk(fs.attacker_country_id):"#87938C",saldiranKod:fs?.attacker_country_id??"",savunanRenk:fs?.defender_country_id?ulkeRenk(fs.defender_country_id):"#8C6E9E",
 savunanKod:fs?.defender_country_id??"",toplanan:Number(biz.at_front??0),karsiToplanan:Number(karsi.at_front??0),ikmal:Number(biz.supply??0),muhimmat:Number(biz.ammo??0),fetih,benimKazandim:!!kazanan&&
-kazanan===benim,benim,tabela,sonraki,durum:fs?.status??"preparing",gece:gece??0}}function karargah2b(d){const g0=Math.round((d.gece??0)*20)/20,karis=(a,b,t)=>"#"+[0,2,4].map(i=>Math.round(parseInt(a.slice(
-1+i,3+i),16)*(1-t)+parseInt(b.slice(1+i,3+i),16)*t).toString(16).padStart(2,"0")).join(""),isik=g0>.3,ZEM={ova:"#A9B873",orman:"#6F8F55",dag_gecidi:"#A39580",kiyi:"#B9B27C"},asker=d.fetih?0:Math.min(KARARGAH_ASKER[telefon()?
-1:0],d.toplanan),kamyon=d.fetih?0:karargahKamyon(d.ikmal),askerler=Array.from({length:asker},(_,i)=>{const s=Math.floor(i/6),k=i%6,x=312+k*26+s%2*6,y=300-s*22;return`<g class="karargah2b-asker" style=\
-"animation-delay:${-(i*.13)%.8}s"><rect x="${x-4}" y="${y-10}" width="8" height="11" fill="#5B6B3A"/><circle cx="${x}" cy="${y-13}" r="3.6" fill="#E8BC94"/><rect x="${x-4.5}" y="${y-17}" width="9" hei\
-ght="3" fill="#4A5532"/></g>`}).join(""),arazi=d.arazi==="orman"?Array.from({length:14},(_,i)=>`<path d="M${30+i*46} ${150+i%2*8} l12 -30 l12 30 Z" fill="#3F6B45"/>`).join(""):d.arazi==="dag_gecidi"?'\
-<path d="M20 170 L110 70 L200 170 Z" fill="#8C7F6C"/><path d="M88 95 L110 70 L132 95 Z" fill="#F4F2EC"/><path d="M500 170 L600 60 L690 170 Z" fill="#8C7F6C"/><path d="M576 86 L600 60 L624 86 Z" fill="\
-#F4F2EC"/>':d.arazi==="kiyi"?`<rect x="20" y="318" width="660" height="10" fill="#E3D4A6"/><rect x="20" y="328" width="660" height="18" fill="#5E9DB3"/>
-      <path d="M86 332 h44 l-6 10 h-34 Z" fill="#6E7A6A"/><rect x="92" y="326" width="12" height="7" fill="#8C978A"/>`:Array.from({length:5},(_,i)=>`<circle cx="${60+i*140}" cy="160" r="12" fill="#6E9\
-A55"/>`).join(""),kamyonSvg=Array.from({length:kamyon},(_,i)=>`<g class="karargah2b-kamyon" style="animation-delay:${-i*4.7}s"><g transform="translate(0 ${282+i*15})"><rect x="-26" y="-14" width="30" \
-height="14" fill="#6E7A4A"/><rect x="4" y="-11" width="12" height="11" fill="#5B6B3A"/>
-    <circle cx="-17" cy="0" r="4" fill="#2A2724"/><circle cx="10" cy="0" r="4" fill="#2A2724"/></g></g>`).join(""),hedefRenk=d.fetih==="saldiran"?d.saldiranRenk:d.savunanRenk;return`<svg viewBox="0 0 \
-700 360" role="img" aria-label="${\u00E7("Kararg\xE2h (2B)")}" data-arazi="${esc(d.arazi)}" data-asker="${asker}" data-kamyon="${kamyon}" data-fetih="${d.fetih??"yok"}">
-    <rect x="-600" y="-400" width="1900" height="1160" fill="${karis("#E9E2D2","#1B2238",g0*.9)}"/>
-    <rect x="-600" y="176" width="1900" height="580" fill="#8A6A4A"/><rect x="20" y="150" width="660" height="196" fill="${ZEM[d.arazi]??ZEM.ova}"/>
-    ${arazi}
-    <rect x="300" y="150" width="40" height="80" fill="rgba(178,160,120,0.9)"/><rect x="290" y="230" width="190" height="90" fill="rgba(214,196,150,0.85)"/>
-    <g data-karargah-sec="hedef" class="karargah2b-tik"><rect x="318" y="62" width="3" height="96" fill="#C9C4BA"/><path d="M321 64 h40 v24 h-40 Z" fill="${esc(hedefRenk)}" class="${d.fetih==="saldira\
-n"?"karargah2b-cekilen":""}"/>
-      <rect x="344" y="132" width="110" height="20" rx="3" fill="#F7F2E6" stroke="#6B4E36" stroke-width="2"/><text x="399" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#3A3324">\
-\u2191 ${esc(d.hedefAd)}</text></g>
-    <g data-karargah-sec="karargah" class="karargah2b-tik"><path d="M70 250 L130 200 L190 250 Z" fill="#6E6A42"/><rect x="80" y="250" width="100" height="40" fill="#7F7A4E"/><rect x="118" y="262" widt\
-h="24" height="28" fill="${isik?"#FFC56E":"#3A3324"}"/>
-      <rect x="196" y="190" width="3" height="100" fill="#C9C4BA"/><path d="M199 192 h36 v22 h-36 Z" fill="${esc(d.renk)}"/>
-      <rect x="90" y="300" width="70" height="26" fill="#7A5A3A"/><rect x="96" y="304" width="58" height="18" fill="#E8DDBF"/>
-      <rect x="28" y="214" width="62" height="34" fill="#14261F" stroke="#D9A548" stroke-width="2"/><text x="34" y="228" font-size="8" font-weight="800" fill="#FFE7A8">${esc(String(d.tabela.ust??"").toLocaleUpperCase(
-DIL.yerel))}</text>
-      <text x="34" y="242" font-size="10" font-weight="800" fill="#FFFFFF">${esc(d.tabela.alt??"")}</text></g>
-    ${d.fetih?"":`<circle cx="250" cy="300" r="7" fill="${isik?"#FF9A4A":"#E0823A"}" class="karargah2b-ates"/>`}
-    <g data-karargah-sec="ikmal" class="karargah2b-tik">${[0,1,2,3,4,5].map(i=>`<rect x="${560+i%3*16}" y="${226-Math.floor(i/3)*14}" width="14" height="13" fill="${i%3===2?"#5B6B3A":"#8B6B4A"}"/>`).join(
-"")}</g>
-    ${askerler}${kamyonSvg}
-  </svg>`}const Karargah=(()=>{function ac(){const el=document.createElement("section");el.className="kart karargah-kart",el.id="karargah-kart";let d=null,hata3b=!1,kapandi=!1;const mod3b=()=>Gorunum.
-uc()&&!hata3b;let mod=mod3b()?"3b":"2b";const dinleyici={},sec=ad=>{if(ad==="hedef"&&d){tost(\u00E7("Hedef: {bolge} ({arazi}).",{bolge:d.hedefAd,arazi:ARAZI_AD[d.arazi]??d.arazi}),"target");return}if(ad===
-"ikmal"&&d){tost(d.ikmal?\u00E7("Son 10 dakikada {n} lojistik paketi ve {m} m\xFChimmat harcand\u0131.",{n:sayi(d.ikmal),m:sayi(d.muhimmat)}):\u00E7("Son 10 dakikada ikmal harcanmad\u0131."),"truck");
-return}dinleyici.sec?.(ad)},ikiBBagla=kok=>{for(const g of $$("[data-karargah-sec]",kok))g.addEventListener("click",()=>sec(g.dataset.karargahSec))},baslik=x=>x.fetih==="saldiran"?x.benim==="attacker"?
-\u00E7("Fetih: {bolge} art\u0131k bizim",{bolge:x.hedefAd}):\u00E7("{bolge} d\xFC\u015Ft\xFC",{bolge:x.hedefAd}):x.fetih==="savunan"?x.benim==="defender"?\u00E7("Savunma tuttu"):\u00E7("Taarruz p\xFCsk\xFCr\
-t\xFCld\xFC"):x.toplanan?\u00E7("Kararg\xE2hta {n} asker",{n:sayi(x.toplanan)}):\u00E7("Kararg\xE2h sessiz"),yazi=x=>(x.fetih?[x.fetih==="saldiran"?\u00E7("{bolge} el de\u011Fi\u015Ftirdi; bayrak \xE7ekildi.",
-{bolge:x.hedefAd}):\u00E7("{bolge} savunan\u0131n elinde kald\u0131.",{bolge:x.hedefAd})]:[\u00E7("Cephede (hedef b\xF6lgede ya da kom\u015Fusunda) {n} e\u011Fitimli asker topland\u0131; kar\u015F\u0131 tarafta {m}.",
-{n:sayi(x.toplanan),m:sayi(x.karsiToplanan)}),x.sonraki?\u00E7("S\u0131radaki tur: {zaman}",{zaman:esc(saatYaz(x.sonraki.starts_at))})+".":"",x.ikmal?\u00E7("Son 10 dakikada {n} lojistik paketi ve {m}\
- m\xFChimmat harcand\u0131; ikmal kamyonlar\u0131 yolda.",{n:sayi(x.ikmal),m:sayi(x.muhimmat)}):"",\u00E7("Arazi: {arazi}.",{arazi:ARAZI_AD[x.arazi]??x.arazi})]).filter(Boolean).join(" ");function ciz(){
-d&&(el.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Kararg\xE2h")} \xB7 ${esc(d.hedefAd)}</p>
-          <h2 class="b2" id="karargah-baslik">${esc(baslik(d))}</h2></div>
-          ${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="karargah-mod" aria-pressed="${mod==="2b"}" title="${mod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7(
-"3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${mod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
-        <div class="karargah-sahne sahne3b" id="karargah-sahne" data-mod="${mod}">
-          ${mod==="3b"?`<div class="yukleniyor karargah-on${karargah3bOrnek&&Uc.cizici?.etkin===karargah3bOrnek?" bitti":""}" id="karargah-yukleniyor"
-            aria-label="${\u00E7("Kararg\xE2h a\xE7\u0131l\u0131yor\u2026")}">${karargah2b(d)}</div>`:""}
-          <div class="karargah-2b" id="karargah-2b"${mod==="3b"?" hidden":""}>${mod==="2b"?karargah2b(d):""}</div>
-        </div>
-        <p class="kucuk" style="margin-top:8px" id="karargah-yazi">${yazi(d)}</p>`,$("#karargah-mod",el)?.addEventListener("click",()=>{hata3b=!1;const ikiB=mod==="3b";Gorunum.ayarla(ikiB?"2b":"3b"),tost(
-ikiB?\u00E7("Hafif g\xF6r\xFCn\xFCm (2B) se\xE7ildi. Ayarlar'dan de\u011Fi\u015Ftirebilirsin."):\u00E7("3B g\xF6r\xFCn\xFCm se\xE7ildi."),"layers")}),ikiBBagla($("#karargah-2b",el)),sahneBagla())}const etkin3b=()=>mod===
-"3b"&&karargah3bOrnek&&Uc.cizici?.etkin===karargah3bOrnek;function sahneBirak(){karargah3bOrnek&&Uc.cizici?.etkin===karargah3bOrnek&&Uc.cizici.birak(karargah3bOrnek)}async function sahneBagla(){const kutu=$(
-"#karargah-sahne",el);if(!kutu||mod!=="3b"){sahneBirak();return}try{const{THREE,cizici}=await Uc.yukle("77_karargah.js");if(kapandi||mod!=="3b"||$("#karargah-sahne",el)!==kutu)return;karargah3bOrnek??=
-karargah3bKur(THREE,cizici);const a=karargah3bOrnek;if(a.dinle("sec",sec),a.kapBagla(kutu),a.durumYaz(d),!cizici.bagla(a,kutu))throw new Error("webgl-bagla");$("#karargah-yukleniyor",kutu)?.classList.
-add("bitti")}catch(e){if(console.warn("3B kararg\xE2h a\xE7\u0131lamad\u0131:",e),kapandi)return;hata3b=!0,mod="2b",tost(\u00E7("3B sahne bu cihazda a\xE7\u0131lamad\u0131; hafif g\xF6r\xFCn\xFCm g\xF6steriliyor."),
-"layers"),ciz()}}function tazeCiz(){const b=$("#karargah-baslik",el);b&&(b.textContent=baslik(d));const y=$("#karargah-yazi",el);if(y&&(y.innerHTML=yazi(d)),etkin3b())karargah3bOrnek.durumYaz(d);else if(mod===
-"2b"){const k=$("#karargah-2b",el);k&&(k.innerHTML=karargah2b(d),ikiBBagla(k))}}function yaz(veri2){if(d=karargahVerisi({...veri2,gece:veri2.fs?.target_region_id?bolgeGecesi(veri2.fs.target_region_id):
-0}),!el.isConnected||!el.childElementCount){ciz();return}tazeCiz(),mod==="3b"&&!etkin3b()&&sahneBagla()}function birak(){sahneBirak()}const b1=Gorunum.dinle(()=>{const yeni=mod3b()?"3b":"2b";yeni!==mod&&
-d&&(mod=yeni,ciz())});function kapat(){kapandi=!0,b1(),sahneBirak()}return{el,yaz,kapat,birak,dinle(ad,fn){dinleyici[ad]=fn}}}return{ac}})(),DIPLOMASI_CERCEVE=6,DIPLOMASI_TOREN=7;let diplomasi3bOrnek=null,
-diplomasiUlkeKutu=null;function diplomasiUlkeKutulari(yollar){if(diplomasiUlkeKutu)return diplomasiUlkeKutu;diplomasiUlkeKutu=new Map;for(const[id,k]of yollar.bolgeKutu){const u=DUNYA.bolgeler?.[id]?.
-ulke;if(!u)continue;const o=diplomasiUlkeKutu.get(u)??{minX:1/0,minY:1/0,maxX:-1/0,maxY:-1/0};o.minX=Math.min(o.minX,k.minX),o.minY=Math.min(o.minY,k.minY),o.maxX=Math.max(o.maxX,k.maxX),o.maxY=Math.max(
-o.maxY,k.maxY),diplomasiUlkeKutu.set(u,o)}return diplomasiUlkeKutu}const diplomasiBaskent=u=>DUNYA.bolgeler?.[DUNYA.ulkeler?.[u]?.baskent]?.e??null;function diplomasiHaritaCiz(g,h,yollar){g.setTransform(
-1,0,0,1,0,0),g.fillStyle="#EFE2C2",g.fillRect(0,0,512,320),g.strokeStyle="rgba(150,120,80,0.16)",g.lineWidth=1;for(let x=0;x<=512;x+=64)g.beginPath(),g.moveTo(x,0),g.lineTo(x,320),g.stroke();for(let y=0;y<=
-320;y+=64)g.beginPath(),g.moveTo(0,y),g.lineTo(512,y),g.stroke();if(h){const[kx,ky,kw,kh]=h.kutu,renk=new Map([[h.bizUlke,h.bizRenk],...h.ortaklar.map(o=>[o.ulke,o.renk])]);if(yollar&&typeof Path2D<"u"){
-const kutular=diplomasiUlkeKutulari(yollar),s=512/kw;g.setTransform(s,0,0,320/kh,-kx*s,-ky*320/kh),g.lineWidth=1.2/s;for(const[u,p]of yollar.ulke){const k=kutular.get(u);if(!k||k.maxX<kx||k.minX>kx+kw||
-k.maxY<ky||k.minY>ky+kh)continue;const yol=new Path2D(p);g.fillStyle=renk.get(u)??"#D8C69A",g.globalAlpha=renk.has(u)?.78:1,g.fill(yol),g.globalAlpha=1,g.strokeStyle="rgba(110,86,52,0.55)",g.stroke(yol)}
-g.setTransform(1,0,0,1,0,0)}g.lineWidth=3,g.setLineDash([9,7]);const[ax,ay]=[h.biz[0]*512,h.biz[1]*320];for(const o of h.ortaklar){if(!o.hat)continue;const[bx,by]=[o.nokta[0]*512,o.nokta[1]*320];g.strokeStyle=
-"#5B4430",g.beginPath(),g.moveTo(ax,ay),g.quadraticCurveTo((ax+bx)/2,Math.min(ay,by)-40,bx,by),g.stroke()}g.setLineDash([]);for(const[n,r]of[[h.biz,h.bizRenk],...h.ortaklar.map(o=>[o.nokta,o.renk])])g.
-fillStyle="#FFFFFF",g.beginPath(),g.arc(n[0]*512,n[1]*320,9,0,Math.PI*2),g.fill(),g.fillStyle=r,g.beginPath(),g.arc(n[0]*512,n[1]*320,6,0,Math.PI*2),g.fill(),g.strokeStyle="#3A3324",g.lineWidth=1.5,g.
-beginPath(),g.arc(n[0]*512,n[1]*320,9,0,Math.PI*2),g.stroke()}g.save(),g.translate(472,280),g.fillStyle="rgba(91,68,48,0.6)";for(let i=0;i<4;i++)g.rotate(Math.PI/2),g.beginPath(),g.moveTo(0,-24),g.lineTo(
-6,0),g.lineTo(-6,0),g.fill();g.restore(),g.strokeStyle="#B9A57E",g.lineWidth=6,g.strokeRect(3,3,506,314)}function diplomasiSalonVerisi({biz,liste,kampanyalar,gece,imza}){const karsiOf=t=>t.country_a===
-biz?t.country_b:t.country_a,bize=liste.filter(t=>t.status==="offered"&&t.country_b===biz),onay=liste.filter(t=>t.status==="accepted"),bizden=liste.filter(t=>t.status==="offered"&&t.country_a===biz),savas=(kampanyalar??
-[]).find(c=>["preparing","active"].includes(c.status)&&[c.attacker_country_id,c.defender_country_id].includes(biz)),savasKarsi=savas?savas.attacker_country_id===biz?savas.defender_country_id:savas.attacker_country_id:
-null,odak=bize[0]??onay[0]??bizden[0]??null,zaman=t=>Date.parse(t.starts_at??t.offered_at)||0,yururluk=liste.filter(t=>["in_force","terminating"].includes(t.status)).sort((a,b)=>zaman(b)-zaman(a)),durum=odak?
-bize.includes(odak)?"teklif_bize":onay.includes(odak)?"onay":"teklif_bizden":savasKarsi?"savas":"bos",karsi=odak?karsiOf(odak):savasKarsi??(yururluk[0]?karsiOf(yururluk[0]):null),onayOf=(t,u)=>u===t.country_a?
-t.approved_a_at:u===t.country_b?t.approved_b_at:t.approved_c_at,muhur=odak?.status==="accepted"?[!!onayOf(odak,biz),!!onayOf(odak,karsiOf(odak))]:[!1,!1],cerceveler=yururluk.slice(0,DIPLOMASI_CERCEVE).
-map(t=>({id:t.treaty_id,karsi:karsiOf(t),renk:ulkeRenk(karsiOf(t)),tur:ANTLASMA[t.kind]??t.kind,fesih:t.status==="terminating"})),yeni=yururluk.find(t=>t.starts_at&&Date.now()-Date.parse(t.starts_at)<
-24*36e5)??null,ortakUlkeler=[...new Set([...cerceveler.map(c=>c.karsi),...karsi?[karsi]:[]])].filter(u=>u!==biz),bizN=diplomasiBaskent(biz);let harita=null;if(bizN){const ns=[bizN,...ortakUlkeler.map(
-diplomasiBaskent).filter(Boolean)],x0=Math.min(...ns.map(n=>n[0])),x1=Math.max(...ns.map(n=>n[0])),y0=Math.min(...ns.map(n=>n[1])),y1=Math.max(...ns.map(n=>n[1]));let kw=Math.max(160,(x1-x0)*1.5),kh=Math.
-max(kw/1.6,(y1-y0)*1.6);kw=Math.max(kw,kh*1.6),kh=kw/1.6;const kutu=[(x0+x1)/2-kw/2,(y0+y1)/2-kh/2,kw,kh],uv=n=>[(n[0]-kutu[0])/kw,(n[1]-kutu[1])/kh],hatli=new Set(cerceveler.map(c=>c.karsi)),ortaklar=ortakUlkeler.
-filter(u=>diplomasiBaskent(u)).map(u=>({ulke:u,renk:ulkeRenk(u),nokta:uv(diplomasiBaskent(u)),hat:hatli.has(u)}));harita={kutu:kutu.map(x=>Math.round(x*10)/10),biz:uv(bizN),bizUlke:biz,bizRenk:ulkeRenk(
-biz),ortaklar},harita.anahtar=JSON.stringify([harita.kutu,ortaklar.map(o=>[o.ulke,o.renk,o.hat]),harita.bizRenk])}const ucak=yeni&&harita&&diplomasiBaskent(karsiOf(yeni))?{from:harita.biz,to:harita.ortaklar.
-find(o=>o.ulke===karsiOf(yeni))?.nokta,karsi:karsiOf(yeni)}:null;return{biz,bizRenk:ulkeRenk(biz),karsi,karsiRenk:karsi?ulkeRenk(karsi):"#87938C",durum,capraz:!!savasKarsi&&karsi===savasKarsi,tur:odak?
-ANTLASMA[odak.kind]??odak.kind:"",odak,muhur,cerceveler,toplamYururluk:yururluk.length,bekleyen:bize.length+onay.length+bizden.length,harita,ucak:ucak?.to?ucak:null,imza:imza??null,gece:gece??0}}const DiplomasiSalonu=(()=>{
-function ac(){const el=document.createElement("section");el.className="kart diplomasi-kart",el.id="diplomasi-kart";let d=null,kapandi=!1,gorulen=null,imza=null,yollar=null,torenSaat=0,kapak=null,bekliyor=!1;
-const dinleyici={};haritaVerisi().then(v=>{yollar=yollar2b(v),!(!d||kapandi)&&(d.harita&&!d.harita.anahtar.endsWith("|y")&&(d.harita.anahtar+="|y"),tazeCiz())}).catch(()=>{});const haritaYaz=g=>diplomasiHaritaCiz(
-g,d?.harita??null,yollar),goster=id=>{const k=id?document.querySelector(`[data-antlasma="${CSS.escape(id)}"]`):null;k&&(k.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),k.classList.
-add("antlasma-vurgu"),setTimeout(()=>k.classList.remove("antlasma-vurgu"),1600))},sec=(ad,id)=>{if(d){if(ad==="belge"||ad==="elci"){goster(d.odak?.treaty_id);return}if(ad==="cerceve"){goster(id);return}
-if(ad==="harita"){tost(d.harita?.ortaklar.length?\u00E7("Haritada {n} ortak ba\u015Fkent; kesik \xE7izgiler y\xFCr\xFCrl\xFCkteki antla\u015Fmalar.",{n:d.harita.ortaklar.filter(o=>o.hat).length||d.harita.
-ortaklar.length}):\u00E7("Haritada yaln\u0131z ba\u015Fkentimiz var; antla\u015Fma imzalan\u0131nca ortaklar eklenir."),"map-pin");return}dinleyici.sec?.(ad,id)}},baslik=x=>x.durum==="teklif_bize"?\u00E7(
-"{ulke} el\xE7isi bekliyor",{ulke:ulkeAdi(x.karsi)}):x.durum==="onay"?\u00E7("Meclislerin onay\u0131 bekleniyor"):x.durum==="teklif_bizden"?\u00E7("Teklifimiz {ulke} ba\u015Fkan\u0131nda",{ulke:ulkeAdi(
-x.karsi)}):x.durum==="savas"?\u00E7("{ulke} ile sava\u015Ftay\u0131z",{ulke:ulkeAdi(x.karsi)}):x.ucak?\u00E7("{ulke} ile antla\u015Fma imzaland\u0131",{ulke:ulkeAdi(x.ucak.karsi)}):\u00E7("Salon sakin"),
-yazi=x=>[x.durum==="teklif_bize"?\u00E7("{ulke} el\xE7isi masada bekliyor: {tur} teklifi. Yan\u0131t\u0131 ba\u015Fkan\u0131m\u0131z verir.",{ulke:esc(ulkeAdi(x.karsi)),tur:esc(x.tur)}):x.durum==="ona\
-y"?\u00E7("\u0130ki temsilci masada; {tur} metni iki meclisin onay\u0131n\u0131 bekliyor ({n}/2 m\xFCh\xFCr).",{tur:esc(x.tur),n:x.muhur.filter(Boolean).length}):x.durum==="teklif_bizden"?\u00E7("{tur\
-} teklifimizin metni masada; {ulke} ba\u015Fkan\u0131n\u0131n yan\u0131t\u0131 bekleniyor.",{tur:esc(x.tur),ulke:esc(ulkeAdi(x.karsi))}):x.durum==="savas"?\u00E7("{ulke} ile sava\u015F s\xFCr\xFCyor: masa bo\u015F, b\
-ayraklar \xE7apraz.",{ulke:esc(ulkeAdi(x.karsi))}):"",x.capraz&&x.durum!=="savas"?\u00E7("Sava\u015F s\xFCrd\xFC\u011F\xFC i\xE7in bayraklar \xE7apraz."):"",x.bekleyen>1?\u00E7("Toplam {n} teklif bekl\
-iyor.",{n:x.bekleyen}):"",x.ucak?\u00E7("{ulke} ile antla\u015Fma son 24 saatte imzaland\u0131; el\xE7i u\xE7a\u011F\u0131 iki ba\u015Fkent aras\u0131nda.",{ulke:esc(ulkeAdi(x.ucak.karsi))}):"",x.toplamYururluk?
-\u00E7("Duvarda {n} y\xFCr\xFCrl\xFCkteki antla\u015Fma.",{n:Math.min(DIPLOMASI_CERCEVE,x.toplamYururluk)})+(x.toplamYururluk>DIPLOMASI_CERCEVE?" "+\u00E7("Toplam {n}.",{n:x.toplamYururluk}):""):\u00E7(
-"Duvarda hen\xFCz y\xFCr\xFCrl\xFCkteki antla\u015Fma yok.")].filter(Boolean).join(" ");function ciz(){if(!d)return;const cizilen=etkin3b()&&kapak?.durumu==="hazir";kapak?.sahnedenAyir(diplomasi3bOrnek),
-el.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Diplomasi salonu")}</p>
+kazanan===benim,benim,tabela,sonraki,durum:fs?.status??"preparing",gece:gece??0}}const Karargah=(()=>{function ac(){const el=document.createElement("section");el.className="kart karargah-kart",el.id="\
+karargah-kart";let d=null,kapandi=!1,kapak=null,bekliyor=!1;const dinleyici={},sec=ad=>{if(ad==="hedef"&&d){tost(\u00E7("Hedef: {bolge} ({arazi}).",{bolge:d.hedefAd,arazi:ARAZI_AD[d.arazi]??d.arazi}),
+"target");return}if(ad==="ikmal"&&d){tost(d.ikmal?\u00E7("Son 10 dakikada {n} lojistik paketi ve {m} m\xFChimmat harcand\u0131.",{n:sayi(d.ikmal),m:sayi(d.muhimmat)}):\u00E7("Son 10 dakikada ikmal har\
+canmad\u0131."),"truck");return}dinleyici.sec?.(ad)},baslik=x=>x.fetih==="saldiran"?x.benim==="attacker"?\u00E7("Fetih: {bolge} art\u0131k bizim",{bolge:x.hedefAd}):\u00E7("{bolge} d\xFC\u015Ft\xFC",{
+bolge:x.hedefAd}):x.fetih==="savunan"?x.benim==="defender"?\u00E7("Savunma tuttu"):\u00E7("Taarruz p\xFCsk\xFCrt\xFCld\xFC"):x.toplanan?\u00E7("Kararg\xE2hta {n} asker",{n:sayi(x.toplanan)}):\u00E7("K\
+ararg\xE2h sessiz"),yazi=x=>(x.fetih?[x.fetih==="saldiran"?\u00E7("{bolge} el de\u011Fi\u015Ftirdi; bayrak \xE7ekildi.",{bolge:x.hedefAd}):\u00E7("{bolge} savunan\u0131n elinde kald\u0131.",{bolge:x.hedefAd})]:
+[\u00E7("Cephede (hedef b\xF6lgede ya da kom\u015Fusunda) {n} e\u011Fitimli asker topland\u0131; kar\u015F\u0131 tarafta {m}.",{n:sayi(x.toplanan),m:sayi(x.karsiToplanan)}),x.sonraki?\u00E7("S\u0131radaki \
+tur: {zaman}",{zaman:esc(saatYaz(x.sonraki.starts_at))})+".":"",x.ikmal?\u00E7("Son 10 dakikada {n} lojistik paketi ve {m} m\xFChimmat harcand\u0131; ikmal kamyonlar\u0131 yolda.",{n:sayi(x.ikmal),m:sayi(
+x.muhimmat)}):"",\u00E7("Arazi: {arazi}.",{arazi:ARAZI_AD[x.arazi]??x.arazi})]).filter(Boolean).join(" ");function ciz(){if(!d)return;const cizilen=etkin3b()&&kapak?.durumu==="hazir";kapak?.sahnedenAyir(
+karargah3bOrnek),el.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Kararg\xE2h")} \xB7 ${esc(d.hedefAd)}</p>
+          <h2 class="b2" id="karargah-baslik">${esc(baslik(d))}</h2></div></div>
+        <div class="karargah-sahne sahne3b" id="karargah-sahne" data-mod="3b">${SahneKapak.html("karargah",\u00E7("Kararg\xE2h a\xE7\u0131l\u0131yor\u2026"))}</div>
+        <p class="kucuk" style="margin-top:8px" id="karargah-yazi">${yazi(d)}</p>`,kapak=SahneKapak.bagla($("#karargah-sahne",el),{anahtar:"karargah",ad:\u00E7("Kararg\xE2h"),acilis:\u00E7("Kararg\xE2h a\
+\xE7\u0131l\u0131yor\u2026"),dene:()=>sahneBagla(),hazir:cizilen}),sahneBagla()}const etkin3b=()=>!!karargah3bOrnek&&Uc.cizici?.etkin===karargah3bOrnek&&!!kapak?.benim(karargah3bOrnek);function sahneBirak(){
+karargah3bOrnek&&kapak?.benim(karargah3bOrnek)&&Uc.cizici?.etkin===karargah3bOrnek&&Uc.cizici.birak(karargah3bOrnek),kapak?.sahnedenAyir(karargah3bOrnek)}async function sahneBagla(){const kutu=$("#kar\
+argah-sahne",el),k=kapak;if(!(!kutu||!k||kapandi||bekliyor)){if(k.telefonda()){k.durum("telefon");return}if(!Gorunum.uc()){k.durum("hata");return}bekliyor=!0,k.durumu!=="hazir"&&k.durum("bekliyor");try{
+const{THREE,cizici}=await Uc.yukle("77_karargah.js");if(kapandi||$("#karargah-sahne",el)!==kutu)return;karargah3bOrnek??=karargah3bKur(THREE,cizici);const a=karargah3bOrnek;if(k.sahneyeBagla(a),a.dinle(
+"sec",sec),a.kapBagla(kutu),a.durumYaz(d),!cizici.bagla(a,kutu))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B kararg\xE2h a\xE7\u0131lamad\u0131:",e),kapandi||$("#karargah-sahne",el)!==kutu)
+return;sahneBirak(),k.durum("hata")}finally{bekliyor=!1}}}function tazeCiz(){const b=$("#karargah-baslik",el);b&&(b.textContent=baslik(d));const y=$("#karargah-yazi",el);y&&(y.innerHTML=yazi(d)),etkin3b()&&
+karargah3bOrnek.durumYaz(d)}function yaz(veri2){if(d=karargahVerisi({...veri2,gece:veri2.fs?.target_region_id?bolgeGecesi(veri2.fs.target_region_id):0}),!el.isConnected||!el.childElementCount){ciz();return}
+tazeCiz(),etkin3b()||sahneBagla()}function birak(){sahneBirak()}const b1=Gorunum.dinle(()=>{!d||!kapak||(Gorunum.uc()?etkin3b()||sahneBagla():(sahneBirak(),kapak.durum("hata")))});function kapat(){kapandi=
+!0,b1(),sahneBirak()}return{el,yaz,kapat,birak,dinle(ad,fn){dinleyici[ad]=fn}}}return{ac}})(),DIPLOMASI_CERCEVE=6,DIPLOMASI_TOREN=7;let diplomasi3bOrnek=null,diplomasiUlkeKutu=null;function diplomasiUlkeKutulari(yollar){
+if(diplomasiUlkeKutu)return diplomasiUlkeKutu;diplomasiUlkeKutu=new Map;for(const[id,k]of yollar.bolgeKutu){const u=DUNYA.bolgeler?.[id]?.ulke;if(!u)continue;const o=diplomasiUlkeKutu.get(u)??{minX:1/0,
+minY:1/0,maxX:-1/0,maxY:-1/0};o.minX=Math.min(o.minX,k.minX),o.minY=Math.min(o.minY,k.minY),o.maxX=Math.max(o.maxX,k.maxX),o.maxY=Math.max(o.maxY,k.maxY),diplomasiUlkeKutu.set(u,o)}return diplomasiUlkeKutu}
+const diplomasiBaskent=u=>DUNYA.bolgeler?.[DUNYA.ulkeler?.[u]?.baskent]?.e??null;function diplomasiHaritaCiz(g,h,yollar){g.setTransform(1,0,0,1,0,0),g.fillStyle="#EFE2C2",g.fillRect(0,0,512,320),g.strokeStyle=
+"rgba(150,120,80,0.16)",g.lineWidth=1;for(let x=0;x<=512;x+=64)g.beginPath(),g.moveTo(x,0),g.lineTo(x,320),g.stroke();for(let y=0;y<=320;y+=64)g.beginPath(),g.moveTo(0,y),g.lineTo(512,y),g.stroke();if(h){
+const[kx,ky,kw,kh]=h.kutu,renk=new Map([[h.bizUlke,h.bizRenk],...h.ortaklar.map(o=>[o.ulke,o.renk])]);if(yollar&&typeof Path2D<"u"){const kutular=diplomasiUlkeKutulari(yollar),s=512/kw;g.setTransform(
+s,0,0,320/kh,-kx*s,-ky*320/kh),g.lineWidth=1.2/s;for(const[u,p]of yollar.ulke){const k=kutular.get(u);if(!k||k.maxX<kx||k.minX>kx+kw||k.maxY<ky||k.minY>ky+kh)continue;const yol=new Path2D(p);g.fillStyle=
+renk.get(u)??"#D8C69A",g.globalAlpha=renk.has(u)?.78:1,g.fill(yol),g.globalAlpha=1,g.strokeStyle="rgba(110,86,52,0.55)",g.stroke(yol)}g.setTransform(1,0,0,1,0,0)}g.lineWidth=3,g.setLineDash([9,7]);const[
+ax,ay]=[h.biz[0]*512,h.biz[1]*320];for(const o of h.ortaklar){if(!o.hat)continue;const[bx,by]=[o.nokta[0]*512,o.nokta[1]*320];g.strokeStyle="#5B4430",g.beginPath(),g.moveTo(ax,ay),g.quadraticCurveTo((ax+
+bx)/2,Math.min(ay,by)-40,bx,by),g.stroke()}g.setLineDash([]);for(const[n,r]of[[h.biz,h.bizRenk],...h.ortaklar.map(o=>[o.nokta,o.renk])])g.fillStyle="#FFFFFF",g.beginPath(),g.arc(n[0]*512,n[1]*320,9,0,
+Math.PI*2),g.fill(),g.fillStyle=r,g.beginPath(),g.arc(n[0]*512,n[1]*320,6,0,Math.PI*2),g.fill(),g.strokeStyle="#3A3324",g.lineWidth=1.5,g.beginPath(),g.arc(n[0]*512,n[1]*320,9,0,Math.PI*2),g.stroke()}
+g.save(),g.translate(472,280),g.fillStyle="rgba(91,68,48,0.6)";for(let i=0;i<4;i++)g.rotate(Math.PI/2),g.beginPath(),g.moveTo(0,-24),g.lineTo(6,0),g.lineTo(-6,0),g.fill();g.restore(),g.strokeStyle="#B\
+9A57E",g.lineWidth=6,g.strokeRect(3,3,506,314)}function diplomasiSalonVerisi({biz,liste,kampanyalar,gece,imza}){const karsiOf=t=>t.country_a===biz?t.country_b:t.country_a,bize=liste.filter(t=>t.status===
+"offered"&&t.country_b===biz),onay=liste.filter(t=>t.status==="accepted"),bizden=liste.filter(t=>t.status==="offered"&&t.country_a===biz),savas=(kampanyalar??[]).find(c=>["preparing","active"].includes(
+c.status)&&[c.attacker_country_id,c.defender_country_id].includes(biz)),savasKarsi=savas?savas.attacker_country_id===biz?savas.defender_country_id:savas.attacker_country_id:null,odak=bize[0]??onay[0]??
+bizden[0]??null,zaman=t=>Date.parse(t.starts_at??t.offered_at)||0,yururluk=liste.filter(t=>["in_force","terminating"].includes(t.status)).sort((a,b)=>zaman(b)-zaman(a)),durum=odak?bize.includes(odak)?
+"teklif_bize":onay.includes(odak)?"onay":"teklif_bizden":savasKarsi?"savas":"bos",karsi=odak?karsiOf(odak):savasKarsi??(yururluk[0]?karsiOf(yururluk[0]):null),onayOf=(t,u)=>u===t.country_a?t.approved_a_at:
+u===t.country_b?t.approved_b_at:t.approved_c_at,muhur=odak?.status==="accepted"?[!!onayOf(odak,biz),!!onayOf(odak,karsiOf(odak))]:[!1,!1],cerceveler=yururluk.slice(0,DIPLOMASI_CERCEVE).map(t=>({id:t.treaty_id,
+karsi:karsiOf(t),renk:ulkeRenk(karsiOf(t)),tur:ANTLASMA[t.kind]??t.kind,fesih:t.status==="terminating"})),yeni=yururluk.find(t=>t.starts_at&&Date.now()-Date.parse(t.starts_at)<24*36e5)??null,ortakUlkeler=[
+...new Set([...cerceveler.map(c=>c.karsi),...karsi?[karsi]:[]])].filter(u=>u!==biz),bizN=diplomasiBaskent(biz);let harita=null;if(bizN){const ns=[bizN,...ortakUlkeler.map(diplomasiBaskent).filter(Boolean)],
+x0=Math.min(...ns.map(n=>n[0])),x1=Math.max(...ns.map(n=>n[0])),y0=Math.min(...ns.map(n=>n[1])),y1=Math.max(...ns.map(n=>n[1]));let kw=Math.max(160,(x1-x0)*1.5),kh=Math.max(kw/1.6,(y1-y0)*1.6);kw=Math.
+max(kw,kh*1.6),kh=kw/1.6;const kutu=[(x0+x1)/2-kw/2,(y0+y1)/2-kh/2,kw,kh],uv=n=>[(n[0]-kutu[0])/kw,(n[1]-kutu[1])/kh],hatli=new Set(cerceveler.map(c=>c.karsi)),ortaklar=ortakUlkeler.filter(u=>diplomasiBaskent(
+u)).map(u=>({ulke:u,renk:ulkeRenk(u),nokta:uv(diplomasiBaskent(u)),hat:hatli.has(u)}));harita={kutu:kutu.map(x=>Math.round(x*10)/10),biz:uv(bizN),bizUlke:biz,bizRenk:ulkeRenk(biz),ortaklar},harita.anahtar=
+JSON.stringify([harita.kutu,ortaklar.map(o=>[o.ulke,o.renk,o.hat]),harita.bizRenk])}const ucak=yeni&&harita&&diplomasiBaskent(karsiOf(yeni))?{from:harita.biz,to:harita.ortaklar.find(o=>o.ulke===karsiOf(
+yeni))?.nokta,karsi:karsiOf(yeni)}:null;return{biz,bizRenk:ulkeRenk(biz),karsi,karsiRenk:karsi?ulkeRenk(karsi):"#87938C",durum,capraz:!!savasKarsi&&karsi===savasKarsi,tur:odak?ANTLASMA[odak.kind]??odak.
+kind:"",odak,muhur,cerceveler,toplamYururluk:yururluk.length,bekleyen:bize.length+onay.length+bizden.length,harita,ucak:ucak?.to?ucak:null,imza:imza??null,gece:gece??0}}const DiplomasiSalonu=(()=>{function ac(){
+const el=document.createElement("section");el.className="kart diplomasi-kart",el.id="diplomasi-kart";let d=null,kapandi=!1,gorulen=null,imza=null,yollar=null,torenSaat=0,kapak=null,bekliyor=!1;const dinleyici={};
+haritaVerisi().then(v=>{yollar=yollar2b(v),!(!d||kapandi)&&(d.harita&&!d.harita.anahtar.endsWith("|y")&&(d.harita.anahtar+="|y"),tazeCiz())}).catch(()=>{});const haritaYaz=g=>diplomasiHaritaCiz(g,d?.harita??
+null,yollar),goster=id=>{const k=id?document.querySelector(`[data-antlasma="${CSS.escape(id)}"]`):null;k&&(k.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),k.classList.add("ant\
+lasma-vurgu"),setTimeout(()=>k.classList.remove("antlasma-vurgu"),1600))},sec=(ad,id)=>{if(d){if(ad==="belge"||ad==="elci"){goster(d.odak?.treaty_id);return}if(ad==="cerceve"){goster(id);return}if(ad===
+"harita"){tost(d.harita?.ortaklar.length?\u00E7("Haritada {n} ortak ba\u015Fkent; kesik \xE7izgiler y\xFCr\xFCrl\xFCkteki antla\u015Fmalar.",{n:d.harita.ortaklar.filter(o=>o.hat).length||d.harita.ortaklar.
+length}):\u00E7("Haritada yaln\u0131z ba\u015Fkentimiz var; antla\u015Fma imzalan\u0131nca ortaklar eklenir."),"map-pin");return}dinleyici.sec?.(ad,id)}},baslik=x=>x.durum==="teklif_bize"?\u00E7("{ulk\
+e} el\xE7isi bekliyor",{ulke:ulkeAdi(x.karsi)}):x.durum==="onay"?\u00E7("Meclislerin onay\u0131 bekleniyor"):x.durum==="teklif_bizden"?\u00E7("Teklifimiz {ulke} ba\u015Fkan\u0131nda",{ulke:ulkeAdi(x.karsi)}):
+x.durum==="savas"?\u00E7("{ulke} ile sava\u015Ftay\u0131z",{ulke:ulkeAdi(x.karsi)}):x.ucak?\u00E7("{ulke} ile antla\u015Fma imzaland\u0131",{ulke:ulkeAdi(x.ucak.karsi)}):\u00E7("Salon sakin"),yazi=x=>[
+x.durum==="teklif_bize"?\u00E7("{ulke} el\xE7isi masada bekliyor: {tur} teklifi. Yan\u0131t\u0131 ba\u015Fkan\u0131m\u0131z verir.",{ulke:esc(ulkeAdi(x.karsi)),tur:esc(x.tur)}):x.durum==="onay"?\u00E7(
+"\u0130ki temsilci masada; {tur} metni iki meclisin onay\u0131n\u0131 bekliyor ({n}/2 m\xFCh\xFCr).",{tur:esc(x.tur),n:x.muhur.filter(Boolean).length}):x.durum==="teklif_bizden"?\u00E7("{tur} teklifim\
+izin metni masada; {ulke} ba\u015Fkan\u0131n\u0131n yan\u0131t\u0131 bekleniyor.",{tur:esc(x.tur),ulke:esc(ulkeAdi(x.karsi))}):x.durum==="savas"?\u00E7("{ulke} ile sava\u015F s\xFCr\xFCyor: masa bo\u015F, bayraklar \xE7\
+apraz.",{ulke:esc(ulkeAdi(x.karsi))}):"",x.capraz&&x.durum!=="savas"?\u00E7("Sava\u015F s\xFCrd\xFC\u011F\xFC i\xE7in bayraklar \xE7apraz."):"",x.bekleyen>1?\u00E7("Toplam {n} teklif bekliyor.",{n:x.bekleyen}):
+"",x.ucak?\u00E7("{ulke} ile antla\u015Fma son 24 saatte imzaland\u0131; el\xE7i u\xE7a\u011F\u0131 iki ba\u015Fkent aras\u0131nda.",{ulke:esc(ulkeAdi(x.ucak.karsi))}):"",x.toplamYururluk?\u00E7("Duva\
+rda {n} y\xFCr\xFCrl\xFCkteki antla\u015Fma.",{n:Math.min(DIPLOMASI_CERCEVE,x.toplamYururluk)})+(x.toplamYururluk>DIPLOMASI_CERCEVE?" "+\u00E7("Toplam {n}.",{n:x.toplamYururluk}):""):\u00E7("Duvarda h\
+en\xFCz y\xFCr\xFCrl\xFCkteki antla\u015Fma yok.")].filter(Boolean).join(" ");function ciz(){if(!d)return;const cizilen=etkin3b()&&kapak?.durumu==="hazir";kapak?.sahnedenAyir(diplomasi3bOrnek),el.innerHTML=
+`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Diplomasi salonu")}</p>
           <h2 class="b2" id="diplomasi-baslik">${esc(baslik(d))}</h2></div></div>
         <div class="diplomasi-sahne sahne3b" id="diplomasi-sahne" data-mod="3b">${SahneKapak.html("diplomasi",\u00E7("Salon a\xE7\u0131l\u0131yor\u2026"))}</div>
         <p class="kucuk" style="margin-top:8px" id="diplomasi-yazi">${yazi(d)}</p>`,kapak=SahneKapak.bagla($("#diplomasi-sahne",el),{anahtar:"diplomasi",ad:\u00E7("Diplomasi salonu"),acilis:\u00E7("Sa\
@@ -5479,42 +5444,21 @@ if(k.sahneyeBagla(a),a.dinle("sec",sec),a.kapBagla(kutu),a.durumYaz(d),!cizici.b
 $("#akis-sahne",el)!==kutu)return;sahneBirak(),k.durum("hata")}finally{bekliyor=!1}}}function tazeCiz(){const b=$("#akis-baslik",el);b&&(b.textContent=baslik(d));const y=$("#akis-yazi",el);y&&(y.innerHTML=
 yazi(d)),etkin3b()&&akis3bOrnek.durumYaz(d)}function yaz(veri2){v=veri2;const once=d?.ortaklar?.map(o=>o.ortak).join(",");if(veriKur(),!el.isConnected||!el.childElementCount||once!==d.ortaklar.map(o=>o.
 ortak).join(",")){ciz();return}tazeCiz(),etkin3b()||sahneBagla()}const b1=Gorunum.dinle(()=>{!d||!kapak||(Gorunum.uc()?etkin3b()||sahneBagla():(sahneBirak(),kapak.durum("hata")))});function birak(){sahneBirak()}
-function kapat(){kapandi=!0,b1(),sahneBirak()}return{el,yaz,birak,kapat,dinle(ad,fn){dinleyici[ad]=fn}}}return{ac}})();function terziGiysiSvg(id,renk,kilitli){const koyu=(r,f)=>"#"+[0,2,4].map(i=>Math.
-min(255,Math.round(parseInt(r.slice(1+i,3+i),16)*f)).toString(16).padStart(2,"0")).join(""),gomlek="#F1EADB",uz=r=>`<path d="M18 20 L42 20 L50 26 L53 56 L46 57 L43 34 L43 64 L17 64 L17 34 L14 57 L7 56\
- L10 26 Z" fill="${r}"/>`,kisa=r=>`<path d="M18 20 L42 20 L52 28 L46 35 L43 32 L43 64 L17 64 L17 32 L14 35 L8 28 Z" fill="${r}"/>`,govde={gunluk:()=>`${kisa(renk)}<path d="M25 20 Q30 26 35 20" fill="n\
-one" stroke="${koyu(renk,1.3)}" stroke-width="2.5"/>`,takim:()=>`${uz(koyu(renk,.8))}<path d="M25 20 L30 34 L35 20 Z" fill="${gomlek}"/><path d="M29 22 h2 l1.5 13 l-2.5 3 l-2.5 -3 Z" fill="#7A2A2A"/>
-      <path d="M24 20 L30 38 M36 20 L30 38" stroke="${koyu(renk,.6)}" stroke-width="2.5"/>`,tulum:()=>`${uz(gomlek)}<path d="M21 38 h18 v34 h-8 v-12 h-2 v12 h-8 Z" fill="${renk}"/><path d="M23 38 L22 \
-22 M37 38 L38 22" stroke="${renk}" stroke-width="3"/>`,kazak:()=>`${uz(renk)}<rect x="17" y="58" width="26" height="6" fill="${koyu(renk,.8)}"/><path d="M24 20 Q30 27 36 20" fill="none" stroke="${koyu(
-renk,.75)}" stroke-width="3"/>`,spor:()=>`${uz(renk)}<path d="M30 21 V64" stroke="#F2EFE8" stroke-width="1.5"/><path d="M12 30 L9 55 M48 30 L51 55" stroke="#F2EFE8" stroke-width="2"/>`,yelek:()=>`<pat\
-h d="M19 20 L27 20 L30 30 L33 20 L41 20 L43 62 L17 62 Z" fill="${renk}"/>${[34,43,52].map(y=>`<circle cx="32" cy="${y}" r="1.6" fill="#D9B865"/>`).join("")}`,uniforma:()=>`${uz(UNIFORMA.kumas)}<rect x\
-="20" y="30" width="7" height="6" fill="${UNIFORMA.koyu}"/><rect x="33" y="30" width="7" height="6" fill="${UNIFORMA.koyu}"/>
-      <rect x="15" y="20" width="8" height="3" fill="${UNIFORMA.sirma}"/><rect x="37" y="20" width="8" height="3" fill="${UNIFORMA.sirma}"/><rect x="17" y="52" width="26" height="4" fill="${UNIFORMA.kemer}\
-"/>`}[id]??(()=>kisa(renk)),kilit=kilitli?`<g transform="translate(30 44)"><rect x="-7" y="-4" width="14" height="11" rx="2" fill="#D9B865" stroke="#6B4A32"/>
-    <path d="M-4 -4 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#6B4A32" stroke-width="2"/></g>`:"";return`<svg viewBox="0 0 60 74" aria-hidden="true"><path d="M30 13 V9 a3 3 0 1 1 3 -3" fill="none" st\
-roke="#8A8378" stroke-width="1.6"/>
-    <path d="M13 21 L30 13 L47 21" fill="none" stroke="#6B4A32" stroke-width="2.4" stroke-linejoin="round"/>${govde()}${kilit}</svg>`}function terzi2b(d){const g=d.gorunus,renk=(gorunusKurali().outfitColors??
-GIYSI)[g.renk]??GIYSI[0],resim=avatarSvg(d.ad,g,d.ek),askilar=d.kiyafetler.map(x=>{const kilitli=x.id==="uniforma"&&!d.uniformaAcik;return`<button type="button" class="terzi2b-aski" data-terzi="${esc(
-x.id)}" aria-pressed="${g.kiyafet===x.id}" ${kilitli?"disabled":""}
-      title="${esc(x.ad)}">${terziGiysiSvg(x.id,renk,kilitli)}<span>${esc(x.ad)}</span></button>`}).join("");return`<div class="terzi2b${d.doner?" doner":""}" data-kiyafet="${esc(g.kiyafet)}">
-    <div class="terzi2b-dolap" role="group" aria-label="${\u00E7("Gard\u0131rop")}">${askilar}</div>
-    <div class="terzi2b-orta"><span class="avatar figur-2b-resim">${resim}</span><b>${esc(d.ad)}</b>
-      ${g.kiyafet==="uniforma"&&d.rutbe?`<span class="cip lacivert">${ikon("shield")}${esc(d.rutbe)}</span>`:""}</div>
-    <div class="terzi2b-ayna" aria-hidden="true"><span class="avatar">${resim}</span></div>
-  </div>`}const EGITIM_ADIM=10,EGITIM_YER=[-2.5,2.5,-4.6,4.6],EGITIM_SAHA={military:{eylem:"mevzi",kalabalik:"talim",zemin:"#A9A396",duvar:"#C8C2B4"},production:{eylem:"calis",kalabalik:"calis",zemin:"\
-#B59A78",duvar:"#D9CBB0"},logistics:{eylem:"tasi",kalabalik:"tasi",zemin:"#9EA3A6",duvar:"#C9CDCF"},management:{eylem:"oku",kalabalik:"otur",zemin:"#8E6F55",duvar:"#E4DCCB"},music:{eylem:"prova",kalabalik:"\
-calis",zemin:"#5E4B5E",duvar:"#3E3550"},content:{eylem:"sahne",kalabalik:"otur",zemin:"#4A4F5A",duvar:"#2F3340"},medicine:{eylem:"muayene",kalabalik:"calis",zemin:"#C9D6D0",duvar:"#E2EEEA"}},egitimSahaAdi=b=>({
-military:\u00E7("At\u0131\u015F poligonu"),production:\u00E7("At\xF6lye"),logistics:\u00E7("Depo"),management:\u00E7("Ofis"),music:\u00E7("Prova odas\u0131"),content:\u00E7("St\xFCdyo"),medicine:\u00E7(
-"Uygulama odas\u0131")})[b]??"";let egitim3bOrnek=null;function egitimSahasiVerisi({sahne,gorunus,ozet:ozet2,asker}){const ch=ozet2?.character??{},mine=sahne?.mine??null,sayilar=sahne?.skills??{},hesap=Date.
-parse(sahne?.computed_at??""),benSayildim=b=>!!mine&&mine.skill===b&&hesap>=Date.parse(mine.starts_at)&&hesap<Date.parse(mine.ends_at),oteki=b=>Math.max(0,Number(sayilar[b]??0)-(benSayildim(b)?1:0)),beceri=mine?.
-skill??Object.keys(EGITIM_SAHA).reduce((a,b)=>oteki(b)>oteki(a)?b:a,"military");return{anahtar:ch.id??"",ad:ch.name??"",gorunus:gorunus??null,ulke:ch.citizenship??null,rutbe:{sira:asker?.soldier?.rank??
-0,sayi:12},beceri,benim:!!mine,baslangic:mine?.starts_at??null,bitis:mine?.ends_at??null,seviye:mine?{a:Number(mine.from_level),b:Number(mine.to_level)}:null,oteki:oteki(beceri)}}const egitimAdimi=(d,simdi=Date.
-now())=>{if(!d.benim||!d.baslangic||!d.bitis)return 0;const a=Date.parse(d.baslangic),b=Date.parse(d.bitis);return Math.min(EGITIM_ADIM,Math.floor(Math.max(0,Math.min(1,(simdi-a)/Math.max(1,b-a)))*EGITIM_ADIM+
-1e-9))},EgitimSahasi=(()=>{function ac(){const el=document.createElement("section");el.className="kart egitim-kart",el.id="egitim-kart";let v=null,d=null,kapandi=!1,saat=null,kapak=null,bekliyor=!1;const yazi=x=>{
-const ad=esc(BECERI[x.beceri]?.ad??x.beceri),k=egitimAdimi(x);return[x.benim?\u00E7("{beceri} e\u011Fitimi: {a} \u2192 {b}. seviye; seans {k}/10.",{beceri:ad,a:x.seviye?.a??0,b:x.seviye?.b??1,k}):\u00E7(
-"\u015Eu an e\u011Fitimde de\u011Filsin; a\u015Fa\u011F\u0131dan bir beceri se\xE7ip ba\u015Fla."),x.oteki>0?x.benim?\u00E7("\xDClkende \u015Fu an {n} ki\u015Fi daha bu sahada \xE7al\u0131\u015F\u0131yor.",
-{n:x.oteki}):\u00E7("\xDClkende \u015Fu an {n} ki\u015Fi {beceri} \xE7al\u0131\u015F\u0131yor.",{n:x.oteki,beceri:esc(BECERI_AD2[x.beceri]??x.beceri)}):x.benim?\u00E7("\u015Eu an bu sahada senden ba\u015Fka kim\
-se yok."):""].filter(Boolean).join(" ")};function ciz(){if(!d)return;const cizilen=etkin3b()&&kapak?.durumu==="hazir";kapak?.sahnedenAyir(egitim3bOrnek),el.innerHTML=`<div class="kart-bas"><div><p cla\
-ss="ust-yazi">${\u00E7("E\u011Fitim sahas\u0131")}</p>
+function kapat(){kapandi=!0,b1(),sahneBirak()}return{el,yaz,birak,kapat,dinle(ad,fn){dinleyici[ad]=fn}}}return{ac}})(),EGITIM_ADIM=10,EGITIM_YER=[-2.5,2.5,-4.6,4.6],EGITIM_SAHA={military:{eylem:"mevzi",
+kalabalik:"talim",zemin:"#A9A396",duvar:"#C8C2B4"},production:{eylem:"calis",kalabalik:"calis",zemin:"#B59A78",duvar:"#D9CBB0"},logistics:{eylem:"tasi",kalabalik:"tasi",zemin:"#9EA3A6",duvar:"#C9CDCF"},
+management:{eylem:"oku",kalabalik:"otur",zemin:"#8E6F55",duvar:"#E4DCCB"},music:{eylem:"prova",kalabalik:"calis",zemin:"#5E4B5E",duvar:"#3E3550"},content:{eylem:"sahne",kalabalik:"otur",zemin:"#4A4F5A",
+duvar:"#2F3340"},medicine:{eylem:"muayene",kalabalik:"calis",zemin:"#C9D6D0",duvar:"#E2EEEA"}},egitimSahaAdi=b=>({military:\u00E7("At\u0131\u015F poligonu"),production:\u00E7("At\xF6lye"),logistics:\u00E7(
+"Depo"),management:\u00E7("Ofis"),music:\u00E7("Prova odas\u0131"),content:\u00E7("St\xFCdyo"),medicine:\u00E7("Uygulama odas\u0131")})[b]??"";let egitim3bOrnek=null;function egitimSahasiVerisi({sahne,
+gorunus,ozet:ozet2,asker}){const ch=ozet2?.character??{},mine=sahne?.mine??null,sayilar=sahne?.skills??{},hesap=Date.parse(sahne?.computed_at??""),benSayildim=b=>!!mine&&mine.skill===b&&hesap>=Date.parse(
+mine.starts_at)&&hesap<Date.parse(mine.ends_at),oteki=b=>Math.max(0,Number(sayilar[b]??0)-(benSayildim(b)?1:0)),beceri=mine?.skill??Object.keys(EGITIM_SAHA).reduce((a,b)=>oteki(b)>oteki(a)?b:a,"milita\
+ry");return{anahtar:ch.id??"",ad:ch.name??"",gorunus:gorunus??null,ulke:ch.citizenship??null,rutbe:{sira:asker?.soldier?.rank??0,sayi:12},beceri,benim:!!mine,baslangic:mine?.starts_at??null,bitis:mine?.
+ends_at??null,seviye:mine?{a:Number(mine.from_level),b:Number(mine.to_level)}:null,oteki:oteki(beceri)}}const egitimAdimi=(d,simdi=Date.now())=>{if(!d.benim||!d.baslangic||!d.bitis)return 0;const a=Date.
+parse(d.baslangic),b=Date.parse(d.bitis);return Math.min(EGITIM_ADIM,Math.floor(Math.max(0,Math.min(1,(simdi-a)/Math.max(1,b-a)))*EGITIM_ADIM+1e-9))},EgitimSahasi=(()=>{function ac(){const el=document.
+createElement("section");el.className="kart egitim-kart",el.id="egitim-kart";let v=null,d=null,kapandi=!1,saat=null,kapak=null,bekliyor=!1;const yazi=x=>{const ad=esc(BECERI[x.beceri]?.ad??x.beceri),k=egitimAdimi(
+x);return[x.benim?\u00E7("{beceri} e\u011Fitimi: {a} \u2192 {b}. seviye; seans {k}/10.",{beceri:ad,a:x.seviye?.a??0,b:x.seviye?.b??1,k}):\u00E7("\u015Eu an e\u011Fitimde de\u011Filsin; a\u015Fa\u011F\u0131dan bir beceri se\xE7ip ba\u015Fl\
+a."),x.oteki>0?x.benim?\u00E7("\xDClkende \u015Fu an {n} ki\u015Fi daha bu sahada \xE7al\u0131\u015F\u0131yor.",{n:x.oteki}):\u00E7("\xDClkende \u015Fu an {n} ki\u015Fi {beceri} \xE7al\u0131\u015F\u0131yor.",
+{n:x.oteki,beceri:esc(BECERI_AD2[x.beceri]??x.beceri)}):x.benim?\u00E7("\u015Eu an bu sahada senden ba\u015Fka kimse yok."):""].filter(Boolean).join(" ")};function ciz(){if(!d)return;const cizilen=etkin3b()&&
+kapak?.durumu==="hazir";kapak?.sahnedenAyir(egitim3bOrnek),el.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("E\u011Fitim sahas\u0131")}</p>
           <h2 class="b2" id="egitim-baslik">${esc(egitimSahaAdi(d.beceri))}</h2></div>
           <div class="kart-bas-dugmeler">${meydanaDonDugme("egitim")}</div></div>
         <div class="egitim-sahne sahne3b" id="egitim-sahne" data-mod="3b">${SahneKapak.html("egitim",\u00E7("Saha a\xE7\u0131l\u0131yor\u2026"))}</div>
@@ -12305,77 +12249,37 @@ k.id,model:k.model,color1:k.color1,color2:k.color2,quality:1,pattern:k.pattern,p
 x.color1??0),renk2:Number(x.color2??0),kalite:Number(x.quality??1),desen:Number(x.pattern??0),yuva:x.slot??giysiYuvasi(x.model),fiyat:Number(x.price_cr??0),benim:!!x.mine,ikinci:!!x.second_hand,raf:!!x.
 raf}),govde=ilanlar.filter(x=>!(x.slot??giysiYuvasi(x.model))).slice(0,BUTIK_ASKI_EN).map(kalem),sira={bas:0,boyun:1,ayak:2},taki=ilanlar.filter(x=>x.slot??giysiYuvasi(x.model)).slice(0,BUTIK_RAF_EN).
 map(kalem).sort((a,b)=>(sira[a.yuva]??3)-(sira[b.yuva]??3)),bolge=v?.region_id??null;return{anahtar:ilanlar.map(x=>x.garment_id+":"+x.price_cr).join(","),bolge,sehir:bolge?bolgeAdi(bolge):"",gece:bolge?
-bolgeGecesi(bolge):0,kapsam:v?.scope??"world",askilar:govde,raf:taki,vitrin:govde[0]??null,toplam:ilanlar.length,ben:{id:ben?.id??"",ad:ben?.ad??"",gorunus:ben?.gorunus??null,ulke:ben?.ulke??null}}}function butik2b(d){
-const g0=Math.round((d.gece??0)*20)/20,karis=(a,b,t)=>epRenkKaris(a,b,t),alan=(x,y,w,h)=>`<rect x="${Math.round(x)}" y="${Math.round(y)}" width="${Math.round(w)}" height="${Math.round(h)}" fill="trans\
-parent"/>`,etiket=(x,y,k)=>`<rect x="${x-15}" y="${y}" width="30" height="11" rx="2" fill="${k.ikinci?"#7FA7C9":k.raf?"#F1E4C6":"#E2B54A"}"/>
-    <text x="${x}" y="${y+8.2}" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1E1E22">${esc(kr(k.fiyat))}</text>`,askilar=d.askilar.map((k,i)=>{const ray=i<5?0:1,j=i%5,x=238+j*50+ray*0,
-y=ray?182:66;return`<g data-butik-sec="giysi" data-id="${esc(k.id)}" class="butik2b-tik${k.benim?" benim":""}" data-model="${esc(k.model)}">${alan(x-22,y-6,44,96)}
-      ${giysiSvg(k.model,k.renk1,k.renk2,k.kalite,{kutu:[x-22,y-6,44,61.6],desen:k.desen})}${etiket(x,y+70,k)}</g>`}).join(""),katlar={bas:[],boyun:[],ayak:[]};for(const k of d.raf)(katlar[k.yuva]??katlar.
-bas).push(k);const raf=["bas","boyun","ayak"].map((y,kat)=>katlar[y].slice(0,3).map((k,j)=>{const x=527+j*34,yy=50+kat*92;return`<g data-butik-sec="giysi" data-id="${esc(k.id)}" class="butik2b-tik${k.
-benim?" benim":""}" data-model="${esc(k.model)}">${alan(x-16,yy,32,74)}
-      ${giysiSvg(k.model,k.renk1,k.renk2,k.kalite,{kutu:[x-16,yy,32,44.8],desen:k.desen,aski:!1})}${etiket(x,yy+50,k)}</g>`}).join("")).join(""),vt=d.vitrin,takiYeri={bas:[93,71.7,34,47.6],boyun:[95,116,
-30,42],ayak:[116,254,40,56]},mankenTaki=["bas","boyun","ayak"].map(y=>d.raf.find(k=>k.yuva===y)).filter(Boolean).map(k=>giysiSvg(k.model,k.renk1,k.renk2,k.kalite,{aski:!1,kutu:takiYeri[k.yuva],desen:k.
-desen})).join(""),manken=`<g ${vt?`data-butik-sec="giysi" data-id="${esc(vt.id)}" class="butik2b-tik${vt.benim?" benim":""}"`:""} id="butik2b-vitrin">${alan(40,56,140,250)}
-      <ellipse cx="110" cy="300" rx="26" ry="6" fill="#5B3D28"/><rect x="108" y="230" width="4" height="70" fill="#5B3D28"/>
-      ${vt?giysiSvg(vt.model,vt.renk1,vt.renk2,vt.kalite,{aski:!1,kutu:[72,120,76,106.4],desen:vt.desen}):'<path d="M90 130 Q110 120 130 130 L126 200 Q110 212 94 200 Z" fill="#E9DCC3"/>'}
-      <circle cx="110" cy="112" r="11" fill="#E9DCC3"/>${mankenTaki}</g>`,satici=`<g data-butik-sec="satici" class="butik2b-tik" id="butik2b-satici">${alan(408,226,70,90)}
-      <rect x="430" y="246" width="26" height="34" rx="8" fill="#F1EADB"/><rect x="432" y="250" width="22" height="30" rx="6" fill="#D9A548"/>
-      <circle cx="443" cy="234" r="11" fill="#D7A07A"/><circle cx="443" cy="221" r="5.5" fill="#4A3326"/>
-      <rect x="392" y="276" width="104" height="38" rx="3" fill="#8B6B4A"/><rect x="388" y="272" width="112" height="7" rx="2" fill="#6B4E36"/></g>`,ayna=`<g data-butik-sec="ayna" class="butik2b-tik" \
-id="butik2b-ayna">${alan(626,60,56,250)}
-      <rect x="630" y="64" width="48" height="236" rx="6" fill="#6B4A32"/><rect x="636" y="70" width="36" height="224" rx="4" fill="${karis("#CFE0E6","#2A3444",g0*.7)}"/>
-      <path d="M642 284 L652 284 L668 84 L658 84 Z" fill="#FFFFFF" opacity=".35"/></g>`;return`<svg viewBox="0 0 700 340" role="img" aria-label="${esc(\u00E7("Butik (2B): vitrin, ask\u0131lar, aksesuar raf\
-\u0131, ayna ve sat\u0131c\u0131"))}" data-giysi="${d.askilar.length}" data-taki="${d.raf.length}" data-vitrin="${esc(vt?.model??"")}">
-    <rect x="-600" y="-400" width="1900" height="1180" fill="${karis("#EFE6D8","#1A1D2A",g0*.85)}"/>
-    <rect x="12" y="14" width="676" height="300" fill="${karis("#E9DCC9","#2A2A36",g0*.6)}"/>
-    <rect x="12" y="300" width="676" height="30" fill="${karis("#B89A72","#3A3028",g0*.55)}"/>
-    ${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${12+i*76}" y="14" width="38" height="286" fill="${karis("#E3D3B9","#262634",g0*.6)}" opacity=".55"/>`).join("")}
-    <rect x="30" y="40" width="160" height="270" rx="4" fill="#5B3D28"/><rect x="38" y="48" width="144" height="254" fill="${karis("#DDEBF2","#1C2A44",g0)}" opacity=".9"/>
-    <text x="110" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#5B3D28">${esc(\u00E7("Vitrin"))}</text>
-    ${manken}
-    <rect x="206" y="58" width="262" height="5" rx="2" fill="#AEB6BC"/><rect x="206" y="174" width="262" height="5" rx="2" fill="#AEB6BC"/>
-    <rect x="206" y="58" width="4" height="246" fill="#8E969C"/><rect x="464" y="58" width="4" height="246" fill="#8E969C"/>
-    ${askilar||`<text x="337" y="140" text-anchor="middle" font-size="12" fill="#6B5E50">${esc(\u00E7("Ask\u0131lar bo\u015F"))}</text>`}
-    <rect x="500" y="40" width="112" height="270" rx="3" fill="#8B6B4A"/>${[0,1,2].map(i=>`<rect x="504" y="${124+i*92}" width="104" height="6" fill="#6B4E36"/>`).join("")}
-    ${raf}
-    ${satici}${ayna}
-  </svg>`}let butik3bOrnek=null;const ButikSahnesi=(()=>{function ac(){const el=document.createElement("section");el.className="kart butik-dukkan",el.id="butik-dukkan";let d=null,hata3b=!1,kapandi=!1,
-odakX=[-1,1,.95];const mod3b=()=>Gorunum.uc()&&!hata3b;let mod=mod3b()?"3b":"2b";const dinleyici={},sec=(ne,id)=>dinleyici.sec?.({ne,id}),ikiBBagla=kok=>{for(const g of $$("[data-butik-sec]",kok))g.addEventListener(
-"click",e=>{e.stopPropagation(),sec(g.dataset.butikSec,g.dataset.id??null)})},yazi=x=>x.toplam?\u00E7("Ask\u0131larda {a} giysi, rafta {b} aksesuar. Terzinin giysisine dokun: fiyat\u0131 ve sat\u0131n alma penceresi\
-; krem etiketli haz\u0131r giysiye dokun: aynada dene.",{a:x.askilar.length,b:x.raf.length}):\u00E7("Butik bug\xFCn bo\u015F; terziler dikip sat\u0131\u015Fa koyunca ask\u0131lar dolar.");function ciz(){
-d&&(el.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("D\xFCkk\xE2n")}${d.sehir&&d.kapsam==="city"?" \xB7 "+esc(d.sehir):""}</p>
-          <h2 class="b2" id="butik-dukkan-baslik">${esc(d.toplam?\u00E7("Buti\u011Fe ho\u015F geldin"):\u00E7("Butik bo\u015F"))}</h2></div>
-          ${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="butik-mod" aria-pressed="${mod==="2b"}" title="${mod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7(
-"3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${mod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
-        <div class="butik-sahne sahne3b" id="butik-sahne" data-mod="${mod}">
-          ${mod==="3b"?`<div class="yukleniyor butik-on${butik3bOrnek&&Uc.cizici?.etkin===butik3bOrnek?" bitti":""}" id="butik-yukleniyor" aria-label="${\u00E7("Butik a\xE7\u0131l\u0131yor\u2026")}">${butik2b(
-d)}</div>`:""}
-          <div class="butik-2b" id="butik-2b"${mod==="3b"?" hidden":""}>${mod==="2b"?butik2b(d):""}</div>
-        </div>
-        <p class="kucuk" style="margin-top:8px" id="butik-dukkan-yazi">${esc(yazi(d))}</p>`,$("#butik-mod",el)?.addEventListener("click",()=>{hata3b=!1;const ikiB=mod==="3b";Gorunum.ayarla(ikiB?"2b":"\
-3b"),tost(ikiB?\u00E7("Hafif g\xF6r\xFCn\xFCm (2B) se\xE7ildi. Ayarlar'dan de\u011Fi\u015Ftirebilirsin."):\u00E7("3B g\xF6r\xFCn\xFCm se\xE7ildi."),"layers")}),ikiBBagla($("#butik-2b",el)),sahneBagla())}
-const etkin3b=()=>mod==="3b"&&butik3bOrnek&&Uc.cizici?.etkin===butik3bOrnek;function sahneBirak(){butik3bOrnek&&Uc.cizici?.etkin===butik3bOrnek&&Uc.cizici.birak(butik3bOrnek)}async function sahneBagla(){
-const kutu=$("#butik-sahne",el);if(!kutu||mod!=="3b"){sahneBirak();return}try{const{THREE,cizici}=await Uc.yukle("98zv_butik3b_veri.js");if(kapandi||mod!=="3b"||$("#butik-sahne",el)!==kutu)return;butik3bOrnek??=
-butik3bKur(THREE,cizici);const a=butik3bOrnek;if(a.dinle("sec",({ne,id})=>sec(ne,id)),a.kapBagla(kutu),a.odak(...odakX),a.durumYaz(d),!cizici.bagla(a,kutu))throw new Error("webgl-bagla");$("#butik-yuk\
-leniyor",kutu)?.classList.add("bitti")}catch(e){if(console.warn("3B butik a\xE7\u0131lamad\u0131:",e),kapandi)return;hata3b=!0,mod="2b",tost(\u00E7("3B sahne bu cihazda a\xE7\u0131lamad\u0131; hafif g\xF6r\xFCn\xFCm g\xF6ster\
-iliyor."),"layers"),ciz()}}function tazeCiz(){const b=$("#butik-dukkan-baslik",el);b&&(b.textContent=d.toplam?\u00E7("Buti\u011Fe ho\u015F geldin"):\u00E7("Butik bo\u015F"));const y=$("#butik-dukkan-y\
-azi",el);if(y&&(y.textContent=yazi(d)),etkin3b())butik3bOrnek.durumYaz(d);else if(mod==="2b"){const k=$("#butik-2b",el);k&&(k.innerHTML=butik2b(d),ikiBBagla(k))}}function yaz(veri2){if(d=butikVerisi(veri2.
-v,veri2.ben),!el.isConnected||!el.childElementCount){ciz();return}tazeCiz(),mod==="3b"&&!etkin3b()&&sahneBagla()}const b1=Gorunum.dinle(()=>{const yeni=mod3b()?"3b":"2b";yeni!==mod&&d&&(mod=yeni,ciz())});
-function kapat(){kapandi=!0,b1(),sahneBirak()}function odak(x0=-1,x1=1,ust=.95){odakX=[x0,x1,ust],etkin3b()&&butik3bOrnek.odak(x0,x1,ust)}return{el,yaz,kapat,odak,birak:sahneBirak,dinle(ad,fn){dinleyici[ad]=
-fn}}}return{ac}})();sinamaYaz({butik2b,butikVerisi,butik3b:()=>butik3bOrnek});const EVCIL_DURAK={yatak:[-2.45,.85,.6],mama:[2.05,.38,0],su:[2.62,.5,0],kilim:[.25,.75,.3],oyuncak:[.95,1.35,1.2],pencere:[
--2.2,-1.45,Math.PI],ben:[.62,-.42,-2.29]},EVCIL_BEN=[0,-.95,0],EVCIL_KAFES=[1.95,-1.75],EVCIL_AKVARYUM=[-1.05,-2.12];function evcilKafesDurus(h,gece=0,t=0,faz=0){if(h.state==="ac"||h.state==="kus")return"\
-kus";if(gece>.6)return"uyu";const kus=h.species==="kus";if(h.state==="acikti")return kus?"otur":"kus";const dilim=Math.floor((t+faz*10)/7)%4;return h.state==="mutlu"?kus?["bekle","oyna","bekle",(h.tricks??
-[]).includes("sarki")?"sarki":"otur"][dilim]:["bekle","yuru","sevin","yuru"][dilim]:kus?["bekle","otur","bekle","ye"][dilim]:["bekle","yuru","bekle","yuru"][dilim]}function evcilDurak(ad,i){if(i&&ad===
-"mama")return[...EVCIL_DURAK.su];const q=EVCIL_DURAK[ad]??EVCIL_DURAK.kilim;return[q[0]+(i?ad==="ben"?-1.25:.8:0),q[1]+(i?.15:0),i&&ad==="ben"?-q[2]:q[2]]}function evcilVerisi(v,ben){const bolge=v?.home?.
-region_id??null;return{bolge,sehir:bolge?bolgeAdi(bolge):"",gece:bolge?bolgeGecesi(bolge):0,hayvanlar:(v?.pets??[]).slice(0,2).map(p=>({id:p.id,name:p.name,species:p.species,breed:p.breed,state:p.state??
-"iyi",food:Number(p.food??50),tricks:p.tricks??[]})),mama:Math.max(0,Math.min(5,Number(v?.food_stock??0))),ben:{id:ben?.id??"",ad:ben?.ad??"",gorunus:ben?.gorunus??null,ulke:ben?.ulke??null}}}function evcilBos(h){
-return h.state==="ac"?["mama","kus",!1]:h.state==="kus"?["yatak","kus",!1]:h.state==="acikti"?["mama","otur",!1]:[null,"bekle",!0]}function evcilDolas(h,sira){const l=h.state==="mutlu"?[["kilim","otur"],
-["oyuncak","oyna"],["ben","sevin"],["pencere","otur"]]:[["kilim","bekle"],["yatak","uyu"],["pencere","otur"],["kilim","yat"]];return l[sira%l.length]}function evcilTabela(d){return d.hayvanlar.length?
-{baslik:d.hayvanlar.length>1?\u00E7("Evin dostlar\u0131"):d.hayvanlar[0].name,satirlar:d.hayvanlar.map(h=>d.hayvanlar.length>1?\u00E7("{ad}: {hal}",{ad:h.name,hal:EVCIL_HAL_AD[h.state]??""}):\u00E7("{\
-cins} \xB7 {hal}",{cins:evcilCinsAdi(h.breed),hal:EVCIL_HAL_AD[h.state]??""}))}:{baslik:\u00E7("Evcil hayvan k\xF6\u015Fesi"),satirlar:[\u00E7("Bar\u0131naktan bir kedi, k\xF6pek, ku\u015F ya da bal\u0131k sahiplen")]}}
-function evcil2b(d,olay=null){const g0=Math.round((d.gece??0)*20)/20,karis=(a,b,t)=>epRenkKaris(a,b,t),T=evcilTabela(d),P=(x,z)=>[350+x*72,176+(z+2.5)*38],alanKutu=(x,y,w,h)=>`<rect x="${Math.round(x)}\
-" y="${Math.round(y)}" width="${Math.round(w)}" height="${Math.round(h)}" fill="transparent"/>`,r=meydanKisiRenk(d.ben.gorunus,d.ben.ad||"?"),[bx,by]=P(EVCIL_BEN[0],EVCIL_BEN[1]),alkis=olay?.tur==="nu\
-mara",ben=d.ben.id?`<g data-evcil-sec="ben"><ellipse cx="${bx}" cy="${by+2}" rx="18" ry="5" fill="#B5543A"/>
+bolgeGecesi(bolge):0,kapsam:v?.scope??"world",askilar:govde,raf:taki,vitrin:govde[0]??null,toplam:ilanlar.length,ben:{id:ben?.id??"",ad:ben?.ad??"",gorunus:ben?.gorunus??null,ulke:ben?.ulke??null}}}let butik3bOrnek=null;
+const ButikSahnesi=(()=>{function ac(){const el=document.createElement("section");el.className="kart butik-dukkan",el.id="butik-dukkan";let d=null,kapandi=!1,kapak=null,bekliyor=!1,odakX=[-1,1,.95];const dinleyici={},
+sec=(ne,id)=>dinleyici.sec?.({ne,id}),yazi=x=>x.toplam?\u00E7("Ask\u0131larda {a} giysi, rafta {b} aksesuar. Terzinin giysisine dokun: fiyat\u0131 ve sat\u0131n alma penceresi; krem etiketli haz\u0131r giysiye dokun: ayn\
+ada dene.",{a:x.askilar.length,b:x.raf.length}):\u00E7("Butik bug\xFCn bo\u015F; terziler dikip sat\u0131\u015Fa koyunca ask\u0131lar dolar.");function ciz(){if(!d)return;const cizilen=etkin3b()&&kapak?.
+durumu==="hazir";kapak?.sahnedenAyir(butik3bOrnek),el.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("D\xFCkk\xE2n")}${d.sehir&&d.kapsam==="city"?" \xB7 "+esc(d.sehir):""}</p>
+          <h2 class="b2" id="butik-dukkan-baslik">${esc(d.toplam?\u00E7("Buti\u011Fe ho\u015F geldin"):\u00E7("Butik bo\u015F"))}</h2></div></div>
+        <div class="butik-sahne sahne3b" id="butik-sahne" data-mod="3b">${SahneKapak.html("butik",\u00E7("Butik a\xE7\u0131l\u0131yor\u2026"))}</div>
+        <p class="kucuk" style="margin-top:8px" id="butik-dukkan-yazi">${esc(yazi(d))}</p>`,kapak=SahneKapak.bagla($("#butik-sahne",el),{anahtar:"butik",ad:\u00E7("Butik"),acilis:\u00E7("Butik a\xE7\u0131l\u0131yo\
+r\u2026"),dene:()=>sahneBagla(),hazir:cizilen}),sahneBagla()}const etkin3b=()=>!!butik3bOrnek&&Uc.cizici?.etkin===butik3bOrnek&&!!kapak?.benim(butik3bOrnek);function sahneBirak(){butik3bOrnek&&kapak?.
+benim(butik3bOrnek)&&Uc.cizici?.etkin===butik3bOrnek&&Uc.cizici.birak(butik3bOrnek),kapak?.sahnedenAyir(butik3bOrnek)}async function sahneBagla(){const kutu=$("#butik-sahne",el),k=kapak;if(!(!kutu||!k||
+kapandi||bekliyor)){if(k.telefonda()){k.durum("telefon");return}if(!Gorunum.uc()){k.durum("hata");return}bekliyor=!0,k.durumu!=="hazir"&&k.durum("bekliyor");try{const{THREE,cizici}=await Uc.yukle("98z\
+v_butik3b_veri.js");if(kapandi||$("#butik-sahne",el)!==kutu)return;butik3bOrnek??=butik3bKur(THREE,cizici);const a=butik3bOrnek;if(k.sahneyeBagla(a),a.dinle("sec",({ne,id})=>sec(ne,id)),a.kapBagla(kutu),
+a.odak(...odakX),a.durumYaz(d),!cizici.bagla(a,kutu))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B butik a\xE7\u0131lamad\u0131:",e),kapandi||$("#butik-sahne",el)!==kutu)return;sahneBirak(),
+k.durum("hata")}finally{bekliyor=!1}}}function tazeCiz(){const b=$("#butik-dukkan-baslik",el);b&&(b.textContent=d.toplam?\u00E7("Buti\u011Fe ho\u015F geldin"):\u00E7("Butik bo\u015F"));const y=$("#but\
+ik-dukkan-yazi",el);y&&(y.textContent=yazi(d)),etkin3b()&&butik3bOrnek.durumYaz(d)}function yaz(veri2){if(d=butikVerisi(veri2.v,veri2.ben),!el.isConnected||!el.childElementCount){ciz();return}tazeCiz(),
+etkin3b()||sahneBagla()}const b1=Gorunum.dinle(()=>{!d||!kapak||(Gorunum.uc()?etkin3b()||sahneBagla():(sahneBirak(),kapak.durum("hata")))});function kapat(){kapandi=!0,b1(),sahneBirak()}function odak(x0=-1,x1=1,ust=.95){
+odakX=[x0,x1,ust],etkin3b()&&butik3bOrnek.odak(x0,x1,ust)}return{el,yaz,kapat,odak,birak:sahneBirak,dinle(ad,fn){dinleyici[ad]=fn}}}return{ac}})();sinamaYaz({butikVerisi,butik3b:()=>butik3bOrnek});const EVCIL_DURAK={
+yatak:[-2.45,.85,.6],mama:[2.05,.38,0],su:[2.62,.5,0],kilim:[.25,.75,.3],oyuncak:[.95,1.35,1.2],pencere:[-2.2,-1.45,Math.PI],ben:[.62,-.42,-2.29]},EVCIL_BEN=[0,-.95,0],EVCIL_KAFES=[1.95,-1.75],EVCIL_AKVARYUM=[
+-1.05,-2.12];function evcilKafesDurus(h,gece=0,t=0,faz=0){if(h.state==="ac"||h.state==="kus")return"kus";if(gece>.6)return"uyu";const kus=h.species==="kus";if(h.state==="acikti")return kus?"otur":"kus";
+const dilim=Math.floor((t+faz*10)/7)%4;return h.state==="mutlu"?kus?["bekle","oyna","bekle",(h.tricks??[]).includes("sarki")?"sarki":"otur"][dilim]:["bekle","yuru","sevin","yuru"][dilim]:kus?["bekle",
+"otur","bekle","ye"][dilim]:["bekle","yuru","bekle","yuru"][dilim]}function evcilDurak(ad,i){if(i&&ad==="mama")return[...EVCIL_DURAK.su];const q=EVCIL_DURAK[ad]??EVCIL_DURAK.kilim;return[q[0]+(i?ad===
+"ben"?-1.25:.8:0),q[1]+(i?.15:0),i&&ad==="ben"?-q[2]:q[2]]}function evcilVerisi(v,ben){const bolge=v?.home?.region_id??null;return{bolge,sehir:bolge?bolgeAdi(bolge):"",gece:bolge?bolgeGecesi(bolge):0,
+hayvanlar:(v?.pets??[]).slice(0,2).map(p=>({id:p.id,name:p.name,species:p.species,breed:p.breed,state:p.state??"iyi",food:Number(p.food??50),tricks:p.tricks??[]})),mama:Math.max(0,Math.min(5,Number(v?.
+food_stock??0))),ben:{id:ben?.id??"",ad:ben?.ad??"",gorunus:ben?.gorunus??null,ulke:ben?.ulke??null}}}function evcilBos(h){return h.state==="ac"?["mama","kus",!1]:h.state==="kus"?["yatak","kus",!1]:h.
+state==="acikti"?["mama","otur",!1]:[null,"bekle",!0]}function evcilDolas(h,sira){const l=h.state==="mutlu"?[["kilim","otur"],["oyuncak","oyna"],["ben","sevin"],["pencere","otur"]]:[["kilim","bekle"],
+["yatak","uyu"],["pencere","otur"],["kilim","yat"]];return l[sira%l.length]}function evcilTabela(d){return d.hayvanlar.length?{baslik:d.hayvanlar.length>1?\u00E7("Evin dostlar\u0131"):d.hayvanlar[0].name,
+satirlar:d.hayvanlar.map(h=>d.hayvanlar.length>1?\u00E7("{ad}: {hal}",{ad:h.name,hal:EVCIL_HAL_AD[h.state]??""}):\u00E7("{cins} \xB7 {hal}",{cins:evcilCinsAdi(h.breed),hal:EVCIL_HAL_AD[h.state]??""}))}:
+{baslik:\u00E7("Evcil hayvan k\xF6\u015Fesi"),satirlar:[\u00E7("Bar\u0131naktan bir kedi, k\xF6pek, ku\u015F ya da bal\u0131k sahiplen")]}}function evcil2b(d,olay=null){const g0=Math.round((d.gece??0)*
+20)/20,karis=(a,b,t)=>epRenkKaris(a,b,t),T=evcilTabela(d),P=(x,z)=>[350+x*72,176+(z+2.5)*38],alanKutu=(x,y,w,h)=>`<rect x="${Math.round(x)}" y="${Math.round(y)}" width="${Math.round(w)}" height="${Math.
+round(h)}" fill="transparent"/>`,r=meydanKisiRenk(d.ben.gorunus,d.ben.ad||"?"),[bx,by]=P(EVCIL_BEN[0],EVCIL_BEN[1]),alkis=olay?.tur==="numara",ben=d.ben.id?`<g data-evcil-sec="ben"><ellipse cx="${bx}"\
+ cy="${by+2}" rx="18" ry="5" fill="#B5543A"/>
       <g class="hobi2b-kisi ben${alkis?" alkislar":""}" transform="translate(${bx} ${by})"><rect x="-9" y="-30" width="18" height="21" rx="6" fill="${r.giysi}"/>
       <rect x="-12" y="-10" width="24" height="6" rx="3" fill="#3B3B44"/><circle cy="-39" r="9" fill="${r.ten}"/></g></g>`:"",[mx,my]=P(2.32,.8),bos=d.hayvanlar.some(h=>h.state==="ac")||!d.hayvanlar.length,
 kab=`<g data-evcil-sec="mama" class="hobi2b-tik" id="evcil2b-mama">${alanKutu(mx-40,my-20,80,30)}
@@ -14155,37 +14059,8 @@ s.an)})+(s.vaat?" \xB7 "+\u00E7("Vaat kayd\u0131: {karar}",{karar:VAAT_KARAR[s.v
 makalesi {zaman}.",{ad:y.ad,gazete:y.gazete,zaman:zamanOnce(y.an)})}return tur==="yigin"?\u00E7("Gazete y\u0131\u011F\u0131n\u0131: \xFClkenin son {m} makalesi {n} kez okundu.",{m:sayi(d.makale),n:sayi(
 d.okunma)}):tur==="pano"?d.pano.length?\u00E7("Sabah b\xFClteninin panosu: {satir}",{satir:d.pano.join(" \xB7 ")}):\u00E7("Sabah b\xFClteninin panosu bo\u015F: bug\xFCn duyuru ve sonu\xE7lanm\u0131\u015F mesele yok."):
 tur==="makine"?d.baski?\u00E7("Bask\u0131 makinesi \xE7al\u0131\u015F\u0131yor: yeni say\u0131 \xE7\u0131kt\u0131 ({zaman}).",{zaman:zamanOnce(d.sonAn)}):\u00E7("Bask\u0131 makinesi bekliyor; yeni makale y\
-ay\u0131mlan\u0131nca d\xF6ner."):""}function matbaa2b(d){const sayfa=d.sayfalar.map((s,i)=>{const x=70+i%3*92+(i>=3?46:0),y=i>=3?74:30,satirlar=[matbaaKisa(s.baslik,18),s.baslik.length>18?matbaaKisa(
-s.baslik.slice(17),18):""].filter(Boolean);return`<g class="matbaa2b-tik" data-matbaa-sec="sayfa:${i}" transform="translate(${x} ${y})">
-      <rect x="-20" y="0" width="40" height="50" rx="1.5" fill="#F4EEDC" stroke="#9A8B6E" stroke-width=".6"/>
-      <rect x="-3" y="-3" width="6" height="6" fill="#B07A3C"/>
-      <text class="matbaa2b-gazete" x="0" y="9" text-anchor="middle">${esc(matbaaKisa(s.gazete,14))}</text>
-      <line x1="-16" y1="12" x2="16" y2="12" stroke="#3A3226" stroke-width=".5"/>
-      ${satirlar.map((t,j)=>`<text class="matbaa2b-baslik" x="0" y="${21+j*7}" text-anchor="middle">${esc(t)}</text>`).join("")}
-      ${[0,1,2].map(j=>`<line x1="-16" y1="${37+j*4}" x2="16" y2="${37+j*4}" stroke="#B9AE95" stroke-width="1.4"/>`).join("")}
-      ${s.vaat?'<circle cx="13" cy="42" r="5" fill="none" stroke="#B5462F" stroke-width="1"/>':""}
-    </g>`}).join(""),n=matbaaYigin(d.okunma),yigin=Array.from({length:n},(_,i)=>`<rect x="${330+i*7%5-2}" y="${205-i*3.2}" width="44" height="3" fill="${i%2?"#E9E1CB":"#DCD2B8"}" stroke="#A99C80" stro\
-ke-width=".4"/>`).join(""),masalar=d.yazarlar.map((y,i)=>{const x=110+i*62;return`<g class="matbaa2b-tik" data-matbaa-sec="yazar:${i}" transform="translate(${x} 200)">
-      <circle cx="0" cy="-22" r="7" fill="#D9A07A"/><rect x="-9" y="-15" width="18" height="16" rx="4" fill="#4B5D73"/>
-      <rect x="-22" y="0" width="44" height="6" fill="#7A5A3E"/><rect x="-7" y="-5" width="14" height="5" fill="#2E3138"/>
-      <text class="matbaa2b-ad" x="0" y="17" text-anchor="middle">${esc(matbaaKisa(y.ad,12))}</text></g>`}).join(""),pano=(d.pano.length?d.pano:[\u00E7("Bug\xFCn duyuru yok.")]).slice(0,3).map((t,i)=>`\
-<text class="matbaa2b-pano" x="206" y="${150+i*10}">${esc(matbaaKisa(t,46))}</text>`).join("");return`<svg viewBox="0 0 400 250" role="img" aria-label="${esc(\u00E7("Matbaa (2B): bask\u0131 makinesi, ipler\
-de man\u015Fetler, yazarlar\u0131n masalar\u0131, gazete y\u0131\u011F\u0131n\u0131 ve sabah b\xFClteninin panosu"))}" data-sayfa="${d.sayfalar.length}" data-yazar="${d.yazarlar.length}" data-yigin="${n}\
-" data-baski="${d.baski?1:0}">
-    <rect width="400" height="250" fill="#E8DFCC"/><rect y="170" width="400" height="80" fill="#B9A587"/>
-    <text class="matbaa2b-tabela" x="${400/2}" y="16" text-anchor="middle">${esc(\u00E7("{ulke} Matbaas\u0131",{ulke:ulkeAdi(d.ulke??"")}).toLocaleUpperCase(DIL.yerel))}</text>
-    <line x1="20" y1="30" x2="380" y2="30" stroke="#6B5A44" stroke-width="1"/><line x1="60" y1="74" x2="340" y2="74" stroke="#6B5A44" stroke-width="1"/>
-    ${sayfa||`<text class="matbaa2b-bos" x="${400/2}" y="60" text-anchor="middle">${esc(\u00E7("Hen\xFCz makale yok"))}</text>`}
-    <g class="matbaa2b-tik" data-matbaa-sec="makine"><rect x="22" y="128" width="78" height="58" rx="4" fill="#3F5249"/>
-      ${[0,1,2].map(j=>`<circle cx="${40+j*21}" cy="146" r="9" fill="#9AA6A0" stroke="#2C3934" stroke-width="1.5"/>`).join("")}
-      <rect x="30" y="160" width="62" height="14" fill="#F4EEDC"/><text class="matbaa2b-ad" x="61" y="196" text-anchor="middle">${esc(d.baski?\u00E7("bas\u0131l\u0131yor"):\u00E7("bekliyor"))}</text><\
-/g>
-    <g class="matbaa2b-tik" data-matbaa-sec="pano"><rect x="198" y="132" width="122" height="38" rx="2" fill="#2F4A3C" stroke="#7A5A3E" stroke-width="2"/>
-      <text class="matbaa2b-pano-baslik" x="206" y="142">${esc(\u00E7("Sabah b\xFClteni"))}</text>${pano}</g>
-    <g class="matbaa2b-tik" data-matbaa-sec="yigin">${yigin}<text class="matbaa2b-ad" x="352" y="222" text-anchor="middle">${esc(\u00E7("{n} okunma",{n:sayi(d.okunma)}))}</text></g>
-    ${masalar}
-  </svg>`}const MATBAA_BOLUM="#A88BE0";function matbaaDefneSozu(d){const s=d?.sayfalar??[];if(!s.length)return{soz:\u00E7("\xDClkede hen\xFCz makale yok. Gazeteni kur, ilk haberi sen yaz!"),eylem:{tur:"\
-git",rota:"hayat/medya",ad:\u00E7("Medya'ya git"),ik:"notebook-pen"}};if(d.baski)return{soz:\u00E7("Yeni say\u0131 bas\u0131l\u0131yor, makine d\xF6n\xFCyor! {gazete} yaz\u0131yor: \u201C{baslik}\u201D.",
+ay\u0131mlan\u0131nca d\xF6ner."):""}const MATBAA_BOLUM="#A88BE0";function matbaaDefneSozu(d){const s=d?.sayfalar??[];if(!s.length)return{soz:\u00E7("\xDClkede hen\xFCz makale yok. Gazeteni kur, ilk haberi \
+sen yaz!"),eylem:{tur:"git",rota:"hayat/medya",ad:\u00E7("Medya'ya git"),ik:"notebook-pen"}};if(d.baski)return{soz:\u00E7("Yeni say\u0131 bas\u0131l\u0131yor, makine d\xF6n\xFCyor! {gazete} yaz\u0131yor: \u201C{baslik}\u201D.",
 {gazete:s[0].gazete,baslik:s[0].baslik}),eylem:{tur:"oku",id:s[0].id,ad:\u00E7("Haberi oku"),ik:"book-open"}};const en=s.reduce((a,x)=>Number(x.okunma)>Number(a.okunma)?x:a,s[0]);return{soz:\u00E7("En\
  \xE7ok okunan haber: \u201C{baslik}\u201D ({gazete}). Sen de yazmak istersen gazeteni Medya'da kurars\u0131n.",{baslik:en.baslik,gazete:en.gazete}),eylem:{tur:"oku",id:en.id,ad:\u00E7("Haberi oku"),ik:"\
 book-open"}}}Kabuk.gecikmeli("sehir/matbaa","ek_98zzr_matbaa");let odaSalon3bOrnek=null;const MESLEK_ODA_FIGUR=16,MESLEK_ODA_ZARF=30,MESLEK_ODA_AD={sanayi:\u00E7("Sanayi Odas\u0131"),ticaret:\u00E7("T\
@@ -14923,4 +14798,4 @@ ene ba\u011Fl\u0131 de\u011Fildir.")}</p>
       <button class="dugme ikincil kucuk-d" data-git="sehir/spor">${ikon("dumbbell")}${\u00E7("Spor salonu")}</button>
       <button class="dugme sade kucuk-d" data-git="hayat/ayarlar">${ikon("settings")}${\u00E7("G\xF6r\xFCn\xFC\u015F\xFCm sabit kals\u0131n")}</button>
     </div>
-  </section>`}Parcalar.tamam("app","2026-12-21-c4a6bf7d-2751401f");
+  </section>`}Parcalar.tamam("app","2026-12-21-f235ea10-f94221f2");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-21-c4a6bf7d-2751401f (uc_43b_cephe_kalabalik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-21-f235ea10-f94221f2 (uc_43b_cephe_kalabalik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const cepheSekiller=new WeakMap;function cepheSekli(THREE,g){if(cepheSekiller.has(g))return cepheSekiller.get(g);const p=g.parameters,en=g instanceof THREE.SphereGeometry?p.widthSegments:g instanceof THREE.
 TorusGeometry?p.tubularSegments:g instanceof THREE.CapsuleGeometry?g.attributes.position.count/(p.radialSegments+1)-1:0;if(!g.index||en<10||!Number.isInteger(en))return g;const boy=g.attributes.position.
 count/(en+1)-1;if(!Number.isInteger(boy)||boy<6)return g;const adim=(x,n)=>x===n?x:x-x%2,yeni=new Map,dizin=[];function esle(j){const i=adim(Math.floor(j/(en+1)),boy)*(en+1)+adim(j%(en+1),en);return yeni.
@@ -61,4 +61,4 @@ ust&&dolu.some(b=>Math.abs(b.x-p.x)<(gen+b.gen)/2&&Math.abs(b.y-y)<9+(b.boy??16)
 transform=`translate(${p.x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`)}}function birak(){if(!birakildi){birakildi=!0;for(const id of yakin.keys())sil(id);for(const[ad,ag]of Object.entries(
 aglar))ag.geometry.dispose(),ag.material.dispose(),ag.dispose(),delete aglar[ad];halka.geometry.dispose(),halka.material.dispose(),mat.dispose(),kok.removeFromParent(),kok.clear(),veri=ben=null,kim.clear(),
 bekleyen.clear(),sinirDisi.clear(),yerler=[],plan=[]}}function olc(){return{toplam:veri?.kisiler.size??0,cizilen:yerler.length,benYakin:!!ben&&yakin.has(ben.id),ates,kalite,yakin:yakin.size,orta:aglar.
-orta?.count??0,uzak:aglar.uzak?.count??0}}return{yaz,guncelle,etiketler,sozYeri,kendi,olc,birak}}Parcalar.tamam("uc_43b_cephe_kalabalik3b","2026-12-21-c4a6bf7d-2751401f");
+orta?.count??0,uzak:aglar.uzak?.count??0}}return{yaz,guncelle,etiketler,sozYeri,kendi,olc,birak}}Parcalar.tamam("uc_43b_cephe_kalabalik3b","2026-12-21-f235ea10-f94221f2");
