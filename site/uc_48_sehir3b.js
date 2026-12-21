@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-21-588e06cf-cf3f4921 (uc_48_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-21-c4a6bf7d-2751401f (uc_48_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehir3bKur(THREE,OrbitControls,mergeGeometries,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,R=SEHIR_R,HALKA=SEHIR_HALKA,BANT=SEHIR_BANT,CADDE=SEHIR_CADDE,
 MEYDAN_R=SEHIR_MEYDAN_R,PALET=SEHIR_PALET,ISLETME_EN_COK=SEHIR_ISLETME_EN_COK,KAT=.44,CADDE_GEN=.95,HALKA_GEN=.62,DERECE=Math.PI/180,MAHALLE_BANT={merkez:1,ic:2,ara:3,kenar:4},ISCI_EN_COK=24,YAYA_EN_COK=40,
 ARAC_EN_COK=18,MITING_EN_COK=40,VAKIT={aksam:{gunes:"#FFC889",guc:3,gok:"#FFE3BC",yer:"#4E6470",yari:1.2,gece:0,su1:"#2F7E91",su2:"#93C9C1"},gun:{gunes:"#FFF7E8",guc:3.3,gok:"#EAF4FF",yer:"#5C7468",yari:1.5,
@@ -444,4 +444,4 @@ length>0,kirli=!0),canliMi()&&(dumanGuncelle(t),iscileriGuncelle(t,dt),hayatVar(
 t),kirli=!0),s.suMat&&kaliteAdi!=="dusuk"&&!hareketAzalt&&(zaman.value=t,kirli=!0),yagis.visible&&!hareketAzalt&&(havaZaman.value=t,kirli=!0),pusKatman[0].visible&&!hareketAzalt){for(const m of pusKatman)
 m.material.map.offset.set(t*m.userData.hiz%1,t*m.userData.hiz*.6%1);kirli=!0}sahne.fog&&sisMesafe(),donusDurdu&&otoDonus()&&(bosta+=dt,bosta>14&&!dokunuyor&&(kontrol.autoRotate=!0,donusDurdu=!1)),kontrol.
 update()&&(kameraDegisti=!0),kameraDegisti&&(noktalariYerlestir(),kameraDegisti=!1,kirli=!0),gunes.target.position.set(0,0,0)}},cizilmeli(){const c=kirli;return kirli=!1,c}};return sinamaYaz({sehir3b:api}),
-api}Parcalar.tamam("uc_48_sehir3b","2026-12-21-588e06cf-cf3f4921");
+api}Parcalar.tamam("uc_48_sehir3b","2026-12-21-c4a6bf7d-2751401f");

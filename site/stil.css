@@ -2276,34 +2276,7 @@ svg.kapali .santiye2b-arazi { opacity: 0.35; }
 @media (prefers-reduced-motion: reduce) { .parti2b-alkis { animation: none; } }
 /* Belediye binası ve şehir maketi masası (D-136 #1) */
 .bld-oda-sahne { height: 360px; margin-top: 10px; border-radius: var(--r-m); background: #2F3A3E; touch-action: pan-y; }
-.bld-oda-sahne .bld-oda-2b { position: absolute; inset: 0; display: grid; background: #A47B55; }
-.bld-oda-sahne .bld-oda-2b[hidden] { display: none; }
-.bld-oda-sahne .yukleniyor.bld-oda-on { display: grid; place-items: stretch; padding: 0; background: #A47B55; z-index: 1; }
-.bld-oda-2b > svg, .bld-oda-sahne .yukleniyor > svg { width: 100%; height: 100%; }
-.bld2b-pano { font: 800 12px Figtree, system-ui, sans-serif; fill: #1F2A2E; }
-.bld2b-defter { font: 600 10px Figtree, system-ui, sans-serif; fill: #1F2A2E; }
-.bld2b-defter.eksi { fill: #B23A2E; }
-.bld2b-levha { font: 800 10px Figtree, system-ui, sans-serif; fill: #1F2A2E; }
-.bld2b-kasa { font: 700 9px Figtree, system-ui, sans-serif; fill: #FFE7A8; }
-.bld2b-kasa.buyuk { font: 800 12px Figtree, system-ui, sans-serif; fill: #FFFFFF; }
-.bld2b-yol { stroke: #B9AE96; stroke-width: 10; stroke-linecap: round; }
-.bld2b-karo { fill: #F4F1EA; stroke: #A9A79F; stroke-width: 2; }
-.bld2b-proje.bos .bld2b-karo { fill: rgba(244, 241, 234, .55); stroke-dasharray: 6 5; }
-.bld2b-proje.bos .bld2b-ik, .bld2b-proje.bos text { opacity: .55; }
-.bld2b-proje.yapim .bld2b-karo { fill: #F6E3B4; stroke: #D9A548; }
-.bld2b-proje.acik .bld2b-karo { fill: #D5EDDC; stroke: #2F8F62; filter: drop-shadow(0 0 4px rgba(47, 143, 98, .55)); }
-.bld2b-proje.askida .bld2b-karo { fill: #DAD7D1; stroke: #C65A3B; }
-.bld2b-iskele { stroke: #B68A4E; stroke-width: 2; opacity: .55; fill: none; }
-.bld2b-ik { color: #1F2A2E; }
-.bld2b-ad { font: 800 11px Figtree, system-ui, sans-serif; fill: #1F2A2E; }
-.bld2b-durum { font: 700 10px Figtree, system-ui, sans-serif; fill: #5B4532; }
-.bld2b-proje.acik .bld2b-durum { fill: #2F6B4F; }
-.bld2b-proje.askida .bld2b-durum { fill: #B23A2E; }
-.bld2b-cubuk-bos { fill: rgba(0, 0, 0, .12); }
-.bld2b-cubuk { fill: #A9A79F; }
-.bld2b-proje.yapim .bld2b-cubuk { fill: #D9A548; }
-.bld2b-proje.acik .bld2b-cubuk { fill: #2F8F62; }
-.bld2b-proje.askida .bld2b-cubuk { fill: #C65A3B; }
+.bld-oda-sahne > .sahne-kapak { background: #2F3A3E; }   /* D-373: 2B yok; kapak sahnenin renginde */
 @media (max-width: 560px) { .bld-oda-sahne { height: 250px; } }
 /* Oy kabini ve sandık anı (D-136 #8): bütün gizli oylarda aynı pencere; 3B ya da 2B */
 .kabin-pencere { width: min(640px, 100%); }
@@ -2356,17 +2329,7 @@ svg.kapali .santiye2b-arazi { opacity: 0.35; }
 /* Diplomasi salonu (D-110 #13) */
 .diplomasi-kart { margin-bottom: 12px; }
 .diplomasi-sahne { height: 380px; margin-top: 12px; border-radius: var(--r-m); background: #ECE5D6; touch-action: pan-y; }
-.diplomasi-sahne .yukleniyor.diplomasi-on { display: grid; place-items: stretch; padding: 0; background: #ECE5D6; z-index: 1; }
-.diplomasi-sahne .yukleniyor.diplomasi-on svg, .diplomasi-2b svg { width: 100%; height: 100%; }
-.diplomasi-2b { position: absolute; inset: 0; display: grid; }
-.diplomasi-2b[hidden] { display: none; }
-.diplomasi2b-tik { cursor: pointer; }
-.diplomasi2b-elci { animation: diplomasi2b-elci 1.6s ease-in-out infinite; }
-@keyframes diplomasi2b-elci { 50% { transform: translateY(-1.5px); } }
-.diplomasi2b-toren { animation: diplomasi2b-toren 7s ease-out 1 both; }
-@keyframes diplomasi2b-toren { 0% { opacity: 0; } 8%, 80% { opacity: 1; } 100% { opacity: 0; } }
-.diplomasi2b-yeni { animation: diplomasi2b-yeni 7s ease-out 1 both; }
-@keyframes diplomasi2b-yeni { 0%, 60% { opacity: 0; transform: translateY(8px); } 75%, 100% { opacity: 1; transform: none; } }
+.diplomasi-sahne > .sahne-kapak { background: #ECE5D6; }   /* D-373: 2B yok; kapak sahnenin renginde */
 .antlasma.antlasma-vurgu { box-shadow: 0 0 0 3px #D9A548; transition: box-shadow 0.3s; }
 @media (max-width: 860px) { .diplomasi-sahne { height: 260px; } }
 /* Gece cephesi (D-100 #4, D-110 #12): hedef bölgede gece ise arenanın göğü kararır (3B sahnenin ışığı da kısılır) */
@@ -2405,7 +2368,7 @@ svg.kapali .santiye2b-arazi { opacity: 0.35; }
 .s2b-afis { stroke: #F7F2E6; stroke-width: 0.08; }
 @media (max-width: 860px) { .sandik-sahne { height: 260px; } }
 @media (prefers-reduced-motion: reduce) {
-  .baskent2b-siren, .baskent2b-kamyon, .baskent2b-paralar circle, .baskent2b-yaya, .baskent2b-asker, .sandik2b-aday, .sandik2b-secmen, .karargah2b-asker, .karargah2b-kamyon, .karargah2b-ates, .karargah2b-cekilen, .diplomasi2b-elci, .diplomasi2b-toren, .diplomasi2b-yeni { animation: none; }
+  .baskent2b-siren, .baskent2b-kamyon, .baskent2b-paralar circle, .baskent2b-yaya, .baskent2b-asker, .sandik2b-aday, .sandik2b-secmen, .karargah2b-asker, .karargah2b-kamyon, .karargah2b-ates, .karargah2b-cekilen { animation: none; }
   .baskent2b-kamyon { transform: translateX(612px); }
 }
 
@@ -4975,30 +4938,12 @@ ul.liste, ol.liste { list-style: none; margin: 0; padding: 0; }
   .millet-turnuva .liste-ikon, .kursu-liste .liste-ikon { width: 40px; height: 40px; }
 }
 
-/* Başkanlık makamı (D-165 #2; T-38): Özet'teki Başkan kartından açılan pencere; 3B ya da 2B */
+/* Başkanlık makamı (D-165 #2; T-38): Özet'teki Başkan kartından açılan pencere; 3B (D-373: 2B'si kalktı; kapak .sahne-kapak) */
 .makam-pencere { width: min(760px, 100%); }
 .makam-sahne { height: 360px; margin-top: 10px; border-radius: var(--r-m); background: #2B3236; overflow: hidden; touch-action: pan-y; }
-.makam-sahne .makam-2b { position: absolute; inset: 0; display: grid; background: #8E6A48; }
-.makam-sahne .makam-2b[hidden] { display: none; }
-.makam-2b > svg { width: 100%; height: 100%; }
+.makam-sahne > .sahne-kapak { background: #2B3236; }
 .makam-pencere .pencere-dugmeler { flex-wrap: wrap; }
 .makam-dugmeler { display: contents; }
-.mk2b-tik { cursor: pointer; }
-.mk2b-tik:hover, .mk2b-tik:focus-visible { filter: brightness(1.12); }
-.mk2b-cerceve { fill: #6B4A32; }
-.mk2b-portre.gorevde .mk2b-cerceve { fill: #C9A55A; }
-.mk2b-portre-ad { font: 800 6.5px Figtree, system-ui, sans-serif; fill: #FFFFFF; }
-.mk2b-bos { font: 700 11px Figtree, system-ui, sans-serif; fill: #6A5A48; }
-.mk2b-pano { font: 800 11px Figtree, system-ui, sans-serif; fill: #1F2A2E; }
-.mk2b-pano-alt { font: 700 10px Figtree, system-ui, sans-serif; fill: #5B4532; }
-.mk2b-emir-ust { font: 800 5.5px Figtree, system-ui, sans-serif; fill: #6A5A48; letter-spacing: .04em; }
-.mk2b-emir { font: 800 10px Figtree, system-ui, sans-serif; fill: #1F2A2E; }
-.mk2b-emir-alt { font: 600 5.5px Figtree, system-ui, sans-serif; fill: #5B4532; }
-.mk2b-levha { font: 800 12px Figtree, system-ui, sans-serif; fill: #1F2A2E; }
-.mk2b-lamba { fill: #5A1A14; }
-.mk2b-lamba.yaniyor { fill: #FF3A2A; animation: mk2b-yanip 1s steps(2, jump-none) infinite; }
-@keyframes mk2b-yanip { 50% { fill: #5A1A14; } }
-@media (prefers-reduced-motion: reduce) { .mk2b-lamba.yaniyor { animation: none; } }
 @media (max-width: 560px) { .makam-sahne { height: 250px; } }
 
 /* Sezonun tarih filmi (D-165 #1; T-38): haritanın altında film bandı; filmde canlı katmanlar ve bölge kartı gizli */
@@ -7341,7 +7286,7 @@ svg.salla .penalti2b-file { animation: penalti-file 0.5s ease-out; }
 .op .ozk-butce { background: rgba(0, 0, 0, 0.24); border-color: rgba(255, 236, 210, 0.16); }
 .op .ozk-butce > span { color: var(--op-yazi-2); opacity: 1; }
 .op .ozk-butce > b { color: var(--op-altin); }
-/* Belediye binasının görünüm düğmesi (3B ya da 2B) de en az 44 px */
+/* Belediye binasının kartındaki düğmeler de en az 44 px */
 .bld-oda-kart > .kart-bas .dugme { min-height: 44px; }
 .bld-op .koltuk b { color: var(--op-yazi); }
 @media (orientation: landscape) {
@@ -7355,8 +7300,7 @@ svg.salla .penalti2b-file { animation: penalti-file 0.5s ease-out; }
     linear-gradient(180deg, rgba(22, 14, 8, 0.32), rgba(22, 14, 8, 0) 24%); }
   body.yer-modu #bld-ekran #bld-oda-kart .bld-oda-sahne, body.yer-modu #bld-ekran #sandik-kart .sandik-sahne { position: absolute; inset: 0; height: auto;
     margin: 0; border-radius: 0; }
-  /* 2B görünüm panellerin solunda, üst bandın altında */
-  body.yer-modu #bld-ekran .bld-oda-sahne .bld-oda-2b:not([hidden]), body.yer-modu #bld-ekran .bld-oda-sahne .yukleniyor.bld-oda-on,
+  /* Sandık başının 2B görünümü panellerin solunda, üst bandın altında */
   body.yer-modu #bld-ekran #sandik-kart .sandik-2b:not([hidden]), body.yer-modu #bld-ekran #sandik-kart .yukleniyor.sandik-on {
     inset: calc(70px + env(safe-area-inset-top, 0px)) calc(min(43vw, 390px) + 30px) 12px max(14px, env(safe-area-inset-left, 0px)); border-radius: 18px; overflow: hidden; }
   /* Başkent olmayan şehirde sahne yok: belediyenin resmi zemin */
@@ -7932,9 +7876,9 @@ svg.kiv .vinc2b-toz { animation: vinc2b-toz 0.55s ease-out 0.14s; }
 .hedef-biten summary .ik { color: var(--orman); }
 #hedef-yapim { flex-wrap: wrap; }
 
-/* Şehrin ve belediyenin 2B planında yapımdaki proje "yapim" sınıfını taşır; karakter yapımı ekranının kabı da (.yapim; 11b_yapim.js)
-   aynı adı kullandığı için plan işareti gizleniyor ve açık renge dönüyordu (toplu yayının uçtan uca bulgusu, 14 Aralık 2026). */
-.s2b-proje.yapim, .bld2b-proje.yapim { position: static; inset: auto; z-index: auto; overflow: visible; display: inline; visibility: visible;
+/* Şehrin 2B planında yapımdaki proje "yapim" sınıfını taşır; karakter yapımı ekranının kabı da (.yapim; 11b_yapim.js) aynı adı
+   kullandığı için plan işareti gizleniyor ve açık renge dönüyordu (toplu yayının uçtan uca bulgusu, 14 Aralık 2026; belediyenin 2B'si D-373'te kalktı). */
+.s2b-proje.yapim { position: static; inset: auto; z-index: auto; overflow: visible; display: inline; visibility: visible;
   background: none; color: #3E3A36; }
 
 

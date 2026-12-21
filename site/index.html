@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- İçerik güvenlik politikası (D-098): derlemede yazılır (tools/istemci/build.ts); satır içi betiklerin özetleri dahil -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-WLOwKMvao8DrH08upfT7Xn1tMLylbxtOCYLnunpmKAM=' 'sha256-ZGT960yPe6W4/BLCYqvD/+Pcp9UXX4iY0rjBFd3UbsI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co wss://civora-oda-768582.fly.dev; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-WLOwKMvao8DrH08upfT7Xn1tMLylbxtOCYLnunpmKAM=' 'sha256-IIEtDYgj4SSyhIryNQ4C7vZZUIgQV4jErK4CwtS0aTI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co wss://civora-oda-768582.fly.dev; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Civora</title>
 <meta name="description" content="Civora: gerçek dünya haritasında, ülkeleri oyuncuların yönettiği strateji oyunu.">
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
-<link rel="stylesheet" href="stil.css?v=2026-12-21-588e06cf-cf3f4921">
+<link rel="stylesheet" href="stil.css?v=2026-12-21-c4a6bf7d-2751401f">
 <script type="importmap">{"imports":{"three":"./three/0.160.0/three.module.min.js","three/addons/":"./three/0.160.0/addons/"}}</script>
 </head>
 <body>
@@ -65,7 +65,7 @@
       var onYukle = en ? ["veri/en.js", "app.js"] : ["app.js"];
       for (var j = 0; j < onYukle.length; j++) {
         var l = document.createElement("link");
-        l.rel = "preload"; l.as = "script"; l.href = onYukle[j] + "?v=2026-12-21-588e06cf-cf3f4921";
+        l.rel = "preload"; l.as = "script"; l.href = onYukle[j] + "?v=2026-12-21-c4a6bf7d-2751401f";
         document.head.appendChild(l);
       }
     }
@@ -73,7 +73,7 @@
                       : [["acilis.js", "acilis"]];
     for (var i = 0; i < parcalar.length; i++) {
       var b = document.createElement("script");
-      b.src = parcalar[i][0] + "?v=2026-12-21-588e06cf-cf3f4921";
+      b.src = parcalar[i][0] + "?v=2026-12-21-c4a6bf7d-2751401f";
       b.async = false;
       b.setAttribute("data-parca", parcalar[i][1]);
       b.onerror = function () { this.setAttribute("data-parca-durum", "hata"); };
