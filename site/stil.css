@@ -4073,27 +4073,14 @@ div.mekan-istekler .liste-satir .satir { gap: 6px; flex-wrap: wrap; justify-cont
 
 /* ---------- Doktor ve öğretmen (D-143): sağlık ocağı, sınıf, yorgunluk ---------- */
 .saglik-kart, .sinif-kart { margin-bottom: 20px; }
+/* Sağlık ocağı ve sınıf (D-366: 2B'leri kalktı; kapak .sahne-kapak, kapağın zemini sahnenin rengi) */
 .saglik-sahne { height: 400px; margin-top: 12px; border-radius: var(--r-m); background: #DCE6E2; touch-action: pan-y; }
-.saglik-sahne .yukleniyor.saglik-on { display: grid; place-items: stretch; padding: 0; background: #DCE6E2; z-index: 1; }
+.saglik-sahne > .sahne-kapak { background: #DCE6E2; }
 .sinif-sahne { height: 400px; margin-top: 12px; border-radius: var(--r-m); background: #E8E0D0; touch-action: pan-y; }
-.sinif-sahne .yukleniyor.sinif-on { display: grid; place-items: stretch; padding: 0; background: #E8E0D0; z-index: 1; }
-.saglik-sahne .yukleniyor.saglik-on svg, .saglik-2b svg, .sinif-sahne .yukleniyor.sinif-on svg, .sinif-2b svg { width: 100%; height: 100%; }
-.saglik-2b, .sinif-2b { position: absolute; inset: 0; display: grid; }
-.saglik-2b[hidden], .sinif-2b[hidden] { display: none; }
-.saglik2b-tik, .saglik2b-kisi, .sinif2b-tik, .sinif2b-kisi { cursor: pointer; }
-.saglik2b-kisi.ben .govde, .sinif2b-kisi.ben .govde { stroke: var(--altin); stroke-width: 2.5px; }
-.saglik-sahne[data-mod="2b"], .sinif-sahne[data-mod="2b"] { height: auto; aspect-ratio: 700 / 380; }
-.saglik2b-kisi.muayene { animation: saglik2b-egil 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.saglik2b-kisi.bekler, .sinif2b-kisi.bekler { animation: saglik2b-bekle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.saglik2b-nabiz { stroke-dasharray: 40; animation: saglik2b-nabiz 1.1s linear infinite; }
-.sinif2b-kisi.okur { animation: saglik2b-bekle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.sinif2b-kisi.anlatir { animation: sinif2b-anlat 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes saglik2b-egil { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+.sinif-sahne > .sahne-kapak { background: #E8E0D0; }
+/* Hobi ekranının 2B kişileri bu kıpırtıyı kullanır */
 @keyframes saglik2b-bekle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px) rotate(-1.5deg); } }
-@keyframes saglik2b-nabiz { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
-@keyframes sinif2b-anlat { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-1px); } }
 @media (max-width: 860px) { .saglik-sahne, .sinif-sahne { height: 280px; } }
-@media (prefers-reduced-motion: reduce) { .saglik2b-kisi, .sinif2b-kisi, .saglik2b-nabiz { animation: none; } }
 .saglik-engel { color: var(--mercan-2); font-weight: 600; }
 .saglik-nobet .liste-ikon .avatar, .ders-satir .liste-ikon .avatar { width: 100%; height: 100%; }
 /* Yorgunluk çubuğu: dolgu ve eşiğin çizgisi */
