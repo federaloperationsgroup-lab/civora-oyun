@@ -2234,17 +2234,8 @@ svg.kapali .santiye2b-arazi { opacity: 0.35; }
 
 /* ---------- Seyahat: yolculuk (D-110 #6), 3B yaşayan sahne ya da 2B şerit ---------- */
 .yolculuk-sahne { height: 300px; margin-top: 12px; border-radius: var(--r-m); background: #CFE8F2; touch-action: pan-y; }
-.yolculuk-sahne .yukleniyor.yolculuk-on { display: grid; place-items: stretch; padding: 0; background: #CFE8F2; z-index: 1; }
-.yolculuk-sahne .yukleniyor.yolculuk-on svg, .yolculuk-2b svg { width: 100%; height: 100%; }
-.yolculuk-2b { position: absolute; inset: 0; display: grid; }
-.yolculuk-2b[hidden] { display: none; }
-.yolculuk-2b [data-yol2b-arac] { cursor: pointer; }
-.yol2b-tabela { font: 700 9px sans-serif; fill: #F4F1E8; }
-.yol2b-cizgi { stroke: #F2EBD8; stroke-width: 1.6; stroke-dasharray: 8 8; }
-.yol2b-cizgi.akiyor { animation: yol2b-akis 0.6s linear infinite; }
-@keyframes yol2b-akis { to { stroke-dashoffset: 16; } }
+.yolculuk-sahne > .sahne-kapak { background: #CFE8F2; }   /* D-370: 2B yok; kapak sahnenin renginde */
 @media (max-width: 860px) { .yolculuk-sahne { height: 240px; } }
-@media (prefers-reduced-motion: reduce) { .yol2b-cizgi.akiyor { animation: none; } }
 
 /* ---------- Gölge → Kara borsa: gece sokağı (D-110 #7), 3B yaşayan sahne ya da 2B ---------- */
 .sokak-kart { margin-top: 12px; }
@@ -2491,25 +2482,8 @@ svg.kapali .santiye2b-arazi { opacity: 0.35; }
 /* İşbirliği akışı (D-110 #14) */
 .akis-kart { margin-bottom: 12px; }
 .akis-sahne { height: 360px; margin-top: 12px; border-radius: var(--r-m); background: #E6EDEC; touch-action: pan-y; }
-.akis-sahne .yukleniyor.akis-on { display: grid; place-items: stretch; padding: 0; background: #E6EDEC; z-index: 1; }
-.akis-sahne .yukleniyor.akis-on svg, .akis-2b svg { width: 100%; height: 100%; }
-.akis-2b { position: absolute; inset: 0; display: grid; }
-.akis-2b[hidden] { display: none; }
-.akis2b-tik { cursor: pointer; }
-.akis2b-arac, .akis2b-ucak { animation-timing-function: linear; animation-iteration-count: infinite; }
-.akis2b-sag { animation-name: akis2b-sag; }
-.akis2b-sol { animation-name: akis2b-sol; }
-.akis2b-ucak { animation-duration: 8s; }
-@keyframes akis2b-sag { 0% { transform: translateX(150px); opacity: 0; } 6%, 94% { opacity: 1; } 100% { transform: translateX(550px); opacity: 0; } }
-@keyframes akis2b-sol { 0% { transform: translateX(550px) scaleX(-1); opacity: 0; } 6%, 94% { opacity: 1; } 100% { transform: translateX(150px) scaleX(-1); opacity: 0; } }
-.akis2b-gidip { animation: akis2b-gidip 20s linear infinite; }
-.akis2b-feribot { animation-duration: 26s; }
-@keyframes akis2b-gidip { 0%, 100% { transform: translateX(170px); } 50% { transform: translateX(530px); } }
-@media (max-width: 860px) { .akis-sahne { height: 250px; } .akis-sahne[data-mod="2b"] { height: auto; aspect-ratio: 700 / 360; } }
-@media (prefers-reduced-motion: reduce) {
-  .akis2b-arac, .akis2b-ucak, .akis2b-gidip { animation: none; }
-  .akis2b-sag { transform: translateX(330px); } .akis2b-sol { transform: translateX(420px) scaleX(-1); } .akis2b-gidip { transform: translateX(350px); }
-}
+.akis-sahne > .sahne-kapak { background: #E6EDEC; }   /* D-370: 2B yok; kapak sahnenin renginde */
+@media (max-width: 860px) { .akis-sahne { height: 250px; } }
 /* Diplomasi salonu (D-110 #13) */
 .diplomasi-kart { margin-bottom: 12px; }
 .diplomasi-sahne { height: 380px; margin-top: 12px; border-radius: var(--r-m); background: #ECE5D6; touch-action: pan-y; }
@@ -9034,7 +9008,6 @@ button.meydan-kopya:focus-visible { outline: 3px solid var(--altin); outline-off
 .tel-eski .kabin-sahne { height: 200px; }
 .tel-eski .egitim-sahne { height: 250px; }
 .tel-eski .akis-sahne { height: 250px; }
-.tel-eski .akis-sahne[data-mod="2b"] { height: auto; aspect-ratio: 700 / 360; }
 .tel-eski .diplomasi-sahne { height: 260px; }
 .tel-eski .karargah-sahne { height: 260px; }
 .tel-eski .sandik-sahne { height: 260px; }
