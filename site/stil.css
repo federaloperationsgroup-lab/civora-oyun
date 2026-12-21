@@ -2486,18 +2486,8 @@ svg.kapali .santiye2b-arazi { opacity: 0.35; }
 /* Eğitim sahası (D-110 #16) */
 .egitim-kart { margin-bottom: 16px; }
 .egitim-sahne { height: 360px; margin-top: 12px; border-radius: var(--r-m); background: #E9E4D8; touch-action: pan-y; }
-.egitim-sahne[data-mod="2b"] { height: auto; aspect-ratio: 700 / 300; }
-.egitim-sahne .yukleniyor.egitim-on { display: grid; place-items: stretch; padding: 0; background: #E9E4D8; z-index: 1; }
-.egitim-sahne .yukleniyor.egitim-on svg, .egitim-2b svg { width: 100%; height: 100%; }
-.egitim-2b { position: absolute; inset: 0; display: grid; }
-.egitim-2b[hidden] { display: none; }
-.egitim2b-levha { font: 800 17px Figtree, system-ui, sans-serif; fill: #3A3324; }
-.egitim2b-sayi { font: 800 22px Figtree, system-ui, sans-serif; fill: #F1EDE2; }
-.egitim2b-not { font: 600 9px Figtree, system-ui, sans-serif; fill: #F1EDE2; }
-.egitim2b-ben { animation: egitim2b-sallan 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes egitim2b-sallan { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.egitim-sahne > .sahne-kapak { background: #E9E4D8; }   /* D-368: 2B yok; kapak sahnenin renginde */
 @media (max-width: 860px) { .egitim-sahne { height: 250px; } }
-@media (prefers-reduced-motion: reduce) { .egitim2b-ben { animation: none; } }
 /* İşbirliği akışı (D-110 #14) */
 .akis-kart { margin-bottom: 12px; }
 .akis-sahne { height: 360px; margin-top: 12px; border-radius: var(--r-m); background: #E6EDEC; touch-action: pan-y; }
@@ -4756,7 +4746,7 @@ button.okey-tas { cursor: pointer; }
 
 /* ---------- Spor salonu (D-153) ---------- */
 .spor-sahne { background: #D9D3C6; }
-.spor-sahne .yukleniyor.hobi-on { background: #D9D3C6; }
+.spor-sahne > .sahne-kapak { background: #D9D3C6; }   /* D-368: 2B yok; kapak sahnenin renginde */
 .spor-kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .spor-antrenman-kart { display: grid; align-content: start; gap: 6px; padding: 12px; border-radius: 14px; border: 1px solid var(--cizgi-2); background: var(--kagit); min-width: 0; }
 .spor-antrenman-kart.kapali { opacity: 0.72; }
@@ -4770,31 +4760,6 @@ button.okey-tas { cursor: pointer; }
 .spor-vucut i { width: 26px; height: 10px; border-radius: 5px; background: var(--kagit-2); border: 1px solid var(--cizgi-2); }
 .spor-vucut i.dolu { background: linear-gradient(90deg, #C65A3B, #E2B54A); border-color: transparent; }
 .spor-vucut .kucuk { margin: 0 0 0 4px; }
-.spor2b-tik, .spor2b-kisi { cursor: pointer; }
-.spor2b-kisi { transform-box: fill-box; transform-origin: center bottom; }
-.spor2b-kisi.ben rect:nth-of-type(3) { stroke: var(--altin); stroke-width: 1.4px; }
-.spor2b-kisi.halter { animation: spor2b-halter 2.4s ease-in-out infinite; }
-.spor2b-kisi.kos { animation: etk2b-kosu 0.3s ease-in-out infinite alternate; }
-.spor2b-kisi.boks { animation: spor2b-boks 0.7s ease-in-out infinite alternate; }
-.spor2b-kisi.esne { animation: spor2b-esne 4s ease-in-out infinite; }
-.spor2b-kisi.gosteri { animation: spor2b-gosteri 1.2s ease-in-out infinite alternate; }
-.spor2b-kisi.antrenor { animation: spor2b-antrenor 1.8s ease-in-out infinite; }
-.spor2b-bant { animation: spor2b-bant 0.6s linear infinite; }
-.spor2b-torba { transform-box: fill-box; transform-origin: center top; animation: spor2b-torba 0.7s ease-in-out infinite alternate; }
-.spor2b-ter circle { animation: spor2b-ter 1.4s ease-in infinite; }
-.spor2b-konfeti rect { animation: spor2b-konfeti 2.2s linear infinite; }
-.spor2b-isilti > rect:first-child { animation: spor2b-isilti 0.8s ease-in-out infinite alternate; }
-@keyframes spor2b-halter { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.78) translateY(2px); } }
-@keyframes spor2b-boks { from { transform: rotate(-3deg); } to { transform: rotate(4deg) translateX(1px); } }
-@keyframes spor2b-esne { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
-@keyframes spor2b-gosteri { from { transform: scale(1); } to { transform: scale(1.06) translateY(-2px); } }
-@keyframes spor2b-bant { to { transform: translateX(-8px); } }
-@keyframes spor2b-torba { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-@keyframes spor2b-ter { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
-@keyframes spor2b-konfeti { 0% { transform: translateY(-20px); opacity: 1; } 100% { transform: translateY(150px) rotate(180deg); opacity: 0; } }
-@keyframes spor2b-isilti { to { stroke: #FFE7A3; stroke-width: 5px; } }
-@keyframes spor2b-antrenor { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-4deg); } 60% { transform: rotate(3deg) translateY(-1px); } }
-@media (prefers-reduced-motion: reduce) { .spor2b-kisi, .spor2b-bant, .spor2b-torba, .spor2b-ter circle, .spor2b-konfeti rect, .spor2b-isilti > rect:first-child { animation: none; } }
 @media (max-width: 560px) { .spor-kartlar { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Halı saha (D-154): saha, kadro, canlı akış, karar penceresi ---------- */
@@ -8444,9 +8409,6 @@ body.saygi-modu :is(.oyun-ust, .oyun-gorev, .oyun-sag, .oyun-kol-alan, .oyun-eyl
   body.yer-modu #spor-salon::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background: linear-gradient(90deg, rgba(22, 14, 8, 0) 46%, rgba(22, 14, 8, 0.42) 70%, rgba(22, 14, 8, 0.66)), linear-gradient(180deg, rgba(22, 14, 8, 0.28), rgba(22, 14, 8, 0) 22%); }
   body.yer-modu #spor-salon .spor-sahne { position: absolute; inset: 0; height: auto; margin: 0; border-radius: 0; }
-  /* 2B katmanı gizliyken (3B açık) sahnenin üstünü örtmez: alete dokunuş tuvale gider (D-338'deki gibi) */
-  body.yer-modu #spor-salon .spor-2b:not([hidden]) { position: absolute; inset: 0; display: grid; place-items: center start; padding: 70px 0 10px; }
-  body.yer-modu #spor-salon .spor-2b svg { width: 56vw; height: auto; max-height: 100%; }
   body.yer-modu .spor-paneller { margin-top: 0 !important; }
   body.yer-modu .spor-paneller > .yigin { gap: 12px; }
   body.yer-modu .spor-paneller .kart { margin: 0 !important; }
