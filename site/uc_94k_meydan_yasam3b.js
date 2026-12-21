@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-21-ef6cb6e0-a8985250 (uc_94k_meydan_yasam3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-21-588e06cf-cf3f4921 (uc_94k_meydan_yasam3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydanYasamKur(THREE,sahne,meydanYuva,kanat){const kok=new THREE.Group;sahne.add(kok);const kil=new THREE.MeshStandardMaterial({vertexColors:!0,roughness:.76}),golge=new THREE.MeshBasicMaterial(
 {transparent:!0,opacity:.29,depthWrite:!1,color:"#321f2b"}),hedef=new THREE.MeshBasicMaterial({visible:!1}),daire=new THREE.CircleGeometry(1,14).rotateX(-Math.PI/2),top=new THREE.SphereGeometry(1,10,7),
 ufak=new THREE.IcosahedronGeometry(1,0),kulak=new THREE.ConeGeometry(1,2,6),renk=new THREE.Color,kaliplar=[];function kalip(parcalar){const g=new THREE.BufferGeometry,pos=[],nor=[],col=[],ind=[];for(const[
@@ -99,4 +99,4 @@ araba(tezgahlar[0],"cicek",p,pazar),araba(tezgahlar[1],mevsim,p,pazar),kisiSayis
 2&&(kisi(halk,4.65,-.23,.9,"sohbet","#427964","#bb7e3f","#efc4a3"),kisi(halk,5.59,.25,-1.44,"sohbet","#8c588e",koyu,"#a96a48"),kisiSayisi+=2,kisiSayisi<bos&&(kisi(halk,4.75,.94,2.77,"sohbet","#cf5942",
 "#663d2b","#d99967"),kisiSayisi++)),ogle&&!yagmur&&kisiSayisi<bos&&(bankta(1,-1,"#48698a","#be825e"),kisiSayisi++)}return guncelle(0,!0),durum()}function guncelle(t,hareketAzalt){for(const yap of hareket)
 yap(hareketAzalt?0:t)}function yenile(){onceki="",son&&yaz(son.d,son.kalite,son.sinir)}function birak(){son=null,hareket.length=0,sahne.remove(kok);for(const m of[kutu,top,oval,tane,halka,yay,boru,kulah,
-kase,taban,golge,...boya.values()])m.dispose()}return{yaz,guncelle,durum,yenile,tezgahlar,birak}}Parcalar.tamam("uc_94k_meydan_yasam3b","2026-12-21-ef6cb6e0-a8985250");
+kase,taban,golge,...boya.values()])m.dispose()}return{yaz,guncelle,durum,yenile,tezgahlar,birak}}Parcalar.tamam("uc_94k_meydan_yasam3b","2026-12-21-588e06cf-cf3f4921");
