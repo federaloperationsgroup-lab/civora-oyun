@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-c31c8197-e556d508 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-22-32b1c767-3de09c85 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DUNYA={ulkeler:{AFG:{ad:"Afganistan",en:"Afghanistan",baskent:"AFG-01",tz:"Asia/Kabul",renk:"#7F9FCB",iso2:"AF"},DEU:{ad:"Almanya",en:"Germany",baskent:"DEU-01",tz:"Europe/Berlin",renk:"#D9A441",
 iso2:"DE"},USA:{ad:"Amerika Birle\u015Fik Devletleri",en:"United States of America",baskent:"USA-01",tz:"America/New_York",renk:"#79A86F",iso2:"US"},AGO:{ad:"Angola",baskent:"AGO-01",tz:"Africa/Luanda",
 renk:"#79A86F",iso2:"AO"},ARG:{ad:"Arjantin",en:"Argentina",baskent:"ARG-01",tz:"America/Argentina/Buenos_Aires",renk:"#7F9FCB",iso2:"AR"},ALB:{ad:"Arnavutluk",en:"Albania",baskent:"ALB-01",tz:"Europe\
@@ -1608,18 +1608,18 @@ function yerelHavaSozu(h,saat=12){return h?h.tur==="yagmur"?h.guclu?\u00E7("Sa\u
 am zaman\u0131."):h.tur==="kar"?h.guclu?\u00E7("Yo\u011Fun kar var; d\u0131\u015Far\u0131da fazla kalma."):\u00E7("Kar ya\u011F\u0131yor; s\u0131k\u0131 giyinmeyi unutma!"):h.tur==="sis"?\u00E7("Sabah\
  sisi var; yolunu dikkatle bul."):h.tur==="bulut"?\u00E7("Hava bulutlu; ya\u011Fmur gelmeden i\u015Flerini bitir derim."):saat>=18||saat<5?\u00E7("Hava a\xE7\u0131k; ak\u015Famlar\u0131 meydanda dola\u015Fmak \xE7ok g\xFCzel."):
 \u00E7("Bug\xFCn hava a\xE7\u0131k; meydanda dola\u015Fmak i\xE7in g\xFCzel bir g\xFCn."):null}function rehberAnmasi(k,ulke){return k==="ece"?\u00E7("{ad} taze {lezzet} getirdi; arabas\u0131 meydan\u0131n k\xF6\u015Fes\
-inde.",{ad:yerelKisi(ulke,"cemal").ad,lezzet:yerelBilgi(ulke).lezzet.ad}):k==="cemal"?\u00E7("{ad} meclisin merdiveninde; mahallenin i\u015Flerini soruyor.",{ad:yerelKisi(ulke,"riza").ad}):k==="riza"?
-\u00E7("\u015Eehirde neler oldu\u011Funu merak ediyorsan {ad} gazete b\xFCfesinin yan\u0131nda.",{ad:yerelKisi(ulke,"defne").ad}):\u00E7("Yeni gelenleri {ad} kar\u015F\u0131l\u0131yor; meydan\u0131n giri\u015Finde bekliyor.",
-{ad:yerelKisi(ulke,"ece").ad})}const yerelSelam=saat=>{const s=Number(saat??12);return s>=5&&s<11?\u00E7("G\xFCnayd\u0131n!"):s>=18&&s<23?\u00E7("\u0130yi ak\u015Famlar!"):\u00E7("Merhaba!")};function rehberSozu(k,x){
-const s=Number(x?.saat??12),b=x?.bayram??null,selam=yerelSelam(s);let konu;if(b&&b.kalan===0)konu=b.kutla;else if(x?.mac)konu=rehberMacSozu(x.mac);else if(b&&b.kalan===1)konu=\u00E7("Yar\u0131n {bayram}; h\
-az\u0131rl\u0131klar tamam.",{bayram:b.ad});else if(b)konu=\u00E7("{n} g\xFCn sonra {bayram}; haz\u0131rl\u0131klar ba\u015Flad\u0131.",{n:b.kalan,bayram:b.ad});else{const sira=(((Math.floor(Date.parse(
-String(x?.gun??"1970-01-01").slice(0,10)+"T00:00:00Z")/864e5)||0)+Math.max(0,YEREL_SIRA.indexOf(k)))%4+4)%4,hava=yerelHavaSozu(x?.hava,s);konu=sira===0&&hava?hava:sira===1?YEREL_SPOR[yerelSpor(x?.ulke)]:
-sira===2?rehberAnmasi(k,x?.ulke):\u00E7("{cay} bug\xFCn \xE7ok canl\u0131; bir \u015Feyler i\xE7meye u\u011Fra.",{cay:yerelBilgi(x?.ulke).cay.ad})}return`${selam} ${konu}`}function rehberMacSozu(m){return m.
-evre==="once"?\u00E7("Bug\xFCn ma\xE7 g\xFCn\xFC! {kulup}, {rakip} ile oynuyor, saat {saat}: forman\u0131 giy, dev ekran\u0131n \xF6n\xFCnde bulu\u015Fal\u0131m.",m):m.evre==="canli"||m.evre==="devre"?
-\u00E7("Ma\xE7 s\xFCr\xFCyor: {kulup} {skor}! Dev ekran\u0131n \xF6n\xFCne gel, birlikte izleyelim.",m):m.sonuc==="galibiyet"?\u00E7("{kulup} kazand\u0131, {skor}! Meydan bayram yeri.",m):\u00E7("Ma\xE7 \
-bitti: {kulup} {skor}. Bir dahaki ma\xE7ta yine buraday\u0131z.",m)}const YEREL_HEDIYE_NOTU={ece:[()=>\u00E7("Sabah y\xFCr\xFCy\xFC\u015F\xFCnde senin i\xE7in not ald\u0131m: Bug\xFCn yeni bir yere u\u011Fra; \u015Fehir seni \u015Fa\u015F\u0131rtacak."),
-()=>\u00E7("K\xFC\xE7\xFCk bir ipucu: Arkada\u015Flar\u0131nla ayn\u0131 masada oturmak keyfini art\u0131r\u0131r.")],cemal:[b=>\u00E7("Al bakal\u0131m, taze {lezzet}! Benden olsun.",{lezzet:b.lezzet.
-ad}),b=>\u00E7("Bug\xFCn tezg\xE2h\u0131n ilki senin: taze {lezzet}, afiyet olsun!",{lezzet:b.lezzet.ad})],riza:[()=>\u00E7("Kom\u015Fular seni sordu; selamlar\u0131 var. \u0130yi ki mahallemizdesin."),
+inde.",{ad:yerelKisi(ulke,"cemal").ad,lezzet:yerelBilgi(ulke).lezzet.ad}):k==="cemal"?\u00E7("{ad} t\xF6ren sahnesinin yan\u0131nda; mahallenin i\u015Flerini soruyor.",{ad:yerelKisi(ulke,"riza").ad}):
+k==="riza"?\u00E7("\u015Eehirde neler oldu\u011Funu merak ediyorsan {ad} gazete b\xFCfesinin yan\u0131nda.",{ad:yerelKisi(ulke,"defne").ad}):\u00E7("Yeni gelenleri {ad} kar\u015F\u0131l\u0131yor; meydan\u0131n giri\u015Finde \
+bekliyor.",{ad:yerelKisi(ulke,"ece").ad})}const yerelSelam=saat=>{const s=Number(saat??12);return s>=5&&s<11?\u00E7("G\xFCnayd\u0131n!"):s>=18&&s<23?\u00E7("\u0130yi ak\u015Famlar!"):\u00E7("Merhaba!")};
+function rehberSozu(k,x){const s=Number(x?.saat??12),b=x?.bayram??null,selam=yerelSelam(s);let konu;if(b&&b.kalan===0)konu=b.kutla;else if(x?.mac)konu=rehberMacSozu(x.mac);else if(b&&b.kalan===1)konu=
+\u00E7("Yar\u0131n {bayram}; haz\u0131rl\u0131klar tamam.",{bayram:b.ad});else if(b)konu=\u00E7("{n} g\xFCn sonra {bayram}; haz\u0131rl\u0131klar ba\u015Flad\u0131.",{n:b.kalan,bayram:b.ad});else{const sira=(((Math.
+floor(Date.parse(String(x?.gun??"1970-01-01").slice(0,10)+"T00:00:00Z")/864e5)||0)+Math.max(0,YEREL_SIRA.indexOf(k)))%4+4)%4,hava=yerelHavaSozu(x?.hava,s);konu=sira===0&&hava?hava:sira===1?YEREL_SPOR[yerelSpor(
+x?.ulke)]:sira===2?rehberAnmasi(k,x?.ulke):\u00E7("{cay} bug\xFCn \xE7ok canl\u0131; bir \u015Feyler i\xE7meye u\u011Fra.",{cay:yerelBilgi(x?.ulke).cay.ad})}return`${selam} ${konu}`}function rehberMacSozu(m){
+return m.evre==="once"?\u00E7("Bug\xFCn ma\xE7 g\xFCn\xFC! {kulup}, {rakip} ile oynuyor, saat {saat}: forman\u0131 giy, dev ekran\u0131n \xF6n\xFCnde bulu\u015Fal\u0131m.",m):m.evre==="canli"||m.evre===
+"devre"?\u00E7("Ma\xE7 s\xFCr\xFCyor: {kulup} {skor}! Dev ekran\u0131n \xF6n\xFCne gel, birlikte izleyelim.",m):m.sonuc==="galibiyet"?\u00E7("{kulup} kazand\u0131, {skor}! Meydan bayram yeri.",m):\u00E7(
+"Ma\xE7 bitti: {kulup} {skor}. Bir dahaki ma\xE7ta yine buraday\u0131z.",m)}const YEREL_HEDIYE_NOTU={ece:[()=>\u00E7("Sabah y\xFCr\xFCy\xFC\u015F\xFCnde senin i\xE7in not ald\u0131m: Bug\xFCn yeni bir yere u\u011Fra; \u015Fehir seni \u015Fa\u015F\u0131r\
+tacak."),()=>\u00E7("K\xFC\xE7\xFCk bir ipucu: Arkada\u015Flar\u0131nla ayn\u0131 masada oturmak keyfini art\u0131r\u0131r.")],cemal:[b=>\u00E7("Al bakal\u0131m, taze {lezzet}! Benden olsun.",{lezzet:b.
+lezzet.ad}),b=>\u00E7("Bug\xFCn tezg\xE2h\u0131n ilki senin: taze {lezzet}, afiyet olsun!",{lezzet:b.lezzet.ad})],riza:[()=>\u00E7("Kom\u015Fular seni sordu; selamlar\u0131 var. \u0130yi ki mahallemizdesin."),
 ()=>\u00E7("Bug\xFCn mahallede herkes senin hakk\u0131nda g\xFCzel \u015Feyler s\xF6yl\xFCyordu.")],defne:[()=>\u00E7("Yar\u0131n\u0131n gazetesinden ilk kopya sende; bulmacas\u0131 kolay, e\u011Flenirsin."),
 ()=>\u00E7("Defterimden bir not: En iyi haberler meydanda, insanlarla konu\u015Furken \xE7\u0131kar.")]};function rehberHediyeNotu(k,ulke,gun){const l=YEREL_HEDIYE_NOTU[k]??YEREL_HEDIYE_NOTU.ece,n=Math.
 floor((Math.floor(Date.parse(String(gun??"1970-01-01").slice(0,10)+"T00:00:00Z")/864e5)||0)/4);return l[(n%l.length+l.length)%l.length](yerelBilgi(ulke))}const varlikAdi=asset=>{const[urun,q]=String(asset).
@@ -1695,7 +1695,7 @@ vitrin.kapat()}}});function kurallariKabul(){toplulukKurallari({kabul:!0})}const
 id,bolgeAdi=id=>DUNYA.bolgeler?.[id]?.ad??id,KESIM={left:{ad:\u00E7("Sol kanat"),agirlik:3},center:{ad:\u00E7("Merkez"),agirlik:4},right:{ad:\u00E7("Sa\u011F kanat"),agirlik:3}},DURUS={assault:{ad:\u00E7(
 "Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan manevra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>\u00E7("%{n}",
 {n:Math.round(Number(ppm)/1e4)}),CEPHE_IZLE="izle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7("Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},
-SURUM="2026-12-22-c31c8197-e556d508";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
+SURUM="2026-12-22-32b1c767-3de09c85";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
 ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7(
 "\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7(
 "\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),is:\u00E7("\xDCret, i\u015F\xE7i \xE7al\u0131\u015Ft\u0131r"),model:"cal\
@@ -6893,7 +6893,7 @@ tur";function rehberUlkeYaz(u){return!u||!YEREL_ULKE[u]||u===rehberUlke?!1:(rehb
 location))});const REHBER_ROL={ece:{rol:()=>\u00E7("G\xF6n\xFCll\xFC rehber"),yer:{x:2.6,z:12.4,yon:.35},durum:"bekle",soz:k=>\u00E7("Ho\u015F geldin! Ben {ad}, belediyenin g\xF6n\xFCll\xFC rehberiyim. \u0130lk ad\u0131mlard\
 a, \u015Fehirde ve i\u015Fte tak\u0131l\u0131rsan bana gel.",{ad:k.kisa})},cemal:{rol:b=>b.simitci?\u00E7("Meydan\u0131n simit\xE7isi"):\u00E7("Meydan\u0131n seyyar sat\u0131c\u0131s\u0131"),yer:{simit:!0},
 durum:"bekle",soz:(k,b)=>\u00E7("Taze {lezzet} var! Al\u0131\u015Fveri\u015F, \xE7ar\u015F\u0131, pazarl\u0131k ve d\xFCkk\xE2nlar benden sorulur.",{lezzet:b.lezzet.ad})},riza:{rol:b=>b.temsilciRol,yer:{
-x:-3.2,z:-13.4,yon:.15},durum:"bekle",soz:(k,b)=>b.set==="tr"?\u00E7("Hay\u0131rl\u0131 g\xFCnler evlad\u0131m. Meclis, se\xE7im, parti ve mahallenin i\u015Fleri i\xE7in kap\u0131m hep a\xE7\u0131k."):
+x:-6.6,z:-10.2,yon:.55},durum:"bekle",soz:(k,b)=>b.set==="tr"?\u00E7("Hay\u0131rl\u0131 g\xFCnler evlad\u0131m. Meclis, se\xE7im, parti ve mahallenin i\u015Fleri i\xE7in kap\u0131m hep a\xE7\u0131k."):
 \u00E7("Ho\u015F geldin! Meclis, se\xE7im, parti ve mahallenin i\u015Fleri i\xE7in kap\u0131m hep a\xE7\u0131k.")},defne:{rol:()=>\u00E7("\u015Eehrin gazetecisi"),yer:{x:-15.6,z:-4,yon:1.4},durum:"oku",
 soz:()=>\u00E7("\u015Eehrin haberleri bende! Gazeteler, sahne, etkinlikler ve d\xFCnyadan haberler i\xE7in u\u011Fra.")}},REHBER=Object.fromEntries(Object.entries(REHBER_ROL).map(([k,r])=>[k,{yer:r.yer,
 durum:r.durum,get ad(){return yerelKisi(rehberUlke,k).ad},get kisa(){return yerelKisi(rehberUlke,k).kisa},get look(){return yerelKisi(rehberUlke,k).look},get rol(){return r.rol(yerelBilgi(rehberUlke))},
@@ -14822,4 +14822,4 @@ ene ba\u011Fl\u0131 de\u011Fildir.")}</p>
       <button class="dugme ikincil kucuk-d" data-git="sehir/spor">${ikon("dumbbell")}${\u00E7("Spor salonu")}</button>
       <button class="dugme sade kucuk-d" data-git="hayat/ayarlar">${ikon("settings")}${\u00E7("G\xF6r\xFCn\xFC\u015F\xFCm sabit kals\u0131n")}</button>
     </div>
-  </section>`}Parcalar.tamam("app","2026-12-22-c31c8197-e556d508");
+  </section>`}Parcalar.tamam("app","2026-12-22-32b1c767-3de09c85");
