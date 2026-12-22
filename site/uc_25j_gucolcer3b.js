@@ -1,0 +1,43 @@
+// Civora istemcisi 2026-12-22-132c5751-fcd46c81 (uc_25j_gucolcer3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";function gucolcer3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(30,1,.1,60);let w=1,h=1,kirli=!0,kapEl=null,d={anahtar:"",
+ad:"",gorunus:null,ulke:null,rutbe:{sira:0,sayi:12}};const M=(renk2,ek={})=>new THREE.MeshStandardMaterial({color:renk2,roughness:.8,...ek}),KUTU=new THREE.BoxGeometry(1,1,1).translate(0,.5,0),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{
+const m=new THREE.Mesh(KUTU,mat);return m.scale.set(gx,gy,gz),m.position.set(x,y,z),m.castShadow=!0,m.receiveShadow=!0,ust.add(m),m},silindir=(ust,r1,r2,yuk,mat,x,y,z,n=14)=>{const m=new THREE.Mesh(new THREE.
+CylinderGeometry(r1,r2,yuk,n).translate(0,yuk/2,0),mat);return m.position.set(x,y,z),m.castShadow=!0,m.receiveShadow=!0,ust.add(m),m};sahne.background=new THREE.Color("#1C2340"),sahne.fog=new THREE.Fog(
+"#1C2340",10,30);const yari=new THREE.HemisphereLight("#9DB4FF","#5A3B2E",1.15),lamba=new THREE.DirectionalLight("#FFD9A8",2.3);lamba.position.set(-2.2,5.5,4.2),lamba.castShadow=!0,lamba.shadow.mapSize.
+set(1024,1024),Object.assign(lamba.shadow.camera,{left:-3,right:3,top:4.5,bottom:-1,near:.5,far:16}),lamba.shadow.camera.updateProjectionMatrix(),lamba.shadow.bias=-6e-4;const zilIsik=new THREE.PointLight(
+"#FFD27A",0,4,1.6);sahne.add(yari,lamba,lamba.target,zilIsik);const zemin=new THREE.Mesh(new THREE.PlaneGeometry(60,60),M("#6E655C",{roughness:1}));zemin.rotation.x=-Math.PI/2,zemin.receiveShadow=!0,sahne.
+add(zemin);const AMPUL_RENK=["#FFE7A3","#FFB84D","#FF6B5B","#7FD38A","#7FB3FF"],ampulYer=[];for(const[z,y0,sark,x0,x1]of[[-3.2,4.1,.7,-6,6],[-5.6,4.6,.9,-8,8]])for(let i=0;i<=24;i++){const u=i/24;ampulYer.
+push([x0+(x1-x0)*u,y0-Math.sin(u*Math.PI)*sark,z])}const ampulMat=new THREE.MeshBasicMaterial({color:"#FFFFFF"}),ampuller=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.06,0),ampulMat,ampulYer.
+length),m4=new THREE.Matrix4,q=new THREE.Quaternion,v3=new THREE.Vector3,s3=new THREE.Vector3(1,1.25,1),renk=new THREE.Color;ampulYer.forEach(([x,y,z],i)=>{ampuller.setMatrixAt(i,m4.compose(v3.set(x,y,
+z),q,s3)),ampuller.setColorAt(i,renk.set(AMPUL_RENK[i%5]))}),ampuller.instanceMatrix.needsUpdate=!0,sahne.add(ampuller);for(const[x,z,r]of[[-3.6,-4.6,"#D96A9A"],[3.9,-5.1,"#E3B23C"]]){kutu(sahne,1.5,.9,
+.7,M("#4A3424"),x,0,z),kutu(sahne,1.7,.08,1,M(r,{emissive:r,emissiveIntensity:.55}),x,2,z+.1);for(const dx of[-.75,.75])kutu(sahne,.06,2,.06,M("#3A2A1E"),x+dx,0,z+.4)}const kule=new THREE.Group;sahne.
+add(kule);const AHSAP=M("#8B6440"),AHSAP_K=M("#6B4A2E"),DEMIR=M("#5E6670",{metalness:.5,roughness:.45}),DIREK_Z=-.3,RAY_Z=-.18,G_TABAN=.3,G_TEPE=3.17;kutu(kule,.95,.06,.95,AHSAP);const pedal=kutu(kule,
+.34,.04,.34,M("#B23A2E",{roughness:.6}),0,.06,.24);kutu(kule,.06,.04,.5,DEMIR,0,.06,-.02),["#3C7A5C","#6FA35A","#E3B23C","#E07B39","#C8382B"].forEach((r,i)=>kutu(kule,.2,.64,.1,M(r,{roughness:.7}),0,.18+
+i*.64,DIREK_Z)),kutu(kule,.26,.14,.16,AHSAP_K,0,3.38,DIREK_Z),silindir(kule,.011,.011,3.2,M("#D7DCE1",{metalness:.6,roughness:.3}),0,.2,RAY_Z,6);const zil=silindir(kule,.1,.17,.2,M("#D9A548",{metalness:.75,
+roughness:.28}),0,3.27,RAY_Z),gulle=silindir(kule,.06,.06,.1,M("#C8382B",{roughness:.45,metalness:.2}),0,G_TABAN-.05,RAY_Z,12),parilti=(()=>{const c=document.createElement("canvas");c.width=c.height=64;
+const g=c.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,"rgba(255,247,214,1)"),r.addColorStop(.35,"rgba(255,214,120,0.75)"),r.addColorStop(1,"rgba(255,200,90,0)"),g.fillStyle=
+r,g.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:!0,depthWrite:!1,blending:THREE.AdditiveBlending}));
+return s.visible=!1,s.renderOrder=6,s.position.set(0,3.32,RAY_Z+.05),kule.add(s),s})(),fp=figurParcasi(THREE),figur=fp.grup;figur.rotation.y=Math.PI/2,sahne.add(figur);const A=FIGUR_TOKMAK_AN,HAZIR=.47,
+V=new THREE.Vector3;function yerlestir(){fp.pozla("tokmakVur",A+.001,0,!1,!0),figur.updateMatrixWorld(!0);const bas=fp.parcalar?.esya?.tokmak?.children?.[1];bas?V.set(0,0,.92).applyMatrix4(bas.matrixWorld):
+V.set(1.03,.28,0),kule.rotation.y=-Math.PI/2,kule.position.set(V.x+.24,0,V.z),zilIsik.position.set(kule.position.x+.2,3.3,kule.position.z),kameraKur()}const YON=new THREE.Vector3(.55,.25,1).normalize(),
+YON_DAR=new THREE.Vector3(.4,.34,1).normalize(),SAG=-.15;let kamTaban=new THREE.Vector3,kay={x:0,y:0},kayHedef={x:0,y:0},kayIstek={x:0,y:0};const kayHedefYaz=()=>{kayHedef={x:kayIstek.x||(w/h>=1.1?SAG:
+0),y:kayIstek.y}},olc=new THREE.Vector3;function kameraKur(){kamera.aspect=w/h,kamera.clearViewOffset();const dar=w/h<1.1;kamera.fov=dar?44:30;const kx=kule.position.x,kz=kule.position.z,n=[[-.45,0,.35],
+[-.45,0,-.35],[0,1.95,0],[kx-.5,0,kz+.5],[kx+.5,0,kz-.5],[kx+.3,3.62,kz]].map(([x,y,z])=>new THREE.Vector3(x,y,z));kameraSigdir(THREE,kamera,n,dar?YON_DAR:YON,dar?{x:.88,ust:.5,alt:-.1}:{x:.7,ust:.42,
+alt:-.95}),kamTaban=kamera.position.clone();const uz=kamera.position.length();sahne.fog.near=uz+4,sahne.fog.far=uz+26,kaydirUygula()}function kaydirUygula(){Math.abs(kay.x)<1e-4&&Math.abs(kay.y)<1e-4?
+kamera.clearViewOffset():kamera.setViewOffset(w,h,kay.x*w,kay.y*h,w,h),kirli=!0}let mod="hazir",vurus=null,vurusSay=0,zilSay=0,sars=0,tohum=11;const rnd=()=>(tohum=tohum*16807%2147483647,tohum/2147483647),
+YUKSEKLIK={kusursuz:1,yesil:.74,sari:.48,iska:.18};function tokmakU(s){return s<.09?.5+(A-.5)*(s/.09):s<.5?A+.3*((s-.09)/.41):s<1?.12+(HAZIR-.12)*((s-.5)/.5):HAZIR}return{etiket:\u00E7("G\xFC\xE7 \xF6l\xE7er (3B)\
+: \u015Fenlik gecesi, g\xFC\xE7 \xF6l\xE7er ve elinde tokmakla fig\xFCr\xFCn"),sahne,kamera,surekli:!0,get kareMs(){return hareketAzalt?50:telefon()?33:16},kapBagla(el){kapEl=el??null,kirli=!0},durumYaz(y){
+d={...d,...y},fp.kur({anahtar:d.anahtar,ad:d.ad,gorunus:d.gorunus,ulke:d.ulke,rutbe:d.rutbe}),figur.position.set(0,0,0),figur.rotation.y=Math.PI/2,yerlestir()},aletGorunus(){},mod(m){mod=m,kirli=!0,m===
+"hazir"&&(vurusSay=0,vurus=null)},kaydir(x=0,y=0){kayIstek={x,y},kayHedefYaz(),hareketAzalt&&(kay={...kayHedef},kaydirUygula())},sogu(){},vur(bolge){vurus={t0:performance.now()/1e3,bolge,vurdu:!1,caldi:!1},
+kirli=!0},get durum(){return{mod,vurus:vurusSay,zil:zilSay,gulle:Math.round(gulle.position.y*100)/100,parilti:parilti.visible}},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),
+n},kalite(k){lamba.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kayHedefYaz(),hareketAzalt&&(kay={...kayHedef}),kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){const simdi=performance.
+now()/1e3;dt=Math.min(.05,Math.max(0,dt));let u=HAZIR,gh=G_TABAN,pz=1;if(vurus){const s=simdi-vurus.t0,ust=G_TABAN+(G_TEPE-G_TABAN)*(YUKSEKLIK[vurus.bolge]??YUKSEKLIK.iska);u=tokmakU(s),s>=.09&&!vurus.
+vurdu&&(vurus.vurdu=!0,vurusSay++);const k=s-.09;if(hareketAzalt)gh=k>=0&&k<1.1?ust:G_TABAN;else if(k<0)gh=G_TABAN;else if(k<.45){const a=k/.45;gh=G_TABAN+(ust-G_TABAN)*(1-(1-a)*(1-a))}else if(k<.8)gh=
+ust;else if(k<1.3){const a=(k-.8)/.5;gh=ust+(G_TABAN-ust)*a*a}const tepe=k>=(hareketAzalt?0:.45);vurus.bolge==="kusursuz"&&tepe&&!vurus.caldi&&(vurus.caldi=!0,zilSay++,hareketAzalt||(sars=1)),vurus.bolge===
+"kusursuz"&&tepe&&(pz=(k-(hareketAzalt?0:.45))/.7),s>1.4&&(vurus=null)}if(fp.pozla("tokmakVur",u,t,!1,!0),hareketAzalt||fp.canli(t),pedal.position.y=.06-(vurus&&vurus.vurdu&&simdi-vurus.t0<.25?.02:0),
+gulle.position.y=gh-.05,parilti.visible=pz<1&&!hareketAzalt,parilti.visible&&(parilti.material.opacity=1-pz*pz,parilti.scale.setScalar(.5+pz*1.3)),zilIsik.intensity=parilti.visible?3.5*(1-pz):0,zil.rotation.
+z=parilti.visible?Math.sin(t*40)*.06*(1-pz):0,!hareketAzalt){const kk=Math.floor(t*2.2);for(let i=0;i<ampulYer.length;i++)renk.set(AMPUL_RENK[i%5]),(i*7+kk)%11===0&&renk.multiplyScalar(.35),ampuller.setColorAt(
+i,renk);ampuller.instanceColor.needsUpdate=!0}if(Math.abs(kay.x-kayHedef.x)>1e-4||Math.abs(kay.y-kayHedef.y)>1e-4){const a=1-Math.exp(-dt/.12);kay.x+=(kayHedef.x-kay.x)*a,kay.y+=(kayHedef.y-kay.y)*a,Math.
+abs(kay.x-kayHedef.x)<.002&&Math.abs(kay.y-kayHedef.y)<.002&&(kay={...kayHedef}),kaydirUygula()}sars>.01?(kamera.position.copy(kamTaban).add(olc.set((rnd()-.5)*.04*sars,(rnd()-.5)*.04*sars,0)),sars*=Math.
+exp(-dt/.08)):sars&&(sars=0,kamera.position.copy(kamTaban)),kapEl&&Object.assign(kapEl.dataset,{mod,vurus:String(vurusSay),zil:String(zilSay)}),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}}}
+Parcalar.tamam("uc_25j_gucolcer3b","2026-12-22-132c5751-fcd46c81");

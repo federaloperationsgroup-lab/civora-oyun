@@ -8547,6 +8547,60 @@ button.meydan-kopya:focus-visible { outline: 3px solid var(--altin); outline-off
 .kartpostal-damga small { font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
 .kare-sonuc { width: min(100%, 480px, calc(46vh * 4 / 3)); margin-inline: auto; }   /* yatay telefonda pencereye sığar */
 
+/* ---------- Mahalle şenliği (D-380; 95c_senlik.js, 94l_senlik3b.js): sol üstte "Şenlik · puan" düğmesi, haftanın yıldızının ad etiketi,
+   şenliğin sayfası (puanın kalemleri, ilk beş, yıldız) ---------- */
+.meydan-senlik-dugme { background: #FFF1D2; color: #5A3E08; }
+.meydan-senlik-dugme .ik { background: #C8382B; }
+.meydan-senlik-dugme:hover { background: #FFF8E8; }
+.meydan-ad.yildiz { max-width: 150px; box-shadow: 0 0 0 2px rgba(226, 178, 58, 0.98), 0 0 10px rgba(255, 214, 120, 0.55); }
+.meydan-yildiz { font-style: normal; color: #FFD27A; margin-right: 3px; }
+.meydan-senlik > * + * { margin-top: 10px; }
+.meydan-senlik-ust { display: flex; align-items: center; gap: 10px; }
+.meydan-senlik-ust > .ik { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: #C8382B; color: #FFFFFF; }
+.meydan-senlik-ust span { display: grid; gap: 1px; }
+.meydan-senlik-ust small { color: var(--soluk, #6B6258); font-size: 0.8125rem; }
+.meydan-senlik-sure { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--murekkep, #2A1E17); }
+.meydan-senlik-puan { display: flex; align-items: baseline; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #FFF4DA; color: #5A3E08; }
+.meydan-senlik-puan b { font-size: 1.875rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.meydan-senlik-puan span { font-weight: 700; }
+.meydan-senlik-kalemler { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.meydan-senlik-kalem { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ik yazi puan" "ik dugme dugme"; align-items: center;
+  column-gap: 10px; row-gap: 4px; padding: 8px 10px; border-radius: 12px; background: rgba(23, 74, 64, 0.06); }
+.meydan-senlik-kalem > .ik-kutu { grid-area: ik; align-self: start; }
+.meydan-senlik-kalem-yazi { grid-area: yazi; display: grid; gap: 1px; min-width: 0; }
+.meydan-senlik-kalem-yazi small { color: var(--soluk, #6B6258); font-size: 0.78125rem; }
+.meydan-senlik-kalem-puan { grid-area: puan; font-weight: 800; font-variant-numeric: tabular-nums; color: #8A6410; white-space: nowrap; }
+.meydan-senlik-kalem-puan small { font-size: 0.75rem; font-weight: 600; color: var(--soluk, #6B6258); }
+.meydan-senlik-kalem-dugme { grid-area: dugme; display: flex; flex-wrap: wrap; gap: 6px; }
+.meydan-senlik-kalem-dugme:empty { display: none; }
+.meydan-senlik-kalem.tamam { background: rgba(60, 122, 92, 0.12); }
+.meydan-senlik-kalem.tamam .meydan-senlik-kalem-puan { color: #2E6B4F; }
+.meydan-senlik-ilk { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.meydan-senlik-ilk li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(23, 74, 64, 0.05); }
+.meydan-senlik-ilk li b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meydan-senlik-ilk li.ben { background: #FFF4DA; }
+.meydan-senlik-ilk .sira { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #E3B23C; color: #3A2A05; font-weight: 800; font-size: 0.8125rem; }
+.meydan-senlik-ilk .puan { font-variant-numeric: tabular-nums; font-weight: 700; }
+.meydan-senlik-yildiz { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: #23395B; color: #FFF1D2; font-weight: 700; }
+.meydan-senlik-yildiz .ik { color: #FFD27A; flex: none; }
+/* Güç ölçer mini oyunu (D-380; 25i_gucolcer.js, 25j_gucolcer3b.js): Çekiç'in çerçevesi, şenlik gecesi */
+.cekic[data-oyun="gucolcer"] .cekic-sahne { background: #1C2340; }
+.cekic[data-oyun="gucolcer"] .cekic-yazi { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
+.gucolcer2b-tokmak { transform-origin: 232px 142px; transform-box: view-box; }
+svg.vur .gucolcer2b-tokmak { animation: gucolcer2b-vur 0.34s ease-out; }
+@keyframes gucolcer2b-vur { 0% { transform: rotate(-58deg); } 28% { transform: rotate(0deg); } 100% { transform: rotate(-58deg); } }
+.gucolcer2b-tokmak { transform: rotate(-58deg); }
+.gucolcer2b-gulle { transform-box: view-box; }
+svg.cik .gucolcer2b-gulle { animation: gucolcer2b-cik 1.25s ease-out 0.09s; }
+@keyframes gucolcer2b-cik { 0% { transform: translateY(0); } 36% { transform: translateY(var(--h)); } 62% { transform: translateY(var(--h)); } 100% { transform: translateY(0); } }
+.gucolcer2b-zil { transform-box: view-box; transform-origin: 398px 26px; }
+svg.zil .gucolcer2b-zil { animation: gucolcer2b-zil 0.7s ease-out 0.54s; }
+@keyframes gucolcer2b-zil { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(9deg); } 45% { transform: rotate(-7deg); } 70% { transform: rotate(4deg); } }
+svg.zil .gucolcer2b-parilti { animation: gucolcer2b-parla 0.8s ease-out 0.54s; }
+@keyframes gucolcer2b-parla { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  svg.vur .gucolcer2b-tokmak, svg.cik .gucolcer2b-gulle, svg.zil .gucolcer2b-zil, svg.zil .gucolcer2b-parilti { animation: none; }
+}
 
 /* Telefonun içindeki eski ekranlar (D-291): dar ekranın kuralları, .tel-eski önekiyle (tools/istemci/tel_dar.ts) */
 .tel-eski .dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
