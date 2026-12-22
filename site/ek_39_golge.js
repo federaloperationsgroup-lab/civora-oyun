@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-44f5e297-626c52e2 (ek_39_golge.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-22-6dc3de69-c658cfce (ek_39_golge.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/golge",{async ac(kap){let v=null,k=null,p=null,vg=null,sc=null,sekme="kacak";try{const s=sessionStorage.getItem("civora.golge");["kara","kolluk","vurgun","sicil"].includes(s)&&(sekme=
 s)}catch{}let durdur=()=>{},varisDeneme=0,kapandi=!1,vgBekleT=0,scBekleT=0;const scSayac={n:0},davadaGorulen=new Set,vgSayac={n:0},yoldaGorulen=new Set,planlandaGorulen=new Set,oynanan=new Set;let nabiz=null,
 sokakSaat=0;const sokak=SokakSahnesi.ac();sokak.dinle("sec",id=>{const el=$(`[data-kb-ilan="${CSS.escape(id)}"]`,kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.
@@ -817,4 +817,4 @@ tost(hataMetni(e),"circle-alert")}await tazele()}async function varis(){if(!(!v.
 OT_DUE"&&e.kod!=="NOT_TRAVELING"&&tost(hataMetni(e),"circle-alert")}await tazele()}}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(shadow\.|detention\.|travel\.|black_market\.|police\.|heist\.|appeal\.)/.
 test(olay)&&(varisDeneme=0,tazele())}),b2=Gorunum.dinle(()=>{if(v)for(const x of[sinirSahnesi,karakolSahnesi,masaSahnesi,mahkemeSahnesi])x.gorunum()});return sokakSaat=setInterval(()=>{document.hidden||
 sekme!=="kara"||!k||Sunucu.cagir("city_pulse").then(x=>{kapandi||!x||(nabiz=x,sokak.yaz({k,nabiz,run:v.run}))}).catch(()=>{})},6e4),()=>{kapandi=!0,durdur(),b1(),b2(),clearInterval(sokakSaat),clearTimeout(
-vgBekleT),clearTimeout(scBekleT),sinirBirak(),karakolBirak(),masaBirak(),mahkemeBirak(),sokak.kapat()}}}),Parcalar.tamam("ek_39_golge","2026-12-22-44f5e297-626c52e2");
+vgBekleT),clearTimeout(scBekleT),sinirBirak(),karakolBirak(),masaBirak(),mahkemeBirak(),sokak.kapat()}}}),Parcalar.tamam("ek_39_golge","2026-12-22-6dc3de69-c658cfce");
