@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-7a837422-e7b9c0fc (ek_30_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (ek_30_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("meydan/akis",{async ac(kap){const TUR={all:\u00E7("Hepsi"),post:\u00E7("Payla\u015F\u0131mlar"),photo:\u00E7("Kare"),video:\u00E7("Kanal"),article:\u00E7("Gazete")};let v={kapsam:"all",kip:"\
 recent",tur:"all",posts:[],photos:[],videos:[],streams:[],articles:[],official:[],trends:[],sonu:!1,yeni:0,kurallar:null,partim:null};try{const k=JSON.parse(sessionStorage.getItem("civora.akis")??"{}");
 KAPSAM[k.kapsam]&&(v.kapsam=k.kapsam),k.kip&&(v.kip=k.kip),TUR[k.tur]&&(v.tur=k.tur)}catch{}const kareler=new Map,makaleler=new Map,videolar=new Map;let gundemDur=()=>{};const kareKipi=()=>({friends:"\
@@ -10,14 +10,14 @@ kurallar(),Sunucu.cagir("my_party").catch(()=>null),kareIster?Sunucu.cagir("phot
 _feed",{p_mode:kareKipi(),p_limit:v.tur==="video"?30:12}).catch(()=>({videos:[]})):{videos:[]},videoIster?Sunucu.cagir("streams_live").catch(()=>({streams:[]})):{streams:[]},Sunucu.cagir("daily_issue").
 catch(()=>null)]);Object.assign(v,{posts:paylasimIster?f.posts:[],official:f.official??[],trends:t.trends??[],sonu:!paylasimIster||f.posts.length<30,yeni:0,kurallar,partim,gundem:gd,photos:kf.photos??
 [],articles:nf.articles??[],videos:vf.videos??[],streams:cf.streams??[]}),kareler.clear(),makaleler.clear(),videolar.clear();for(const p of v.photos)kareler.set(p.photo_id,p);for(const a of v.articles)
-makaleler.set(a.article_id,a);for(const x of v.videos)videolar.set(x.video_id,x)}function ogeler(){const l=[...v.posts.map(p=>({t:Date.parse(p.at),html:paylasimHtml(p)})),...v.photos.map(p=>({t:Date.parse(
-p.created_at),html:kareKartHtml(p)})),...v.videos.map(x=>({t:Date.parse(x.created_at),html:videoKartHtml(x)})),...v.articles.map(a=>({t:Date.parse(a.created_at),html:makaleKartHtml(a)}))];return(v.kip===
-"recent"||v.tur!=="post")&&l.sort((a,b)=>b.t-a.t),l.map(x=>x.html).join("")}const paylasimHtml=p=>`<article class="paylasim" data-post="${p.post_id}">
+makaleler.set(a.article_id,a);for(const x of v.videos)videolar.set(x.video_id,x);await Ceviri.hazirla(v.posts).catch(()=>{})}function ogeler(){const l=[...v.posts.map(p=>({t:Date.parse(p.at),html:paylasimHtml(
+p)})),...v.photos.map(p=>({t:Date.parse(p.created_at),html:kareKartHtml(p)})),...v.videos.map(x=>({t:Date.parse(x.created_at),html:videoKartHtml(x)})),...v.articles.map(a=>({t:Date.parse(a.created_at),
+html:makaleKartHtml(a)}))];return(v.kip==="recent"||v.tur!=="post")&&l.sort((a,b)=>b.t-a.t),l.map(x=>x.html).join("")}const paylasimHtml=p=>`<article class="paylasim" data-post="${p.post_id}">
       <div class="paylasim-ust"><button class="paylasim-yazar" data-profil="${esc(p.author_id)}">${avatarKutu(p.author_name,p.author_id)}<span><b>${esc(p.author_name)}</b>
         <span class="kucuk"><span class="ulke-nokta" style="background:${ulkeRenk(p.country_id)}"></span> ${esc(ulkeAdi(p.country_id))} \xB7 ${esc(YAZ_KAPSAM[p.scope]??p.scope)} \xB7 ${esc(zamanOnce(p.
 at))}</span></span></button>
         <button class="paylasim-menu" data-menu="${p.post_id}" aria-label="${\u00E7("Se\xE7enekler")}">${ikon("ellipsis")}</button></div>
-      <p class="paylasim-metin">${bahsetmeli(p.body)}</p>
+      ${Ceviri.govde({tur:"post",ref:p.post_id,lang:p.lang,yazar:p.author_id,parcalar:[p.body],cizici:([t])=>`<p class="paylasim-metin">${bahsetmeli(t)}</p>`})}
       <div class="paylasim-alt">
         <button data-alkis="${p.post_id}" aria-pressed="${p.applauded_by_me}">${ikon("hand")}<span>${sayi(p.applause)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button>
         <button data-yanki="${p.post_id}" aria-pressed="${p.echoed_by_me}">${ikon("repeat-2")}<span>${sayi(p.echoes)}</span><span class="gizli-ad">${\u00E7("Yank\u0131")}</span></button>
@@ -66,26 +66,27 @@ tazele()};for(const b of $$("[data-kip]",kap))b.onclick=()=>{v.kip=b.dataset.kip
 -medya-git]",kap)?.addEventListener("click",()=>kareStudyo({sonra:tazele})),kareKartlariBagla(kap,kareler,tazele),makaleKartlariBagla(kap,makaleler,tazele),videoKartlariBagla(kap,videolar,tazele),canliCipleriBagla(
 kap,tazele),$("#yeni-goster",kap)?.addEventListener("click",tazele);const gk=$("#gundem-akis",kap);gundemDur(),gundemDur=()=>{},gk&&(Gundem.soruBagla(gk,v.gundem,tazele),gundemDur=geriSay(gk,tazele)),
 $("#daha",kap)?.addEventListener("click",async()=>{const son=v.posts[v.posts.length-1]?.post_id;try{const f2=await Sunucu.cagir("square_feed",{p_scope:v.kapsam,p_mode:"recent",p_before:son,p_limit:30});
-v.posts=v.posts.concat(f2.posts),v.sonu=f2.posts.length<30,ciz()}catch(e){tost(hataMetni(e),"circle-alert")}}),paylasimBagla(kap)}function paylasimBagla(kok){for(const b of $$("[data-profil]",kok))b.onclick=
-()=>profilAc(b.dataset.profil,tazele);for(const b of $$("[data-alkis]",kok))b.onclick=()=>tepki(b,"applause");for(const b of $$("[data-yanki]",kok))b.onclick=()=>tepki(b,"echo");for(const b of $$("[da\
-ta-yanit]",kok))b.onclick=()=>konusma(Number(b.dataset.yanit));for(const b of $$("[data-menu]",kok))b.onclick=()=>menu(Number(b.dataset.menu))}async function tepki(b,tur){const id=Number(b.dataset.alkis??
-b.dataset.yanki),acik=b.getAttribute("aria-pressed")!=="true";try{const r=await Sunucu.cagir("square_react",{p_post:id,p_kind:tur,p_on:acik});b.setAttribute("aria-pressed",String(acik)),$("span",b).textContent=
-sayi(tur==="applause"?r.applause:r.echoes);const p=v.posts.find(x=>x.post_id===id);p&&(tur==="applause"?(p.applause=r.applause,p.applauded_by_me=acik):(p.echoes=r.echoes,p.echoed_by_me=acik))}catch(e){
-tost(hataMetni(e),"circle-alert")}}function menu(id){const p=v.posts.find(x=>x.post_id===id);p&&pencere({ust:\u00E7("Payla\u015F\u0131m"),baslik:p.author_name,govde:`<p class="aciklama">${bahsetmeli(p.
-body)}</p>`,dugmeler:p.mine?[{ad:\u00E7("Kapat")},{ad:\u00E7("Sil"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("square_delete",{p_post:id}),tost(\u00E7("Payla\u015F\u0131m\u0131n silindi."),"x")}catch(e){
-tost(hataMetni(e),"circle-alert")}await tazele()}}]:[{ad:\u00E7("Kapat")},{ad:\u00E7("Profil"),is:()=>profilAc(p.author_id,tazele)},{ad:\u00E7("Raporla"),sinif:"mercan",is:()=>raporla({post:id,ad:p.author_name})}]})}
-async function konusma(id){let t;try{t=await Sunucu.cagir("square_thread",{p_post:id})}catch(e){tost(hataMetni(e),"circle-alert");return}const sk=v.kurallar.data.social.square,{form,kapat}=pencereForm(
-{ust:\u00E7("Konu\u015Fma"),baslik:t.root.author_name,onayAd:\u00E7("Yan\u0131tla"),onayIkon:"send",govde:`<div class="konusma">${[t.root,...t.replies].map((x,i)=>`<div class="konusma-satir ${i===0?"k\
-ok":""}">
-            <span class="kucuk"><b>${esc(x.author_name)}</b> \xB7 ${esc(zamanOnce(x.at))}</span><p>${bahsetmeli(x.body)}</p></div>`).join("")}
+v.posts=v.posts.concat(f2.posts),v.sonu=f2.posts.length<30,ciz()}catch(e){tost(hataMetni(e),"circle-alert")}}),paylasimBagla(kap),Ceviri.uygula(kap)}function paylasimBagla(kok){for(const b of $$("[dat\
+a-profil]",kok))b.onclick=()=>profilAc(b.dataset.profil,tazele);for(const b of $$("[data-alkis]",kok))b.onclick=()=>tepki(b,"applause");for(const b of $$("[data-yanki]",kok))b.onclick=()=>tepki(b,"ech\
+o");for(const b of $$("[data-yanit]",kok))b.onclick=()=>konusma(Number(b.dataset.yanit));for(const b of $$("[data-menu]",kok))b.onclick=()=>menu(Number(b.dataset.menu))}async function tepki(b,tur){const id=Number(
+b.dataset.alkis??b.dataset.yanki),acik=b.getAttribute("aria-pressed")!=="true";try{const r=await Sunucu.cagir("square_react",{p_post:id,p_kind:tur,p_on:acik});b.setAttribute("aria-pressed",String(acik)),
+$("span",b).textContent=sayi(tur==="applause"?r.applause:r.echoes);const p=v.posts.find(x=>x.post_id===id);p&&(tur==="applause"?(p.applause=r.applause,p.applauded_by_me=acik):(p.echoes=r.echoes,p.echoed_by_me=
+acik))}catch(e){tost(hataMetni(e),"circle-alert")}}function menu(id){const p=v.posts.find(x=>x.post_id===id);p&&pencere({ust:\u00E7("Payla\u015F\u0131m"),baslik:p.author_name,govde:`<p class="aciklama\
+">${bahsetmeli(p.body)}</p>`,dugmeler:p.mine?[{ad:\u00E7("Kapat")},{ad:\u00E7("Sil"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("square_delete",{p_post:id}),tost(\u00E7("Payla\u015F\u0131m\u0131n silindi."),
+"x")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}}]:[{ad:\u00E7("Kapat")},{ad:\u00E7("Profil"),is:()=>profilAc(p.author_id,tazele)},{ad:\u00E7("Raporla"),sinif:"mercan",is:()=>raporla({post:id,
+ad:p.author_name,ceviri:Ceviri.gosterilen("post",id)})}]})}async function konusma(id){let t;try{t=await Sunucu.cagir("square_thread",{p_post:id})}catch(e){tost(hataMetni(e),"circle-alert");return}await Ceviri.
+hazirla([t.root,...t.replies]).catch(()=>{});const sk=v.kurallar.data.social.square,{form,kapat}=pencereForm({ust:\u00E7("Konu\u015Fma"),baslik:t.root.author_name,onayAd:\u00E7("Yan\u0131tla"),onayIkon:"\
+send",govde:`<div class="konusma">${[t.root,...t.replies].map((x,i)=>`<div class="konusma-satir ${i===0?"kok":""}">
+            <span class="kucuk"><b>${esc(x.author_name)}</b> \xB7 ${esc(zamanOnce(x.at))}</span>${Ceviri.govde({tur:"post",ref:x.post_id,lang:x.lang,yazar:x.author_id,parcalar:[x.body],cizici:([b])=>`\
+<p>${bahsetmeli(b)}</p>`})}</div>`).join("")}
           ${t.replies.length?"":`<p class="kucuk">${\u00E7("Hen\xFCz yan\u0131t yok.")}</p>`}</div>
           <label class="alan"><span>${\u00E7("Yan\u0131t\u0131n")}</span><textarea name="metin" maxlength="${sk.maxLength}"></textarea></label>`,is:async d=>{const metin=String(d.get("metin")??"").trim();
 if(!metin)throw new Error(\u00E7("Yan\u0131t bo\u015F olamaz."));await Sunucu.yap("square_reply",{p_post:t.root.post_id,p_body:metin}),tost(\u00E7("Yan\u0131t\u0131n g\xF6nderildi."),"message-circle"),
-await tazele()}});bahsetmeOner($("textarea",form))}const hatirla=()=>{try{sessionStorage.setItem("civora.akis",JSON.stringify({kapsam:v.kapsam,kip:v.kip,tur:v.tur}))}catch{}},tazele=tazeleyici(async()=>{
-await yukle(),ciz()});await yukle(),ciz();const yeniVar=olay=>{(olay==="square.new"||olay==="media.photo_published"||olay==="media.video_published"||olay==="news.article_published")&&v.kip==="recent"&&
-(v.yeni++,$("#yeni-goster",kap)||ciz())},b1=Durum.dinle("ulke-olay",({olay})=>{olay==="media.stream_started"||olay==="media.stream_ended"||/^issue\./.test(olay)?tazele():yeniVar(olay)}),b2=Sunucu.Canli.
-dinle("public:square",olay=>yeniVar(olay));return()=>{b1(),b2(),gundemDur()}}}),Kabuk.kaydet("meydan/arkadas",{async ac(kap){let v={a:null,ayar:null,sonuc:null,arama:"",foto:null,gorunus:void 0,engeller:[],
-oneriler:[],baglar:null,parti:null},davetSayac=null;const foto=ArkadasFoto.ac();Sunucu.cagir("ping").catch(()=>{});async function yukle(){const[a,ayar2,f,bak,asker,engeller,oneri,baglar,parti]=await Promise.
+await tazele()}});bahsetmeOner($("textarea",form)),Ceviri.uygula(form)}const hatirla=()=>{try{sessionStorage.setItem("civora.akis",JSON.stringify({kapsam:v.kapsam,kip:v.kip,tur:v.tur}))}catch{}},tazele=tazeleyici(
+async()=>{await yukle(),ciz()});await yukle(),ciz();const yeniVar=olay=>{(olay==="square.new"||olay==="media.photo_published"||olay==="media.video_published"||olay==="news.article_published")&&v.kip===
+"recent"&&(v.yeni++,$("#yeni-goster",kap)||ciz())},b1=Durum.dinle("ulke-olay",({olay})=>{olay==="media.stream_started"||olay==="media.stream_ended"||/^issue\./.test(olay)?tazele():yeniVar(olay)}),b2=Sunucu.
+Canli.dinle("public:square",olay=>yeniVar(olay));return()=>{b1(),b2(),gundemDur()}}}),Kabuk.kaydet("meydan/arkadas",{async ac(kap){let v={a:null,ayar:null,sonuc:null,arama:"",foto:null,gorunus:void 0,
+engeller:[],oneriler:[],baglar:null,parti:null},davetSayac=null;const foto=ArkadasFoto.ac();Sunucu.cagir("ping").catch(()=>{});async function yukle(){const[a,ayar2,f,bak,asker,engeller,oneri,baglar,parti]=await Promise.
 all([Sunucu.cagir("friends"),Sunucu.cagir("social_settings"),Sunucu.cagir("friends_photo").catch(()=>v.foto),v.gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Durum.askerlik().catch(()=>null),
 Sunucu.cagir("square_blocks").catch(()=>[]),Sunucu.cagir("friend_suggestions").catch(()=>({items:[]})),MekanYolu.yakinliklar().catch(()=>null),EvPartisi.durum().catch(()=>null),Durum.kurallar().catch(
 ()=>null)]);v.a=a,v.ayar=ayar2,v.foto=f,v.asker=asker,v.engeller=engeller??[],v.oneriler=oneri?.items??[],v.baglar=baglar,v.parti=parti,v.gorunus===void 0&&(v.gorunus=bak?.look??null)}const kisi=(x,sag="")=>`\
@@ -181,4 +182,4 @@ yap(fn,args):Sunucu.cagir(fn,args)),tost(\u00E7("Ayar kaydedildi."),"badge-check
 Sunucu.yap(fn,args):Sunucu.cagir(fn,args)),tost(mesaj,"users-round")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();
 const saat=setInterval(async()=>{document.hidden||!foto.el.isConnected||(v.foto=await Sunucu.cagir("friends_photo").catch(()=>v.foto),foto.yaz({foto:v.foto,gorunus:v.gorunus,ozet:Durum.v.ozet,asker:v.
 asker,baglar:v.baglar}))},12e4),b1=Durum.dinle("olay",({olay})=>{/^(friend\.|bond\.|homeparty\.)/.test(olay)&&tazele()});return()=>{b1(),clearInterval(saat),foto.kapat(),davetSayac?.()}}}),Parcalar.tamam(
-"ek_30_meydan","2026-12-22-7a837422-e7b9c0fc");
+"ek_30_meydan","2026-12-22-1b2cdcc4-e6b5e5e3");

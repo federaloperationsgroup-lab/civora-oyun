@@ -8602,6 +8602,26 @@ svg.zil .gucolcer2b-parilti { animation: gucolcer2b-parla 0.8s ease-out 0.54s; }
   svg.vur .gucolcer2b-tokmak, svg.cik .gucolcer2b-gulle, svg.zil .gucolcer2b-zil, svg.zil .gucolcer2b-parilti { animation: none; }
 }
 
+/* ---------- Telefonda çeviri (D-384): metnin altındaki satır (çevrildi · Aslı, Çevir, paket), Ayarlar'daki paketler ---------- */
+.ceviri .ceviri-alt { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 3px 0 0; font-size: 0.75rem; line-height: 1.35; color: var(--soluk); }
+.ceviri-alt > .ik { width: 13px; height: 13px; flex: 0 0 auto; opacity: 0.8; }
+.ceviri .ceviri-alt.soluk { color: var(--soluk-2); }
+.ceviri-dugme { border: 0; background: none; padding: 0 2px; font: inherit; font-weight: 700; color: var(--orman); text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
+.ceviri-dugme .ik { width: 13px; height: 13px; }
+.ceviri-dugme:disabled { opacity: 0.5; cursor: default; }
+#ceviri-ayar { display: grid; gap: 12px; }
+.ceviri-baslik { margin: 0 0 6px; }
+.ceviri-paketler { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.ceviri-sil { border: 0; background: none; padding: 0 0 0 4px; color: var(--soluk); vertical-align: -2px; cursor: pointer; }
+.ceviri-sil .ik { width: 12px; height: 12px; }
+.paylasim .ceviri-alt { margin-top: 2px; }
+@media (pointer: coarse) {
+  .ceviri-dugme { min-height: 44px; margin: -14px 0; padding: 0 8px; }
+  .ceviri-sil { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; margin: -14px -12px -14px -4px; }
+}
+.meydan-balon-ic .balon-ceviri { width: 12px; height: 12px; margin-right: 3px; vertical-align: -2px; opacity: 0.8; }
+
 /* Telefonun içindeki eski ekranlar (D-291): dar ekranın kuralları, .tel-eski önekiyle (tools/istemci/tel_dar.ts) */
 .tel-eski .dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tel-eski .uc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
