@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (uc_94c_anitkabir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (uc_94c_anitkabir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function anitkabirKur(THREE){const g=new THREE.Group;g.name="anitkabir";const traverten=new THREE.MeshStandardMaterial({color:"#D8C49A",roughness:.9}),bej=new THREE.MeshStandardMaterial({color:"#E6D8B\
 8",roughness:.85}),kursun=new THREE.MeshStandardMaterial({color:"#8A9196",roughness:.7}),tunc=new THREE.MeshStandardMaterial({color:"#5B4632",roughness:.55,metalness:.4}),mermer=new THREE.MeshStandardMaterial(
 {color:"#EFE9DD",roughness:.6}),cam=new THREE.MeshStandardMaterial({color:"#4F6B3E",roughness:1}),ic=new THREE.MeshStandardMaterial({color:"#9E8C69",roughness:.95}),mats=[traverten,bej,kursun,tunc,mermer,
@@ -36,4 +36,4 @@ add(denizMat)}for(const m of malzemeler)m.fog=!1,m.userData.temel=m.color.clone(
 m.color.copy(m.userData.temel).multiplyScalar(1-oran),m.emissive.copy(gok).multiplyScalar(oran*(1-.55*gece)),m.emissiveIntensity=1;for(const s of simgeler)s.nesne.userData.gece?.(gece)},hedef:id=>{const s=simgeler.
 find(x=>x.id===id);if(!s)return null;const v=s.veri,olcek=v.olcek??1,p=s.nesne.userData.hedefYerel?s.nesne.userData.hedefYerel.clone().multiplyScalar(olcek):new THREE.Vector3(0,(v.boy??20)*.6*olcek,0);
 return p.y+=v.tepe??0,p.applyAxisAngle(new THREE.Vector3(0,1,0),v.yon??0).add(new THREE.Vector3(v.x,0,v.z))},birak:()=>{grup.traverse(o=>{o.isMesh&&!o.userData.modelParca&&o.geometry?.dispose()});for(const m of malzemeler)
-m.dispose()}}}Parcalar.tamam("uc_94c_anitkabir3b","2026-12-23-01e5a28c-2eb7d36d");
+m.dispose()}}}Parcalar.tamam("uc_94c_anitkabir3b","2026-12-23-6042a5f8-1ae0f382");

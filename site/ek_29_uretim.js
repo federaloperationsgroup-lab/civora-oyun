@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/uretim",{async ac(kap){let v=null,gorunus,ilkCizim=!0,secTarif=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("isletme");yerTanis("isletme");let ilkIpucu=null,ipucuDegisti=!1;
 const sahneKart=IsletmeSahnesi.ac();sahneKart.dinle("git",({ne,id})=>{const co=v?.isletmeler.find(x=>x.company_id===id);co&&(ne==="girdi"?aktar(id,"in","girdi"):ne==="cikti"?co.balances.some(b=>b.asset!==
 "CR"&&b.amount-b.held>0)?aktar(id,"out","mal"):tost(\u00E7("Depoda \xE7ekilecek \xFCr\xFCn yok."),"package"):ne==="kasa"?aktar(id,"in","CR"):ne==="ilan"&&ilanAc(id))}),sahneKart.dinle("sec",()=>secimYaz());
@@ -10,19 +10,21 @@ v.vergi?.wage_tax_ppm??0),tarif=id=>(v.ek.recipes??[]).find(r=>r.id===id),kasa=(
 0,seciliIsletme=()=>v.isletmeler.find(x=>x.company_id===sahneKart.secili)??v.isletmeler[0]??null,{esya,halka,bilgi}=OyunDili,urunEsya=varlik=>{const u=String(varlik).split("@")[0];return URUN[u]?`<img\
  class="op-esya kucuk" src="${esc(urunResim(u))}" alt="" decoding="async">`:ikon("package")};function ustaSozu(){const ic=isletmeUstaSozu({isletmeler:v.isletmeler,tarifler:v.ek.recipes??[],kredi:kredim(),
 bedel:Number(v.ek.production.companyFoundingFeeCr),avantaj:v.isletmeler.length?{}:bolgeAvantaji(v.o.character.location)});if(ilkIpucu??=ic.soz,ic.soz!==ilkIpucu&&(ipucuDegisti=!0),ipucuDegisti)return ic;
-const u=yerelUlke(v.o.character.location)??rehberUlke;return{soz:`${tanisti?yerelSelam(yerelAn(yerelSaatDilimi(u)).saat):\u00E7("Ho\u015F geldin! Buras\u0131 i\u015Fletmelerin: tarifini se\xE7er, i\u015Fletmeni kurar, ilan \
-a\xE7ars\u0131n; \xE7al\u0131\u015Fanlar \xFCretir, sen de \xE7ar\u015F\u0131da satars\u0131n.")} ${ic.soz}`,eylem:ic.eylem}}function ustaEylem(e){e&&(e.tur==="aktar"?aktar(e.id,e.yon,e.varlik):e.tur===
-"ilan"?ilanAc(e.id):e.tur==="git"&&Kabuk.git(e.rota))}function isletmePanel(co){const r=tarif(co.recipe_id),cr=kasa(co,"CR"),serbest=cr.amount-cr.held,stoklar=co.balances.filter(b2=>b2.asset!=="CR"),avantaj=bolgeAvantaji(
-co.region_id)[r?.out?.[0]],vergiPpm=vergiOrani(co.region_id),bugun=Number(co.units_today),sinir=Number(co.capacity_units_per_day),coklu=v.isletmeler.length>1,sahnede=seciliIsletme()?.company_id===co.company_id,
-b=bilgi(`${r?`<p>${\u00E7("Bir i\u015F: {n} birim \xE7al\u0131\u015Fma ({dk} dakika)",{n:Number(r.work),dk:Number(r.work*v.ek.workUnitMinutes)})} \xB7 ${esc(tarifMetni(r))}${avantaj&&v.ek.production.regionAdvantageRecipes.
-includes(r.id)?" \xB7 "+\u00E7("b\xF6lge avantaj\u0131 +%{n}",{n:Number(avantaj)}):""}${r.minSkill?" \xB7 "+esc(ustaIsci(r)):""}</p>`:""}
+const u=yerelUlke(v.o.character.location)??rehberUlke,once=tanisti?yerelSelam(yerelAn(yerelSaatDilimi(u)).saat):\u00E7("Ho\u015F geldin! Buras\u0131 i\u015Fletmelerin: tarifini se\xE7er, i\u015Fletmeni kurar, ilan a\xE7ars\u0131n; \
+\xE7al\u0131\u015Fanlar \xFCretir, sen de \xE7ar\u015F\u0131da satars\u0131n.");return{soz:yerSoz(tanisti,once,ic.soz),eylem:ic.eylem}}function ustaEylem(e){e&&(e.tur==="aktar"?aktar(e.id,e.yon,e.varlik):
+e.tur==="ilan"?ilanAc(e.id):e.tur==="git"&&Kabuk.git(e.rota))}function isletmePanel(co){const r=tarif(co.recipe_id),cr=kasa(co,"CR"),serbest=cr.amount-cr.held,stoklar=co.balances.filter(b2=>b2.asset!==
+"CR"),avantaj=bolgeAvantaji(co.region_id)[r?.out?.[0]],vergiPpm=vergiOrani(co.region_id),bugun=Number(co.units_today),sinir=Number(co.capacity_units_per_day),coklu=v.isletmeler.length>1,sahnede=seciliIsletme()?.
+company_id===co.company_id,b=bilgi(`${r?`<p>${\u00E7("Bir i\u015F: {n} birim \xE7al\u0131\u015Fma ({dk} dakika)",{n:Number(r.work),dk:Number(r.work*v.ek.workUnitMinutes)})} \xB7 ${esc(tarifMetni(r))}${avantaj&&
+v.ek.production.regionAdvantageRecipes.includes(r.id)?" \xB7 "+\u00E7("b\xF6lge avantaj\u0131 +%{n}",{n:Number(avantaj)}):""}${r.minSkill?" \xB7 "+esc(ustaIsci(r)):""}</p>`:""}
           <p>${\u00E7("\xC7al\u0131\u015Fanlar ilan\u0131na gelir: \xFCcret i\u015Fletmenin kasas\u0131ndan, malzeme deposundan ayr\u0131l\u0131r. \u0130\u015F bitince \xFCr\xFCn depoya girer; \xE7ekip pazarda satars\u0131n.")}\
 </p>
-          <p><button class="baglanti" type="button" data-isletme-kapat="${esc(co.company_id)}">${ikon("x")} ${\u00E7("\u0130\u015Fletmeyi kapat")}</button></p>`,{etiket:\u00E7("\u0130\u015Fletmenin ayr\u0131nt\u0131s\u0131")});
-return`<section class="op isletme-kart" data-isletme="${esc(co.company_id)}">
+          <p><button class="baglanti" type="button" data-isletme-kapat="${esc(co.company_id)}">${ikon("x")} ${\u00E7("\u0130\u015Fletmeyi kapat")}</button></p>`,{etiket:\u00E7("\u0130\u015Fletmenin ayr\u0131nt\u0131s\u0131")}),
+ana=isletmeUstaSozu({isletmeler:[co],tarifler:v.ek.recipes??[]}).eylem,anahtar=e=>e?.tur==="aktar"?`${e.yon}|${e.varlik}`:e?.tur??"",isler=[{k:"in|CR",ad:\u00E7("Kasaya koy"),ik:"coins"},{k:"out|CR",ad:\u00E7(
+"Kasadan \xE7ek"),ik:"wallet",kapali:!(serbest>0)},r&&Object.keys(r.inputs??{}).length?{k:"in|girdi",ad:\u00E7("Malzeme koy"),ik:"package"}:null,stoklar.some(x=>x.amount-x.held>0)?{k:"out|mal",ad:\u00E7(
+"\xDCr\xFCn \xE7ek"),ik:"shopping-bag"}:null].filter(x=>x&&x.k!==anahtar(ana));return`<section class="op isletme-kart" data-isletme="${esc(co.company_id)}">
         <div class="op-bas"><img class="op-resim" src="${esc(isletmeResmi(co.recipe_id))}" alt="" loading="lazy">
-          <div class="op-bas-yazi"><p class="op-ust">${esc(tarifAdi({data:{economy:v.ek}},co.recipe_id))} \xB7 ${esc(bolgeAdi(co.region_id))}${isletmeYeri(co)?" \xB7 "+esc(isletmeYeri(co)):""}</p><h2>${esc(
-co.name)}</h2></div>
+          <div class="op-bas-yazi"><p class="op-ust">${esc([tarifAdi({data:{economy:v.ek}},co.recipe_id),isletmeYeri(co)||bolgeAdi(co.region_id)].filter(Boolean).join(" \xB7 "))}</p><h2>${esc(co.name)}\
+</h2></div>
           ${coklu?`<button type="button" class="op-kucuk-dugme isletme-sahnede" data-sahne-sec="${esc(co.company_id)}" aria-pressed="${sahnede}"
             aria-label="${esc(\u00E7("Sahnede g\xF6ster: {ad}",{ad:co.name}))}" title="${esc(\u00E7("Sahnede g\xF6ster"))}">${ikon("eye")}</button>`:""}
           ${b.dugme}</div>
@@ -30,23 +32,19 @@ co.name)}</h2></div>
         <div class="op-govde">
           ${halka(bugun/Math.max(1,sinir),{ic:`${sayi(bugun)}<i>/${sayi(sinir)}</i>`,alt:\u00E7("birim bug\xFCn"),etiket:\u00E7("Bug\xFCn {n} / {toplam} birim",{n:bugun,toplam:sinir})})}
           <div class="op-sayi"><small>${\u00E7("Kasa")}</small><b class="b3"><span data-say="${serbest}" data-bicim="kr">${kr(serbest)}</span> ${\u00E7("kr")}</b>
-            <small>${cr.held?\u00E7("{kr} kr \xFCcretlere ayr\u0131lm\u0131\u015F",{kr:kr(cr.held)}):\u00E7("\xDCcretler buradan \xF6denir.")}</small></div>
+            ${cr.held?`<small>${\u00E7("{kr} kr \xFCcretlere ayr\u0131lm\u0131\u015F",{kr:kr(cr.held)})}</small>`:""}</div>
         </div>
+        ${ana?`<button type="button" class="dugme altin op-cta" ${ana.tur==="aktar"?`data-aktar="${esc(co.company_id)}|${ana.yon}|${ana.varlik}"`:ana.tur==="ilan"?`data-ilan-ac="${esc(co.company_id)}"`:
+`data-isletme-git="${esc(ana.rota)}"`}>${ikon(ana.ik)}${esc(ana.ad)}</button>`:""}
         <div class="op-satir isletme-depo" aria-label="${esc(\u00E7("Depo"))}">${stoklar.length?stoklar.map(x=>`<span class="op-cip">${urunEsya(x.asset)}<b>${sayi(x.amount-x.held)}</b> ${esc(varlikAdi(
 x.asset))}${x.held?" "+\u00E7("(+{n} i\u015Fte)",{n:Number(x.held)}):""}</span>`).join(""):`<span class="op-not">${ikon("package")}${\u00E7("Depo bo\u015F.")}</span>`}</div>
-        <div class="op-satir isletme-dugmeler">
-          <button type="button" class="dugme kucuk-d" data-aktar="${esc(co.company_id)}|in|CR">${ikon("coins")}${\u00E7("Kasaya koy")}</button>
-          <button type="button" class="dugme ikincil kucuk-d" data-aktar="${esc(co.company_id)}|out|CR" ${serbest>0?"":"disabled"}>${\u00E7("Kasadan \xE7ek")}</button>
-          ${r&&Object.keys(r.inputs??{}).length?`<button type="button" class="dugme ikincil kucuk-d" data-aktar="${esc(co.company_id)}|in|girdi">${ikon("package")}${\u00E7("Malzeme koy")}</button>`:""}\
-
-          ${stoklar.some(x=>x.amount-x.held>0)?`<button type="button" class="dugme ikincil kucuk-d" data-aktar="${esc(co.company_id)}|out|mal">${ikon("package")}${\u00E7("\xDCr\xFCn \xE7ek")}</button>`:
-""}
-          ${co.recipe_id==="insaat"?`<button type="button" class="dugme altin kucuk-d" data-uretim-insaat>${ikon("hard-hat")}${\u00E7("\u0130haleler ve \u015Fantiyeler")}</button>`:""}
-        </div>
+        <div class="op-islemler isletme-dugmeler">${isler.map(x=>`<button type="button" class="op-islem" data-aktar="${esc(co.company_id)}|${x.k}"${x.kapali?" disabled":""}>${ikon(x.ik)}<span>${esc(x.
+ad)}</span></button>`).join("")}</div>
+        ${co.recipe_id==="insaat"?`<button type="button" class="dugme altin kucuk-d" data-uretim-insaat>${ikon("hard-hat")}${\u00E7("\u0130haleler ve \u015Fantiyeler")}</button>`:""}
         <div class="isletme-ilanlar">
           <div class="op-bas"><div class="op-bas-yazi"><p class="op-ust">${\u00E7("\u0130\u015F ilanlar\u0131")}</p><h3>${co.offers.length?\u00E7("{n} a\xE7\u0131k ilan",{n:co.offers.length}):\u00E7("\
 A\xE7\u0131k ilan yok")}</h3></div>
-            <button type="button" class="dugme kucuk-d" data-ilan-ac="${esc(co.company_id)}">${ikon("plus")}${\u00E7("\u0130lan a\xE7")}</button></div>
+            ${ana?.tur==="ilan"?"":`<button type="button" class="dugme ikincil kucuk-d" data-ilan-ac="${esc(co.company_id)}">${ikon("plus")}${\u00E7("\u0130lan a\xE7")}</button>`}</div>
           ${co.offers.length?`<div class="op-liste">${co.offers.map(j=>`<div class="op-liste-satir"><div><b>${\u00E7("\u0130\u015F ba\u015F\u0131 {kr} kredi",{kr:kr(j.wage)})}</b>
             <small>${\u00E7("{n} / {toplam} yer bo\u015F \xB7 \xE7al\u0131\u015Fana vergiden sonra yakla\u015F\u0131k {kr} kredi",{n:Number(j.slots_open),toplam:Number(j.slots_total),kr:kr(j.wage-Math.
 floor(j.wage*vergiPpm/1e6))})}</small></div>
@@ -107,21 +105,21 @@ n>${\u00E7("\xD6nce bir tarif se\xE7.")}</span></div>`;return}if(ad.length<3||ad
 "factory"),secTarif=null,await tazele()}catch(err){yerM.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,d.disabled=!1}});for(const r of $$("input[\
 name=tarif]",kap))r.addEventListener("change",()=>{secTarif=r.value;const a=$("#isletme-arsa .isletme-arsa",kap),t=tarif(secTarif);if(!a||!t)return;a.style.backgroundImage=`url('${isletmeResmi(t.id)}'\
 )`;const y=$(".isletme-arsa-yazi",a);y&&(y.innerHTML=`<small>${esc(\u00E7("Kuraca\u011F\u0131n i\u015Fletme"))}</small>${arsaYazi(t)}`),hareketAzalt||(a.classList.remove("degisti"),a.offsetWidth,a.classList.
-add("degisti"))});for(const b of $$("[data-aktar]",kap))b.onclick=()=>aktar(...b.dataset.aktar.split("|"));for(const b of $$("[data-uretim-insaat]",kap))b.onclick=()=>insaatAc();for(const b of $$("[da\
-ta-ilan-ac]",kap))b.onclick=()=>ilanAc(b.dataset.ilanAc);for(const b of $$("[data-ilan-kapat]",kap))b.onclick=()=>islem("job_offer_close",{p_offer_id:b.dataset.ilanKapat},\u00E7("\u0130lan kapand\u0131."));
-for(const b of $$("[data-sahne-sec]",kap))b.onclick=()=>sahneKart.sec(b.dataset.sahneSec);for(const b of $$("[data-isletme-kapat]",kap))b.onclick=()=>pencere({ust:\u00E7("\u0130\u015Fletme"),baslik:\u00E7(
-"\u0130\u015Fletmeyi kapat"),govde:`<p class="aciklama">${\u00E7("A\xE7\u0131k ilanlar kapan\u0131r; kasadaki kredi ve depodaki her \u015Fey senin \xE7antana ge\xE7er. S\xFCren i\u015F varken kapanmaz. Kurulu\u015F bedeli geri gelmez.")}\
-</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kapat"),sinif:"mercan",is:()=>islem("company_close",{p_company_id:b.dataset.isletmeKapat},\u00E7("\u0130\u015Fletme kapand\u0131; kasas\u0131 ve deposu \xE7antana ge\xE7ti."))}]})}
-function aktar(id,yon,tur){const co=v.isletmeler.find(x=>x.company_id===id),r=tarif(co.recipe_id);if(tur!=="CR"&&v.sahibi(co.region_id)!==v.sahibi(v.o.character.location)){pencere({ust:co.name,baslik:yon===
-"in"?\u00E7("Depoya malzeme koy"):\u00E7("Depodan \xFCr\xFCn \xE7ek"),govde:`<p class="aciklama">${\u00E7("\u0130\u015Fletmen ba\u015Fka bir \xFClkede ({ulke}). Mal bir \xFClkenin i\xE7inde hemen, \xFClkeler aras\u0131nda kargoyla g\
-ider; s\xFCre ve navlun \u015Eehrim \u2192 Depo'da g\xF6r\xFCn\xFCr.",{ulke:esc(ulkeAdi(v.sahibi(co.region_id)))})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kargoyla g\xF6nder"),sinif:"alti\
-n",ikon:"truck",is:()=>{try{sessionStorage.setItem("civora.depo",JSON.stringify(yon==="in"?{kaynak:"bag",hedef:"c:"+id}:{kaynak:"c:"+id,hedef:"bag"}))}catch{}Kabuk.git("sehir/depo")}}]});return}let secenek;
-tur==="CR"?secenek=[["CR",\u00E7("Kredi")]]:yon==="in"?secenek=Object.keys(r.inputs??{}).map(u=>[u+"@1",varlikAdi(u+"@1")]):secenek=co.balances.filter(b=>b.asset!=="CR"&&b.amount-b.held>0).map(b=>[b.asset,
-varlikAdi(b.asset)]);const elde=varlik=>yon==="in"?varlik==="CR"?v.o.balances.find(b=>b.asset==="CR")?.spendable??0:Durum.stok(varlik):(()=>{const b=kasa(co,varlik);return b.amount-b.held})();pencereForm(
-{ust:co.name,baslik:yon==="in"?tur==="CR"?\u00E7("Kasaya kredi koy"):\u00E7("Depoya malzeme koy"):tur==="CR"?\u00E7("Kasadan kredi \xE7ek"):\u00E7("Depodan \xFCr\xFCn \xE7ek"),onayAd:yon==="in"?\u00E7(
-"Koy"):\u00E7("\xC7ek"),onayIkon:tur==="CR"?"coins":"package",govde:`${secenek.length>1||tur!=="CR"?`<label class="alan"><span>${\u00E7("Ne")}</span><select name="varlik">${secenek.map(([a,ad])=>`<opt\
-ion value="${esc(a)}">${esc(ad)} (${tur==="CR"?kr(elde(a)):sayi(elde(a))} ${yon==="in"?\u00E7("\xE7antada"):\u00E7("depoda")})</option>`).join("")}</select></label>`:'<input type="hidden" name="varlik\
-" value="CR">'}
+add("degisti"))});for(const b of $$("[data-aktar]",kap))b.onclick=()=>aktar(...b.dataset.aktar.split("|"));for(const b of $$("[data-isletme-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.isletmeGit);for(const b of $$(
+"[data-uretim-insaat]",kap))b.onclick=()=>insaatAc();for(const b of $$("[data-ilan-ac]",kap))b.onclick=()=>ilanAc(b.dataset.ilanAc);for(const b of $$("[data-ilan-kapat]",kap))b.onclick=()=>islem("job_\
+offer_close",{p_offer_id:b.dataset.ilanKapat},\u00E7("\u0130lan kapand\u0131."));for(const b of $$("[data-sahne-sec]",kap))b.onclick=()=>sahneKart.sec(b.dataset.sahneSec);for(const b of $$("[data-isle\
+tme-kapat]",kap))b.onclick=()=>pencere({ust:\u00E7("\u0130\u015Fletme"),baslik:\u00E7("\u0130\u015Fletmeyi kapat"),govde:`<p class="aciklama">${\u00E7("A\xE7\u0131k ilanlar kapan\u0131r; kasadaki kredi ve depodaki\
+ her \u015Fey senin \xE7antana ge\xE7er. S\xFCren i\u015F varken kapanmaz. Kurulu\u015F bedeli geri gelmez.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kapat"),sinif:"mercan",is:()=>islem("\
+company_close",{p_company_id:b.dataset.isletmeKapat},\u00E7("\u0130\u015Fletme kapand\u0131; kasas\u0131 ve deposu \xE7antana ge\xE7ti."))}]})}function aktar(id,yon,tur){const co=v.isletmeler.find(x=>x.
+company_id===id),r=tarif(co.recipe_id);if(tur!=="CR"&&v.sahibi(co.region_id)!==v.sahibi(v.o.character.location)){pencere({ust:co.name,baslik:yon==="in"?\u00E7("Depoya malzeme koy"):\u00E7("Depodan \xFCr\xFC\
+n \xE7ek"),govde:`<p class="aciklama">${\u00E7("\u0130\u015Fletmen ba\u015Fka bir \xFClkede ({ulke}). Mal bir \xFClkenin i\xE7inde hemen, \xFClkeler aras\u0131nda kargoyla gider; s\xFCre ve navlun \u015Eehrim \u2192 Depo'da g\xF6r\xFCn\xFCr.",
+{ulke:esc(ulkeAdi(v.sahibi(co.region_id)))})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kargoyla g\xF6nder"),sinif:"altin",ikon:"truck",is:()=>{try{sessionStorage.setItem("civora.depo",JSON.
+stringify(yon==="in"?{kaynak:"bag",hedef:"c:"+id}:{kaynak:"c:"+id,hedef:"bag"}))}catch{}Kabuk.git("sehir/depo")}}]});return}let secenek;tur==="CR"?secenek=[["CR",\u00E7("Kredi")]]:yon==="in"?secenek=Object.
+keys(r.inputs??{}).map(u=>[u+"@1",varlikAdi(u+"@1")]):secenek=co.balances.filter(b=>b.asset!=="CR"&&b.amount-b.held>0).map(b=>[b.asset,varlikAdi(b.asset)]);const elde=varlik=>yon==="in"?varlik==="CR"?
+v.o.balances.find(b=>b.asset==="CR")?.spendable??0:Durum.stok(varlik):(()=>{const b=kasa(co,varlik);return b.amount-b.held})();pencereForm({ust:co.name,baslik:yon==="in"?tur==="CR"?\u00E7("Kasaya kred\
+i koy"):\u00E7("Depoya malzeme koy"):tur==="CR"?\u00E7("Kasadan kredi \xE7ek"):\u00E7("Depodan \xFCr\xFCn \xE7ek"),onayAd:yon==="in"?\u00E7("Koy"):\u00E7("\xC7ek"),onayIkon:tur==="CR"?"coins":"package",
+govde:`${secenek.length>1||tur!=="CR"?`<label class="alan"><span>${\u00E7("Ne")}</span><select name="varlik">${secenek.map(([a,ad])=>`<option value="${esc(a)}">${esc(ad)} (${tur==="CR"?kr(elde(a)):sayi(
+elde(a))} ${yon==="in"?\u00E7("\xE7antada"):\u00E7("depoda")})</option>`).join("")}</select></label>`:'<input type="hidden" name="varlik" value="CR">'}
           <label class="alan"><span>${tur==="CR"?\u00E7("Tutar (kredi)"):\u00E7("Miktar")}</span><input name="miktar" inputmode="${tur==="CR"?"decimal":"numeric"}" required></label>
           <p class="kucuk">${tur==="CR"?yon==="in"?\u00E7("\xC7antanda {kr} kredi var.",{kr:kr(elde("CR"))}):\u00E7("Kasada {kr} kredi var.",{kr:kr(elde("CR"))}):r&&yon==="in"?\u00E7("Bir i\u015F i\xE7in gere\
 ken: {liste}.",{liste:esc(Object.entries(r.inputs??{}).map(([u,n])=>`${sayi(n)} ${varlikAdi(u+"@1")}`).join(", "))}):""}</p>`,is:async d=>{const varlik=String(d.get("varlik")??"CR"),miktar=varlik==="C\
@@ -143,4 +141,4 @@ $("input[name=ucret]",f).value),yer=adetAl($("input[name=yer]",f).value),cr=kasa
 gerek} kredi gerekir (\u015Fu an {var}).",{net:kr(ucret-Math.floor(ucret*vergiPpm/1e6)),n:yer,gerek:kr(ucret*yer),var:kr(cr.amount-cr.held)}):""};for(const g of $$(".perde input"))g.addEventListener("\
 input",ozetYaz);ozetYaz()}async function islem(fn,args,mesaj){try{await Sunucu.yap(fn,args),tost(mesaj,"factory")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{
 await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^job\./.test(olay)&&tazele()});return()=>{b1(),sahneKart.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_29_uretim","2026-12-23-01e5a28c-2eb7d36d");
+Parcalar.tamam("ek_29_uretim","2026-12-23-6042a5f8-1ae0f382");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_98zzg_mahalle_ligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zzg_mahalle_ligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/lig",{async ac(kap){let v=null,hata=null,kapandi=!1,mesgul=!1,bolge=null,zaman=null;const R=()=>v?.rule??futbolKurali()?.neighborhood??{},T=()=>v?.my_team??null;async function yukle(){
 try{v=await Sunucu.cagir("football_neighborhood",bolge?{p_region:bolge}:{}),hata=null}catch(e){hata=e}}async function yap(fn,p,mesaj,ik="badge-check"){if(!mesgul){mesgul=!0;try{await Sunucu.yap(fn,p),
 mesaj&&tost(mesaj,ik),Durum.ozet().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert")}finally{mesgul=!1,await yukle(),kapandi||ciz()}}}const gunAdi=iso=>new Date(iso).toLocaleDateString(DIL.yerel,
@@ -22,9 +22,9 @@ ehrin liginde oynar.",{n:sayi(r.team?.maxMembers??8)}))}</p>
  style="margin-top:8px">${ikon("route")}<span>${esc(\u00E7("Yoldas\u0131n; vard\u0131\u011F\u0131n \u015Fehirde tak\u0131m kurabilirsin."))}</span></div>`}
         </section>`;const ben=(t.members??[]).find(m=>m.me),uyeler=(t.members??[]).map(m=>{const ad=m.me?\u00E7("Sen"):m.name??\u00E7("Ad\u0131n\u0131 gizleyen biri"),alt=[futbolPosAdi(m.pos),m.captain?
 \u00E7("kaptan"):null,Number(m.played)?\u00E7("ligde {n} ma\xE7",{n:sayi(m.played)}):null,m.me?m.auto?\u00E7("kendili\u011Finden oynar"):\u00E7("kendili\u011Finden oynamaz"):null].filter(Boolean).join(
-" \xB7 "),ic=`<span class="futbol-forma" style="--forma:${esc(t.color)}">${esc(FUTBOL_POS_KISA[m.pos]??"")}</span><div><b>${esc(ad)}</b><div class="alt">${esc(alt)}</div></div>`,islemler=t.captain&&!m.
-me&&m.character_id?`<div class="oneri-dugmeler"><button class="dugme sade kucuk-d" data-lig-kaptan="${esc(m.character_id)}" data-ad="${esc(m.name??"")}" ${mesgul?"disabled":""}>${ikon("crown")}${\u00E7(
-"Kaptan yap")}</button>
+" \xB7 "),ic=`<span class="futbol-forma" style="--forma:${esc(yaziZemini(t.color))}">${esc(FUTBOL_POS_KISA[m.pos]??"")}</span><div><b>${esc(ad)}</b><div class="alt">${esc(alt)}</div></div>`,islemler=t.
+captain&&!m.me&&m.character_id?`<div class="oneri-dugmeler"><button class="dugme sade kucuk-d" data-lig-kaptan="${esc(m.character_id)}" data-ad="${esc(m.name??"")}" ${mesgul?"disabled":""}>${ikon("cro\
+wn")}${\u00E7("Kaptan yap")}</button>
           <button class="dugme sade kucuk-d" data-lig-cikar="${esc(m.character_id)}" data-ad="${esc(m.name??"")}" ${mesgul?"disabled":""}>${ikon("user-round-minus")}${\u00E7("\xC7\u0131kar")}</button>\
 </div>`:"<span></span>";return`<div class="liste-satir" data-lig-uye="${m.me?"ben":esc(m.character_id??"")}">${m.character_id&&!m.me?`<button type="button" class="lig-kisi" data-lig-kisi="${esc(m.character_id)}\
 ">${ic}</button>`:`<div class="lig-kisi">${ic}</div>`}${islemler}</div>`}).join(""),davetler=t.captain&&(t.invites??[]).length?`<p class="ust-yazi" style="margin-top:12px">${\u00E7("Yan\u0131t bekleyen dav\
@@ -226,4 +226,4 @@ ball_league_postpone_cancel",{p_request:b.dataset.ligErteleGeri},\u00E7("Ertelem
 {p_register:!0},\u00E7("Tak\u0131m\u0131n gelecek haftan\u0131n ligine yaz\u0131ld\u0131; bedel hesab\u0131nda ayr\u0131ld\u0131."),"clipboard-check"));const gr=$("#lig-geri",kap);gr&&(gr.onclick=()=>yap(
 "football_league_register",{p_register:!1},\u00E7("Kay\u0131t geri al\u0131nd\u0131; bedel serbest."),"undo-2"))}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&!document.querySelector(
 ".perde")&&ciz()});if(await yukle(),!kap.isConnected)return()=>{};ciz(),zaman=setInterval(()=>{document.hidden||tazele()},6e4);const b1=Durum.dinle("olay",({olay})=>{/^football\./.test(olay)&&tazele()});
-return()=>{kapandi=!0,clearInterval(zaman),b1()}}}),Parcalar.tamam("ek_98zzg_mahalle_ligi","2026-12-23-01e5a28c-2eb7d36d");
+return()=>{kapandi=!0,clearInterval(zaman),b1()}}}),Parcalar.tamam("ek_98zzg_mahalle_ligi","2026-12-23-6042a5f8-1ae0f382");

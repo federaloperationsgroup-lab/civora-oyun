@@ -1,11 +1,11 @@
-// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
-"use strict";Kabuk.kaydet("ulke/kabine",{async ac(kap){let k=null,durdur=()=>{},kapandi=!1,secili=null,adaylar=null,arama={q:"",sonuc:null},vurgu=null,defterSuz="",defterTum=!1;const sahne=KabineSahne.ac(),yr=YerRehberi.
-durum(),tanisti=yerTanisti("kabine");yerTanis("kabine");let ilkCizim=!0,ilkIpucu=null,ipucuDegisti=!1;async function yukle(){[k]=await Promise.all([Sunucu.cagir("cabinet_view"),Durum.ozet()]),secili&&
-(!k.enabled||k.role!=="president"||(k.ministries??[]).some(x=>x.ministry===secili&&(x.minister||x.offer)))&&(secili=null,arama={q:"",sonuc:null})}function rizaSozu(){const ic=kabineRizaSozu(k);if(ilkIpucu??=
-ic.soz,ic.soz!==ilkIpucu&&(ipucuDegisti=!0),ipucuDegisti)return ic;const u=yerelUlke(Durum.v.ozet?.character?.location)??rehberUlke;return{soz:`${tanisti?yerelSelam(yerelAn(yerelSaatDilimi(u)).saat):\u00E7(
-"Ho\u015F geldin! Buras\u0131 kabine odas\u0131: ba\u015Fkan be\u015F bakanl\u0131\u011Fa bakan atar, bakanlar masada oturur.")} ${ic.soz}`,eylem:ic.eylem}}const bakanlik=m=>(k.ministries??[]).find(x=>x.
-ministry===m)??{ministry:m},partiCip=ad=>ad?` <span class="cip kucuk-cip" style="${partiCipBicem(ad)}">${esc(ad)}</span>`:"";function teklifHtml(){const f=k.offer;if(!f)return"";const b=KABINE_BAKANLIK[f.
-ministry]??{};return`<section class="op kabine-teklif" id="kabine-teklif" data-teklif="${esc(f.offer_id)}" style="--renk:${b.renk??KABINE_BOLUM}">
+// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";Kabuk.kaydet("ulke/kabine",{async ac(kap){let k=null,durdur=()=>{},kapandi=!1,secili=null,adaylar=null,arama={q:"",sonuc:null},vurgu=null,acikSatir=null,defterSuz="",defterTum=!1;const sahne=KabineSahne.
+ac(),yr=YerRehberi.durum(),tanisti=yerTanisti("kabine");yerTanis("kabine");let ilkCizim=!0,ilkIpucu=null,ipucuDegisti=!1;async function yukle(){[k]=await Promise.all([Sunucu.cagir("cabinet_view"),Durum.
+ozet()]),secili&&(!k.enabled||k.role!=="president"||(k.ministries??[]).some(x=>x.ministry===secili&&(x.minister||x.offer)))&&(secili=null,arama={q:"",sonuc:null})}function rizaSozu(){const ic=kabineRizaSozu(
+k);if(ilkIpucu??=ic.soz,ic.soz!==ilkIpucu&&(ipucuDegisti=!0),ipucuDegisti)return ic;const u=yerelUlke(Durum.v.ozet?.character?.location)??rehberUlke,once=tanisti?yerelSelam(yerelAn(yerelSaatDilimi(u)).
+saat):\u00E7("Ho\u015F geldin! Buras\u0131 kabine odas\u0131: ba\u015Fkan be\u015F bakanl\u0131\u011Fa bakan atar, bakanlar masada oturur.");return{soz:yerSoz(tanisti,once,ic.soz),eylem:ic.eylem}}const bakanlik=m=>(k.
+ministries??[]).find(x=>x.ministry===m)??{ministry:m},partiCip=ad=>ad?` <span class="cip kucuk-cip" style="${partiCipBicem(ad)}">${esc(ad)}</span>`:"";function teklifHtml(){const f=k.offer;if(!f)return"";
+const b=KABINE_BAKANLIK[f.ministry]??{};return`<section class="op kabine-teklif" id="kabine-teklif" data-teklif="${esc(f.offer_id)}" style="--renk:${b.renk??KABINE_BOLUM}">
         ${opBasHtml("kabine_teklif",b.ik??"briefcase-business",\u00E7("Bakanl\u0131k teklifi"),esc(bakanlikTamAdi(f.ministry)))}
         <p class="aciklama">${\u00E7("Ba\u015Fkan {ad} sana {bakanlik} teklif etti.",{ad:`<b>${esc(f.president??"")}</b>`,bakanlik:esc(bakanlikTamAdi(f.ministry))})}</p>
         <p class="kucuk">${esc(b.alan??"")}</p>
@@ -16,18 +16,23 @@ ministry]??{};return`<section class="op kabine-teklif" id="kabine-teklif" data-t
           <button class="dugme op-cta cagir" type="button" id="kabine-kabul">${ikon("check")}${\u00E7("Kabul et")}</button>
           <button class="dugme ikincil" type="button" id="kabine-ret">${ikon("x")}${\u00E7("Reddet")}</button>
         </div>
-      </section>`}function satirHtml(x){const b=KABINE_BAKANLIK[x.ministry]??{tam:x.ministry,ik:"briefcase-business",renk:"#5C6B7A",alan:""},ben=k.role==="president",bakan=x.minister;let alt,dugme="";
-bakan?(alt=`${esc(bakan.name??\u00E7("Silinmi\u015F hesap"))}${partiCip(bakan.party)}${bakan.from_parliament?` <span class="cip kucuk-cip">${esc(\u00E7("milletvekiliydi"))}</span>`:""}`,ben?dugme=`<bu\
-tton class="dugme ikincil kucuk-d" type="button" data-kabine-gorevden="${esc(x.ministry)}">${ikon("user-round-minus")}${\u00E7("G\xF6revden al")}</button>`:bakan.me&&(dugme=`<button class="dugme ikinc\
-il kucuk-d" type="button" id="kabine-istifa">${ikon("door-open")}${\u00E7("G\xF6revden ayr\u0131l")}</button>`)):x.offer?(alt=x.offer.name?\u00E7("Teklif: {ad} \xB7 yan\u0131t bekleniyor",{ad:esc(x.offer.
-name)}):esc(\u00E7("Teklif bekliyor")),ben&&(dugme=`<button class="dugme ikincil kucuk-d" type="button" data-kabine-geri="${esc(x.offer.offer_id)}">${ikon("undo-2")}${\u00E7("Geri al")}</button>`)):(alt=
-esc(\u00E7("Bo\u015F \xB7 i\u015Fini ba\u015Fkan yapar")),ben&&(dugme=`<button class="dugme kucuk-d" type="button" data-kabine-teklif="${esc(x.ministry)}">${ikon("user-round-plus")}${\u00E7("Teklif et")}\
-</button>`));const g=bakan?(k.censures??[]).find(c=>c.ministry===x.ministry):null,gensoru=g?`<small class="kabine-gensoru" data-gensoru="${esc(g.motion_id)}">${ikon("gavel")}<span>${esc(\u00E7("Gensor\
-u oylan\u0131yor: {e} evet, {h} hay\u0131r; kabul i\xE7in {n} evet",{e:Number(g.yes??0),h:Number(g.no??0),n:Number(g.required_yes??0)}))}</span></small>`:"";return`<div class="op-liste-satir kabine-sa\
-tir${vurgu===x.ministry?" vurgu-yan":""}" data-bakanlik="${esc(x.ministry)}" data-dolu="${bakan?"1":"0"}" data-teklif="${x.offer?"1":"0"}"${g?' data-gensoru="1"':""} style="--renk:${b.renk}">
-        <span class="liste-ikon kabine-ik">${ikon(b.ik)}</span>
-        <div><b>${esc(b.tam)}</b><small>${alt}</small>${gensoru}<small class="kabine-alan">${esc(b.alan)}</small></div>
-        ${dugme}</div>`}function listeHtml(){const dolu=(k.ministries??[]).filter(x=>x.minister).length;return`<section class="op kabine-liste" id="kabine-liste" data-dolu="${dolu}">
+      </section>`}function satirHtml(x){const b=KABINE_BAKANLIK[x.ministry]??{tam:x.ministry,ik:"briefcase-business",renk:"#5C6B7A",alan:""},ben=k.role==="president",bakan=x.minister,ac=acikSatir===x.
+ministry,simge=(ozellik,ik,ad)=>`<button class="op-kucuk-dugme kabine-simge" type="button" ${ozellik} aria-label="${esc(`${ad}: ${b.tam}`)}" title="${esc(ad)}">${ikon(ik)}</button>`;let alt,dugme="";bakan?
+(alt=`<small class="kabine-bakan">${esc(bakan.name??\u00E7("Silinmi\u015F hesap"))}</small>`,ben?dugme=simge(`data-kabine-gorevden="${esc(x.ministry)}"`,"user-round-minus",\u00E7("G\xF6revden al")):bakan.
+me&&(dugme=simge('id="kabine-istifa"',"door-open",\u00E7("G\xF6revden ayr\u0131l")))):x.offer?(alt=`<small>${x.offer.name?\u00E7("Teklif: {ad} \xB7 yan\u0131t bekleniyor",{ad:esc(x.offer.name)}):esc(\u00E7(
+"Teklif bekliyor"))}</small>`,ben&&(dugme=simge(`data-kabine-geri="${esc(x.offer.offer_id)}"`,"undo-2",\u00E7("Geri al")))):(alt=`<small>${esc(\u00E7("Bo\u015F \xB7 i\u015Fini ba\u015Fkan yapar"))}</s\
+mall>`,ben&&(dugme=`<button class="dugme kucuk-d" type="button" data-kabine-teklif="${esc(x.ministry)}">${ikon("user-round-plus")}${\u00E7("Teklif et")}</button>`));const g=bakan?(k.censures??[]).find(
+c=>c.ministry===x.ministry):null,gensoru=g?`<small class="kabine-gensoru" data-gensoru="${esc(g.motion_id)}">${ikon("gavel")}<span>${esc(\u00E7("Gensoru oylan\u0131yor: {e} evet, {h} hay\u0131r; kabul i\xE7in {n} \
+evet",{e:Number(g.yes??0),h:Number(g.no??0),n:Number(g.required_yes??0)}))}</span></small>`:"",cipler=bakan?`${partiCip(bakan.party)}${bakan.from_parliament?` <span class="cip kucuk-cip">${esc(\u00E7(
+"milletvekiliydi"))}</span>`:""}`.trim():"";return`<div class="op-liste-satir kabine-satir${ac?" acik":""}${vurgu===x.ministry?" vurgu-yan":""}" data-bakanlik="${esc(x.ministry)}" data-dolu="${bakan?"\
+1":"0"}" data-teklif="${x.offer?"1":"0"}"${g?' data-gensoru="1"':""} style="--renk:${b.renk}">
+        <button type="button" class="kabine-ac" data-kabine-ac="${esc(x.ministry)}" aria-expanded="${ac}" aria-controls="kabine-ayrinti-${esc(x.ministry)}">
+          <span class="liste-ikon kabine-ik">${ikon(b.ik)}</span>
+          <span class="kabine-yazi"><b>${esc(b.tam)}</b>${alt}</span></button>
+        ${dugme}
+        ${gensoru}
+        <p class="kabine-ayrinti" id="kabine-ayrinti-${esc(x.ministry)}"${ac?"":" hidden"}>${cipler?`<span class="kabine-cipler">${cipler}</span>`:""}<span class="kabine-alan">${esc(b.alan)}</span></p\
+></div>`}function listeHtml(){const dolu=(k.ministries??[]).filter(x=>x.minister).length;return`<section class="op kabine-liste" id="kabine-liste" data-dolu="${dolu}">
         ${opBasHtml("kabine","briefcase-business",\u00E7("Kabine"),\u00E7("{n}/5 bakanl\u0131k dolu",{n:dolu}))}
         ${k.president?`<p class="kucuk">${\u00E7("Ba\u015Fkan \xB7 {ad}",{ad:`<b>${esc(k.president.name??"")}</b>`})}${partiCip(k.president.party)}${k.role==="president"?" \xB7 "+\u00E7("son 24 saatte\
  {n}/{m} teklif",{n:Number(k.offers_used??0),m:Number(k.rule?.offersPerDay??10)}):""}</p>`:`<p class="op-not">${ikon("info")}<span>${esc(\u00E7("Ba\u015Fkanl\u0131k bo\u015F: kabine yok. Vek\xE2let eden bakan atayamaz."))}\
@@ -107,27 +112,29 @@ m)}),"send"),secili=null,arama={q:"",sonuc:null},await tazele()}}]})}function ba
 et"),sinif:"altin",ikon:"check",is:async()=>{await Sunucu.yap("cabinet_respond",{p_offer:f.offer_id,p_accept:!0}),tost(\u00E7("Art\u0131k {unvan}s\u0131n!",{unvan:bakanUnvani(f.ministry)}),"badge-chec\
 k"),typeof Ses=="object"&&Ses.kutla?.(),await tazele()}}]})}),$("#kabine-ret",kap)?.addEventListener("click",async e=>{e.currentTarget.disabled=!0;try{await islem("cabinet_respond",{p_offer:k.offer.offer_id,
 p_accept:!1},\u00E7("Teklifi reddettin."),"x")}catch(err){tost(hataMetni(err),"circle-alert"),await tazele()}});for(const b of $$("[data-kabine-teklif]",kap))b.onclick=()=>adayAc(b.dataset.kabineTeklif);
-for(const b of $$("[data-kabine-geri]",kap))b.onclick=()=>{const x=(k.ministries??[]).find(y=>y.offer?.offer_id===b.dataset.kabineGeri);pencere({ust:\u00E7("Kabine"),baslik:\u00E7("Teklifi geri al"),govde:`\
-<p class="aciklama">${\u00E7("{ad} ki\u015Fisine yapt\u0131\u011F\u0131n {bakanlik} teklifi geri al\u0131nacak.",{ad:`<b>${esc(x?.offer?.name??"")}</b>`,bakanlik:esc(bakanlikTamAdi(x?.ministry))})}</p\
->`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Geri al"),sinif:"mercan",ikon:"undo-2",is:async()=>{await Sunucu.yap("cabinet_offer_withdraw",{p_offer:b.dataset.kabineGeri}),tost(\u00E7("Teklif geri\
- al\u0131nd\u0131."),"undo-2"),await tazele()}}]})};for(const b of $$("[data-kabine-gorevden]",kap))b.onclick=()=>{const x=bakanlik(b.dataset.kabineGorevden);pencere({ust:\u00E7("Kabine"),baslik:\u00E7(
-"G\xF6revden al"),govde:`<p class="aciklama">${\u00E7("{ad} {bakanlik} g\xF6revinden al\u0131nacak; \xFClkeye duyurulur. Bakanl\u0131k bo\u015Fal\u0131r; i\u015Fini sen yapars\u0131n.",{ad:`<b>${esc(x.
-minister?.name??"")}</b>`,bakanlik:esc(bakanlikTamAdi(x.ministry))})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("G\xF6revden al"),sinif:"mercan",ikon:"user-round-minus",is:async()=>{await Sunucu.
-yap("cabinet_dismiss",{p_ministry:x.ministry}),tost(\u00E7("{ad} g\xF6revden al\u0131nd\u0131.",{ad:x.minister?.name??""}),"user-round-minus"),await tazele()}}]})};$("#kabine-istifa",kap)?.addEventListener(
-"click",()=>{pencere({ust:\u00E7("Kabine"),baslik:\u00E7("G\xF6revden ayr\u0131l"),govde:`<p class="aciklama">${\u00E7("{bakanlik} g\xF6revinden ayr\u0131lacaks\u0131n; \xFClkeye duyurulur. Unvan\u0131n kalkar, ni\u015Fan\u0131n ka\
-l\u0131r.",{bakanlik:esc(bakanlikTamAdi(k.ministry))})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("G\xF6revden ayr\u0131l"),sinif:"mercan",ikon:"door-open",is:async()=>{await Sunucu.yap("cabi\
-net_resign",{}),tost(\u00E7("Bakanl\u0131ktan ayr\u0131ld\u0131n."),"door-open"),await tazele()}}]})}),$("#kabine-aday-kapat",kap)?.addEventListener("click",()=>{secili=null,arama={q:"",sonuc:null},ciz()}),
-$("#kabine-ara",kap)?.addEventListener("submit",async e=>{if(e.preventDefault(),arama.q=String(new FormData(e.target).get("q")??"").trim(),!arama.q){arama.sonuc=null,ciz();return}if(arama.q.length<2){
-tost(\u00E7("En az 2 harf yaz."),"circle-alert");return}try{arama.sonuc=(await Sunucu.cagir("cabinet_candidates",{p_query:arama.q})).people??[],ciz()}catch(err){tost(hataMetni(err),"circle-alert")}});
-for(const b of $$("[data-kabine-sec]",kap))b.onclick=()=>teklifEt(b.dataset.kabineSec);for(const b of $$("[data-yetki-git]",kap))b.onclick=()=>{const rota=KABINE_YETKI[b.dataset.yetkiGit]?.rota;rota===
-"vatandaslik"?vatandaslikAc():rota&&Kabuk.git(rota)};for(const b of $$("[data-defter-suz]",kap))b.onclick=()=>{defterSuz=b.dataset.defterSuz,defterTum=!1,ciz()};$("#kabine-defter-tum",kap)?.addEventListener(
-"click",()=>{defterTum=!0,ciz()})}sahne.sec(m=>{if(!k)return;if(m==="baskan"){$("#kabine-liste",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});return}const x=bakanlik(m);if(k.
-role==="president"&&!x.minister&&!x.offer){adayAc(m);return}vurgu=m,ciz(),$(`[data-bakanlik="${m}"]`,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"})});function rizaEylem(e){
-e?.tur==="aday"?adayAc(e.m):e?.tur==="kaydir"?$(e.hedef,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"}):e?.tur==="git"&&Kabuk.git(e.rota)}function odakYaz(){const p=$(".yer\
--paneller",kap),ust=$(".yer-ust",kap);if(!(document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches)||!p){sahne.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),
-[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;sahne.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){if(kapandi)
-return;durdur();const kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu(),ulke=k.country_id;if(kap.innerHTML=`<div class="sayfa yer-ekran kabine-yer-ekran" id="kabine-ekran" data-rol="${esc(k.role??
-"")}" style="--bolum:${KABINE_BOLUM}">
+for(const b of $$("[data-kabine-ac]",kap))b.onclick=()=>{acikSatir=acikSatir===b.dataset.kabineAc?null:b.dataset.kabineAc;for(const d of $$("[data-kabine-ac]",kap)){const ac=d.dataset.kabineAc===acikSatir;
+d.setAttribute("aria-expanded",String(ac)),d.closest(".kabine-satir")?.classList.toggle("acik",ac);const a=document.getElementById(d.getAttribute("aria-controls")??"");a&&(a.hidden=!ac)}};for(const b of $$(
+"[data-kabine-geri]",kap))b.onclick=()=>{const x=(k.ministries??[]).find(y=>y.offer?.offer_id===b.dataset.kabineGeri);pencere({ust:\u00E7("Kabine"),baslik:\u00E7("Teklifi geri al"),govde:`<p class="ac\
+iklama">${\u00E7("{ad} ki\u015Fisine yapt\u0131\u011F\u0131n {bakanlik} teklifi geri al\u0131nacak.",{ad:`<b>${esc(x?.offer?.name??"")}</b>`,bakanlik:esc(bakanlikTamAdi(x?.ministry))})}</p>`,dugmeler:[
+{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Geri al"),sinif:"mercan",ikon:"undo-2",is:async()=>{await Sunucu.yap("cabinet_offer_withdraw",{p_offer:b.dataset.kabineGeri}),tost(\u00E7("Teklif geri al\u0131nd\u0131."),
+"undo-2"),await tazele()}}]})};for(const b of $$("[data-kabine-gorevden]",kap))b.onclick=()=>{const x=bakanlik(b.dataset.kabineGorevden);pencere({ust:\u00E7("Kabine"),baslik:\u00E7("G\xF6revden al"),govde:`\
+<p class="aciklama">${\u00E7("{ad} {bakanlik} g\xF6revinden al\u0131nacak; \xFClkeye duyurulur. Bakanl\u0131k bo\u015Fal\u0131r; i\u015Fini sen yapars\u0131n.",{ad:`<b>${esc(x.minister?.name??"")}</b>`,
+bakanlik:esc(bakanlikTamAdi(x.ministry))})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("G\xF6revden al"),sinif:"mercan",ikon:"user-round-minus",is:async()=>{await Sunucu.yap("cabinet_dismiss",
+{p_ministry:x.ministry}),tost(\u00E7("{ad} g\xF6revden al\u0131nd\u0131.",{ad:x.minister?.name??""}),"user-round-minus"),await tazele()}}]})};$("#kabine-istifa",kap)?.addEventListener("click",()=>{pencere(
+{ust:\u00E7("Kabine"),baslik:\u00E7("G\xF6revden ayr\u0131l"),govde:`<p class="aciklama">${\u00E7("{bakanlik} g\xF6revinden ayr\u0131lacaks\u0131n; \xFClkeye duyurulur. Unvan\u0131n kalkar, ni\u015Fan\u0131n kal\u0131r.",
+{bakanlik:esc(bakanlikTamAdi(k.ministry))})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("G\xF6revden ayr\u0131l"),sinif:"mercan",ikon:"door-open",is:async()=>{await Sunucu.yap("cabinet_resign",
+{}),tost(\u00E7("Bakanl\u0131ktan ayr\u0131ld\u0131n."),"door-open"),await tazele()}}]})}),$("#kabine-aday-kapat",kap)?.addEventListener("click",()=>{secili=null,arama={q:"",sonuc:null},ciz()}),$("#ka\
+bine-ara",kap)?.addEventListener("submit",async e=>{if(e.preventDefault(),arama.q=String(new FormData(e.target).get("q")??"").trim(),!arama.q){arama.sonuc=null,ciz();return}if(arama.q.length<2){tost(\u00E7(
+"En az 2 harf yaz."),"circle-alert");return}try{arama.sonuc=(await Sunucu.cagir("cabinet_candidates",{p_query:arama.q})).people??[],ciz()}catch(err){tost(hataMetni(err),"circle-alert")}});for(const b of $$(
+"[data-kabine-sec]",kap))b.onclick=()=>teklifEt(b.dataset.kabineSec);for(const b of $$("[data-yetki-git]",kap))b.onclick=()=>{const rota=KABINE_YETKI[b.dataset.yetkiGit]?.rota;rota==="vatandaslik"?vatandaslikAc():
+rota&&Kabuk.git(rota)};for(const b of $$("[data-defter-suz]",kap))b.onclick=()=>{defterSuz=b.dataset.defterSuz,defterTum=!1,ciz()};$("#kabine-defter-tum",kap)?.addEventListener("click",()=>{defterTum=
+!0,ciz()})}sahne.sec(m=>{if(!k)return;if(m==="baskan"){$("#kabine-liste",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});return}const x=bakanlik(m);if(k.role==="president"&&
+!x.minister&&!x.offer){adayAc(m);return}vurgu=m,ciz(),$(`[data-bakanlik="${m}"]`,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"})});function rizaEylem(e){e?.tur==="aday"?adayAc(
+e.m):e?.tur==="kaydir"?$(e.hedef,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"}):e?.tur==="git"&&Kabuk.git(e.rota)}function odakYaz(){const p=$(".yer-paneller",kap),ust=$("\
+.yer-ust",kap);if(!(document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches)||!p){sahne.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),alt=ust?
+ust.getBoundingClientRect().bottom:0;sahne.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){if(kapandi)return;durdur();const kayma=$(
+".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu(),ulke=k.country_id;if(kap.innerHTML=`<div class="sayfa yer-ekran kabine-yer-ekran" id="kabine-ekran" data-rol="${esc(k.role??"")}" style="--bolum:${KABINE_BOLUM}\
+">
         ${yerUstHtml({ust:\u00E7("{ulke} \xB7 kabine odas\u0131",{ulke:ulkeAdi(ulke)}),ad:k.president?.name??\u00E7("Ba\u015Fkanl\u0131k bo\u015F"),kapi:"kabine"})}
         <div class="sayfa-bas"><div>${ulkeUst(ulke,\u00E7("Kabine"))}<h1 class="b1">${\u00E7("Kabine odas\u0131")}</h1>
           <p class="aciklama">${\u00E7("Ba\u015Fkan be\u015F bakanl\u0131\u011Fa bakan atar: Savunma, Maliye, Ticaret, \u0130\xE7i\u015Fleri, D\u0131\u015Fi\u015Fleri.")}</p></div></div>
@@ -141,4 +148,4 @@ kayma)}yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza.eylem)
 ()=>setTimeout(tazele,1500))}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{(/^cabinet\./.test(olay)||/^office\.(ended|installed)$/.
 test(olay)||/^parliament\.motion_(opened|voted|closed)$/.test(olay)&&(yuk?.data?.kind==="censure"||(k?.censures??[]).some(g=>g.motion_id===yuk?.data?.motion_id)))&&tazele()}),b2=Durum.dinle("olay",({olay})=>{
 /^cabinet\./.test(olay)&&tazele()});return()=>{kapandi=!0,durdur(),b1(),b2(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),sahne.kapat()}}}),Parcalar.tamam("ek_98zzib_kabine","2026-12-\
-23-01e5a28c-2eb7d36d");
+23-6042a5f8-1ae0f382");

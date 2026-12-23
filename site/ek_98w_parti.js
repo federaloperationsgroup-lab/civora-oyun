@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_98w_parti.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98w_parti.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/parti",{async ac(kap){let v=null,durdur=()=>{},uyeGoster=50,istekGoster=30,bagisTaslak="",bagisOdak=!1;const merkez=PartiMerkezi.ac(),liderIsaret={e:null,id:null};let ittifakSira=null,
 ittifakSiraAnahtar=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("parti");yerTanis("parti");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;async function yukle(){const[p,liste,kurallar,,g,r]=await Promise.
 all([Sunucu.cagir("my_party"),Sunucu.cagir("parties").catch(()=>null),Durum.kurallar(),Durum.ozet(),Sunucu.cagir("alliances").catch(()=>null),Sunucu.cagir("rallies").catch(()=>null),partiRenkleriYukle()]);
@@ -103,13 +103,13 @@ length)})}</button>`:""}
           <button class="dugme ikincil kucuk-d" data-git="ulke/secim">${ikon("vote")}${\u00E7("Se\xE7im ve partiler")}</button>
           <button class="dugme ikincil kucuk-d" id="parti-ayril">${ikon("door-open")}${\u00E7("Partiden ayr\u0131l")}</button></div>
       </section>`}function rizaSozu(){const ic=partiRizaSozu({p:v.p,g:v.g,m:v.r,ben:benimKimlik()});if(ilkIpucu??=ic.soz,ic.soz!==ilkIpucu&&(ipucuDegisti=!0),ipucuDegisti)return ic;const u=yerelUlke(Durum.
-v.ozet?.character?.location)??rehberUlke;return{soz:`${tanisti?yerelSelam(yerelAn(yerelSaatDilimi(u)).saat):\u00E7("Ho\u015F geldin! Buras\u0131 parti merkezi: \xFCyeler, kasa ve parti i\xE7i se\xE7im burada; se\xE7im yakl\
-a\u015F\u0131nca ittifak ve miting de.")} ${ic.soz}`,eylem:ic.eylem}}function kaydir(hedef){const k=$(hedef,kap);if(!k)return;k.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});const pn=k.
-closest(".op")??k;pn.classList.add("vurgu-yan"),setTimeout(()=>pn.classList.remove("vurgu-yan"),2400)}function rizaEylem(e){e?.tur==="git"?Kabuk.git(e.rota):e?.tur==="kaydir"&&kaydir(e.hedef)}const yerModu=()=>document.
-body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap),ust=$(".yer-ust",kap);if(!yerModu()||!p){merkez.odak(-1,1,-1,1);return}
-const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;merkez.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",
-boyutDinle);function ciz(){durdur();const p=v.p,kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu();if(!p){merkez.birak();const ist=v.liste?.my_request;kap.innerHTML=`<div class="sayfa yer-ekra\
-n parti-yer-ekran parti-yok-ekran" id="parti-ekran" data-parti="" style="--bolum:${PARTI_BOLUM}">
+v.ozet?.character?.location)??rehberUlke,once=tanisti?yerelSelam(yerelAn(yerelSaatDilimi(u)).saat):\u00E7("Ho\u015F geldin! Buras\u0131 parti merkezi: \xFCyeler, kasa ve parti i\xE7i se\xE7im burada; se\xE7im yakla\u015F\u0131nca it\
+tifak ve miting de.");return{soz:yerSoz(tanisti,once,ic.soz),eylem:ic.eylem}}function kaydir(hedef){const k=$(hedef,kap);if(!k)return;k.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"sta\
+rt"});const pn=k.closest(".op")??k;pn.classList.add("vurgu-yan"),setTimeout(()=>pn.classList.remove("vurgu-yan"),2400)}function rizaEylem(e){e?.tur==="git"?Kabuk.git(e.rota):e?.tur==="kaydir"&&kaydir(
+e.hedef)}const yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap),ust=$(".yer-ust",kap);if(!yerModu()||
+!p){merkez.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;merkez.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();
+addEventListener("resize",boyutDinle);function ciz(){durdur();const p=v.p,kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu();if(!p){merkez.birak();const ist=v.liste?.my_request;kap.innerHTML=`\
+<div class="sayfa yer-ekran parti-yer-ekran parti-yok-ekran" id="parti-ekran" data-parti="" style="--bolum:${PARTI_BOLUM}">
           ${yerUstHtml({ust:\u00E7("Parti merkezi"),ad:\u00E7("Partin yok"),kapi:"parti"})}
           <div class="sayfa-bas"><div>${ulkeUst(Durum.v.ozet?.character?.citizenship,\u00E7("Parti"))}<h1 class="b1">${\u00E7("Parti merkezi")}</h1>
             <p class="aciklama">${\u00E7("Bir partinin \xFCyesi de\u011Filsin.")}</p></div></div>
@@ -196,4 +196,4 @@ $("#parti-ayril",kap)?.addEventListener("click",()=>pencere({ust:\u00E7("Parti")
 {ad:\u00E7("Ayr\u0131l"),sinif:"mercan",is:()=>islem("party_leave",{},\u00E7("Partiden ayr\u0131ld\u0131n."),"door-open")}]}))}async function islem(fn,args,mesaj,ik){try{await Sunucu.yap(fn,args),tost(
 mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("parti-olay",()=>tazele()),b2=Durum.
 dinle("olay",({olay})=>{/^party\./.test(olay)&&tazele()}),b3=Durum.dinle("ulke-olay",({olay})=>{/^(party\.|election\.(alliance|candidacy_opened|voting_opened))/.test(olay)&&tazele()});return()=>{durdur(),
-b1(),b2(),b3(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),merkez.kapat()}}}),Parcalar.tamam("ek_98w_parti","2026-12-23-01e5a28c-2eb7d36d");
+b1(),b2(),b3(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),merkez.kapat()}}}),Parcalar.tamam("ek_98w_parti","2026-12-23-6042a5f8-1ae0f382");

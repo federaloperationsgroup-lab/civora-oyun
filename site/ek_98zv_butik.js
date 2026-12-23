@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_98zv_butik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zv_butik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/butik",{async ac(kap){let v=null,w=null,moda=null,kapsam="world",model=null,kapandi=!1,gorunus,deneme=null;try{kapsam=sessionStorage.getItem("civora.butik.kapsam")==="city"?"city":
 "world",model=sessionStorage.getItem("civora.butik.model")||null}catch{}model&&!GIYSI_MODELLER.includes(model)&&!BUTIK_YUVA_SUZGEC[model]&&(model=null);const ben=()=>Durum.v.ozet?.character??{},sahne=ButikSahnesi.
 ac(),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".butik-paneller",kap);if(!yerModu()||!p){sahne.odak(-1,1);return}
@@ -92,11 +92,10 @@ n></span></div>`).join("")}</div>`:""}
 "S\u0131radaki: {sehir}, {zaman}.",{sehir:bolgeAdi(ilk.region_id),zaman:saatYaz(ilk.starts_at)}):"")+(h.mine?" "+\u00E7("S\u0131ralamada {n}. s\u0131radas\u0131n ({p} puan).",{n:sayi(h.mine.rank),p:sayi(
 h.mine.points)}):"")+(Number(h.pool_cr)>0?" "+\u00E7("Haftan\u0131n \xF6d\xFCl havuzu {kr} kredi.",{kr:kr(h.pool_cr)}):"");return`<div class="bilgi-kutusu moda-duyuru" id="butik-moda" data-moda-hafta=\
 "${esc(h.id)}" style="margin-bottom:14px">${ikon("sparkles")}<span>${esc(yazi)}
-          <button class="baglanti" type="button" data-git="sehir/etkinlikler">${\u00E7("Etkinlikler")}</button></span></div>`}return moda?.next?`<p class="kucuk moda-duyuru" id="butik-moda" style="mar\
-gin:0 0 14px">${ikon("sparkles")} ${esc(\u00E7("S\u0131radaki moda haftas\u0131: {tarih}. Her ba\u015Fkentin defilesine kendi dikti\u011Fin ba\u015Fka bir giysiyle kat\u0131l.",{tarih:modaHaftasiAraligi(
-moda.next)}))}</p>`:""}function ciz(){const liste=v?.listings??[];deneme?.tur==="ilan"&&!ilan(deneme.id)&&(deneme=null),deneme?.tur==="raf"&&!rafKalem(deneme.id)&&(deneme=null);const yer=v?.region_id?
-bolgeAdi(v.region_id):null,bk=B(),govdeModelleri=(T().models??[]).filter(m=>!(m.slot??GIYSI_TAKI[m.id])),kayma=$(".butik-paneller",kap)?.scrollTop??0;kap.innerHTML=`<div class="sayfa yer-ekran butik-y\
-er-ekran" id="butik-ekran">
+          <button class="baglanti" type="button" data-git="sehir/etkinlikler">${\u00E7("Etkinlikler")}</button></span></div>`}return moda?.next?`<p class="op-cip moda-duyuru" id="butik-moda">${ikon("s\
+parkles")}${esc(\u00E7("S\u0131radaki moda haftas\u0131: {tarih}.",{tarih:modaHaftasiAraligi(moda.next)}))}</p>`:""}function ciz(){const liste=v?.listings??[];deneme?.tur==="ilan"&&!ilan(deneme.id)&&(deneme=
+null),deneme?.tur==="raf"&&!rafKalem(deneme.id)&&(deneme=null);const yer=v?.region_id?bolgeAdi(v.region_id):null,bk=B(),govdeModelleri=(T().models??[]).filter(m=>!(m.slot??GIYSI_TAKI[m.id])),kayma=$("\
+.butik-paneller",kap)?.scrollTop??0;kap.innerHTML=`<div class="sayfa yer-ekran butik-yer-ekran" id="butik-ekran">
         ${typeof yerUstHtml=="function"?yerUstHtml({ust:yer?\u00E7("\xC7ar\u015F\u0131 \xB7 Butik \xB7 {sehir}",{sehir:yer}):\u00E7("\xC7ar\u015F\u0131 \xB7 Butik"),ad:liste.length?\u00E7("Vitrinde {n\
 } giysi",{n:sayi(liste.length)}):\u00E7("Buti\u011Fe ho\u015F geldin"),kapi:"",geriAd:carsidanMi()?\u00E7("\xC7ar\u015F\u0131ya d\xF6n"):null}):""}
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("\u015Eehrim \xB7 Butik")}</p><h1 class="b1">${\u00E7("Butik")}</h1>
@@ -176,4 +175,4 @@ x&&dene(ilanDenemesi(x))};for(const b of $$("[data-raf-dene]",kap))b.onclick=()=
 "[data-butik-cek]",kap))b.onclick=()=>isle(b,async()=>{await Sunucu.yap("boutique_unlist",{p_garment:b.dataset.butikCek}),tost(\u00E7("Sat\u0131\u015Ftan \xE7ekildi; giysi gard\u0131robunda."),"undo-2"),
 await tazele()})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Durum.kurallar().catch(()=>null),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(boutique\.|hobby\.completed|garment\.gift|travel\.arrived)/.
 test(olay)&&tazele()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),
-sahne.kapat()}}}),Parcalar.tamam("ek_98zv_butik","2026-12-23-01e5a28c-2eb7d36d");
+sahne.kapat()}}}),Parcalar.tamam("ek_98zv_butik","2026-12-23-6042a5f8-1ae0f382");

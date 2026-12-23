@@ -1,18 +1,18 @@
-// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/matbaa",{async ac(kap){let n=null,b=null,kapandi=!1,ayr="",okunuyor=!1,ilkCizim=!0,kapak=null,bekliyor=!1,odakX=[-1,1];const yr=YerRehberi.durum(),tanisti=yerTanisti("matbaa");yerTanis(
 "matbaa");let ilkHaber=null,haberDegisti=!1;const makaleler=new Map;async function yukle(){[n,b]=await Promise.all([Sunucu.cagir("news_feed",{p_mode:"recent",p_limit:20}).catch(()=>({articles:[]})),Sunucu.
 cagir("morning_bulletin").catch(()=>null)]),makaleler.clear();for(const a of n?.articles??[])makaleler.set(a.article_id,a)}const veri=()=>matbaaVerisi(n,b),bultenSatirlari=()=>{const l=gundemBultenSatirlari(
 b,{sabah:!0}),kayit=(b?.records??[]).map(r=>resmiMetin(r)[1]).filter(m=>m&&m!==\u00E7("Resm\xEE kay\u0131t")),manset=(b?.headlines??[]).map(a=>\u00E7("{gazete} yaz\u0131yor: {baslik}",{gazete:a.newspaper??
 \u00E7("Gazete"),baslik:a.title})),hepsi=[...l,...kayit,...manset];return hepsi.length?hepsi:[\u00E7("Gece sakin ge\xE7ti; kayda ge\xE7en yeni bir olay yok.")]};function defneSozu(d){const ic=matbaaDefneSozu(
-d);if(ilkHaber??=ic.soz,ic.soz!==ilkHaber&&(haberDegisti=!0),haberDegisti)return ic;const u=yerelUlke(Durum.v.ozet?.character?.location)??rehberUlke;return{soz:`${tanisti?yerelSelam(yerelAn(yerelSaatDilimi(
-u)).saat):\u00E7("Ho\u015F geldin! Buras\u0131 \xFClkenin matbaas\u0131: gazeteler burada bas\u0131l\u0131r; iplerde man\u015Fetler, masalarda yazarlar, panoda sabah b\xFClteni.")} ${ic.soz}`,eylem:ic.
-eylem}}function defneEylem(e){e?.tur==="oku"?makaleAc(e.id,tazele):e?.tur==="git"&&Kabuk.git(e.rota)}function sec(ad){const d=veri();ayr=matbaaAyrinti(d,ad);const el=$("#matbaa-ayrinti",kap);el&&(el.textContent=
-ayr);const[tur,i]=String(ad).split(":"),s=tur==="sayfa"?d.sayfalar[Number(i)]:null,oku=$("#matbaa-oku",kap);oku&&(oku.hidden=!s,oku.dataset.makale=s?.id??"")}const etkin3b=()=>!!matbaa3bOrnek&&Uc.cizici?.
-etkin===matbaa3bOrnek&&!!kapak?.benim(matbaa3bOrnek);function birak(){matbaa3bOrnek&&kapak?.benim(matbaa3bOrnek)&&Uc.cizici?.etkin===matbaa3bOrnek&&Uc.cizici.birak(matbaa3bOrnek),kapak?.sahnedenAyir(matbaa3bOrnek)}
-const yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap);odakX=!yerModu()||!p?[-1,1]:acikPay(p),
-etkin3b()&&matbaa3bOrnek.odak(...odakX)}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){const d=veri(),ulke=d.ulke??Durum.v.ozet?.character?.citizenship??"",satirlar=bultenSatirlari(),
-{esya}=OyunDili,kayma=$(".yer-paneller",kap)?.scrollTop??0,defne=defneSozu(d),cizilen=etkin3b()&&kapak?.durumu==="hazir";kapak?.sahnedenAyir(matbaa3bOrnek),kap.innerHTML=`<div class="sayfa yer-ekran m\
-atbaa-yer-ekran" id="matbaa-ekran" style="--bolum:${MATBAA_BOLUM}">
+d);if(ilkHaber??=ic.soz,ic.soz!==ilkHaber&&(haberDegisti=!0),haberDegisti)return ic;const u=yerelUlke(Durum.v.ozet?.character?.location)??rehberUlke,once=tanisti?yerelSelam(yerelAn(yerelSaatDilimi(u)).
+saat):\u00E7("Ho\u015F geldin! Buras\u0131 \xFClkenin matbaas\u0131: gazeteler burada bas\u0131l\u0131r; iplerde man\u015Fetler, masalarda yazarlar, panoda sabah b\xFClteni.");return{soz:yerSoz(tanisti,
+once,ic.soz),eylem:ic.eylem}}function defneEylem(e){e?.tur==="oku"?makaleAc(e.id,tazele):e?.tur==="git"&&Kabuk.git(e.rota)}function sec(ad){const d=veri();ayr=matbaaAyrinti(d,ad);const el=$("#matbaa-a\
+yrinti",kap);el&&(el.textContent=ayr);const[tur,i]=String(ad).split(":"),s=tur==="sayfa"?d.sayfalar[Number(i)]:null,oku=$("#matbaa-oku",kap);oku&&(oku.hidden=!s,oku.dataset.makale=s?.id??"")}const etkin3b=()=>!!matbaa3bOrnek&&
+Uc.cizici?.etkin===matbaa3bOrnek&&!!kapak?.benim(matbaa3bOrnek);function birak(){matbaa3bOrnek&&kapak?.benim(matbaa3bOrnek)&&Uc.cizici?.etkin===matbaa3bOrnek&&Uc.cizici.birak(matbaa3bOrnek),kapak?.sahnedenAyir(
+matbaa3bOrnek)}const yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap);odakX=!yerModu()||!p?[-1,
+1]:acikPay(p),etkin3b()&&matbaa3bOrnek.odak(...odakX)}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){const d=veri(),ulke=d.ulke??Durum.v.ozet?.character?.citizenship??
+"",satirlar=bultenSatirlari(),{esya}=OyunDili,kayma=$(".yer-paneller",kap)?.scrollTop??0,defne=defneSozu(d),cizilen=etkin3b()&&kapak?.durumu==="hazir";kapak?.sahnedenAyir(matbaa3bOrnek),kap.innerHTML=
+`<div class="sayfa yer-ekran matbaa-yer-ekran" id="matbaa-ekran" style="--bolum:${MATBAA_BOLUM}">
         ${yerUstHtml({ust:\u00E7("{ulke} Matbaas\u0131",{ulke:ulkeAdi(ulke)}),ad:d.baski?\u00E7("Yeni say\u0131 bas\u0131l\u0131yor"):\u00E7("Matbaan\u0131n salonu"),kapi:""})}
         <div class="sayfa-bas"><div>${ulkeUst(ulke,\u00E7("\u015Fehrin gazete binas\u0131"))}<h1 class="b1">${esc(\u00E7("{ulke} Matbaas\u0131",{ulke:ulkeAdi(ulke)}))}</h1>
           <p class="aciklama">${\u00E7("\xDClkenin gazeteleri burada bas\u0131l\u0131r: yeni say\u0131 \xE7\u0131k\u0131nca bask\u0131 makinesi d\xF6ner, man\u015Fetler iplere as\u0131l\u0131r, y\u0131\u011F\u0131n okunduk\xE7a b\xFCy\xFCr, yazarlar masalar\u0131ndad\u0131r. Panoda sabah\
@@ -63,4 +63,4 @@ bgl-bagla")}catch(e){if(console.warn("3B matbaa a\xE7\u0131lamad\u0131:",e),kapa
 $("#matbaa-sahne",kap)!==kutu&&sahneBagla(veri())}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{(olay==="news.artic\
 le_published"||/^(issue|gov)\./.test(olay))&&tazele()}),b2=Gorunum.dinle(()=>{!n||!kapak||(Gorunum.uc()?etkin3b()||sahneBagla(veri()):(birak(),kapak.durum("hata")))}),saat=setInterval(()=>{document.hidden||
 tazele()},3e5);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),birak(),okunuyor&&Seslendirme.dur(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98zzr_matbaa",
-"2026-12-23-01e5a28c-2eb7d36d");
+"2026-12-23-6042a5f8-1ae0f382");

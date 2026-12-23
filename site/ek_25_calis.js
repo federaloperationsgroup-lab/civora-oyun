@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_25_calis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_25_calis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/is",{async ac(kap){let durdur=()=>{},birimler=1,depoAdet=1;const atolye=AtolyeSahnesi.ac(),isletmeKart=IsletmeSahnesi.ac({calisan:!0});let veri=null,nabiz=null,gorunus,isletme=null;
 async function yukle(){const[is,ilan,depo,kurallar,hatlar,nb,bak,,onarim,sirketler,insaat]=await Promise.all([Sunucu.cagir("my_work"),Sunucu.cagir("job_offers"),Sunucu.cagir("depot_status"),Durum.kurallar(),
 Sunucu.cagir("coop_map").catch(()=>null),Sunucu.cagir("city_pulse").catch(()=>null),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Durum.askerlik(),Sunucu.cagir("repair_status").catch(()=>null),
@@ -20,6 +20,7 @@ r.",{n:Number(ak.work_units),dk:ak.work_units*birimDk,kr:kr(ak.pay_net??ak.wage_
             ${ak.output_asset?\u00E7("\u0130\u015Fletme {n} {urun} \xFCretecek.",{n:Number(ak.output_qty),urun:esc(varlikAdi(ak.output_asset))}):""}</p>`:kalanBirim<=0?`<p>${\u00E7("Bug\xFCnk\xFC i\u015F hakk\u0131n\u0131\
  doldurdun. Yar\u0131n yeniden \xE7al\u0131\u015Fabilirsin.")}</p>`:`<p>${\u00E7("\xDClkenin sistem i\u015Fi her zaman a\xE7\u0131k: birim ba\u015F\u0131na <b>{kr} kredi</b> (vergiden sonra).",{kr:kr(
 net)})}
+            ${\u00E7("Bir vardiyada en \xE7ok {n} birim se\xE7ebilirsin.",{n:kalanBirim})}
             ${ilan.system_job.budget_left!=null?\u00E7("Bug\xFCn sistem i\u015Finin kalan b\xFCt\xE7esi {kr} kredi.",{kr:kr(ilan.system_job.budget_left)}):""}</p>`}
         ${is.ration_left!=null?`<p>${\u00E7("Kalan tay\u0131n\u0131n {n} koli. Sistem i\u015Fi \xF6nce bu hakk\u0131, bitince \xE7antandaki erza\u011F\u0131 kullan\u0131r.",{n:Number(is.ration_left)})}\
 </p>`:""}`,{etiket:\u00E7("\u0130\u015Fin ayr\u0131nt\u0131s\u0131")}),birimHalka=k=>halka(k,{ic:`${sayi(bugun)}<i>/${sayi(sinir)}</i>`,alt:\u00E7("birim bug\xFCn"),etiket:\u00E7("Bug\xFCn {n} / {en} bir\
@@ -36,19 +37,17 @@ ends_at,etiket:\u00E7("Vardiyan\u0131n ge\xE7en pay\u0131")})}
             ${ak.output_asset?`<span class="op-cip">${ikon("package")}${\u00E7("{n} {urun}",{n:sayi(ak.output_qty),urun:esc(varlikAdi(ak.output_asset))})}</span>`:""}
           </div>`}else kalanBirim<=0?govde=`<div class="op-govde">${birimHalka(1)}
             <div class="op-sayi"><small>${\u00E7("Bug\xFCnk\xFC hakk\u0131n doldu")}</small><b>${\u00E7("Yar\u0131n")}</b><small>${\u00E7("yeniden \xE7al\u0131\u015Fabilirsin")}</small></div></div>`:govde=
-`<div class="op-govde">${birimHalka(bugun/Math.max(1,sinir))}
-            <div class="op-sayi"><small>${\u00E7("Birim ba\u015F\u0131na")}</small><b><span data-say="${net}" data-bicim="kr">${kr(net)}</span></b><small>${\u00E7("kredi \xB7 {dk} dakika",{dk:vardiyaDkYaz(
-vardiyaDk(1,birimDk,oran))})}</small></div>
+`<div class="op-govde op-is-sec">${birimHalka(bugun/Math.max(1,sinir))}
+            <div class="op-is-yan">
+              <div class="op-adim"><button type="button" id="b-eksi" aria-label="${\u00E7("Azalt")}">${ikon("minus")}</button><input id="b-sayi" type="number" min="1" max="${kalanBirim}" step="1" valu\
+e="${birimler}" inputmode="numeric" aria-label="${\u00E7("Birim")}">
+                <button type="button" id="b-arti" aria-label="${\u00E7("Art\u0131r")}">${ikon("plus")}</button></div>
+              <span class="op-ozet" id="b-bilgi">${\u00E7("{dk} dakika \xB7 {kr} kredi",{dk:vardiyaDkYaz(vardiyaDk(birimler,birimDk,oran)),kr:kr(birimler*net)})}</span>
+            </div>
           </div>
-          <div class="op-satir">
-            <div class="op-adim"><button type="button" id="b-eksi" aria-label="${\u00E7("Azalt")}">${ikon("minus")}</button><input id="b-sayi" type="number" min="1" max="${kalanBirim}" step="1" value=\
-"${birimler}" inputmode="numeric" aria-label="${\u00E7("Birim")}">
-              <button type="button" id="b-arti" aria-label="${\u00E7("Art\u0131r")}">${ikon("plus")}</button></div>
-            <span class="op-ozet" id="b-bilgi">${\u00E7("{dk} dakika \xB7 {kr} kredi",{dk:vardiyaDkYaz(vardiyaDk(birimler,birimDk,oran)),kr:kr(birimler*net)})}</span>
-          </div>
-          ${sporIsOrani()>0?`<p class="op-cip" id="is-spor">${ikon("dumbbell")}${esc(\u00E7("Atletik seviyenle {o} k\u0131sa",{o:ppmYuzde(sporIsOrani())}))}</p>`:""}
-          <p class="kucuk">${\u00E7("Bir vardiyada en \xE7ok {n} birim se\xE7ebilirsin.",{n:kalanBirim})}</p>
-          <button class="dugme altin op-cta cagir" id="sistem-is">${ikon("hammer")}${\u00E7("Sistem i\u015Fine ba\u015Fla")}</button>`;const isPanel=`<section class="op op-is" id="is-kart">
+          <button class="dugme altin op-cta cagir" id="sistem-is">${ikon("hammer")}${\u00E7("Sistem i\u015Fine ba\u015Fla")}</button>
+          ${sporIsOrani()>0?`<p class="op-cip" id="is-spor">${ikon("dumbbell")}${esc(\u00E7("Atletik seviyenle {o} k\u0131sa",{o:ppmYuzde(sporIsOrani())}))}</p>`:""}`;const isPanel=`<section class="op\
+ op-is" id="is-kart">
           <div class="op-bas">${esya("ors",{ik:"hammer"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("Sistem i\u015Fi")}</p>
             <h2>${ak?sistem?\u00E7("Sistem i\u015Finde \xE7al\u0131\u015F\u0131yorsun"):\u00E7("\u0130\u015Fletmede \xE7al\u0131\u015F\u0131yorsun"):kalanBirim<=0?\u00E7("Bug\xFCnk\xFC hakk\u0131n doldu"):
 \u00E7("Sistem i\u015Fine haz\u0131rs\u0131n")}</h2></div>${isBilgi.dugme}</div>
@@ -124,4 +123,4 @@ ekonomi");$("#depo-al",kap)?.addEventListener("click",()=>islem("depot_buy",{p_q
 "button",kap))b.disabled=!0;try{await Sunucu.yap(fn,args),tost(mesaj,ik),await Promise.all([Durum.ozet(),askerlik?Durum.askerlik():null])}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}async function tazele(){
 try{ciz(await yukle())}catch(e){tost(hataMetni(e),"circle-alert")}}ciz(await yukle());const b1=Durum.dinle("olay",({olay})=>{/^(job\.|repair\.|construction\.)/.test(olay)&&tazele()}),nabizZaman=setInterval(
 async()=>{if(document.visibilityState!=="visible")return;const nb=await Sunucu.cagir("city_pulse").catch(()=>null);nb&&(nabiz=nb,atolyeYaz())},6e4);return()=>{durdur(),b1(),clearInterval(nabizZaman),removeEventListener(
-"resize",boyutDinle),atolye.kapat(),isletmeKart.kapat()}}}),Parcalar.tamam("ek_25_calis","2026-12-23-01e5a28c-2eb7d36d");
+"resize",boyutDinle),atolye.kapat(),isletmeKart.kapat()}}}),Parcalar.tamam("ek_25_calis","2026-12-23-6042a5f8-1ae0f382");
