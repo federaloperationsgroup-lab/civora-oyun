@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zm_dersler.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98zm_dersler.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/dersler",{async ac(kap){let v=null,kapandi=!1,durdur=()=>{},odak=null;const sahne=SinifSahnesi.ac();sahne.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}
 const el=(ad==="tahta"&&id?$(`[data-ders-satir="${CSS.escape(id)}"]`,kap):null)??$(ad==="ben"?"#dersler-ogrenci":"#dersler-sehir",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"\
 center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let gorunus,bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),
@@ -143,12 +143,12 @@ ce maa\u015F vergisiyle sana ge\xE7er.",{dk:sayi(kur.unitMinutes??30),e:sayi(kur
         <div class="izgara iki">
           <div class="yigin">${sehirHtml()}${ogrenciHtml()}${odevHtml()}${sinavHtml()}</div>
           <div class="yigin">${ogretmenHtml()}</div>
-        </div></div>`;const yer=$("#dersler-sahne-yer",kap),b=ben();yer&&(yer.replaceWith(sahne.el),sahne.yaz({l:sahneDersi(),ben:{id:b.id,ad:b.name,gorunus,ulke:b.citizenship??null},bolge:v.region_id})),
-bagla(),durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||tazele()},1500))}async function isle(dugme,is){if(!dugme?.disabled){dugme&&(dugme.disabled=!0);try{await is()}catch(e){tost(hataMetni(e),"circle\
--alert")}finally{dugme?.isConnected&&(dugme.disabled=!1)}}}const bul=id=>[...v.city??[],...v.learning??[],...v.teaching??[]].find(l=>l.lesson_id===id);function yazilPenceresi(l){const dilD=dilDersi(l),
-sev=Number(dilD?dilim(l.lang)?.level??0:v.skills?.[l.skill]??0),kaz=dilD?dilDersKazanci(sev,DR()):0;pencere({ust:\u00E7("Ders \xB7 {sehir}",{sehir:bolgeAdi(l.region_id)}),baslik:\u00E7("{beceri} dersi\
-: {ad}",{beceri:dersKonuAdi(l.skill,l.lang),ad:l.teacher??""}),govde:`<div class="liste"><div class="liste-satir"><span class="liste-ikon yesil">${ikon("clock-3")}</span><div><span class="tur">${\u00E7(
-"Ba\u015Flang\u0131\xE7")}</span><b>${esc(saatYaz(l.starts_at))}</b></div><span></span></div>
+        </div></div>`;const yer=$("#dersler-sahne-yer",kap),b=ben();yer&&(yer.replaceWith(sahne.el),sahne.yaz({l:sahneDersi(),ben:{id:b.id,ad:b.name,gorunus,ulke:b.citizenship??null},bolge:v.region_id}),
+TamSahne.kur(kap,sahne.el)),bagla(),durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||tazele()},1500))}async function isle(dugme,is){if(!dugme?.disabled){dugme&&(dugme.disabled=!0);try{await is()}catch(e){
+tost(hataMetni(e),"circle-alert")}finally{dugme?.isConnected&&(dugme.disabled=!1)}}}const bul=id=>[...v.city??[],...v.learning??[],...v.teaching??[]].find(l=>l.lesson_id===id);function yazilPenceresi(l){
+const dilD=dilDersi(l),sev=Number(dilD?dilim(l.lang)?.level??0:v.skills?.[l.skill]??0),kaz=dilD?dilDersKazanci(sev,DR()):0;pencere({ust:\u00E7("Ders \xB7 {sehir}",{sehir:bolgeAdi(l.region_id)}),baslik:\u00E7(
+"{beceri} dersi: {ad}",{beceri:dersKonuAdi(l.skill,l.lang),ad:l.teacher??""}),govde:`<div class="liste"><div class="liste-satir"><span class="liste-ikon yesil">${ikon("clock-3")}</span><div><span clas\
+s="tur">${\u00E7("Ba\u015Flang\u0131\xE7")}</span><b>${esc(saatYaz(l.starts_at))}</b></div><span></span></div>
             ${dilD?`<div class="liste-satir" id="ders-dil-kazanc"><span class="liste-ikon deniz">${ikon("languages")}</span><div><span class="tur">${\u00E7("Dil seviyen")}</span><b>${esc(\u00E7("{dil}\
 : {s} \u2192 {y} (\xF6\u011Fretmen {t})",{dil:dilAdi(l.lang),s:sayi(sev),y:sayi(sev+kaz),t:sayi(l.teacher_level??0)}))}</b></div><span></span></div>`:`<div class="liste-satir"><span class="liste-ikon"\
 >${ikon("graduation-cap")}</span><div><span class="tur">${\u00E7("Ders hakk\u0131")}</span><b>${esc(\u00E7("{n} dakika ({beceri} {s} \u2192 \xF6\u011Fretmen {t})",{n:sayi(l.credit_minutes??0),beceri:beceriAdi(
@@ -193,4 +193,4 @@ yap("lesson_open",{p_skill:dil?"language":konu,p_starts_at:zaman.toISOString(),p
 !1,odak=l?.lesson_id??null,tost(\u00E7("Ders a\xE7t\u0131n: {beceri}, {saat}.",{beceri:dersKonuAdi(l?.skill??(dil?"language":konu),l?.lang??dil),saat:saatYaz(l?.starts_at??zaman.toISOString())}),"pres\
 entation"),await tazele()})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Durum.
 dinle("olay",({olay})=>{/^(lesson\.|travel\.arrived|training\.|media\.stream_)/.test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazeleIste()},3e4);return()=>{
-kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),sahne.kapat()}}}),Parcalar.tamam("ek_98zm_dersler","2026-12-23-6042a5f8-1ae0f382");
+kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zm_dersler","2026-12-23-203279da-9f2e871a");

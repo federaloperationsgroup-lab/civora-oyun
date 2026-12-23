@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zv_butik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98zv_butik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/butik",{async ac(kap){let v=null,w=null,moda=null,kapsam="world",model=null,kapandi=!1,gorunus,deneme=null;try{kapsam=sessionStorage.getItem("civora.butik.kapsam")==="city"?"city":
 "world",model=sessionStorage.getItem("civora.butik.model")||null}catch{}model&&!GIYSI_MODELLER.includes(model)&&!BUTIK_YUVA_SUZGEC[model]&&(model=null);const ben=()=>Durum.v.ozet?.character??{},sahne=ButikSahnesi.
 ac(),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".butik-paneller",kap);if(!yerModu()||!p){sahne.odak(-1,1);return}
@@ -175,4 +175,4 @@ x&&dene(ilanDenemesi(x))};for(const b of $$("[data-raf-dene]",kap))b.onclick=()=
 "[data-butik-cek]",kap))b.onclick=()=>isle(b,async()=>{await Sunucu.yap("boutique_unlist",{p_garment:b.dataset.butikCek}),tost(\u00E7("Sat\u0131\u015Ftan \xE7ekildi; giysi gard\u0131robunda."),"undo-2"),
 await tazele()})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Durum.kurallar().catch(()=>null),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(boutique\.|hobby\.completed|garment\.gift|travel\.arrived)/.
 test(olay)&&tazele()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),
-sahne.kapat()}}}),Parcalar.tamam("ek_98zv_butik","2026-12-23-6042a5f8-1ae0f382");
+sahne.kapat()}}}),Parcalar.tamam("ek_98zv_butik","2026-12-23-203279da-9f2e871a");

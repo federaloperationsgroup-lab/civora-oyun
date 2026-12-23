@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98p_studyo.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98p_studyo.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/studyo",{async ac(kap){let v=null,m=null,kapandi=!1,durdur=()=>{};const sahne=StudyoSahnesi.ac();sahne.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}if(ad===
 "ep"){id&&epKartiAc(id,()=>tazele());return}const el=$({masa:"#studyo-kayitta",levha:"#studyo-son"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"}),el.classList.
 remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||
@@ -71,12 +71,12 @@ n bo\u015F")}</span></div></div>
         <div class="izgara iki">
           <div class="yigin">${kayittaHtml()}${sonHtml()}</div>
           <div class="yigin">${grubumHtml()}${studyolarHtml()}${duvarHtml()}</div>
-        </div></div>`;const yer=$("#studyo-sahne-yer",kap);yer&&(yer.replaceWith(sahne.el),sahne.yaz({s:v,ben:ben().id})),bagla(),durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||tazele()},1500))}function bagla(){
-meydanaDonBagla(kap),epBagla(kap,()=>tazele());for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,()=>tazele());for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(
-b.dataset.git);for(const b of $$("[data-grup-ac]",kap))b.onclick=()=>muzikKartiAc(b.dataset.grupAc);for(const b of $$("[data-mekan-git]",kap))b.onclick=()=>MekanYolu.git(b.dataset.mekanGit);for(const b of $$(
-"[data-mekan-yonet]",kap))b.onclick=()=>mekanimGit(b.dataset.mekanYonet);for(const b of $$("[data-kayit-yap]",kap))b.onclick=async()=>{b.disabled=!0;try{const mo=await muzikYukle();if(!mo?.band){tost(
-\u00E7("Bir grubun \xFCyesi de\u011Filsin."),"circle-alert");return}kayitYap(mo.band,mo,{...mo.rule??{},studio:mo.studio_rule??{},ep:mo.ep_rule??{}},b.dataset.kayitYap,()=>tazele())}catch(e){tost(hataMetni(
-e),"circle-alert")}finally{b.disabled=!1}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),
-ciz();const b1=Durum.dinle("olay",({olay})=>{/^travel\.arrived/.test(olay)&&yakinda()}),b2=Sunucu.Canli.dinle("public:city",(olay,yuk)=>{olay==="city.ep"&&yuk?.data?.region_id===v?.region_id&&yakinda()}),
-saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,durdur(),b1(),b2(),kanalBirak?.(),clearInterval(saat),clearTimeout(bekleyen),sahne.kapat()}}}),
-Parcalar.tamam("ek_98p_studyo","2026-12-23-6042a5f8-1ae0f382");
+        </div></div>`;const yer=$("#studyo-sahne-yer",kap);yer&&(yer.replaceWith(sahne.el),sahne.yaz({s:v,ben:ben().id}),TamSahne.kur(kap,sahne.el)),bagla(),durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||
+tazele()},1500))}function bagla(){meydanaDonBagla(kap),epBagla(kap,()=>tazele());for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,()=>tazele());for(const b of $$("[data-g\
+it]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-grup-ac]",kap))b.onclick=()=>muzikKartiAc(b.dataset.grupAc);for(const b of $$("[data-mekan-git]",kap))b.onclick=()=>MekanYolu.
+git(b.dataset.mekanGit);for(const b of $$("[data-mekan-yonet]",kap))b.onclick=()=>mekanimGit(b.dataset.mekanYonet);for(const b of $$("[data-kayit-yap]",kap))b.onclick=async()=>{b.disabled=!0;try{const mo=await muzikYukle();
+if(!mo?.band){tost(\u00E7("Bir grubun \xFCyesi de\u011Filsin."),"circle-alert");return}kayitYap(mo.band,mo,{...mo.rule??{},studio:mo.studio_rule??{},ep:mo.ep_rule??{}},b.dataset.kayitYap,()=>tazele())}catch(e){
+tost(hataMetni(e),"circle-alert")}finally{b.disabled=!1}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),
+await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^travel\.arrived/.test(olay)&&yakinda()}),b2=Sunucu.Canli.dinle("public:city",(olay,yuk)=>{olay==="city.ep"&&yuk?.data?.region_id===v?.region_id&&
+yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,durdur(),b1(),b2(),kanalBirak?.(),clearInterval(saat),clearTimeout(bekleyen),
+sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98p_studyo","2026-12-23-203279da-9f2e871a");

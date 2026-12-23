@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zzt_odalar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98zzt_odalar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/odalar",{async ac(kap){let o=null,h=null,secili=null,kapandi=!1,hata3b=!1,ayr="";const mod=()=>Gorunum.uc()&&!hata3b?"3b":"2b";async function yukle(){o=await Sunucu.cagir("chambers"),
 secili??=o?.member_kind??o?.kinds?.find(k=>k.members>0)?.kind??"sanayi",h=await Sunucu.cagir("chamber_hall",{p_kind:secili})}const veri=()=>odaSalonVerisi(h,secili),kural=()=>Durum.v.kurallar?.data?.profession?.
 chambers??{},sec_=()=>({minMembers:2,voidRetryDays:2,...kural().election??{},...h?.chamber?.rule?.election??{}}),yazi_=()=>({minLen:10,maxLen:280,perDay:1,...kural().post??{},...h?.chamber?.rule?.post??
@@ -51,7 +51,7 @@ Se\xE7im s\xFCr\xFCyor"))}"></span>`:""}</button>`).join("")}</div>
 >${odaSalon2b(d)}</div>`:""}
             <div class="oda-2b" id="oda-2b"${m==="3b"?" hidden":""}>${m==="2b"?odaSalon2b(d):""}</div>
           </div>
-          <p class="kucuk" id="oda-ayrinti" aria-live="polite" style="margin-top:8px">${esc(ayr||\u00E7("K\xFCrs\xFCye, panolara, sand\u0131\u011Fa ya da s\u0131ralara dokun: ayr\u0131nt\u0131s\u0131 burada."))}\
+          <p class="kucuk tam-yuzen" id="oda-ayrinti" aria-live="polite" style="margin-top:8px">${esc(ayr||\u00E7("K\xFCrs\xFCye, panolara, sand\u0131\u011Fa ya da s\u0131ralara dokun: ayr\u0131nt\u0131s\u0131 burada."))}\
 </p>
           <p class="kucuk">${c?\u00E7("{n} \xFCye \xB7 son 24 saatte salona {m} \xFCye u\u011Frad\u0131.",{n:sayi(d.uye),m:sayi(d.mevcut)}):\u00E7("Bu oda hen\xFCz kurulmad\u0131: ilk \xFCye girince kurulur.")}\
 </p></section>
@@ -79,9 +79,9 @@ ata-oda-oy]",kap))b.onclick=()=>yap("chamber_vote",{p_election:h.chamber.electio
 e=>raporla({tur:"chamber_post",ref:e.currentTarget.dataset.post,ad:MESLEK_ODA_AD[secili]})),$("#oda-duyuru-form",kap)?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,kutu=$(
 ".form-mesaj",f);try{await Sunucu.yap("chamber_post",{p_body:f.metin.value}),tost(\u00E7("Duyuru odaya as\u0131ld\u0131."),"megaphone"),await tazele()}catch(x){kutu.innerHTML=`<div class="hata-kutusu"\
 >${esc(hataMetni(x))}</div>`}}),$("#oda-mod",kap)?.addEventListener("click",()=>{hata3b=!1;const ikiB=mod()==="3b";Gorunum.ayarla(ikiB?"2b":"3b"),tost(ikiB?\u00E7("Hafif g\xF6r\xFCn\xFCm (2B) se\xE7ildi. Ayarlar'\
-dan de\u011Fi\u015Ftirebilirsin."):\u00E7("3B g\xF6r\xFCn\xFCm se\xE7ildi."),"layers")});for(const g of $$("#oda-2b [data-oda-sec]",kap))g.addEventListener("click",()=>sec(g.dataset.odaSec));sahneBagla(
-d)}async function sahneBagla(d){const kutu=$("#oda-sahne",kap);if(!kutu||mod()!=="3b"){birak();return}try{const{THREE,cizici}=await Uc.yukle("98zzt_odalar.js");if(kapandi||$("#oda-sahne",kap)!==kutu)return;
-odaSalon3bOrnek??=odaSalon3bKur(THREE,cizici);const a=odaSalon3bOrnek;if(a.dinle("sec",sec),a.kapBagla(kutu),a.durumYaz(d),!cizici.bagla(a,kutu))throw new Error("webgl-bagla");$("#oda-yukleniyor",kutu)?.
-classList.add("bitti")}catch(e){if(console.warn("3B oda salonu a\xE7\u0131lamad\u0131:",e),kapandi)return;hata3b=!0,tost(\u00E7("3B sahne bu cihazda a\xE7\u0131lamad\u0131; hafif g\xF6r\xFCn\xFCm g\xF6steriliyor."),
-"layers"),ciz()}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^chamber\./.test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{o&&
-ciz()});return()=>{kapandi=!0,b1(),b2(),birak()}}}),Parcalar.tamam("ek_98zzt_odalar","2026-12-23-6042a5f8-1ae0f382");
+dan de\u011Fi\u015Ftirebilirsin."):\u00E7("3B g\xF6r\xFCn\xFCm se\xE7ildi."),"layers")});for(const g of $$("#oda-2b [data-oda-sec]",kap))g.addEventListener("click",()=>sec(g.dataset.odaSec));TamSahne.
+kur(kap,$("#oda-salon",kap)),sahneBagla(d)}async function sahneBagla(d){const kutu=$("#oda-sahne",kap);if(!kutu||mod()!=="3b"){birak();return}try{const{THREE,cizici}=await Uc.yukle("98zzt_odalar.js");
+if(kapandi||$("#oda-sahne",kap)!==kutu)return;odaSalon3bOrnek??=odaSalon3bKur(THREE,cizici);const a=odaSalon3bOrnek;if(a.dinle("sec",sec),a.kapBagla(kutu),a.durumYaz(d),!cizici.bagla(a,kutu))throw new Error(
+"webgl-bagla");$("#oda-yukleniyor",kutu)?.classList.add("bitti")}catch(e){if(console.warn("3B oda salonu a\xE7\u0131lamad\u0131:",e),kapandi)return;hata3b=!0,tost(\u00E7("3B sahne bu cihazda a\xE7\u0131lamad\u0131\
+; hafif g\xF6r\xFCn\xFCm g\xF6steriliyor."),"layers"),ciz()}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^chamber\./.test(
+olay)&&tazele()}),b2=Gorunum.dinle(()=>{o&&ciz()});return()=>{kapandi=!0,b1(),b2(),birak(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzt_odalar","2026-12-23-203279da-9f2e871a");

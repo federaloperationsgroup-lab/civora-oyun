@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_58_hareket.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_58_hareket.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/hareket",{async ac(kap){let s=null,es=null,kapandi=!1,durdur=()=>{};const ek=ElKoyma.ekran({kap,tazele:()=>tazele(),ciz:()=>{!kapandi&&s&&ciz()},kapandi:()=>kapandi});let mod=Gorunum.
 uc()?"3b":"2b",hata3b=!1;const form={sebep:"economy",metin:"",yanit:""};async function yukle(){[s,es]=await Promise.all([Sunucu.cagir("movement_status"),Sunucu.cagir("seizure_status").catch(()=>null),
 Durum.ozet()]),ek.durumYaz(es)}const r=()=>s.rules,p=()=>s.petition,acik=()=>p()?.status==="open";function mitingDurumu(){const x=p(),durum=x?x.status==="open"?"acik":x.status==="succeeded"?"basarili":
@@ -137,20 +137,21 @@ ste-satir" data-gecmis-onerge="${esc(x.motion_id)}"><span class="liste-ikon ${ok
         <div class="izgara iki">
           <div class="yigin">${mitingKarti()}${kampanyaKarti()}</div>
           <div class="yigin">${secimKarti()}${guvensizlikKarti()}${ek.kart()}${kurallarKarti()}${gecmisKarti()}</div>
-        </div></div>`,bagla(),ek.bagla(),mitingBagla();const an=[x?.status==="open"?x.closes_at:null,s.blocker_petition?.until,s.blocker_no_confidence?.until,s.no_confidence?.closes_at,s.early_election?.
-war_hold_until,...ek.anlar()].filter(Boolean).sort()[0]??null;an!==sonAn&&(sonAn=an,sayac.n=0),durdur=geriSay(kap,()=>setTimeout(tazele,gecikmeli(sayac)))}let sonAn=null;const sayac={n:0};function mitingBirak(){
-miting3bOrnek&&Uc.cizici?.etkin===miting3bOrnek&&Uc.cizici.birak(miting3bOrnek)}async function mitingBagla(){const kutu=$("#miting-sahne",kap);if(!kutu||mod!=="3b"){mitingBirak();return}try{const{THREE,
-cizici,birlestir}=await Uc.yukle("58_hareket.js");if(kapandi||mod!=="3b"||$("#miting-sahne",kap)!==kutu)return;if(miting3bOrnek??=miting3bKur(THREE,cizici,birlestir),miting3bOrnek.durumYaz(mitingDurumu()),
-!cizici.bagla(miting3bOrnek,kutu))throw new Error("webgl-bagla");$("#miting-yukleniyor",kutu)?.classList.add("bitti"),kutu.dataset.kisi=String(miting3bOrnek.kalabalik.kisi)}catch(e){if(console.warn("3\
-B meydan a\xE7\u0131lamad\u0131:",e),kapandi)return;hata3b=!0,mod="2b",tost(\u00E7("3B meydan bu cihazda a\xE7\u0131lamad\u0131; hafif g\xF6r\xFCn\xFCm g\xF6steriliyor."),"layers"),ciz()}}function harfSayaci(alan,max){
-const g=$(`textarea[name=${alan}]`,kap),yaz=$(`[data-sayac=${alan}]`,kap);g?.addEventListener("input",()=>{form[alan]=g.value,yaz&&(yaz.textContent=\u00E7("{n}/{max} harf",{n:[...hareketMetni(g.value)].
-length,max}))})}function bagla(){for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);ogreticiBagla(kap,tazele),$("#miting-mod",kap)?.addEventListener("click",()=>{hata3b=!1;const ikiB=mod===
-"3b";Gorunum.ayarla(ikiB?"2b":"3b"),tost(ikiB?\u00E7("Hafif g\xF6r\xFCn\xFCm (2B) se\xE7ildi. Ayarlar'dan de\u011Fi\u015Ftirebilirsin."):\u00E7("3B g\xF6r\xFCn\xFCm se\xE7ildi."),"layers")});for(const g of $$(
-"#kampanya-form input[name=sebep]",kap))g.onchange=()=>{form.sebep=g.value};harfSayaci("metin",Number(r().petition.textMax)),harfSayaci("yanit",Number(r().petition.responseMax)),$("#kampanya-form",kap)?.
-addEventListener("submit",e=>{e.preventDefault();const metin=hareketMetni(form.metin),n=[...metin].length;if(n<Number(r().petition.textMin)||n>Number(r().petition.textMax)){tost(\u00E7("A\xE7\u0131klama {min}\
-\u2013{max} harf olmal\u0131.",{min:Number(r().petition.textMin),max:Number(r().petition.textMax)}),"circle-alert");return}const esik=hareketEsik(r(),s.voters);pencere({ust:\u00E7("\u0130mza kampanyas\u0131"),
-baslik:\u00E7("Kampanyay\u0131 ba\u015Flat"),govde:`<p class="aciklama">${\u00E7("Sebep: <b>{sebep}</b>.",{sebep:esc(hareketSebep(form.sebep))})} ${\u00E7("{saat} saat i\xE7inde {esik} imza toplan\u0131rsa ol\
-a\u011Fan\xFCst\xFC se\xE7im yap\u0131l\u0131r; toplanmazsa {gun} g\xFCn yeni hareket ba\u015Flamaz.",{saat:sayi(r().petition.hours),esik:sayi(esik),gun:sayi(r().cooldown_days)})}</p>
+        </div></div>`,TamSahne.kur(kap,$("#miting-kart",kap)),bagla(),ek.bagla(),mitingBagla();const an=[x?.status==="open"?x.closes_at:null,s.blocker_petition?.until,s.blocker_no_confidence?.until,s.
+no_confidence?.closes_at,s.early_election?.war_hold_until,...ek.anlar()].filter(Boolean).sort()[0]??null;an!==sonAn&&(sonAn=an,sayac.n=0),durdur=geriSay(kap,()=>setTimeout(tazele,gecikmeli(sayac)))}let sonAn=null;
+const sayac={n:0};function mitingBirak(){miting3bOrnek&&Uc.cizici?.etkin===miting3bOrnek&&Uc.cizici.birak(miting3bOrnek)}async function mitingBagla(){const kutu=$("#miting-sahne",kap);if(!kutu||mod!==
+"3b"){mitingBirak();return}try{const{THREE,cizici,birlestir}=await Uc.yukle("58_hareket.js");if(kapandi||mod!=="3b"||$("#miting-sahne",kap)!==kutu)return;if(miting3bOrnek??=miting3bKur(THREE,cizici,birlestir),
+miting3bOrnek.durumYaz(mitingDurumu()),!cizici.bagla(miting3bOrnek,kutu))throw new Error("webgl-bagla");$("#miting-yukleniyor",kutu)?.classList.add("bitti"),kutu.dataset.kisi=String(miting3bOrnek.kalabalik.
+kisi)}catch(e){if(console.warn("3B meydan a\xE7\u0131lamad\u0131:",e),kapandi)return;hata3b=!0,mod="2b",tost(\u00E7("3B meydan bu cihazda a\xE7\u0131lamad\u0131; hafif g\xF6r\xFCn\xFCm g\xF6steriliyor."),
+"layers"),ciz()}}function harfSayaci(alan,max){const g=$(`textarea[name=${alan}]`,kap),yaz=$(`[data-sayac=${alan}]`,kap);g?.addEventListener("input",()=>{form[alan]=g.value,yaz&&(yaz.textContent=\u00E7(
+"{n}/{max} harf",{n:[...hareketMetni(g.value)].length,max}))})}function bagla(){for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);ogreticiBagla(kap,tazele),$("#miting-mod",kap)?.
+addEventListener("click",()=>{hata3b=!1;const ikiB=mod==="3b";Gorunum.ayarla(ikiB?"2b":"3b"),tost(ikiB?\u00E7("Hafif g\xF6r\xFCn\xFCm (2B) se\xE7ildi. Ayarlar'dan de\u011Fi\u015Ftirebilirsin."):\u00E7(
+"3B g\xF6r\xFCn\xFCm se\xE7ildi."),"layers")});for(const g of $$("#kampanya-form input[name=sebep]",kap))g.onchange=()=>{form.sebep=g.value};harfSayaci("metin",Number(r().petition.textMax)),harfSayaci(
+"yanit",Number(r().petition.responseMax)),$("#kampanya-form",kap)?.addEventListener("submit",e=>{e.preventDefault();const metin=hareketMetni(form.metin),n=[...metin].length;if(n<Number(r().petition.textMin)||
+n>Number(r().petition.textMax)){tost(\u00E7("A\xE7\u0131klama {min}\u2013{max} harf olmal\u0131.",{min:Number(r().petition.textMin),max:Number(r().petition.textMax)}),"circle-alert");return}const esik=hareketEsik(
+r(),s.voters);pencere({ust:\u00E7("\u0130mza kampanyas\u0131"),baslik:\u00E7("Kampanyay\u0131 ba\u015Flat"),govde:`<p class="aciklama">${\u00E7("Sebep: <b>{sebep}</b>.",{sebep:esc(hareketSebep(form.sebep))})}\
+ ${\u00E7("{saat} saat i\xE7inde {esik} imza toplan\u0131rsa ola\u011Fan\xFCst\xFC se\xE7im yap\u0131l\u0131r; toplanmazsa {gun} g\xFCn yeni hareket ba\u015Flamaz.",{saat:sayi(r().petition.hours),esik:sayi(
+esik),gun:sayi(r().cooldown_days)})}</p>
             <p class="kucuk" style="margin-top:8px">${\u00E7("Ad\u0131n ve a\xE7\u0131klaman herkese g\xF6r\xFCn\xFCr. A\xE7\u0131klama sonradan de\u011Fi\u015Ftirilemez.")}</p>`,dugmeler:[{ad:\u00E7(
 "Vazge\xE7")},{ad:\u00E7("Ba\u015Flat"),sinif:"altin",ikon:"megaphone",is:async()=>{try{await Sunucu.yap("petition_open",{p_reason:form.sebep,p_body:metin}),form.metin="",tost(\u00E7("Kampanya ba\u015Flad\u0131\
 ; ilk imzay\u0131 sen att\u0131n."),"megaphone")}catch(err){tost(hataMetni(err),"circle-alert")}await tazele()}}]})}),$("#imzala",kap)?.addEventListener("click",()=>{const x=p();pencere({ust:\u00E7("\u0130\
@@ -170,4 +171,4 @@ try{await Sunucu.yap("motion_propose_no_confidence",{}),tost(\u00E7("G\xFCvensiz
 const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{if(olay==="seizure.live"){ek.canli(yuk?.data);return}/^(movement\.|parliament\.motion_|election\.|office\.installed|country\.(war_|awoke|dormant)|seizure\.)/.
 test(olay)&&tazele()}),b3=Durum.dinle("olay",({olay})=>{/^seizure\./.test(olay)&&tazele()}),ulke=Durum.v.ozet?.character?.citizenship;let katildi=!1;const b4=ulke?Sunucu.Canli.dinle("movement:"+ulke,olay=>{
 /^movement\./.test(olay)&&tazele()},{katilinca:()=>{katildi&&tazele(),katildi=!0}}):()=>{},b2=Gorunum.dinle(()=>{const m=Gorunum.uc()&&!hata3b?"3b":"2b";m!==mod&&s&&(mod=m,ciz())});return()=>{kapandi=
-!0,durdur(),b1(),b2(),b3(),b4(),ek.birak(),mitingBirak()}}}),Parcalar.tamam("ek_58_hareket","2026-12-23-6042a5f8-1ae0f382");
+!0,durdur(),b1(),b2(),b3(),b4(),ek.birak(),mitingBirak(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_58_hareket","2026-12-23-203279da-9f2e871a");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (uc_49d_karakter_gorunus3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (uc_49d_karakter_gorunus3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KARAKTER_TURU={giysi:"giysiler",sac:"saclar",sakal:"sakallar",sapka:"sapkalar",boyunluk:"boyunluklar"};function karakterGorunusu(THREE,x){const K=KARAKTER_VERI,o=karakterTarifi({...x,var_:(tur,ad)=>!!K[KARAKTER_TURU[tur]]?.[ad]});
 if(!o||!K.yuzler[o.yuz])return null;const doku=d=>d?figurDesenDokusu(THREE,d.renk,d.desen):null,t=o.takilar,S=o.sapka;if(o.desen=doku(o.desen),o.boyun&&(o.boyun.desen=doku(o.boyun.desen)),o.forma&&(o.
 forma={doku:figurFormaDokusu(THREE,o.forma.renk,o.forma.renk2,o.forma.desen),yer:[.93,.53],omuz:o.forma.omuz,ikiye:o.forma.ikiye,renk2:o.forma.renk2}),o.numara&&(o.numara={doku:figurNumaraDokusu(THREE,
@@ -41,4 +41,4 @@ Vector3().fromBufferAttribute(P,(i*6+24)%48*2+1),d=parca(G.tacDis,altin,v.x,v.y+
 basOrta[2])*.02,.5))}}else{const mat=renkMat(b.renk1,{roughness:.8,side:THREE.DoubleSide}),bandana=b.tur==="bandana";if(h.add(parca(karakterBantGeo(THREE,b.y,b.egim,bandana?.075:.058,bandana?.012:.016),
 mat)),bandana){const y=KARAKTER_VERI.basOrta[1]+b.y-.06,z=-.285;h.add(parca(G.bandanaDugum,mat,.02,y,z,.42));for(const yan of[-1,1]){const u=parca(G.kutu,mat,.02+yan*.024,y-.062,z-.006,[.034,.11,.008]);
 u.rotation.set(-.12,0,yan*.24),h.add(u)}}else h.add(parca(karakterBantGeo(THREE,b.y,b.egim,.014,.019),renkMat(b.renk2,{roughness:.8,side:THREE.DoubleSide})))}koy("bas",h)}return l}Parcalar.tamam("uc_4\
-9d_karakter_gorunus3b","2026-12-23-6042a5f8-1ae0f382");
+9d_karakter_gorunus3b","2026-12-23-203279da-9f2e871a");

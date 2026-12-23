@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_30_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_30_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("meydan/akis",{async ac(kap){const TUR={all:\u00E7("Hepsi"),post:\u00E7("Payla\u015F\u0131mlar"),photo:\u00E7("Kare"),video:\u00E7("Kanal"),article:\u00E7("Gazete")};let v={kapsam:"all",kip:"\
 recent",tur:"all",posts:[],photos:[],videos:[],streams:[],articles:[],official:[],trends:[],sonu:!1,yeni:0,kurallar:null,partim:null};try{const k=JSON.parse(sessionStorage.getItem("civora.akis")??"{}");
 KAPSAM[k.kapsam]&&(v.kapsam=k.kapsam),k.kip&&(v.kip=k.kip),TUR[k.tur]&&(v.tur=k.tur)}catch{}const kareler=new Map,makaleler=new Map,videolar=new Map;let gundemDur=()=>{};const kareKipi=()=>({friends:"\
@@ -174,21 +174,21 @@ n\xFCr.")}</span></span></label>
               <div class="kucuk">${esc(beriYaz(b.since))}</div></div><button class="dugme sade kucuk-d" data-meydan-engel="${esc(b.ref)}">${\u00E7("Kald\u0131r")}</button></div>`).join("")}
             <p class="kucuk">${\u00E7("Kim oldu\u011Fu g\xF6sterilmez; kald\u0131r\u0131nca meydanlarda yine birbirinizi g\xF6r\xFCrs\xFCn\xFCz.")}</p></div>`:""}
         </section>
-      </div>`,$("#foto-yer",kap)?.replaceWith(foto.el),foto.yaz({foto:v.foto,gorunus:v.gorunus,ozet:Durum.v.ozet,asker:v.asker,baglar:v.baglar}),bagla(),davetSayac?.(),davetSayac=partiDavetlerBagla(kap,
-v.parti?.invitations,tazele)}function bagla(){for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,tazele);for(const b of $$("[data-kabul]",kap))b.onclick=()=>islem("friend_r\
-espond",{p_character:b.dataset.kabul,p_accept:!0},\u00E7("Art\u0131k arkada\u015Fs\u0131n\u0131z."),!0);for(const b of $$("[data-ret]",kap))b.onclick=()=>islem("friend_respond",{p_character:b.dataset.
-ret,p_accept:!1},\u00E7("\u0130stek reddedildi."),!0);for(const b of $$("[data-geri]",kap))b.onclick=()=>islem("friend_cancel",{p_character:b.dataset.geri},\u00E7("\u0130stek geri \xE7ekildi."));for(const b of $$(
-"[data-mesaj]",kap))b.onclick=()=>{const[k,ad]=b.dataset.mesaj.split("|");mesajBaslat(k,ad)};$("#ara-form",kap).addEventListener("submit",async e=>{if(e.preventDefault(),v.arama=String(new FormData(e.
-target).get("q")??"").trim(),v.arama.length<2){tost(\u00E7("En az 2 harf yaz."),"circle-alert");return}try{v.sonuc=await Sunucu.cagir("character_search",{p_query:v.arama}),ciz()}catch(err){tost(hataMetni(
-err),"circle-alert")}}),$("#dm-politika",kap).onchange=e=>ayar("social_settings_set",{p_dm_policy:e.target.value}),$("#ark-politika",kap).onchange=e=>ayar("friend_settings_set",{p_friend_policy:e.target.
-value}),$("#cevrimici-ayar",kap).onchange=e=>ayar("presence_settings_set",{p_show:e.target.checked}),$("#bahsetme-politika",kap).onchange=e=>ayar("mention_settings_set",{p_policy:e.target.value}),$("#\
-ismarlama-politika",kap).onchange=e=>ayar("treat_settings_set",{p_policy:e.target.value}),$("#parti-politika",kap).onchange=e=>ayar("party_invite_settings_set",{p_policy:e.target.value}),$("#ark-hediy\
-eler",kap)?.addEventListener("click",hediyelerimPenceresi),$("#ark-mekanlar",kap)?.addEventListener("click",()=>Kabuk.git("sehir/mekanlar"));for(const b of $$("[data-oneri-ekle]",kap))b.onclick=()=>islem(
+      </div>`,$("#foto-yer",kap)?.replaceWith(foto.el),foto.yaz({foto:v.foto,gorunus:v.gorunus,ozet:Durum.v.ozet,asker:v.asker,baglar:v.baglar}),TamSahne.kur(kap,foto.el),bagla(),davetSayac?.(),davetSayac=
+partiDavetlerBagla(kap,v.parti?.invitations,tazele)}function bagla(){for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,tazele);for(const b of $$("[data-kabul]",kap))b.onclick=
+()=>islem("friend_respond",{p_character:b.dataset.kabul,p_accept:!0},\u00E7("Art\u0131k arkada\u015Fs\u0131n\u0131z."),!0);for(const b of $$("[data-ret]",kap))b.onclick=()=>islem("friend_respond",{p_character:b.
+dataset.ret,p_accept:!1},\u00E7("\u0130stek reddedildi."),!0);for(const b of $$("[data-geri]",kap))b.onclick=()=>islem("friend_cancel",{p_character:b.dataset.geri},\u00E7("\u0130stek geri \xE7ekildi."));
+for(const b of $$("[data-mesaj]",kap))b.onclick=()=>{const[k,ad]=b.dataset.mesaj.split("|");mesajBaslat(k,ad)};$("#ara-form",kap).addEventListener("submit",async e=>{if(e.preventDefault(),v.arama=String(
+new FormData(e.target).get("q")??"").trim(),v.arama.length<2){tost(\u00E7("En az 2 harf yaz."),"circle-alert");return}try{v.sonuc=await Sunucu.cagir("character_search",{p_query:v.arama}),ciz()}catch(err){
+tost(hataMetni(err),"circle-alert")}}),$("#dm-politika",kap).onchange=e=>ayar("social_settings_set",{p_dm_policy:e.target.value}),$("#ark-politika",kap).onchange=e=>ayar("friend_settings_set",{p_friend_policy:e.
+target.value}),$("#cevrimici-ayar",kap).onchange=e=>ayar("presence_settings_set",{p_show:e.target.checked}),$("#bahsetme-politika",kap).onchange=e=>ayar("mention_settings_set",{p_policy:e.target.value}),
+$("#ismarlama-politika",kap).onchange=e=>ayar("treat_settings_set",{p_policy:e.target.value}),$("#parti-politika",kap).onchange=e=>ayar("party_invite_settings_set",{p_policy:e.target.value}),$("#ark-h\
+ediyeler",kap)?.addEventListener("click",hediyelerimPenceresi),$("#ark-mekanlar",kap)?.addEventListener("click",()=>Kabuk.git("sehir/mekanlar"));for(const b of $$("[data-oneri-ekle]",kap))b.onclick=()=>islem(
 "friend_request",{p_character:b.dataset.oneriEkle},\u00E7("Arkada\u015Fl\u0131k iste\u011Fi g\xF6nderildi."),!0);for(const b of $$("[data-oneri-gizle]",kap))b.onclick=()=>islem("friend_suggestion_hide",
 {p_character:b.dataset.oneriGizle},\u00E7("\xD6neri gizlendi."),!0);$("#mekan-ad-ayar",kap).onchange=e=>ayar("place_settings_set",{p_hide_name:e.target.checked},!0);for(const b of $$("[data-meydan-eng\
 el]",kap))b.onclick=()=>islem("square_unblock",{p_ref:b.dataset.meydanEngel},\u00E7("Meydan engeli kald\u0131r\u0131ld\u0131."),!0)}async function ayar(fn,args,anahtarli=!1){try{await(anahtarli?Sunucu.
 yap(fn,args):Sunucu.cagir(fn,args)),tost(\u00E7("Ayar kaydedildi."),"badge-check")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}async function islem(fn,args,mesaj,anahtarli=!1){try{await(anahtarli?
 Sunucu.yap(fn,args):Sunucu.cagir(fn,args)),tost(mesaj,"users-round")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();
 const saat=setInterval(async()=>{document.hidden||!foto.el.isConnected||(v.foto=await Sunucu.cagir("friends_photo").catch(()=>v.foto),foto.yaz({foto:v.foto,gorunus:v.gorunus,ozet:Durum.v.ozet,asker:v.
-asker,baglar:v.baglar}))},12e4),b1=Durum.dinle("olay",({olay})=>{/^(friend\.|bond\.|homeparty\.)/.test(olay)&&tazele()});return()=>{b1(),clearInterval(saat),foto.kapat(),davetSayac?.()}}}),Parcalar.tamam(
-"ek_30_meydan","2026-12-23-6042a5f8-1ae0f382");
+asker,baglar:v.baglar}))},12e4),b1=Durum.dinle("olay",({olay})=>{/^(friend\.|bond\.|homeparty\.)/.test(olay)&&tazele()});return()=>{b1(),clearInterval(saat),foto.kapat(),TamSahne.birak(kap),davetSayac?.()}}}),
+Parcalar.tamam("ek_30_meydan","2026-12-23-203279da-9f2e871a");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/futbol",{async ac(kap){let v=null,mac=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,izlenen=futbolIzlenecek;futbolIzlenecek=null;let sonCanli=0,sonGenel=0,yoklamaZaman=null,sonEvre=null;
 const saha=HaliSaha.ac(),spiker=MacSpikeri.ac("futbol-spiker"),ben=()=>Durum.v.ozet?.character??{},R=()=>futbolKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.
 scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="ben"){git("#futbol-ben");return}git("#futbol-macim")});
@@ -266,18 +266,18 @@ kap.innerHTML=`<div class="sayfa" data-futbol-bolge="${esc(v.here??"")}">
         <div class="izgara iki futbol-izgara" style="margin-top:20px">
           <div class="yigin">${davetlerHtml()}${macimHtml()}<div id="futbol-spiker-yer"></div>${penaltiKartHtml()}${ligKartHtml()}${programHtml()}${kurHtml()}</div>
           <div class="yigin">${benHtml()}${golculerHtml()}${sonuclarHtml()}${gecmisHtml()}${kurallarHtml()}</div>
-        </div></div>`,$("#futbol-saha-yer",kap)?.replaceWith(saha.el),$("#futbol-spiker-yer",kap)?.replaceWith(spiker.el),sahneYaz(),spikerYaz(),bagla(),mac?.decision&&kararAc(mac)}function canliCiz(){
-if(kapandi)return;const k=$("#futbol-macim",kap);if(k&&mac){const yeni=document.createElement("div");yeni.innerHTML=macimHtml();const el=yeni.firstElementChild;el&&el.outerHTML!==k.outerHTML&&(k.replaceWith(
-el),bagla())}else if(mac&&!k){ciz();return}sahneYaz(),spikerYaz(),mac?.decision?kararAc(mac):KP.karar&&!(mac?.events??[]).some(x=>x.i===KP.karar.k.i)&&futbolEl({bas:Date.parse(KP.karar.m.starts_at)},simdi())<
-KP.karar.k.opens-4e3&&kararKapat()}async function isle(fn,basari){if(!mesgul){mesgul=!0;try{const y=await fn();if(kapandi)return;basari?.(y),Durum.ozet().catch(()=>{}),await yukle()}catch(e){tost(hataMetni(
-e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=!1,kapandi||ciz()}}}async function katilPencere(id){const kartla=m=>m?{...m,taken:{a:(m.players??[]).filter(p=>p.side==="a"&&p.status!=="n\
-o_show").map(p=>p.pos),b:(m.players??[]).filter(p=>p.side==="b"&&p.status!=="no_show").map(p=>p.pos)}}:null;let x=(v.program??[]).find(p=>p.id===id)??(mac?.id===id?kartla(mac):null);if(!x)try{x=kartla(
-await Sunucu.cagir("football_match",{p_match:id}))}catch(e){tost(hataMetni(e),"circle-alert");return}if(!x||kapandi)return;const r=R(),secenek=[],takimim=v.neighborhood?.team?.id??null,ligTaraf=x.league?
-x.league.home?.id===takimim?"a":x.league.away?.id===takimim?"b":null:null;for(const s of ligTaraf?[ligTaraf]:["a","b"])for(const p of["kaleci","defans","orta","forvet"]){const alinan=x.taken?.[s]??[];
-secenek.push({s,p,bos:futbolYerVar(r,alinan,p)})}const ilk=secenek.find(o=>o.bos&&o.p!=="kaleci")??secenek.find(o=>o.bos);pencereForm({ust:\u00E7("{saat} \xB7 saha {n}",{saat:saatKisa(x.starts_at),n:sayi(
-x.pitch)}),baslik:\u00E7("Ma\xE7a kat\u0131l"),onayAd:x.league?\u00E7("Kat\u0131l (\xFCcretsiz)"):\u00E7("Kat\u0131l ({kr} kredi)",{kr:kr(r.feeCr??200)}),onayIkon:"user-round-plus",govde:`<p class="ac\
-iklama">${esc(x.league?\u00E7("Lig ma\xE7\u0131: tak\u0131m\u0131n\u0131n taraf\u0131nda oynars\u0131n, mevkini se\xE7. Ma\xE7 ba\u015Flarken \u015Fehirde olmal\u0131s\u0131n."):\u00E7("Tak\u0131m\u0131n\u0131 ve me\
-vkini se\xE7. Kilitten \xF6nce ayr\u0131l\u0131rsan \xFCcretin d\xF6ner; ma\xE7 ba\u015Flarken \u015Fehirde olmal\u0131s\u0131n."))}</p>
+        </div></div>`,$("#futbol-saha-yer",kap)?.replaceWith(saha.el),$("#futbol-spiker-yer",kap)?.replaceWith(spiker.el),sahneYaz(),TamSahne.kur(kap,saha.el),spikerYaz(),bagla(),mac?.decision&&kararAc(
+mac)}function canliCiz(){if(kapandi)return;const k=$("#futbol-macim",kap);if(k&&mac){const yeni=document.createElement("div");yeni.innerHTML=macimHtml();const el=yeni.firstElementChild;el&&el.outerHTML!==
+k.outerHTML&&(k.replaceWith(el),bagla())}else if(mac&&!k){ciz();return}sahneYaz(),spikerYaz(),mac?.decision?kararAc(mac):KP.karar&&!(mac?.events??[]).some(x=>x.i===KP.karar.k.i)&&futbolEl({bas:Date.parse(
+KP.karar.m.starts_at)},simdi())<KP.karar.k.opens-4e3&&kararKapat()}async function isle(fn,basari){if(!mesgul){mesgul=!0;try{const y=await fn();if(kapandi)return;basari?.(y),Durum.ozet().catch(()=>{}),
+await yukle()}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=!1,kapandi||ciz()}}}async function katilPencere(id){const kartla=m=>m?{...m,taken:{a:(m.players??[]).
+filter(p=>p.side==="a"&&p.status!=="no_show").map(p=>p.pos),b:(m.players??[]).filter(p=>p.side==="b"&&p.status!=="no_show").map(p=>p.pos)}}:null;let x=(v.program??[]).find(p=>p.id===id)??(mac?.id===id?
+kartla(mac):null);if(!x)try{x=kartla(await Sunucu.cagir("football_match",{p_match:id}))}catch(e){tost(hataMetni(e),"circle-alert");return}if(!x||kapandi)return;const r=R(),secenek=[],takimim=v.neighborhood?.
+team?.id??null,ligTaraf=x.league?x.league.home?.id===takimim?"a":x.league.away?.id===takimim?"b":null:null;for(const s of ligTaraf?[ligTaraf]:["a","b"])for(const p of["kaleci","defans","orta","forvet"]){
+const alinan=x.taken?.[s]??[];secenek.push({s,p,bos:futbolYerVar(r,alinan,p)})}const ilk=secenek.find(o=>o.bos&&o.p!=="kaleci")??secenek.find(o=>o.bos);pencereForm({ust:\u00E7("{saat} \xB7 saha {n}",{
+saat:saatKisa(x.starts_at),n:sayi(x.pitch)}),baslik:\u00E7("Ma\xE7a kat\u0131l"),onayAd:x.league?\u00E7("Kat\u0131l (\xFCcretsiz)"):\u00E7("Kat\u0131l ({kr} kredi)",{kr:kr(r.feeCr??200)}),onayIkon:"us\
+er-round-plus",govde:`<p class="aciklama">${esc(x.league?\u00E7("Lig ma\xE7\u0131: tak\u0131m\u0131n\u0131n taraf\u0131nda oynars\u0131n, mevkini se\xE7. Ma\xE7 ba\u015Flarken \u015Fehirde olmal\u0131s\u0131n."):
+\u00E7("Tak\u0131m\u0131n\u0131 ve mevkini se\xE7. Kilitten \xF6nce ayr\u0131l\u0131rsan \xFCcretin d\xF6ner; ma\xE7 ba\u015Flarken \u015Fehirde olmal\u0131s\u0131n."))}</p>
           ${(ligTaraf?[ligTaraf]:["a","b"]).map(s=>`<p class="ust-yazi" style="margin-top:10px"><span class="futbol-renk" style="--forma:${takimRengi(s,x)}"></span> ${esc(takimAdi(s,x))} \xB7 ${esc(\u00E7(
 "{n}/5",{n:sayi(x.counts?.[s]??0)}))}</p>
             <div class="secim-liste" role="radiogroup" aria-label="${esc(futbolTarafAdi(s))}">${secenek.filter(o=>o.s===s).map(o=>`<label class="secim-satir${o.bos?"":" kapali"}">
@@ -363,4 +363,4 @@ x>150&&x<bekle&&(bekle=x)}const Z=futbolZaman();for(const x of[-el+300,Z.yari-el
 hidden){sonrakiYoklama();return}const evre=mac?.phase;canli?(await canliYukle(),mac?.phase!==evre||mac?.phase==="finished"||Date.now()-sonGenel>3e4?(await yukle(),!kapandi&&!mesgul&&!document.querySelector(
 ".perde")&&ciz()):canliCiz()):(await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()),sonEvre=mac?.phase??null,sonrakiYoklama()},Math.max(150,bekle))}if(await yukle(),!kap.isConnected)
 return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{/^football\./.test(olay)&&tazele().then(()=>sonrakiYoklama())});return()=>{kapandi=!0,b1(),clearTimeout(yoklamaZaman),
-kararKapat(),saha.kapat(),spiker.kapat()}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-23-6042a5f8-1ae0f382");
+kararKapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-23-203279da-9f2e871a");

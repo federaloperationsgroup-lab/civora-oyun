@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_24_egitim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_24_egitim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/egitim",{async ac(kap){let durdur=()=>{},kapandi=!1;const saha=EgitimSahasi.ac();let sahne=null,gorunus,asker=null,sahneAn=0;async function sahaYukle(){const[s,bak]=await Promise.all(
 [Sunucu.cagir("training_scene").catch(()=>sahne),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null]);sahne=s,sahneAn=Date.now(),gorunus===void 0&&(gorunus=bak?.look??null)}const sahaYaz=()=>saha.
 yaz({sahne,gorunus,ozet:Durum.v.ozet,asker});async function ciz(){durdur();const[a,kurallar,ben,sehir]=await Promise.all([Durum.askerlik(),Durum.kurallar(),Sunucu.cagir("coop_me").catch(()=>null),Sunucu.
@@ -45,10 +45,10 @@ p>
           ${Object.entries(haklar).filter(([,m])=>Number(m)>0).length?`<p class="kucuk" style="margin-top:6px">${esc(Object.entries(haklar).filter(([,m])=>Number(m)>0).map(([b,m])=>\u00E7("{beceri}: {\
 n} dakika",{beceri:beceriAdi(b),n:sayi(m)})).join(" \xB7 "))}</p>`:""}
           <div class="oneri-dugmeler" style="margin-top:10px"><button class="dugme ikincil kucuk-d" data-git="hayat/dersler">${ikon("presentation")}${\u00E7("Dersler")}</button></div></section></div>`,
-$("#egitim-sahasi-yer",kap)?.replaceWith(saha.el),sahaYaz();for(const b of $$("[data-beceri]",kap))b.onclick=()=>islem("training_start",{p_skill:b.dataset.beceri},\u00E7("E\u011Fitime ba\u015Flad\u0131n."));
-for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);$("#egitim-iptal",kap)?.addEventListener("click",()=>islem("training_cancel",{},\u00E7("E\u011Fitimden vazge\xE7tin."))),durdur=
-geriSay(kap,()=>ciz().catch(()=>{})),clearTimeout(keyifZaman);const keyifBitis=keyif?.happy&&keyif.happy_until?Date.parse(keyif.happy_until)-Date.now()+1500:0;keyifBitis>0&&keyifBitis<2**31-1&&(keyifZaman=
-setTimeout(()=>{kapandi||ciz().catch(()=>{})},keyifBitis))}let keyifZaman=null;async function islem(fn,args,mesaj){for(const b of $$("button",kap))b.disabled=!0;try{await Sunucu.yap(fn,args),tost(mesaj,
-"graduation-cap")}catch(e){tost(hataMetni(e),"circle-alert")}await ciz()}await ciz();const b1=Durum.dinle("olay",({olay})=>{/^(training\.|clinic\.treated$|lesson\.completed|mood\.)/.test(olay)&&setTimeout(
-()=>{kapandi||ciz().catch(()=>{})},400)}),sahaSaat=setInterval(async()=>{kapandi||document.hidden||!saha.el.isConnected||Date.now()-sahneAn<55e3||(await sahaYukle(),kapandi||sahaYaz())},15e3);return()=>{
-kapandi=!0,durdur(),b1(),clearInterval(sahaSaat),clearTimeout(keyifZaman),saha.kapat()}}}),Parcalar.tamam("ek_24_egitim","2026-12-23-6042a5f8-1ae0f382");
+$("#egitim-sahasi-yer",kap)?.replaceWith(saha.el),sahaYaz(),TamSahne.kur(kap,saha.el);for(const b of $$("[data-beceri]",kap))b.onclick=()=>islem("training_start",{p_skill:b.dataset.beceri},\u00E7("E\u011Fi\
+time ba\u015Flad\u0131n."));for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);$("#egitim-iptal",kap)?.addEventListener("click",()=>islem("training_cancel",{},\u00E7("E\u011Fitimden\
+ vazge\xE7tin."))),durdur=geriSay(kap,()=>ciz().catch(()=>{})),clearTimeout(keyifZaman);const keyifBitis=keyif?.happy&&keyif.happy_until?Date.parse(keyif.happy_until)-Date.now()+1500:0;keyifBitis>0&&keyifBitis<
+2**31-1&&(keyifZaman=setTimeout(()=>{kapandi||ciz().catch(()=>{})},keyifBitis))}let keyifZaman=null;async function islem(fn,args,mesaj){for(const b of $$("button",kap))b.disabled=!0;try{await Sunucu.yap(
+fn,args),tost(mesaj,"graduation-cap")}catch(e){tost(hataMetni(e),"circle-alert")}await ciz()}await ciz();const b1=Durum.dinle("olay",({olay})=>{/^(training\.|clinic\.treated$|lesson\.completed|mood\.)/.
+test(olay)&&setTimeout(()=>{kapandi||ciz().catch(()=>{})},400)}),sahaSaat=setInterval(async()=>{kapandi||document.hidden||!saha.el.isConnected||Date.now()-sahneAn<55e3||(await sahaYukle(),kapandi||sahaYaz())},
+15e3);return()=>{kapandi=!0,durdur(),b1(),clearInterval(sahaSaat),clearTimeout(keyifZaman),saha.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_24_egitim","2026-12-23-203279da-9f2e871a");

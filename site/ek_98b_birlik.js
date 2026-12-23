@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98b_birlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98b_birlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/birlik",{async ac(kap){let v=null,secTur=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},karargah=BirlikKarargah.ac();karargah.dinle("sec",(ad,id)=>{
 if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}const el=$({takvim:"#birlik-takvim",depo:"#birlik-depo",duyuru:"#birlik-duyuru"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"au\
 to":"smooth",block:"start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{},R=()=>birlikKurali()??{};async function yukle(){
@@ -178,37 +178,37 @@ filter(x=>x.open).map(x=>x.dataset.ac)),u=v.mine.unit,ulke=u?.country_id??v.ulke
             <p class="aciklama">${\u00E7("{n} \xFCye \xB7 lider {ad}",{n:Number(u.members),ad:esc(u.leader??"")})}</p>`:`<h1 class="b1">${\u00E7("Asker\xEE birlikler")}</h1><p class="aciklama">${\u00E7(
 "Bir birli\u011Fe kat\u0131l ya da kendi birli\u011Fini kur: emirle birlikte vurun, ikmali payla\u015F\u0131n.")}</p>`}</div>
           ${u?`<span class="cip" id="birlik-rol">${ikon(BIRLIK_ROL_IK[benimRol()]??"user-round")}${esc(BIRLIK_ROL[benimRol()]??"")}</span>`:""}</div>
-        ${u?birlikHtml(u):bosHtml()}</div>`,u){const yer=$("#birlik-karargah-yer",kap);yer&&(yer.replaceWith(karargah.el),karargah.yaz({u,tur:secTur,ben:ben().id}))}else karargah.birak();if(bagla(),odak){
-const g=$("#birlik-ara input",kap);g?.focus({preventScroll:!0}),g?.setSelectionRange?.(g.value.length,g.value.length)}for(const dt of $$("details[data-ac]",kap))acikDetay.has(dt.dataset.ac)&&(dt.open=
-!0);durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||tazele()},gecikmeli(sayac)))}const sayac={n:0};async function islem(fn,args,mesaj,ik){try{const y=await Sunucu.yap(fn,args);return mesaj&&tost(mesaj,
-ik??"check"),y??!0}catch(e){return tost(hataMetni(e),"circle-alert"),null}finally{await tazele()}}const konusmaTazele=()=>{try{Konusma.ozetYukle?.().catch(()=>{})}catch{}};function bagla(){for(const b of $$(
-"[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,()=>tazele());for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const s of $$("[data-birlik-ac]",kap))s.onclick=
-e=>{e.target.closest("button")||birlikKartiAc(s.dataset.birlikAc,tazele)},s.onkeydown=e=>{(e.key==="Enter"||e.key===" ")&&e.target===s&&(e.preventDefault(),birlikKartiAc(s.dataset.birlikAc,tazele))};for(const b of $$(
-"[data-basvur]",kap))b.onclick=e=>{e.stopPropagation();const u=v.liste.find(x=>x.unit_id===b.dataset.basvur);u&&birlikBasvur(u,tazele)};for(const b of $$("[data-basvuru-geri]",kap))b.onclick=()=>islem(
-"unit_request_cancel",{p_request:b.dataset.basvuruGeri},\u00E7("Ba\u015Fvurunu geri \xE7ektin."),"undo-2");for(const b of $$("[data-davet-kabul]",kap))b.onclick=()=>{const x=(v.mine.invites??[]).find(
-q=>q.request_id===b.dataset.davetKabul);pencere({ust:\u00E7("Birlik"),baslik:\u00E7("Daveti kabul et: {birlik}",{birlik:x?.name??""}),govde:`<p class="aciklama">${\u00E7("Birli\u011Fe kat\u0131l\u0131rs\u0131n; \xF6teki dav\
-etlerin ve ba\u015Fvurular\u0131n d\xFC\u015Fer. Ayn\u0131 anda tek birlikte olabilirsin; ayr\u0131l\u0131rsan {n} saat ba\u015Fka birli\u011Fe giremezsin.",{n:Number(R().members?.joinCooldownH??24)})}\
-</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kat\u0131l"),sinif:"altin",ikon:"shield",is:async()=>{await islem("unit_request_answer",{p_request:b.dataset.davetKabul,p_accept:!0},\u00E7("Birli\u011F\
-e kat\u0131ld\u0131n: {birlik}.",{birlik:x?.name??""}),"shield")&&konusmaTazele()}}]})};for(const b of $$("[data-davet-ret]",kap))b.onclick=()=>islem("unit_request_answer",{p_request:b.dataset.davetRet,
-p_accept:!1},\u00E7("Daveti reddettin."),"x");if($("#birlik-kur",kap)?.addEventListener("click",kur),!!v.mine.unit){$("#birlik-duyuru-yaz",kap)?.addEventListener("click",duyuruYaz);for(const b of $$("\
-[data-tur-sec]",kap))b.onclick=()=>{secTur=b.dataset.turSec,ciz(),$("#birlik-karargah",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})};for(const b of $$("[data-isaret]",kap))
-b.onclick=async()=>{const t=takvimTuru(b.dataset.turId);if(!t)return;b.disabled=!0;const going=b.dataset.isaret==="going",simdi=!!(going?t.mine?.going:t.mine?.follow);await islem("unit_mark",{p_round:t.
-round_id,p_going:going?!simdi:null,p_follow:going?null:!simdi},going?simdi?\u00E7("Kat\u0131lmayaca\u011F\u0131n\u0131 i\u015Faretledin."):\u00E7("Bu tura kat\u0131laca\u011F\u0131n\u0131 i\u015Faretledin."):
-simdi?\u00E7("Emre uymay\u0131 b\u0131rakt\u0131n."):\u00E7("Bu turda emre uyacaks\u0131n: arenada kesim ve duru\u015F emre g\xF6re se\xE7ili gelir."),going?"check":"target")};for(const b of $$("[data\
--emir-ver]",kap))b.onclick=()=>emirVer(b.dataset.emirVer);for(const b of $$("[data-emir-kaldir]",kap))b.onclick=()=>islem("unit_order",{p_round:b.dataset.emirKaldir,p_sector:null,p_stance:null,p_note:null},
-\u00E7("Emir kald\u0131r\u0131ld\u0131."),"x");for(const b of $$("[data-tahsis-tur]",kap))b.onclick=()=>tahsisEt(b.dataset.tahsisTur);for(const b of $$("[data-arena]",kap))b.onclick=()=>{try{sessionStorage.
-setItem("civora.kampanya",b.dataset.arena)}catch{}Kabuk.git("ulke/cephe")};for(const b of $$("[data-rol-ver]",kap))b.onclick=()=>rolVer(b.dataset.rolVer);for(const b of $$("[data-cikar]",kap))b.onclick=
-()=>{const m=(v.mine.unit.members_list??[]).find(x=>x.character_id===b.dataset.cikar);pencere({ust:\u00E7("Birlik"),baslik:\u00E7("Birlikten \xE7\u0131kar: {ad}",{ad:m?.name??""}),govde:`<p class="aci\
-klama">${\u00E7("\xC7\u0131kar\u0131lan ki\u015Finin emaneti kendisine d\xF6ner, ona yap\u0131lm\u0131\u015F tahsisler kayna\u011F\u0131na d\xF6ner. {n} g\xFCn bu birli\u011Fe d\xF6nemez.",{n:Math.round(
-Number(R().members?.expelRejoinH??168)/24)})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\xC7\u0131kar"),sinif:"mercan",is:()=>islem("unit_expel",{p_character:b.dataset.cikar},\u00E7("{ad} bi\
-rlikten \xE7\u0131kar\u0131ld\u0131.",{ad:m?.name??""}),"door-open")}]})};for(const b of $$("[data-istek-kabul]",kap))b.onclick=()=>islem("unit_request_answer",{p_request:b.dataset.istekKabul,p_accept:!0},
-\u00E7("Ba\u015Fvuru kabul edildi; yeni \xFCye birlikte."),"user-round-plus");for(const b of $$("[data-istek-ret]",kap))b.onclick=()=>islem("unit_request_answer",{p_request:b.dataset.istekRet,p_accept:!1},
-\u00E7("Ba\u015Fvuru reddedildi."),"x");for(const b of $$("[data-davet-geri]",kap))b.onclick=()=>islem("unit_request_cancel",{p_request:b.dataset.davetGeri},\u00E7("Davet geri \xE7ekildi."),"undo-2");
-$("#birlik-ara",kap)?.addEventListener("submit",async e=>{if(e.preventDefault(),arama.q=String(new FormData(e.target).get("q")??"").trim(),arama.q.length<2){tost(\u00E7("En az 2 harf yaz."),"circle-al\
-ert");return}try{const liste=await Sunucu.cagir("character_search",{p_query:arama.q});arama.sonuc=liste.filter(x=>x.country_id===v.mine.unit.country_id&&x.character_id!==ben().id),ciz(),$("#birlik-ara\
--sonuc",kap)?.scrollIntoView({block:"nearest"})}catch(err){tost(hataMetni(err),"circle-alert")}});for(const b of $$("[data-davet]",kap))b.onclick=()=>{const x=arama.sonuc?.find(k=>k.character_id===b.dataset.
-davet),notMax=Number(R().members?.noteMax??140);pencereForm({ust:\u00E7("Birlik"),baslik:\u00E7("Davet et: {ad}",{ad:x?.name??""}),onayAd:\u00E7("Davet et"),onayIkon:"user-round-plus",govde:`<p class=\
-"aciklama">${\u00E7("{ad} daveti kabul edince birli\u011Fe kat\u0131l\u0131r.",{ad:esc(x?.name??"")})}</p>
+        ${u?birlikHtml(u):bosHtml()}</div>`,u){const yer=$("#birlik-karargah-yer",kap);yer&&(yer.replaceWith(karargah.el),karargah.yaz({u,tur:secTur,ben:ben().id}),TamSahne.kur(kap,karargah.el))}else karargah.
+birak();if(bagla(),odak){const g=$("#birlik-ara input",kap);g?.focus({preventScroll:!0}),g?.setSelectionRange?.(g.value.length,g.value.length)}for(const dt of $$("details[data-ac]",kap))acikDetay.has(
+dt.dataset.ac)&&(dt.open=!0);durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||tazele()},gecikmeli(sayac)))}const sayac={n:0};async function islem(fn,args,mesaj,ik){try{const y=await Sunucu.yap(fn,args);
+return mesaj&&tost(mesaj,ik??"check"),y??!0}catch(e){return tost(hataMetni(e),"circle-alert"),null}finally{await tazele()}}const konusmaTazele=()=>{try{Konusma.ozetYukle?.().catch(()=>{})}catch{}};function bagla(){
+for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,()=>tazele());for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const s of $$("[data-birlik-\
+ac]",kap))s.onclick=e=>{e.target.closest("button")||birlikKartiAc(s.dataset.birlikAc,tazele)},s.onkeydown=e=>{(e.key==="Enter"||e.key===" ")&&e.target===s&&(e.preventDefault(),birlikKartiAc(s.dataset.
+birlikAc,tazele))};for(const b of $$("[data-basvur]",kap))b.onclick=e=>{e.stopPropagation();const u=v.liste.find(x=>x.unit_id===b.dataset.basvur);u&&birlikBasvur(u,tazele)};for(const b of $$("[data-ba\
+svuru-geri]",kap))b.onclick=()=>islem("unit_request_cancel",{p_request:b.dataset.basvuruGeri},\u00E7("Ba\u015Fvurunu geri \xE7ektin."),"undo-2");for(const b of $$("[data-davet-kabul]",kap))b.onclick=()=>{
+const x=(v.mine.invites??[]).find(q=>q.request_id===b.dataset.davetKabul);pencere({ust:\u00E7("Birlik"),baslik:\u00E7("Daveti kabul et: {birlik}",{birlik:x?.name??""}),govde:`<p class="aciklama">${\u00E7(
+"Birli\u011Fe kat\u0131l\u0131rs\u0131n; \xF6teki davetlerin ve ba\u015Fvurular\u0131n d\xFC\u015Fer. Ayn\u0131 anda tek birlikte olabilirsin; ayr\u0131l\u0131rsan {n} saat ba\u015Fka birli\u011Fe giremezsin.",
+{n:Number(R().members?.joinCooldownH??24)})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kat\u0131l"),sinif:"altin",ikon:"shield",is:async()=>{await islem("unit_request_answer",{p_request:b.dataset.
+davetKabul,p_accept:!0},\u00E7("Birli\u011Fe kat\u0131ld\u0131n: {birlik}.",{birlik:x?.name??""}),"shield")&&konusmaTazele()}}]})};for(const b of $$("[data-davet-ret]",kap))b.onclick=()=>islem("unit_r\
+equest_answer",{p_request:b.dataset.davetRet,p_accept:!1},\u00E7("Daveti reddettin."),"x");if($("#birlik-kur",kap)?.addEventListener("click",kur),!!v.mine.unit){$("#birlik-duyuru-yaz",kap)?.addEventListener(
+"click",duyuruYaz);for(const b of $$("[data-tur-sec]",kap))b.onclick=()=>{secTur=b.dataset.turSec,ciz(),$("#birlik-karargah",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})};
+for(const b of $$("[data-isaret]",kap))b.onclick=async()=>{const t=takvimTuru(b.dataset.turId);if(!t)return;b.disabled=!0;const going=b.dataset.isaret==="going",simdi=!!(going?t.mine?.going:t.mine?.follow);
+await islem("unit_mark",{p_round:t.round_id,p_going:going?!simdi:null,p_follow:going?null:!simdi},going?simdi?\u00E7("Kat\u0131lmayaca\u011F\u0131n\u0131 i\u015Faretledin."):\u00E7("Bu tura kat\u0131laca\u011F\u0131\
+n\u0131 i\u015Faretledin."):simdi?\u00E7("Emre uymay\u0131 b\u0131rakt\u0131n."):\u00E7("Bu turda emre uyacaks\u0131n: arenada kesim ve duru\u015F emre g\xF6re se\xE7ili gelir."),going?"check":"target")};
+for(const b of $$("[data-emir-ver]",kap))b.onclick=()=>emirVer(b.dataset.emirVer);for(const b of $$("[data-emir-kaldir]",kap))b.onclick=()=>islem("unit_order",{p_round:b.dataset.emirKaldir,p_sector:null,
+p_stance:null,p_note:null},\u00E7("Emir kald\u0131r\u0131ld\u0131."),"x");for(const b of $$("[data-tahsis-tur]",kap))b.onclick=()=>tahsisEt(b.dataset.tahsisTur);for(const b of $$("[data-arena]",kap))b.
+onclick=()=>{try{sessionStorage.setItem("civora.kampanya",b.dataset.arena)}catch{}Kabuk.git("ulke/cephe")};for(const b of $$("[data-rol-ver]",kap))b.onclick=()=>rolVer(b.dataset.rolVer);for(const b of $$(
+"[data-cikar]",kap))b.onclick=()=>{const m=(v.mine.unit.members_list??[]).find(x=>x.character_id===b.dataset.cikar);pencere({ust:\u00E7("Birlik"),baslik:\u00E7("Birlikten \xE7\u0131kar: {ad}",{ad:m?.name??
+""}),govde:`<p class="aciklama">${\u00E7("\xC7\u0131kar\u0131lan ki\u015Finin emaneti kendisine d\xF6ner, ona yap\u0131lm\u0131\u015F tahsisler kayna\u011F\u0131na d\xF6ner. {n} g\xFCn bu birli\u011Fe d\xF6nemez.",
+{n:Math.round(Number(R().members?.expelRejoinH??168)/24)})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\xC7\u0131kar"),sinif:"mercan",is:()=>islem("unit_expel",{p_character:b.dataset.cikar},\u00E7(
+"{ad} birlikten \xE7\u0131kar\u0131ld\u0131.",{ad:m?.name??""}),"door-open")}]})};for(const b of $$("[data-istek-kabul]",kap))b.onclick=()=>islem("unit_request_answer",{p_request:b.dataset.istekKabul,
+p_accept:!0},\u00E7("Ba\u015Fvuru kabul edildi; yeni \xFCye birlikte."),"user-round-plus");for(const b of $$("[data-istek-ret]",kap))b.onclick=()=>islem("unit_request_answer",{p_request:b.dataset.istekRet,
+p_accept:!1},\u00E7("Ba\u015Fvuru reddedildi."),"x");for(const b of $$("[data-davet-geri]",kap))b.onclick=()=>islem("unit_request_cancel",{p_request:b.dataset.davetGeri},\u00E7("Davet geri \xE7ekildi."),
+"undo-2");$("#birlik-ara",kap)?.addEventListener("submit",async e=>{if(e.preventDefault(),arama.q=String(new FormData(e.target).get("q")??"").trim(),arama.q.length<2){tost(\u00E7("En az 2 harf yaz."),
+"circle-alert");return}try{const liste=await Sunucu.cagir("character_search",{p_query:arama.q});arama.sonuc=liste.filter(x=>x.country_id===v.mine.unit.country_id&&x.character_id!==ben().id),ciz(),$("#\
+birlik-ara-sonuc",kap)?.scrollIntoView({block:"nearest"})}catch(err){tost(hataMetni(err),"circle-alert")}});for(const b of $$("[data-davet]",kap))b.onclick=()=>{const x=arama.sonuc?.find(k=>k.character_id===
+b.dataset.davet),notMax=Number(R().members?.noteMax??140);pencereForm({ust:\u00E7("Birlik"),baslik:\u00E7("Davet et: {ad}",{ad:x?.name??""}),onayAd:\u00E7("Davet et"),onayIkon:"user-round-plus",govde:`\
+<p class="aciklama">${\u00E7("{ad} daveti kabul edince birli\u011Fe kat\u0131l\u0131r.",{ad:esc(x?.name??"")})}</p>
             <label class="alan"><span>${\u00E7("Not (iste\u011Fe ba\u011Fl\u0131)")}</span><input name="not" maxlength="${notMax}" autocomplete="off"></label>`,is:async f=>{await Sunucu.yap("unit_invi\
 te",{p_character:b.dataset.davet,p_note:birlikTekSatir(f.get("not"))||null}),tost(\u00E7("{ad} davet edildi.",{ad:x?.name??""}),"user-round-plus"),await tazele()}})};$("#birlik-bagis",kap)?.addEventListener(
 "click",bagisYap),$("#birlik-emanet",kap)?.addEventListener("click",()=>emanet(1));for(const b of $$("[data-emanet-geri]",kap))b.onclick=()=>emanet(-1,b.dataset.emanetGeri);$("#birlik-tahsis",kap)?.addEventListener(
@@ -316,4 +316,4 @@ lerine, tahsisler kayna\u011F\u0131na d\xF6ner; kasa ve depo \xFClkenin hazinesi
 ikon:"trash",is:async()=>{await islem("unit_dissolve",{},\u00E7("Birli\u011Fi da\u011F\u0131tt\u0131n."),"trash")&&(secTur=null,konusmaTazele())}}]})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||
 ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(unit\.|citizenship\.changed)/.test(olay)&&(yakinda(),olay!=="unit.invited"&&konusmaTazele())}),b2=Durum.dinle("ulke-olay",({olay})=>{
 /^unit\.(founded|dissolved)$/.test(olay)&&!v?.mine?.unit&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),b2(),
-clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),kanalBirak=null,kanal=null,karargah.kapat()}}}),Parcalar.tamam("ek_98b_birlik","2026-12-23-6042a5f8-1ae0f382");
+clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),kanalBirak=null,kanal=null,karargah.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98b_birlik","2026-12-23-203279da-9f2e871a");

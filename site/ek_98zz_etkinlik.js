@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zz_etkinlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98zz_etkinlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/etkinlikler",{async ac(kap){let v=null,hata=null,detay=null,secili=null,kapandi=!1,mesgul=!1,saatFarki=0,bolge=null,ilkBolge=null,gorunus;const alan=EtkinlikAlani.ac();alan.dinle("\
 sec",ad=>{$(ad==="program"?"#etkinlik-program":"#etkinlik-detay",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.rules??
 etkinlikKurali()??{},simdi=()=>Date.now()+saatFarki,program=()=>v?.program??[],burada=(e=null)=>!!v&&v.here===(e?.region_id??v.region_id);async function yukle(){try{const[x,bak]=await Promise.all([Sunucu.
@@ -302,15 +302,15 @@ ilkBolge)}))}</button>`:""}</span></div>
         <div class="izgara iki etkinlik-izgara" style="margin-top:20px">
           <div class="yigin">${modaHtml()}${programHtml()}${detayHtml()}</div>
           <div class="yigin">${benHtml()}${rekorHtml()}${sonHtml()}${kurallarHtml()}</div>
-        </div></div>`,$("#etkinlik-alan-yer",kap)?.replaceWith(alan.el),alan.yaz({olay:detay,ben:{id:ben().id,ad:ben().name,gorunus,ulke:ben().citizenship},saatFarki}),bagla();const yk=$("#etkinlik-yo\
-rumlar",kap);yk&&detay&&(yk.dataset.kimlik=detay.id,yorumEski&&yorumKimlik===detay.id?yk.replaceWith(yorumEski):yorumlarKur(yk,"cityevent",detay.id))}async function isle(fn,basari){if(!mesgul){mesgul=
-!0;try{const y=await fn();if(kapandi)return;basari?.(y),Durum.ozet().catch(()=>{}),await yukle()}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=!1,kapandi||ciz()}}}
-function kayitPenceresi(e){const r=R(),kume=etkinlikKume(e.kind,r),m=v.mine??{},baslik=\u00E7("{etkinlik}: kaydol",{etkinlik:etkinlikAdi(e.kind)}),ust=\u00E7("{saat} \xB7 {sehir}",{saat:saatYaz(e.starts_at),
-sehir:bolgeAdi(e.region_id)}),kaydet=item=>isle(()=>Sunucu.yap("cityevent_register",{p_event:e.id,p_item:item??null}),()=>tost(\u00E7("{etkinlik} i\xE7in kayd\u0131n al\u0131nd\u0131.",{etkinlik:etkinlikAdi(
-e.kind)}),"ticket"));if(e.kind==="yemek"){const kiler=(m.pantry??[]).filter(p=>Number(p.qty)>0);if(!kiler.length){pencere({ust,baslik,govde:`<p class="aciklama">${esc(\u00E7("Kilerinde porsiyon yok. H\
-ayat\u0131m \u2192 Hobiler'de evinde yemek pi\u015Fir; pi\u015Fen porsiyonlar kilere girer."))}</p>`,dugmeler:[{ad:\u00E7("Kapat")},{ad:\u00E7("Hobiler"),sinif:"altin",ikon:"chef-hat",is:()=>Kabuk.git(
-"hayat/hobiler")}]});return}pencereForm({ust,baslik,onayAd:\u00E7("Kaydol"),onayIkon:"ticket",govde:`<p class="aciklama">${esc(\u00E7("Kilerinden bir porsiyon se\xE7; yar\u0131\u015Fmaya ayr\u0131l\u0131r ve j\xFCri yer. Vazge\
-\xE7ersen ya da yar\u0131\u015Fma ba\u015Flarken \u015Fehirde olmazsan kilere d\xF6ner."))}</p>
+        </div></div>`,$("#etkinlik-alan-yer",kap)?.replaceWith(alan.el),alan.yaz({olay:detay,ben:{id:ben().id,ad:ben().name,gorunus,ulke:ben().citizenship},saatFarki}),TamSahne.kur(kap,alan.el),bagla();
+const yk=$("#etkinlik-yorumlar",kap);yk&&detay&&(yk.dataset.kimlik=detay.id,yorumEski&&yorumKimlik===detay.id?yk.replaceWith(yorumEski):yorumlarKur(yk,"cityevent",detay.id))}async function isle(fn,basari){
+if(!mesgul){mesgul=!0;try{const y=await fn();if(kapandi)return;basari?.(y),Durum.ozet().catch(()=>{}),await yukle()}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=
+!1,kapandi||ciz()}}}function kayitPenceresi(e){const r=R(),kume=etkinlikKume(e.kind,r),m=v.mine??{},baslik=\u00E7("{etkinlik}: kaydol",{etkinlik:etkinlikAdi(e.kind)}),ust=\u00E7("{saat} \xB7 {sehir}",
+{saat:saatYaz(e.starts_at),sehir:bolgeAdi(e.region_id)}),kaydet=item=>isle(()=>Sunucu.yap("cityevent_register",{p_event:e.id,p_item:item??null}),()=>tost(\u00E7("{etkinlik} i\xE7in kayd\u0131n al\u0131nd\u0131.",
+{etkinlik:etkinlikAdi(e.kind)}),"ticket"));if(e.kind==="yemek"){const kiler=(m.pantry??[]).filter(p=>Number(p.qty)>0);if(!kiler.length){pencere({ust,baslik,govde:`<p class="aciklama">${esc(\u00E7("Kil\
+erinde porsiyon yok. Hayat\u0131m \u2192 Hobiler'de evinde yemek pi\u015Fir; pi\u015Fen porsiyonlar kilere girer."))}</p>`,dugmeler:[{ad:\u00E7("Kapat")},{ad:\u00E7("Hobiler"),sinif:"altin",ikon:"chef\
+-hat",is:()=>Kabuk.git("hayat/hobiler")}]});return}pencereForm({ust,baslik,onayAd:\u00E7("Kaydol"),onayIkon:"ticket",govde:`<p class="aciklama">${esc(\u00E7("Kilerinden bir porsiyon se\xE7; yar\u0131\u015Fmaya ayr\
+\u0131l\u0131r ve j\xFCri yer. Vazge\xE7ersen ya da yar\u0131\u015Fma ba\u015Flarken \u015Fehirde olmazsan kilere d\xF6ner."))}</p>
             <div class="secim-liste" role="radiogroup" aria-label="${esc(\u00E7("Porsiyon"))}">${kiler.map((p,i)=>`<label class="secim-satir"><input type="radio" name="porsiyon" value="${esc(p.recipe)}\
 |${Number(p.quality)}" ${i===0?"checked":""}>
               <span><b>${esc(yemekAdi(p.recipe))}</b> <small>${esc(HOBI_KALITE[p.quality]??"")} \xB7 ${esc(\u00E7("{n} porsiyon",{n:sayi(p.qty)}))}</small></span></label>`).join("")}</div>`,is:async f=>{
@@ -420,4 +420,4 @@ id&&y.id!==secili&&(secili=y.id)})};for(const b of $$("[data-takim-ret]",kap))b.
 "Daveti reddettin."),"x"))}}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});if(await yukle(),!kap.isConnected)return alan.kapat(),()=>{};ciz();
 const b1=Durum.dinle("olay",({olay})=>{/^cityevent\.|^fashionweek\.|^board\.ended$/.test(olay)&&tazele()}),b2=Durum.dinle("ulke-olay",({olay})=>{/^(cityevent|fashionweek)\./.test(olay)&&tazele()});let son=0;
 const saat=setInterval(()=>{if(kapandi||document.hidden)return;const canli=detay?.status==="live"||program().some(e=>e.status==="scheduled"&&Date.parse(e.starts_at)<=simdi()+6e4);Date.now()-son>=(canli?
-1e4:3e4)&&(son=Date.now(),tazele())},5e3);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),alan.kapat()}}}),Parcalar.tamam("ek_98zz_etkinlik","2026-12-23-6042a5f8-1ae0f382");
+1e4:3e4)&&(son=Date.now(),tazele())},5e3);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),alan.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zz_etkinlik","2026-12-23-203279da-9f2e871a");

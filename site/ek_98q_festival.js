@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98q_festival.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98q_festival.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/festival",{async ac(kap){let fv=null,sezon=null,kapandi=!1,durdur=()=>{},secili=FestivalHedef.al()?.basvuru??null;const salon=KonserSalonu.ac();salon.dinle("sec",(ad,id)=>{if(ad===
 "kisi"){id&&profilAc(id,()=>tazele());return}if(ad==="ekran"){const e=gosterilen();e&&festivalBasvuruKartiAc(e,fv,()=>tazele())}});const ben=()=>Durum.v.ozet?.character??{};let bekleyen=null;const yakinda=()=>{
 clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||tazele()},600)};async function yukle(){fv=await Sunucu.cagir("festival_view",{p_season:sezon}),secili&&!festivalListe(fv).some(e=>e.entry_id===
@@ -86,15 +86,15 @@ on bitince ilk {n} gruba k\xFClt\xFCr unvan\u0131.",{a:Number(fv.rule?.points?.c
 season?.days??14)})}</p></section>
             ${grubumHtml()}${unvanHtml()}
           </div>
-        </div></div>`;const yer=$("#festival-salon-yer",kap);yer&&(yer.replaceWith(salon.el),salon.yaz({c:sahneKonseri(),sehir:sehirVerisi()})),bagla(),durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||
-tazele()},1500))}function bagla(){festivalBagla(kap,()=>fv,()=>tazele());for(const b of $$("[data-festival-sahne]",kap))b.onclick=()=>{secili=b.dataset.festivalSahne,ciz(),$("#konser-salon",kap)?.scrollIntoView(
-{behavior:hareketAzalt?"auto":"smooth",block:"start"})};for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-festival-yorum]",kap))b.onclick=()=>{const[id,
-tur]=b.dataset.festivalYorum.split("|");pencere({ust:\u00E7("{sezon}. Sezon Festivali",{sezon:Number(fv.season)}),baslik:\u00E7("{tur} sahnesi",{tur:MUZIK_TUR[tur]??tur}),govde:'<div id="festival-yoru\
-mlar"></div>'}),yorumlarKur($("#festival-yorumlar",$(".perde:last-child")),"festival",id)};for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,()=>tazele());$("#festival-bil\
-et-al",kap)?.addEventListener("click",()=>festivalBiletAl(fv,()=>tazele())),$("#festival-onceki",kap)?.addEventListener("click",()=>{sezon=Number(fv.season)-1,secili=null,tazele()}),$("#festival-bu",kap)?.
-addEventListener("click",()=>{sezon=null,secili=null,tazele()})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(
-()=>null)]),await yukle(),ciz();const b1=Sunucu.Canli.dinle("public:city",olay=>{olay==="city.festival"&&yakinda()}),b2=Durum.dinle("ulke-olay",({olay})=>{olay==="festival.season"&&yakinda()}),b3=Durum.
-dinle("olay",({olay})=>{/^(festival\.|travel\.arrived)/.test(olay)&&yakinda()});let kanalBirak=null;const kanal=fv?.mine?.band_id??null;kanal&&(kanalBirak=Sunucu.Canli.dinle("band:"+kanal,olay=>{olay===
-"band.festival"&&yakinda()}));const saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4),sarki=setInterval(()=>{!document.hidden&&fv?.now_on_stage&&salon.yaz({c:sahneKonseri(),
-sehir:sehirVerisi()})},15e3);return()=>{kapandi=!0,durdur(),b1(),b2(),b3(),kanalBirak?.(),clearInterval(saat),clearInterval(sarki),clearTimeout(bekleyen),salon.kapat()}}}),Parcalar.tamam("ek_98q_festi\
-val","2026-12-23-6042a5f8-1ae0f382");
+        </div></div>`;const yer=$("#festival-salon-yer",kap);yer&&(yer.replaceWith(salon.el),salon.yaz({c:sahneKonseri(),sehir:sehirVerisi()}),TamSahne.kur(kap,salon.el)),bagla(),durdur=geriSay(kap,()=>setTimeout(
+()=>{kapandi||tazele()},1500))}function bagla(){festivalBagla(kap,()=>fv,()=>tazele());for(const b of $$("[data-festival-sahne]",kap))b.onclick=()=>{secili=b.dataset.festivalSahne,ciz(),$("#konser-sal\
+on",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})};for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-festival-yorum]",kap))
+b.onclick=()=>{const[id,tur]=b.dataset.festivalYorum.split("|");pencere({ust:\u00E7("{sezon}. Sezon Festivali",{sezon:Number(fv.season)}),baslik:\u00E7("{tur} sahnesi",{tur:MUZIK_TUR[tur]??tur}),govde:'\
+<div id="festival-yorumlar"></div>'}),yorumlarKur($("#festival-yorumlar",$(".perde:last-child")),"festival",id)};for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,()=>tazele());
+$("#festival-bilet-al",kap)?.addEventListener("click",()=>festivalBiletAl(fv,()=>tazele())),$("#festival-onceki",kap)?.addEventListener("click",()=>{sezon=Number(fv.season)-1,secili=null,tazele()}),$(
+"#festival-bu",kap)?.addEventListener("click",()=>{sezon=null,secili=null,tazele()})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),
+Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Sunucu.Canli.dinle("public:city",olay=>{olay==="city.festival"&&yakinda()}),b2=Durum.dinle("ulke-olay",({olay})=>{olay==="festival.season"&&
+yakinda()}),b3=Durum.dinle("olay",({olay})=>{/^(festival\.|travel\.arrived)/.test(olay)&&yakinda()});let kanalBirak=null;const kanal=fv?.mine?.band_id??null;kanal&&(kanalBirak=Sunucu.Canli.dinle("band\
+:"+kanal,olay=>{olay==="band.festival"&&yakinda()}));const saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4),sarki=setInterval(()=>{!document.hidden&&fv?.now_on_stage&&
+salon.yaz({c:sahneKonseri(),sehir:sehirVerisi()})},15e3);return()=>{kapandi=!0,durdur(),b1(),b2(),b3(),kanalBirak?.(),clearInterval(saat),clearInterval(sarki),clearTimeout(bekleyen),salon.kapat(),TamSahne.
+birak(kap)}}}),Parcalar.tamam("ek_98q_festival","2026-12-23-203279da-9f2e871a");

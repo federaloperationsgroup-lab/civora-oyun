@@ -1,0 +1,37 @@
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (uc_43g_arena_arazi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";function arenaArazi3b(THREE,sahne,birlestir,{kucuk=!1,kalite="orta",kirlet=()=>{}}={}){let doga=null,simdi="",geceSimdi=0,kaliteAdi=kalite,hucumda=!1;const M4=()=>new THREE.Matrix4,LANE=[-4.3,0,4.3],TON={
+ova:{cimen:"#FFFFFF",toprak:"#B9986A",cukur:"#6B5138"},orman:{cimen:"#CFE0B4",toprak:"#9C8059",cukur:"#574230"},dag_gecidi:{cimen:"#D8C6A4",toprak:"#B3A084",cukur:"#6C5D4B"},kiyi:{cimen:"#F1E6BE",toprak:"\
+#D9C391",cukur:"#93794F"}},boya=(geo,renk)=>{const c=new THREE.Color(renk),n=geo.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++){const k=.92+i*37%11/70;a[i*3]=c.r*k,a[i*3+1]=c.g*
+k,a[i*3+2]=c.b*k}return geo.setAttribute("color",new THREE.BufferAttribute(a,3)),geo},kutu=(en,boy,der,renk,x,y,z,rx=0,ry=0,rz=0)=>boya(new THREE.BoxGeometry(en,boy,der).rotateX(rx).rotateZ(rz).rotateY(
+ry).translate(x,y,z),renk),renkliMat=new THREE.MeshStandardMaterial({vertexColors:!0,roughness:.92}),golgeli=m=>(m.castShadow=m.receiveShadow=!0,m),kuleGeo=()=>{const l=[],AHSAP="#8A6238",KOYU="#6B4A2\
+B";for(const[x,z]of[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]])l.push(kutu(.12,2,.12,KOYU,x*.92,1,z*.92),kutu(.09,.9,.09,KOYU,x*.98,2.5,z*.98));for(const s of[-1,1])l.push(kutu(.07,1.25,.07,AHSAP,0,1.05,s*.47,
+0,0,.82),kutu(.07,1.25,.07,AHSAP,s*.47,1.05,0,.82));l.push(kutu(1.24,.1,1.24,AHSAP,0,2.02,0));for(let i=0;i<4;i++){const a=i*Math.PI/2;l.push(kutu(1.2,.36,.07,"#A67C4B",Math.sin(a)*.57,2.26,Math.cos(a)*
+.57,0,a))}const cati=boya(new THREE.ConeGeometry(1.06,.62,4).rotateY(Math.PI/4).toNonIndexed().translate(0,3.22,0),"#7A4B32");cati.computeVertexNormals();const duz=l.map(g=>g.toNonIndexed());return birlestir(
+[...duz,cati])},kuleler=golgeli(new THREE.InstancedMesh(kuleGeo(),renkliMat,4));[[-5.7,-11.7],[5.7,-11.7],[-5.7,11.7],[5.7,11.7]].forEach(([x,z],i)=>kuleler.setMatrixAt(i,M4().makeTranslation(x,0,z))),
+kuleler.frustumCulled=!1;const torbaGeo=new THREE.CapsuleGeometry(.17,.32,2,6).rotateZ(Math.PI/2).scale(1,.8,1),torba=[];{const r=rastgele(4043),v=new THREE.Vector3,q=new THREE.Quaternion,e=new THREE.
+Euler,s=new THREE.Vector3(1,1,1);for(const z of[-11.2,11.2])for(let kat=0;kat<3;kat++)for(let i=0;i<19-kat;i++){const x=-4.95+kat*.27+i*.55;Math.abs(x)<.75&&kat>0||torba.push(M4().compose(v.set(x+(r()-
+.5)*.06,.13+kat*.25,z+(kat-1)*.05+(r()-.5)*.06),q.setFromEuler(e.set(0,(r()-.5)*.22,0)),s))}}const siper=golgeli(new THREE.InstancedMesh(torbaGeo,new THREE.MeshStandardMaterial({color:"#FFFFFF",roughness:.95}),
+torba.length));{const c=new THREE.Color,r=rastgele(77);torba.forEach((m,i)=>{siper.setMatrixAt(i,m),siper.setColorAt(i,c.set(["#C9AE7C","#BDA06C","#D3BB8C"][Math.floor(r()*3)]))}),siper.frustumCulled=
+!1}const engelGeo=birlestir([0,1,2].map(i=>kutu(.11,1.2,.11,"#6E6A64",0,.36,0,i===0?.95:i===1?-.95:0,i*1.05,i===2?1:.25))),engeller=golgeli(new THREE.InstancedMesh(engelGeo,new THREE.MeshStandardMaterial(
+{vertexColors:!0,roughness:.6,metalness:.35}),14)),citGeo=birlestir([kutu(.09,.62,.09,"#80603C",0,.31,-.5),kutu(.09,.5,.09,"#80603C",0,.25,.45,.16),kutu(.05,.08,1.2,"#9A7748",0,.42,0,.05),kutu(.05,.08,
+1.05,"#9A7748",0,.22,.04,-.07)]),citler=golgeli(new THREE.InstancedMesh(citGeo,renkliMat,12));{const r=rastgele(911),v=new THREE.Vector3,q=new THREE.Quaternion,e=new THREE.Euler,s=new THREE.Vector3;for(let i=0;i<
+14;i++){const yan=i%2?1:-1,j=Math.floor(i/2);engeller.setMatrixAt(i,M4().compose(v.set(yan*(6.75+r()*.7),0,-8.4+j*2.8+r()*.6),q.setFromEuler(e.set(0,r()*3,0)),s.setScalar(.8+r()*.35)))}for(let i=0;i<12;i++)
+citler.setMatrixAt(i,M4().compose(v.set((i%2?2.15:-2.15)+(r()-.5)*.08,0,-8.6+Math.floor(i/2)*3.4+(r()-.5)*.5),q.setFromEuler(e.set(0,(r()-.5)*.2,0)),s.setScalar(.82)));engeller.frustumCulled=citler.frustumCulled=
+!1}sahne.add(kuleler,siper,engeller,citler);const ordugah=new THREE.Group;sahne.add(ordugah);const modelli=typeof yerModelleri=="function"?yerModelleri(THREE,{kalite:kaliteAdi,kirlet}):null;if(modelli&&
+!kucuk)for(const[x,z,yon]of[[-2.9,-13.9,0],[2.6,-14.2,.2],[-3,14.6,Math.PI],[3.2,14.4,Math.PI-.2]]){const g=new THREE.Group;g.position.set(x,0,z),g.rotation.y=yon,ordugah.add(g),modelli.kur(g,"kararga\
+h_cadir",k=>{k.add(golgeli(new THREE.Mesh(boya(new THREE.CylinderGeometry(.02,1.35,1.35,4,1).rotateY(Math.PI/4).translate(0,.67,0),"#7F7A4E"),renkliMat)))})}function kur(arazi){const r=rastgele(arazi.
+length*31+9),T=TON[arazi]??TON.ova,agaclar=[],kayalar=[],calilar=[],toprak=[],kiyi=arazi==="kiyi",dag=arazi==="dag_gecidi",orman=arazi==="orman";for(const x of LANE)toprak.push({x,z:0,en:5,boy:25.5,renk:T.
+toprak,koyu:.92});toprak.push({x:0,z:-12.8,en:17,boy:6.4,renk:T.toprak,koyu:.92},{x:0,z:13,en:17,boy:6.6,renk:T.toprak,koyu:.92},{x:6.5,z:9,en:1.7,boy:12,renk:T.toprak,koyu:.92});for(let i=0;i<13;i++){
+const x=LANE[i%3]+(r()-.5)*2.6,z=-8.6+i/13*17.2+(r()-.5)*1.2,b=.7+r()*.85;toprak.push({x,z,en:b*1.15,boy:b,renk:T.cukur,koyu:.72,yon:r()*6})}if(dag)for(let i=0;i<20;i++)kayalar.push({x:(i%2?2.15:-2.15)+
+(r()-.5)*.2,z:-9.8+Math.floor(i/2)*2.1+(r()-.5)*.8,olcek:.24+r()*.24});else for(let i=0;i<22;i++)calilar.push({x:(i%2?2.15:-2.15)+(r()-.5)*.16,z:-9.8+Math.floor(i/2)*1.95+(r()-.5)*.7,olcek:.26+r()*.16});
+const yer=(n,ic,dis,zA,zB,is)=>{for(let i=0;i<n;i++){const yan=kiyi||i%2?1:-1;is(yan*(ic+(dis-ic)*Math.pow(r(),1.3)),zA+(zB-zA)*r(),i)}},arka=(n,is)=>{for(let i=0;i<n;i++)is((kiyi||i%2?1:-1)*r()*17+(kiyi?
+3:0),-16.5-r()*11,i)};if(orman)yer(kucuk?34:64,7.9,23,-15,13,(x,z,i)=>agaclar.push({x,z,tur:i%5===0?"ihlamur":"cam",olcek:.62+r()*.5,yon:r()*6.28})),arka(kucuk?16:30,(x,z)=>agaclar.push({x,z,tur:"cam",
+olcek:.7+r()*.5,yon:r()*6.28}));else if(dag)yer(kucuk?30:52,7.6,24,-16,13,(x,z)=>kayalar.push({x,z,olcek:.7+r()*r()*3.4,genis:1+r()*.5})),arka(18,(x,z)=>kayalar.push({x,z,olcek:1.2+r()*3.2})),yer(14,9,
+22,-15,12,(x,z)=>agaclar.push({x,z,tur:"cam",olcek:.5+r()*.36,yon:r()*6.28}));else{const tur=kiyi?["zeytin","cam","servi"]:["cinar","ihlamur","cam","cinar"];yer(kucuk?12:18,8.4,24,-15,12,(x,z)=>agaclar.
+push({x,z,tur:tur[Math.floor(r()*tur.length)],olcek:.52+r()*.34,yon:r()*6.28})),arka(kucuk?8:12,(x,z)=>agaclar.push({x,z,tur:tur[Math.floor(r()*tur.length)],olcek:.6+r()*.4,yon:r()*6.28})),yer(12,7.8,
+20,-14,12,(x,z)=>calilar.push({x,z,olcek:.4+r()*.5})),yer(6,7.6,18,-12,11,(x,z)=>kayalar.push({x,z,olcek:.4+r()*.5}))}const d=doga3bKur(THREE,{tohum:430+arazi.length,yaricap:72,ufuk:64,kalite:kaliteAdi,
+kirlet,cimen:T.cimen,agaclar,kayalar,calilar,toprak,dag,ot:{ic:0,dis:26,adet:kucuk?260:dag?380:820},gunesYon:[-.5,.5,-.7],bos:(x,z)=>Math.abs(x)<6.7&&Math.abs(z)<12.6||Math.abs(x)<8&&Math.abs(z)<16||kiyi&&
+x<-7.4,su:kiyi?[{x:-42.6,z:0,en:68,boy:150,kiyi:[0,1,0,0],kum:3.4,y:.015}]:null});return d.g.position.y=-.006,sahne.add(d.g),d}function yaz(arazi){return arazi===simdi?!1:(simdi=arazi,doga?.birak(),doga=
+kur(arazi),doga.gece(geceSimdi),hucumda&&doga.kizil(1),ufukYaz(),!0)}function ufukYaz(){doga&&(sahne.fog??=new THREE.Fog("#E9F1E6",46,150),doga.ufukRengi(sahne.fog.color),sahne.background?.isColor||(sahne.
+background=new THREE.Color),sahne.background.copy(sahne.fog.color))}return{yaz,get arazi(){return simdi},gece(g){geceSimdi=g,doga?.gece(g),ufukYaz()},kalite(k){kaliteAdi=k,doga?.kalite(k),modelli?.kalite(
+k),kirlet()},hucum(acik){acik!==hucumda&&(hucumda=acik,doga?.kizil(acik?1:0))},guncelle(t){doga?.guncelle(t)&&(ufukYaz(),kirlet())}}}Parcalar.tamam("uc_43g_arena_arazi3b","2026-12-23-203279da-9f2e871a");

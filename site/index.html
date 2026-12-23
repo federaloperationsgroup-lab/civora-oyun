@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <!-- İçerik güvenlik politikası (D-098): derlemede yazılır (tools/istemci/build.ts); satır içi betiklerin özetleri dahil -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-WLOwKMvao8DrH08upfT7Xn1tMLylbxtOCYLnunpmKAM=' 'sha256-CscW54iAQdr04UgHUohO8wCLxN6ud2q2kYURU70CPj8=' 'sha256-ar6ozdPrzTXCQPbUB5q85eh8mk3ZM6j15M6r7BbLgvo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co wss://civora-oda-768582.fly.dev; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-WLOwKMvao8DrH08upfT7Xn1tMLylbxtOCYLnunpmKAM=' 'sha256-CscW54iAQdr04UgHUohO8wCLxN6ud2q2kYURU70CPj8=' 'sha256-EZfUjOpTX1qADBSaeH4rAQ4b1sobRmZCuQm9cxiQhG8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co wss://civora-oda-768582.fly.dev; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Civora</title>
 <meta name="description" content="Civora: gerçek dünya haritasında, ülkeleri oyuncuların yönettiği strateji oyunu.">
@@ -99,7 +100,7 @@
 </script>
 <!-- Biçem dosyaları perdenin ardında: tarayıcı bunlar inerken perdeyi (logoyu) hemen çizer (head'de olsalar ilk çizimi bekletirlerdi) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
-<link rel="stylesheet" id="stil" href="stil.css?v=2026-12-23-6042a5f8-1ae0f382">
+<link rel="stylesheet" id="stil" href="stil.css?v=2026-12-23-203279da-9f2e871a">
 <div id="uygulama" aria-live="polite">
   <div class="baslangic" id="baslangic">
     <img src="img/amblem.png" alt="" width="72" height="72">
@@ -138,7 +139,7 @@
       var onYukle = dil !== "tr" ? ["dil/" + dil + ".js", "app.js"] : ["app.js"];
       for (var j = 0; j < onYukle.length; j++) {
         var l = document.createElement("link");
-        l.rel = "preload"; l.as = "script"; l.href = onYukle[j] + "?v=2026-12-23-6042a5f8-1ae0f382";
+        l.rel = "preload"; l.as = "script"; l.href = onYukle[j] + "?v=2026-12-23-203279da-9f2e871a";
         document.head.appendChild(l);
       }
     }
@@ -146,7 +147,7 @@
                                 : [["acilis.js", "acilis"]];
     for (var i = 0; i < parcalar.length; i++) {
       var b = document.createElement("script");
-      b.src = parcalar[i][0] + "?v=2026-12-23-6042a5f8-1ae0f382";
+      b.src = parcalar[i][0] + "?v=2026-12-23-203279da-9f2e871a";
       b.async = false;
       b.setAttribute("data-parca", parcalar[i][1]);
       b.onerror = function () { this.setAttribute("data-parca-durum", "hata"); };

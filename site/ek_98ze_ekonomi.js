@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98ze_ekonomi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98ze_ekonomi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ekonomi",{async ac(kap){let pano=null,kamu=null,stok=null,lojistik=null,kapandi=!1,denetim=null,rapor=null,para=null,paraSehir=null;try{paraSehir=sessionStorage.getItem("civora.ekon\
 omi.sehir")||null,sessionStorage.removeItem("civora.ekonomi.sehir")}catch{}let ulkeSec=null;try{ulkeSec=sessionStorage.getItem("civora.ekonomi.ulke")||null}catch{}const sahne=EkonomiSahnesi.ac();sahne.
 dinle("sec",ad=>{if(ad==="pano"){$("#ekonomi-akis",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});return}const rota={pazar:"sehir/pazar",hazine:"ulke/ozet",belediye:"sehir\
@@ -153,18 +153,18 @@ et"})}function ciz(){kap.innerHTML=`<div class="sayfa">
         ${kamuKarti()}
         ${stokKarti()}
         ${denetimKarti()}
-      </div>`,$("#ekonomi-yer",kap)?.replaceWith(sahne.el),sahne.yaz(pano),bagla()}async function islem(fn,args,mesaj,ik="landmark"){try{await Sunucu.yap(fn,args),mesaj&&tost(mesaj,ik)}catch(e){tost(hataMetni(
-e),"circle-alert")}await tazele()}const siparisBul=id=>[...kamu?.open??[],...kamu?.recent??[]].find(p=>p.procurement_id===id);function bagla(){paraBagla();for(const b of $$("[data-ekonomi-ulke]",kap))
-b.onclick=()=>{ulkeSec=b.dataset.ekonomiUlke===vatandaslik()?null:b.dataset.ekonomiUlke,paraSehir=null;try{ulkeSec?sessionStorage.setItem("civora.ekonomi.ulke",ulkeSec):sessionStorage.removeItem("civo\
-ra.ekonomi.ulke")}catch{}tazele()};$("#kamu-yeni",kap)?.addEventListener("click",yeniSiparis),$("#denetim-yeni",kap)?.addEventListener("click",yeniDenetim),$("#rapor-duyur",kap)?.addEventListener("cli\
-ck",()=>islem("treasury_report_publish",{},\u00E7("Hazine raporu vatanda\u015Flara duyuruldu."),"megaphone"));for(const b of $$("[data-kamu-iptal]",kap))b.onclick=()=>{const p=siparisBul(b.dataset.kamuIptal);
-pencere({ust:\u00E7("Kamu sipari\u015Fi"),baslik:\u00E7("Sipari\u015Fi iptal et"),govde:`<p class="aciklama">${\u00E7("Teslim edilmemi\u015F k\u0131sm\u0131n b\xFCt\xE7esi ({kr} kredi) hazineye d\xF6ner; teslim edilen mal ka\
-mu sto\u011Funda kal\u0131r. \u0130ptal resm\xEE kayda ge\xE7er.",{kr:kr(p?.budget_left_cr??0)})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\u0130ptal et"),sinif:"mercan",ikon:"x",is:()=>islem(
-"procurement_cancel",{p_procurement:b.dataset.kamuIptal},\u00E7("Kamu sipari\u015Fi iptal edildi."))}]})};for(const b of $$("[data-kamu-sira]",kap))b.onclick=()=>siraPenceresi(siparisBul(b.dataset.kamuSira));
-for(const b of $$("[data-kamu-teslim]",kap))b.onclick=()=>teslimPenceresi(siparisBul(b.dataset.kamuTeslim));for(const b of $$("[data-stok-al]",kap))b.onclick=()=>stokAl((stok?.goods??[]).find(g=>g.asset===
-b.dataset.stokAl))}async function siraPenceresi(p){if(!p)return;let l=[];try{l=await Sunucu.cagir("procurement_deliveries",{p_procurement:p.procurement_id})}catch(e){tost(hataMetni(e),"circle-alert");
-return}pencere({ust:\u00E7("Kamu sipari\u015Fi"),baslik:\u00E7("Teslim s\u0131ras\u0131 \xB7 {urun}",{urun:varlikAdi(p.asset)}),govde:l.length?`<p class="kucuk">${\u00E7("Herkese a\xE7\u0131k: kim, nereden, n\
-e kadar, ne zaman. Fiyat herkese ayn\u0131: birimi {kr} kredi.",{kr:kr(p.unit_price)})}</p>
+      </div>`,$("#ekonomi-yer",kap)?.replaceWith(sahne.el),sahne.yaz(pano),TamSahne.kur(kap,sahne.el),bagla()}async function islem(fn,args,mesaj,ik="landmark"){try{await Sunucu.yap(fn,args),mesaj&&tost(
+mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const siparisBul=id=>[...kamu?.open??[],...kamu?.recent??[]].find(p=>p.procurement_id===id);function bagla(){paraBagla();for(const b of $$(
+"[data-ekonomi-ulke]",kap))b.onclick=()=>{ulkeSec=b.dataset.ekonomiUlke===vatandaslik()?null:b.dataset.ekonomiUlke,paraSehir=null;try{ulkeSec?sessionStorage.setItem("civora.ekonomi.ulke",ulkeSec):sessionStorage.
+removeItem("civora.ekonomi.ulke")}catch{}tazele()};$("#kamu-yeni",kap)?.addEventListener("click",yeniSiparis),$("#denetim-yeni",kap)?.addEventListener("click",yeniDenetim),$("#rapor-duyur",kap)?.addEventListener(
+"click",()=>islem("treasury_report_publish",{},\u00E7("Hazine raporu vatanda\u015Flara duyuruldu."),"megaphone"));for(const b of $$("[data-kamu-iptal]",kap))b.onclick=()=>{const p=siparisBul(b.dataset.
+kamuIptal);pencere({ust:\u00E7("Kamu sipari\u015Fi"),baslik:\u00E7("Sipari\u015Fi iptal et"),govde:`<p class="aciklama">${\u00E7("Teslim edilmemi\u015F k\u0131sm\u0131n b\xFCt\xE7esi ({kr} kredi) hazineye d\xF6ner; teslim ed\
+ilen mal kamu sto\u011Funda kal\u0131r. \u0130ptal resm\xEE kayda ge\xE7er.",{kr:kr(p?.budget_left_cr??0)})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\u0130ptal et"),sinif:"mercan",ikon:"x",
+is:()=>islem("procurement_cancel",{p_procurement:b.dataset.kamuIptal},\u00E7("Kamu sipari\u015Fi iptal edildi."))}]})};for(const b of $$("[data-kamu-sira]",kap))b.onclick=()=>siraPenceresi(siparisBul(
+b.dataset.kamuSira));for(const b of $$("[data-kamu-teslim]",kap))b.onclick=()=>teslimPenceresi(siparisBul(b.dataset.kamuTeslim));for(const b of $$("[data-stok-al]",kap))b.onclick=()=>stokAl((stok?.goods??
+[]).find(g=>g.asset===b.dataset.stokAl))}async function siraPenceresi(p){if(!p)return;let l=[];try{l=await Sunucu.cagir("procurement_deliveries",{p_procurement:p.procurement_id})}catch(e){tost(hataMetni(
+e),"circle-alert");return}pencere({ust:\u00E7("Kamu sipari\u015Fi"),baslik:\u00E7("Teslim s\u0131ras\u0131 \xB7 {urun}",{urun:varlikAdi(p.asset)}),govde:l.length?`<p class="kucuk">${\u00E7("Herkese a\xE7\
+\u0131k: kim, nereden, ne kadar, ne zaman. Fiyat herkese ayn\u0131: birimi {kr} kredi.",{kr:kr(p.unit_price)})}</p>
           <ol class="kamu-sira">${l.map(x=>`<li data-sira="${Number(x.n)}"><b>${esc(x.supplier??"")}</b> <span class="kucuk">${esc(x.source==="company"?\u00E7("i\u015Fletmesinden ({ad})",{ad:x.company??
 ""}):x.source==="warehouse"?\u00E7("deposundan"):\u00E7("\xE7antas\u0131ndan"))}
             \xB7 ${\u00E7("{n} adet \xB7 {kr} kredi",{n:sayi(x.qty),kr:kr(x.amount)})} \xB7 ${esc(saatYaz(x.at))}</span></li>`).join("")}</ol>`:`<p class="bos">${\u00E7("Hen\xFCz teslim yok.")}</p>`})}
@@ -206,5 +206,5 @@ store"),await tazele()}}),yaz=()=>{const m=adetAl(new FormData(p.form).get("mikt
 para hazineye).",{kr:kr(top)}):\u00E7("Miktar\u0131 denetle.")};p.form.addEventListener("input",yaz),yaz()}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.
 dinle("ulke-olay",({olay})=>{/^(procurement\.|tax\.audit|treasury\.report|cabinet\.(appointed|ended))/.test(olay)&&tazele()}),b2=Sunucu.Canli.dinle("public:procurement",(olay,yuk)=>{yuk?.data?.country_id===
 biz()&&tazele()}),b3=Durum.dinle("olay",({olay})=>{/^(shipment\.|market\.)/.test(olay)&&tazele()}),zaman=setInterval(async()=>{if(document.visibilityState!=="visible")return;const ulke=biz(),yeni=await Sunucu.
-cagir("economy_board",ulke?{p_country:ulke}:{}).catch(()=>null);yeni&&!kapandi&&(pano=yeni,sahne.yaz(pano))},6e4);return()=>{kapandi=!0,b1(),b2(),b3(),clearInterval(zaman),sahne.kapat()}}}),Parcalar.tamam(
-"ek_98ze_ekonomi","2026-12-23-6042a5f8-1ae0f382");
+cagir("economy_board",ulke?{p_country:ulke}:{}).catch(()=>null);yeni&&!kapandi&&(pano=yeni,sahne.yaz(pano))},6e4);return()=>{kapandi=!0,b1(),b2(),b3(),clearInterval(zaman),sahne.kapat(),TamSahne.birak(
+kap)}}}),Parcalar.tamam("ek_98ze_ekonomi","2026-12-23-203279da-9f2e871a");

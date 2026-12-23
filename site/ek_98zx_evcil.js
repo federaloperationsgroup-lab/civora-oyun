@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zx_evcil.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98zx_evcil.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/evcil",{async ac(kap){let v=null,yuklendi=0,kapandi=!1,mesgul=!1,gorunus,tur="kedi",cins="tekir";const sahne=EvcilSahnesi.ac();sahne.dinle("sec",ad=>{const ilk=(v?.pets??[]).find(p=>p.
 state==="ac"||p.state==="acikti")??(v?.pets??[])[0],esyadaki=ad==="kafes"||ad==="akvaryum"?(v?.pets??[]).find(p=>p.species===(ad==="kafes"?"kus":"balik")):null,sec=ad.startsWith("hayvan:")?`#evcil-${ad.
 slice(7)}`:esyadaki?`#evcil-${esyadaki.id}`:ad==="mama"&&ilk?`#evcil-${ilk.id}`:ad==="ben"?"#evcil-dost":(v?.pets??[]).length?`#evcil-${v.pets[0].id}`:"#evcil-barinak",el=$(sec,kap);el&&(el.scrollIntoView(
@@ -138,11 +138,11 @@ eninle y\xFCr\xFCr.")}</p></div></div>
         <div id="evcil-kose-yer"></div>
         ${hayvanlar().length?`<div class="izgara iki" style="margin-top:20px">${hayvanlar().map(kartHtml).join("")}</div>`:""}
         <div class="izgara iki" style="margin-top:20px">${barinakHtml()}${dostHtml()}</div>
-      </div>`,$("#evcil-kose-yer",kap)?.replaceWith(sahne.el),sahne.yaz({v,ben:{id:ben().id,ad:ben().name,gorunus,ulke:ben().citizenship}}),bagla()}async function isle(fn,basari){if(!mesgul){mesgul=!0;
-try{const y=await fn();if(kapandi)return;y?.rules&&(v=y,yuklendi=Date.now()),basari?.(y),Durum.ozet().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(()=>{})}finally{mesgul=
-!1,kapandi||ciz()}}}function sonuc(y,basari){kapandi||(y?.rules&&(v=y,yuklendi=Date.now()),basari?.(y),Durum.ozet().catch(()=>{}),ciz())}const adi=id=>hayvanlar().find(p=>p.id===id)??{};function adPenceresi({
-baslik,ust,onay,ilk="",is}){pencereForm({ust,baslik,onayAd:onay,onayIkon:"pencil",govde:`<label class="alan"><span>${\u00E7("Ad\u0131")}</span><input name="ad" maxlength="16" minlength="2" required va\
-lue="${esc(ilk)}" autocomplete="off"></label>
+      </div>`,$("#evcil-kose-yer",kap)?.replaceWith(sahne.el),sahne.yaz({v,ben:{id:ben().id,ad:ben().name,gorunus,ulke:ben().citizenship}}),TamSahne.kur(kap,sahne.el),bagla()}async function isle(fn,basari){
+if(!mesgul){mesgul=!0;try{const y=await fn();if(kapandi)return;y?.rules&&(v=y,yuklendi=Date.now()),basari?.(y),Durum.ozet().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert"),await yukle().catch(
+()=>{})}finally{mesgul=!1,kapandi||ciz()}}}function sonuc(y,basari){kapandi||(y?.rules&&(v=y,yuklendi=Date.now()),basari?.(y),Durum.ozet().catch(()=>{}),ciz())}const adi=id=>hayvanlar().find(p=>p.id===
+id)??{};function adPenceresi({baslik,ust,onay,ilk="",is}){pencereForm({ust,baslik,onayAd:onay,onayIkon:"pencil",govde:`<label class="alan"><span>${\u00E7("Ad\u0131")}</span><input name="ad" maxlength=\
+"16" minlength="2" required value="${esc(ilk)}" autocomplete="off"></label>
           <p class="kucuk">${\u00E7("2\u201316 karakter. Ba\u015Fkalar\u0131 da g\xF6r\xFCr; topluluk kurallar\u0131na uymayan ad raporlanabilir.")}</p>`,is:async f=>{const ad=String(f.get("ad")??"").
 trim();if(ad.length<2||ad.length>16)throw new Error(\u00E7("Ad 2\u201316 karakter olmal\u0131."));await is(ad)}})}function bagla(){for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.
 git);for(const b of $$("[data-evcil-besle]",kap))b.onclick=()=>{const id=b.dataset.evcilBesle;isle(()=>Sunucu.yap("pet_feed",{p_pet:id}),()=>{tost(\u00E7("{ad} karn\u0131n\u0131 doyurdu.",{ad:adi(id).
@@ -167,4 +167,4 @@ b.dataset.evcilCins,ciz()};$("#evcil-sahiplen",kap)?.addEventListener("click",()
 {cins:evcilCinsAdi(cins)}),onay:\u00E7("Sahiplen"),is:async ad=>sonuc(await Sunucu.yap("pet_adopt",{p_species:tur,p_breed:cins,p_name:ad}),y=>{tost(\u00E7("{ad} art\u0131k evinde! Bar\u0131na\u011Fa {kr} kredi ba\u011F\u0131\u015F\
 lad\u0131n.",{ad,kr:kr(Number(y?.fee_cr??ucret))}),"heart"),y?.adopted?.id&&setTimeout(()=>sahne.oyna("sev",y.adopted.id),400)})})})}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&
 !document.querySelector(".perde")&&ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^pet\./.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||tazele()},3e4);return()=>{kapandi=!0,
-b1(),clearInterval(saat),sahne.kapat()}}}),Parcalar.tamam("ek_98zx_evcil","2026-12-23-6042a5f8-1ae0f382");
+b1(),clearInterval(saat),sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zx_evcil","2026-12-23-203279da-9f2e871a");

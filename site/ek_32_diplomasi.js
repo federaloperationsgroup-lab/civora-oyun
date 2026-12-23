@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_32_diplomasi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_32_diplomasi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/diplomasi",{async ac(kap){let v=null;const secim={ulke:null,tur:"non_aggression",gun:null,bolgeler:new Set,bicimler:{}},BICIM_AD={direct:\u00E7("Do\u011Frudan y\xF6netim"),autonomous:\u00E7(
 "\xD6zerk b\xF6lge")},salon=DiplomasiSalonu.ac();async function yukle(){const[ulke,liste,kurallar,harita,koal,isb,,masa]=await Promise.all([Sunucu.cagir("country_overview"),Sunucu.cagir("treaties"),Durum.
 kurallar(),Durum.harita(!0),Sunucu.cagir("coalition_status"),Sunucu.cagir("coop_status").catch(()=>null),Durum.ozet(),Sunucu.cagir("diplomacy_tables").catch(()=>null)]);v={ulke,liste,kurallar,harita,koal,
@@ -153,16 +153,16 @@ k")}</h2></div><span class="ik-kutu">${ikon("scroll-text")}</span></div>
         ${teklifKarti()}
         ${gecmis.length?`<section class="kart"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Defter")}</p><h2 class="b2">${\u00E7("Ge\xE7mi\u015F antla\u015Fmalar")}</h2></div></div>
           <div class="yigin">${gecmis.map(antlasmaKarti).join("")}</div></section>`:""}
-      </div>`;const sy=$("#diplomasi-salon-yer",kap);sy&&(sy.replaceWith(salon.el),salon.yaz({biz:biz(),liste:v.liste,kampanyalar:v.ulke.campaigns??[]})),bagla()}function bagla(){for(const b of $$("[d\
-ata-masa-ac]",kap))b.onclick=()=>Konusma.masaAc(b.dataset.masaAc);$("#masa-yeni",kap)?.addEventListener("submit",e=>{e.preventDefault();const u=String(new FormData(e.currentTarget).get("ulke")??"");u&&
-Konusma.masaAc(u)});for(const b of $$("[data-kabul]",kap))b.onclick=()=>pencere({ust:\u00E7("Diplomasi"),baslik:\u00E7("Teklifi kabul et"),govde:`<p class="aciklama">${\u00E7("Kabul edince iki \xFClkenin\
- meclisinde onay oylamas\u0131 a\xE7\u0131l\u0131r; ikisi de onaylarsa antla\u015Fma y\xFCr\xFCrl\xFC\u011Fe girer.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kabul et"),sinif:"altin",ikon:"\
-check",is:()=>islem("treaty_respond",{p_treaty:b.dataset.kabul,p_accept:!0},null)}]});for(const b of $$("[data-ret]",kap))b.onclick=()=>pencere({ust:\u00E7("Diplomasi"),baslik:\u00E7("Teklifi reddet"),
-govde:`<p class="aciklama">${karsiOlur(v.liste.find(t=>t.treaty_id===b.dataset.ret)??{})?\u00E7("Reddedilen teklif kapan\u0131r. \u015Eartlar\u0131 de\u011Fi\u015Ftirmek istersen reddetmek yerine kar\u015F\u0131 teklif yap."):
-\u00E7("Reddedilen teklif kapan\u0131r; istersen sonra kendi teklifini yapars\u0131n.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Reddet"),sinif:"mercan",ikon:"x",is:()=>islem("treaty_respo\
-nd",{p_treaty:b.dataset.ret,p_accept:!1},\u00E7("Teklif reddedildi."))}]});for(const b of $$("[data-geri]",kap))b.onclick=()=>pencere({ust:\u00E7("Diplomasi"),baslik:\u00E7("Teklifi geri \xE7ek"),govde:`\
-<p class="aciklama">${\u00E7("Teklif kapan\u0131r; a\xE7\u0131lm\u0131\u015F meclis oylamalar\u0131 da kapan\u0131r.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Geri \xE7ek"),sinif:"mercan",
-ikon:"x",is:()=>islem("treaty_withdraw",{p_treaty:b.dataset.geri},\u00E7("Teklif geri \xE7ekildi."))}]});for(const b of $$("[data-fesih]",kap))b.onclick=()=>pencere({ust:\u00E7("Diplomasi"),baslik:\u00E7(
+      </div>`;const sy=$("#diplomasi-salon-yer",kap);sy&&(sy.replaceWith(salon.el),salon.yaz({biz:biz(),liste:v.liste,kampanyalar:v.ulke.campaigns??[]}),TamSahne.kur(kap,salon.el)),bagla()}function bagla(){
+for(const b of $$("[data-masa-ac]",kap))b.onclick=()=>Konusma.masaAc(b.dataset.masaAc);$("#masa-yeni",kap)?.addEventListener("submit",e=>{e.preventDefault();const u=String(new FormData(e.currentTarget).
+get("ulke")??"");u&&Konusma.masaAc(u)});for(const b of $$("[data-kabul]",kap))b.onclick=()=>pencere({ust:\u00E7("Diplomasi"),baslik:\u00E7("Teklifi kabul et"),govde:`<p class="aciklama">${\u00E7("Kabu\
+l edince iki \xFClkenin meclisinde onay oylamas\u0131 a\xE7\u0131l\u0131r; ikisi de onaylarsa antla\u015Fma y\xFCr\xFCrl\xFC\u011Fe girer.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kabul \
+et"),sinif:"altin",ikon:"check",is:()=>islem("treaty_respond",{p_treaty:b.dataset.kabul,p_accept:!0},null)}]});for(const b of $$("[data-ret]",kap))b.onclick=()=>pencere({ust:\u00E7("Diplomasi"),baslik:\u00E7(
+"Teklifi reddet"),govde:`<p class="aciklama">${karsiOlur(v.liste.find(t=>t.treaty_id===b.dataset.ret)??{})?\u00E7("Reddedilen teklif kapan\u0131r. \u015Eartlar\u0131 de\u011Fi\u015Ftirmek istersen reddetmek yerine kar\u015F\u0131 tekli\
+f yap."):\u00E7("Reddedilen teklif kapan\u0131r; istersen sonra kendi teklifini yapars\u0131n.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Reddet"),sinif:"mercan",ikon:"x",is:()=>islem("tre\
+aty_respond",{p_treaty:b.dataset.ret,p_accept:!1},\u00E7("Teklif reddedildi."))}]});for(const b of $$("[data-geri]",kap))b.onclick=()=>pencere({ust:\u00E7("Diplomasi"),baslik:\u00E7("Teklifi geri \xE7ek"),
+govde:`<p class="aciklama">${\u00E7("Teklif kapan\u0131r; a\xE7\u0131lm\u0131\u015F meclis oylamalar\u0131 da kapan\u0131r.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Geri \xE7ek"),sinif:"\
+mercan",ikon:"x",is:()=>islem("treaty_withdraw",{p_treaty:b.dataset.geri},\u00E7("Teklif geri \xE7ekildi."))}]});for(const b of $$("[data-fesih]",kap))b.onclick=()=>pencere({ust:\u00E7("Diplomasi"),baslik:\u00E7(
 "Fesih bildir"),govde:`<p class="aciklama">${\u00E7("Antla\u015Fma {n} saat sonra sona erer (s\xFCresi daha \xF6nce doluyorsa o an). Bu s\xFCrede yeni sava\u015F ilan edilemez.",{n:Number(diplo().terminationNoticeH)})}\
 </p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Fesih bildir"),sinif:"mercan",ikon:"scroll-text",is:()=>islem("treaty_terminate",{p_treaty:b.dataset.fesih},null)}]});for(const b of $$("[data-kars\
 i]",kap))b.onclick=()=>karsiTeklif(v.liste.find(t=>t.treaty_id===b.dataset.karsi));for(const b of $$("[data-git-isbirligi]",kap))b.onclick=()=>Kabuk.git("ulke/isbirligi");koalisyonKartiBagla(kap,v.koal,
@@ -196,4 +196,4 @@ x.regime])))),await Sunucu.yap("treaty_counter",{p_treaty:t.treaty_id,p_terms:sa
 tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("diplomasi",()=>tazele()),b2=Durum.dinle("ulke-olay",({
 olay})=>{/^(parliament\.motion_closed|country\.war_|office\.installed|coalition\.)/.test(olay)&&tazele()}),b3=Durum.dinle("koalisyon",()=>tazele()),b4=Durum.dinle("olay",({olay,yuk})=>{olay==="chat.me\
 ssage"&&yuk?.data?.channel==="diplomacy"&&tazele()}),salonSaat=setInterval(()=>{!document.hidden&&salon.el.isConnected&&salon.yaz({biz:biz(),liste:v.liste,kampanyalar:v.ulke.campaigns??[]})},3e5);return()=>{
-b1(),b2(),b3(),b4(),clearInterval(salonSaat),salon.kapat()}}}),Parcalar.tamam("ek_32_diplomasi","2026-12-23-6042a5f8-1ae0f382");
+b1(),b2(),b3(),b4(),clearInterval(salonSaat),salon.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_32_diplomasi","2026-12-23-203279da-9f2e871a");

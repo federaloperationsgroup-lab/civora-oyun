@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-6042a5f8-1ae0f382 (ek_98zp_hobi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-203279da-9f2e871a (ek_98zp_hobi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/hobiler",{async ac(kap){let v=null,kapandi=!1,durdur=()=>{};const sahne=HobiSahnesi.ac();sahne.dinle("sec",ad=>{const el=$({mutfak:"#hobi-mutfak",diller:"#hobi-diller",kiler:"#hobi\
 -kiler",terzi:"#hobi-terzi"}[ad]??"#hobi-seans",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vu\
 rgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let gorunus,bekleyenZaman=null,kirli=!1,bekleyen=!1,kapaliAcik=!1,terziKapaliAcik=!1,takiKapaliAcik=!1,sonRenk=[5,1],sonKumas=1,sonDesen=0;kap.addEventListener(
@@ -203,15 +203,15 @@ ez; keyif ve madalya kazand\u0131r\u0131r, dikti\u011Fin giysiyi giyer ya da but
         <div class="izgara iki">
           <div class="yigin">${dillerHtml()}${terziHtml()}</div>
           <div class="yigin">${mutfakHtml()}${kilerHtml()}</div>
-        </div></div>`;const yer=$("#hobi-sahne-yer",kap),b=ben();yer&&(yer.replaceWith(sahne.el),sahne.yaz({v,ben:{id:b.id,ad:b.name,gorunus,ulke:b.citizenship??null}})),bagla(),durdur=geriSay(kap,()=>setTimeout(
-()=>{kapandi||tazeleIste()},1500))}async function isle(dugme,is){if(!dugme?.disabled){dugme&&(dugme.disabled=!0);try{await is()}catch(e){tost(hataMetni(e),"circle-alert")}finally{dugme?.isConnected&&(dugme.
-disabled=!1)}}}const yanit=r=>{if(r&&typeof r=="object"&&"used_today"in r)v=r,kapandi||ciz();else return tazele()};async function basla(tur,hedef){const r=await Sunucu.yap("hobby_start",{p_kind:tur,p_target:hedef}),
-s=r?.started??r?.session;tost(tur==="language"?\u00E7("{dil} \xE7al\u0131\u015Fmaya ba\u015Flad\u0131n: {dk} dakika.",{dil:dilAdi(hedef),dk:sayi(R().session?.minutes??20)}):\u00E7("{yemek} ocakta: {dk\
-} dakika, {n} porsiyon.",{yemek:yemekAdi(hedef),dk:sayi(R().session?.minutes??20),n:sayi(s?.portions??0)}),tur==="language"?"languages":"cooking-pot"),kirli=!1,yanit(r)}function hediyePenceresi(tarif,kalite){
-isle(null,async()=>{const adaylar=(await Sunucu.cagir("friends")).friends??[];if(!adaylar.length){tost(\u00E7("Ev yeme\u011Fi yaln\u0131z arkada\u015Flara hediye edilir; \xF6nce Meydan \u2192 Arkada\u015Flar'dan arkada\u015F ekle."),
-"users-round");return}pencereForm({ust:\u00E7("Kiler \xB7 hediye"),baslik:\u00E7("{yemek} kime gitsin?",{yemek:yemekAdi(tarif)}),onayAd:\u00E7("G\xF6nder"),onayIkon:"gift",govde:`<p class="aciklama">${esc(
-\u00E7("Bir porsiyon {yemek} ({kalite}) arkada\u015F\u0131n\u0131n kilerine gider; ikinizin yak\u0131nl\u0131\u011F\u0131 ve onun keyfi artar.",{yemek:yemekAdi(tarif),kalite:HOBI_KALITE[kalite]??""}))}\
-</p>
+        </div></div>`;const yer=$("#hobi-sahne-yer",kap),b=ben();yer&&(yer.replaceWith(sahne.el),sahne.yaz({v,ben:{id:b.id,ad:b.name,gorunus,ulke:b.citizenship??null}}),TamSahne.kur(kap,sahne.el)),bagla(),
+durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||tazeleIste()},1500))}async function isle(dugme,is){if(!dugme?.disabled){dugme&&(dugme.disabled=!0);try{await is()}catch(e){tost(hataMetni(e),"circle-ale\
+rt")}finally{dugme?.isConnected&&(dugme.disabled=!1)}}}const yanit=r=>{if(r&&typeof r=="object"&&"used_today"in r)v=r,kapandi||ciz();else return tazele()};async function basla(tur,hedef){const r=await Sunucu.
+yap("hobby_start",{p_kind:tur,p_target:hedef}),s=r?.started??r?.session;tost(tur==="language"?\u00E7("{dil} \xE7al\u0131\u015Fmaya ba\u015Flad\u0131n: {dk} dakika.",{dil:dilAdi(hedef),dk:sayi(R().session?.
+minutes??20)}):\u00E7("{yemek} ocakta: {dk} dakika, {n} porsiyon.",{yemek:yemekAdi(hedef),dk:sayi(R().session?.minutes??20),n:sayi(s?.portions??0)}),tur==="language"?"languages":"cooking-pot"),kirli=!1,
+yanit(r)}function hediyePenceresi(tarif,kalite){isle(null,async()=>{const adaylar=(await Sunucu.cagir("friends")).friends??[];if(!adaylar.length){tost(\u00E7("Ev yeme\u011Fi yaln\u0131z arkada\u015Flara hediye edili\
+r; \xF6nce Meydan \u2192 Arkada\u015Flar'dan arkada\u015F ekle."),"users-round");return}pencereForm({ust:\u00E7("Kiler \xB7 hediye"),baslik:\u00E7("{yemek} kime gitsin?",{yemek:yemekAdi(tarif)}),onayAd:\u00E7(
+"G\xF6nder"),onayIkon:"gift",govde:`<p class="aciklama">${esc(\u00E7("Bir porsiyon {yemek} ({kalite}) arkada\u015F\u0131n\u0131n kilerine gider; ikinizin yak\u0131nl\u0131\u011F\u0131 ve onun keyfi artar.",
+{yemek:yemekAdi(tarif),kalite:HOBI_KALITE[kalite]??""}))}</p>
             <div class="radyo-liste">${adaylar.map((f,i)=>`<label class="radyo"><input type="radio" name="kisi" value="${esc(f.character_id)}" ${i===0?"checked":""}>
               <span><b>${esc(f.name)}</b>${f.country_id?`<span class="kucuk">${esc(ulkeAdi(f.country_id))}</span>`:""}</span></label>`).join("")}</div>`,is:async d=>{const r=await Sunucu.yap("meal_gif\
 t",{p_to:d.get("kisi"),p_recipe:tarif,p_quality:kalite});tost(\u00E7("{yemek} {ad} adl\u0131 arkada\u015F\u0131na g\xF6nderildi.",{yemek:yemekAdi(tarif),ad:r?.gift?.to_name??""}),"gift"),yanit(r)}})})}
@@ -231,4 +231,4 @@ r?.meal?.recipe)}),"undo-2"),await tazele()});const f=$("#hobi-dil-form",kap);f?
 ype=submit]",f),()=>basla("language",dil))})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()}),arkaTazele=tazeleyici(async()=>{if(await yukle(),!kapandi){if(kirli){bekleyen=!0;return}ciz()}});
 await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(hobby\.|meal\.|travel\.arrived|mood\.|venue\.meal_|homeparty\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazeleIste()},3e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyenZaman),
-sahne.kapat()}}}),Parcalar.tamam("ek_98zp_hobi","2026-12-23-6042a5f8-1ae0f382");
+sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zp_hobi","2026-12-23-203279da-9f2e871a");
