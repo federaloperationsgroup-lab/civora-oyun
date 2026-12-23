@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-d0f81237-d8096a21 (uc_86a_zafer3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (uc_86a_zafer3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function zafer3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,80);let w=1,h=1,kirli=!0,kapEl=null,d={tur:"zafer",
 ulke:null,dusman:null,hedef:null,vuran:0,dusmanVuran:0},t0=performance.now(),asama="";const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.8,...ek}),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{
 const m=new THREE.Mesh(new THREE.BoxGeometry(gx,gy,gz),mat);return m.position.set(x,y+gy/2,z),m.castShadow=!0,m.receiveShadow=!0,ust.add(m),m},gok=new THREE.HemisphereLight(UC_RENK.gokDis,UC_RENK.yerDis,
@@ -25,22 +25,22 @@ setColorAt(i,renkler[i%renkler.length])),sahne.add(konfeti);const mt=new THREE.M
 BAS_Z=7.5,TAK_ARDI=-4.35,YAN_X=7.5,ILK_SIRA=6;let askerler=[];function yolNokta(a,s){const u1=BAS_Z-TAK_ARDI,L=u1+YAN_X-Math.abs(a.x0),k=(s%L+L)%L;return k<=u1?{x:a.x0,z:BAS_Z-k,yon:Math.PI}:{x:a.x0+a.
 yan*(k-u1),z:TAK_ARDI,yon:a.yan*Math.PI/2}}function kisileriYaz(){if(d.tur!=="anma"){const n=Math.min(ZAFER_ASKER[telefon()?1:0],Math.max(0,d.vuran??0));askerler=Array.from({length:n},(_,i)=>{const kol=i%
 4;return{x0:(kol-1.5)*.5,yan:kol<2?-1:1,s0:ILK_SIRA-Math.floor(i/4)*SIRA_ARA}}),kalabalik.yaz(askerler.map((a,i)=>({...yolNokta(a,a.s0),giysi:"#5B6B3A",alt:"#4A5532",ten:KALABALIK_TEN[i*5%KALABALIK_TEN.
-length],sapka:"#4A5532",tip:"asker",olcek:.62,eylem:hareketAzalt?"bekle":"yuru",hiz:YURU_HIZ,faz:0})))}else{askerler=[];const n=Math.min(ZAFER_ANAN,Math.max(0,d.vuran??0));kalabalik.yaz(Array.from({length:n},
-(_,i)=>{const yan=i%2?1:-1,k=Math.floor(i/2),x=yan*(.95+k*.38),z=-1.2+k*.32;return{x,z,yon:Math.atan2(-x,-2.6-z),giysi:"#3A4656",alt:"#2E3440",tip:"resmi",ten:KALABALIK_TEN[i*3%KALABALIK_TEN.length],olcek:.62,
-eylem:"saygi"}}))}}function yaz(){const zafer=d.tur!=="anma";zaferGrup.visible=zafer,anmaGrup.visible=!zafer;const renk=DUNYA.ulkeler?.[d.ulke]?.renk??"#C65A3B";bayrakBoya(renk),sahne.background=new THREE.
-Color(zafer?"#BFD6E6":"#2E3440"),sahne.fog=zafer?null:new THREE.Fog("#2E3440",10,22),gok.intensity=zafer?1.3:.55,gunes.intensity=zafer?2:.6,gunes.color.set(zafer?UC_RENK.gunes:"#FFB27A"),zemin.material.
-color.set(zafer?"#8DA07A":"#4E5648");const n=zafer?0:Math.min(ZAFER_MUM,Math.max(0,d.vuran??0));for(let i=0;i<n;i++){const a=-1.1+i/Math.max(1,ZAFER_MUM-1)*2.2,rr=1.05+i%2*.18,x=Math.sin(a)*rr,z=-2.6+
-Math.cos(a)*rr;mt.compose(v.set(x,0,z),q.identity(),s1),mumGovde.setMatrixAt(i,mt),mt.compose(v.set(x,.19,z),q.identity(),s1),mumAlev.setMatrixAt(i,mt)}mumGovde.count=mumAlev.count=n,mumGovde.instanceMatrix.
-needsUpdate=mumAlev.instanceMatrix.needsUpdate=!0,mumIsik.intensity=n?1.4:0,kisileriYaz(),kameraKur(),t0=performance.now(),asama="",kapEl&&(kapEl.dataset.tur=d.tur,kapEl.dataset.zaferKisi=String(kalabalik.
-sayi),kapEl.dataset.zaferMum=String(n)),kirli=!0}const YON=new THREE.Vector3(0,.42,1).normalize(),kamGenis={p:new THREE.Vector3,q:new THREE.Quaternion},kamYakin={p:new THREE.Vector3,q:new THREE.Quaternion},
-kolay=x=>{const k=Math.min(1,Math.max(0,x));return k*k*(3-2*k)};function kameraKur(){kamera.aspect=w/h;const dar=w/h<1.2,V=dizi=>dizi.map(p=>new THREE.Vector3(...p)),x=dar?2.4:3.6;kameraSigdir(THREE,kamera,
-V([[-x,0,3.6],[x,0,3.6],[-x,3.8,-3.8],[x,3.8,-3.8]]),YON,{x:.97,ust:.95,alt:-.95}),kamGenis.p.copy(kamera.position),kamGenis.q.copy(kamera.quaternion);const yx=dar?1.7:2.4;kameraSigdir(THREE,kamera,V(
-[[-yx,0,1.6],[yx,0,1.6],[-yx,3.6,-3.6],[yx,3.6,-3.6]]),YON,{x:.97,ust:.95,alt:-.95}),kamYakin.p.copy(kamera.position),kamYakin.q.copy(kamera.quaternion),kirli=!0}return{etiket:\u00E7("Zafer ge\xE7idi ya \
-da anma (3B)"),sahne,kamera,get kareMs(){return hareketAzalt?1e3:(performance.now()-t0)/1e3>10?telefon()?50:33:telefon()?40:0},kapBagla(el){kapEl=el??null,kapEl&&(kapEl.dataset.tur=d.tur,kapEl.dataset.
-zaferKisi=String(kalabalik.sayi)),kirli=!0},get asama(){return asama},durumYaz(y){d={...d,...y},yaz()},kalite(k){gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){
+length],sapka:"#4A5532",olcek:.62,eylem:hareketAzalt?"bekle":"yuru",hiz:YURU_HIZ,faz:0})))}else{askerler=[];const n=Math.min(ZAFER_ANAN,Math.max(0,d.vuran??0));kalabalik.yaz(Array.from({length:n},(_,i)=>{
+const yan=i%2?1:-1,k=Math.floor(i/2),x=yan*(.95+k*.38),z=-1.2+k*.32;return{x,z,yon:Math.atan2(-x,-2.6-z),giysi:"#3A4656",alt:"#2E3440",ten:KALABALIK_TEN[i*3%KALABALIK_TEN.length],olcek:.62,eylem:"sayg\
+i"}}))}}function yaz(){const zafer=d.tur!=="anma";zaferGrup.visible=zafer,anmaGrup.visible=!zafer;const renk=DUNYA.ulkeler?.[d.ulke]?.renk??"#C65A3B";bayrakBoya(renk),sahne.background=new THREE.Color(
+zafer?"#BFD6E6":"#2E3440"),sahne.fog=zafer?null:new THREE.Fog("#2E3440",10,22),gok.intensity=zafer?1.3:.55,gunes.intensity=zafer?2:.6,gunes.color.set(zafer?UC_RENK.gunes:"#FFB27A"),zemin.material.color.
+set(zafer?"#8DA07A":"#4E5648");const n=zafer?0:Math.min(ZAFER_MUM,Math.max(0,d.vuran??0));for(let i=0;i<n;i++){const a=-1.1+i/Math.max(1,ZAFER_MUM-1)*2.2,rr=1.05+i%2*.18,x=Math.sin(a)*rr,z=-2.6+Math.cos(
+a)*rr;mt.compose(v.set(x,0,z),q.identity(),s1),mumGovde.setMatrixAt(i,mt),mt.compose(v.set(x,.19,z),q.identity(),s1),mumAlev.setMatrixAt(i,mt)}mumGovde.count=mumAlev.count=n,mumGovde.instanceMatrix.needsUpdate=
+mumAlev.instanceMatrix.needsUpdate=!0,mumIsik.intensity=n?1.4:0,kisileriYaz(),kameraKur(),t0=performance.now(),asama="",kapEl&&(kapEl.dataset.tur=d.tur,kapEl.dataset.zaferKisi=String(kalabalik.sayi),kapEl.
+dataset.zaferMum=String(n)),kirli=!0}const YON=new THREE.Vector3(0,.42,1).normalize(),kamGenis={p:new THREE.Vector3,q:new THREE.Quaternion},kamYakin={p:new THREE.Vector3,q:new THREE.Quaternion},kolay=x=>{
+const k=Math.min(1,Math.max(0,x));return k*k*(3-2*k)};function kameraKur(){kamera.aspect=w/h;const dar=w/h<1.2,V=dizi=>dizi.map(p=>new THREE.Vector3(...p)),x=dar?2.4:3.6;kameraSigdir(THREE,kamera,V([[
+-x,0,3.6],[x,0,3.6],[-x,3.8,-3.8],[x,3.8,-3.8]]),YON,{x:.97,ust:.95,alt:-.95}),kamGenis.p.copy(kamera.position),kamGenis.q.copy(kamera.quaternion);const yx=dar?1.7:2.4;kameraSigdir(THREE,kamera,V([[-yx,
+0,1.6],[yx,0,1.6],[-yx,3.6,-3.6],[yx,3.6,-3.6]]),YON,{x:.97,ust:.95,alt:-.95}),kamYakin.p.copy(kamera.position),kamYakin.q.copy(kamera.quaternion),kirli=!0}return{etiket:\u00E7("Zafer ge\xE7idi ya da anm\
+a (3B)"),sahne,kamera,get kareMs(){return hareketAzalt?1e3:(performance.now()-t0)/1e3>10?telefon()?50:33:telefon()?40:0},kapBagla(el){kapEl=el??null,kapEl&&(kapEl.dataset.tur=d.tur,kapEl.dataset.zaferKisi=
+String(kalabalik.sayi)),kirli=!0},get asama(){return asama},durumYaz(y){d={...d,...y},yaz()},kalite(k){gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){
 acik&&(kirli=!0)},guncelle(dt,t){const g=(performance.now()-t0)/1e3,yeni=g<1?"giris":g<2.5?"an":g<6?"kutlama":"bitti";yeni!==asama&&(asama=yeni,kapEl&&(kapEl.dataset.asama=asama));const kk=hareketAzalt?
 .5:kolay((g-.6)/1.8);kamera.position.lerpVectors(kamGenis.p,kamYakin.p,kk),kamera.quaternion.slerpQuaternions(kamGenis.q,kamYakin.q,kk),hareketAzalt||askerler.forEach((a,i)=>kalabalik.oynat(i,yolNokta(
 a,a.s0+g*YURU_HIZ))),kalabalik.guncelle(hareketAzalt?0:g);for(const b of bayraklar)b.rotation.y=hareketAzalt?0:Math.sin(t*2.2+b.parent.position.z)*.14;d.tur==="anma"&&!hareketAzalt&&(yariBez.rotation.
 y=Math.sin(t*1.3)*.08,mumIsik.intensity=1.2+Math.sin(t*9)*.15+Math.sin(t*13.7)*.1,anmaCelenk.rotation.z=Math.sin(t*.6)*.02);let n=0;if(d.tur!=="anma"&&!hareketAzalt&&g>1.2&&g<10)for(const p of parcalar){
 const u=g-1.2-p.gec;if(u<0)continue;const y=5-u*p.hiz;y<.02||(v.set(p.x+Math.sin(u*2+p.sal)*.3,y,p.z),q.setFromEuler(e.set(u*p.don,u*p.don*.7,p.sal)),mt.compose(v,q,s1),konfeti.setMatrixAt(n++,mt))}konfeti.
-count=n,konfeti.instanceMatrix.needsUpdate=!0,kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}}}Parcalar.tamam("uc_86a_zafer3b","2026-12-23-d0f81237-d8096a21");
+count=n,konfeti.instanceMatrix.needsUpdate=!0,kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}}}Parcalar.tamam("uc_86a_zafer3b","2026-12-22-1b2cdcc4-e6b5e5e3");

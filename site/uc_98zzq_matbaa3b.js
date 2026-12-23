@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-d0f81237-d8096a21 (uc_98zzq_matbaa3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (uc_98zzq_matbaa3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function matbaa3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(34,1,.1,80);let w=1,h=1,
 kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d=matbaaVerisi(null,null),donusBitis=0,sonMakale;const dinleyici={},etkinMi=()=>cizici.etkin===api,M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,
 roughness:.8,...ek}),KUTU=new THREE.BoxGeometry(1,1,1).translate(0,.5,0),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(KUTU,typeof mat=="string"?M(mat):mat);return m.scale.set(gx,gy,gz),
@@ -30,19 +30,19 @@ Group;yiginG.position.set(3.75,0,-2),sahne.add(yiginG);const yigin=Array.from({l
 rotation.y=(i*37%11-5)*.025,m}),yiginLv=tuvalDoku(256,64),yiginLevha=new THREE.Mesh(new THREE.PlaneGeometry(1,.25),new THREE.MeshStandardMaterial({map:yiginLv.t,roughness:.5,metalness:.2}));yiginLevha.
 position.set(0,.22,.6),kutu(yiginG,.06,.34,.06,M("#5A4632"),0,0,.6),yiginG.add(yiginLevha),tiklanir.push({nesne:yiginG,ad:"yigin"});const pano=tuvalDoku(768,340),panoG=new THREE.Group;panoG.position.set(
 0,1.5,-D/2+.05),sahne.add(panoG),kutu(panoG,3.3,1.5,.06,M("#6E4E33"),0,0,0);const panoM=new THREE.Mesh(new THREE.PlaneGeometry(3.1,1.36),new THREE.MeshStandardMaterial({map:pano.t,roughness:.95}));panoM.
-position.set(0,.75,.04),panoG.add(panoM),tiklanir.push({nesne:panoG,ad:"pano"});const MASA_Z=1.5,MASA_Y=.74,OLCEK=.8,MASA_X=[-2.9,-.97,.97,2.9],MODEL_MASA={oturak:[-.39,.495],levha:[.452,.57]};let kuruldu=!1,
+position.set(0,.75,.04),panoG.add(panoM),tiklanir.push({nesne:panoG,ad:"pano"});const MASA_Z=1.5,MASA_Y=.74,OLCEK=.6,MASA_X=[-2.9,-.97,.97,2.9],MODEL_MASA={oturak:[-.39,.36],levha:[.452,.57]};let kuruldu=!1,
 masaModel=!1;const modelli=yerModelleri(THREE,{kalite:typeof Gorunum=="object"?Gorunum.kalite():"orta",ortamPay:ISIK.ortamPay,kirlet:()=>{kirli=!0}}),ahsap=M("#7A5A3E",{roughness:.6}),daktilo=M("#2E31\
 38",{roughness:.4,metalness:.5}),beyaz=M("#F4EEDC",{roughness:.9}),masalar=MASA_X.map((x,i)=>{const g=new THREE.Group;g.position.set(x,0,MASA_Z),sahne.add(g);const lv=tuvalDoku(256,64),l=new THREE.Mesh(
 new THREE.PlaneGeometry(.9,.22),new THREE.MeshStandardMaterial({map:lv.t,roughness:.5,metalness:.2}));return l.position.set(0,MASA_Y-.2,.36),g.add(l),modelli.kur(g,"matbaa_masa",k=>{kutu(k,1.4,.06,.7,
 ahsap,0,MASA_Y-.06,0);for(const sx of[-.63,.63])for(const sz of[-.28,.28])kutu(k,.06,MASA_Y-.06,.06,ahsap,sx,0,sz);kutu(k,.42,.12,.3,daktilo,-.18,MASA_Y,-.06),kutu(k,.3,.012,.22,beyaz,.4,MASA_Y,.04),kutu(
 k,.46,.42,.46,M("#5A4632"),0,0,-.8)},m=>{l.position.set(0,m?MODEL_MASA.levha[1]:MASA_Y-.2,m?MODEL_MASA.levha[0]:.36),m!==masaModel&&(masaModel=m,kuruldu&&(anahtar="",yaz()))}),tiklanir.push({nesne:g,ad:"\
-yazar:"+i}),{g,lv}}),kalabalik=kalabalikKur(THREE,MATBAA_YAZAR,{tip:"ofis"});sahne.add(kalabalik.grup);function levhaYaz(lv,metin,{boy=26,renk="#F4EEDC",zemin:zemin2="#3A2E22"}={}){const{x,c,t}=lv;x.fillStyle=
-zemin2,x.fillRect(0,0,c.width,c.height),x.fillStyle=renk,x.textAlign="center",x.textBaseline="middle",x.font=`700 ${boy}px Georgia, "Times New Roman", serif`,x.fillText(metin,c.width/2,c.height/2+1,c.
-width-16),t.needsUpdate=!0}function sayfaCiz(s,sy){const{x,c,t}=s.doku;x.fillStyle="#F4EEDC",x.fillRect(0,0,c.width,c.height),x.fillStyle="#2B241B",x.textAlign="center",x.textBaseline="alphabetic",x.font=
-'900 24px Georgia, "Times New Roman", serif',x.fillText(matbaaKisa(sy.gazete||\u00E7("Gazete"),20).toLocaleUpperCase(DIL?.yerel??"tr"),c.width/2,34,c.width-20),x.fillRect(12,44,c.width-24,3),x.fillRect(
-12,50,c.width-24,1),x.font='700 26px Georgia, "Times New Roman", serif',satirla(x,sy.baslik,c.width-28,4).forEach((l,i)=>x.fillText(l,c.width/2,84+i*30,c.width-24)),x.fillStyle="#B9AE95";for(let k=0;k<
-9;k++)for(const col of[0,1])x.fillRect(14+col*120,210+k*13,104-(k*31+col*17)%30,6);sy.vaat&&(x.save(),x.translate(c.width-56,c.height-52),x.rotate(-.25),x.strokeStyle="#B5462F",x.lineWidth=4,x.beginPath(),
-x.arc(0,0,34,0,Math.PI*2),x.stroke(),x.fillStyle="#B5462F",x.font="800 15px Figtree, system-ui, sans-serif",x.textBaseline="middle",x.fillText(matbaaKisa((VAAT_KARAR[sy.vaat]??"").toLocaleUpperCase(DIL?.
+yazar:"+i}),{g,lv}}),kalabalik=kalabalikKur(THREE,MATBAA_YAZAR);sahne.add(kalabalik.grup);function levhaYaz(lv,metin,{boy=26,renk="#F4EEDC",zemin:zemin2="#3A2E22"}={}){const{x,c,t}=lv;x.fillStyle=zemin2,
+x.fillRect(0,0,c.width,c.height),x.fillStyle=renk,x.textAlign="center",x.textBaseline="middle",x.font=`700 ${boy}px Georgia, "Times New Roman", serif`,x.fillText(metin,c.width/2,c.height/2+1,c.width-16),
+t.needsUpdate=!0}function sayfaCiz(s,sy){const{x,c,t}=s.doku;x.fillStyle="#F4EEDC",x.fillRect(0,0,c.width,c.height),x.fillStyle="#2B241B",x.textAlign="center",x.textBaseline="alphabetic",x.font='900 2\
+4px Georgia, "Times New Roman", serif',x.fillText(matbaaKisa(sy.gazete||\u00E7("Gazete"),20).toLocaleUpperCase(DIL?.yerel??"tr"),c.width/2,34,c.width-20),x.fillRect(12,44,c.width-24,3),x.fillRect(12,50,
+c.width-24,1),x.font='700 26px Georgia, "Times New Roman", serif',satirla(x,sy.baslik,c.width-28,4).forEach((l,i)=>x.fillText(l,c.width/2,84+i*30,c.width-24)),x.fillStyle="#B9AE95";for(let k=0;k<9;k++)
+for(const col of[0,1])x.fillRect(14+col*120,210+k*13,104-(k*31+col*17)%30,6);sy.vaat&&(x.save(),x.translate(c.width-56,c.height-52),x.rotate(-.25),x.strokeStyle="#B5462F",x.lineWidth=4,x.beginPath(),x.
+arc(0,0,34,0,Math.PI*2),x.stroke(),x.fillStyle="#B5462F",x.font="800 15px Figtree, system-ui, sans-serif",x.textBaseline="middle",x.fillText(matbaaKisa((VAAT_KARAR[sy.vaat]??"").toLocaleUpperCase(DIL?.
 yerel??"tr"),12),0,0,60),x.restore()),t.needsUpdate=!0}function panoYaz(){const{x,c,t}=pano;x.fillStyle="#2F4A3C",x.fillRect(0,0,c.width,c.height),x.fillStyle="rgba(255,255,255,.05)";for(let i=0;i<40;i++)
 x.fillRect(i*97%c.width,i*53%c.height,60,2);x.fillStyle="#F2EBD9",x.textAlign="left",x.textBaseline="alphabetic",x.font='700 34px Georgia, "Times New Roman", serif',x.fillText(\u00E7("Sabah b\xFClteni"),
 26,50,c.width-52),x.fillRect(26,62,220,2),x.font="400 24px Figtree, system-ui, sans-serif";let y=100;const l=d.pano.length?d.pano:[\u00E7("Bug\xFCn duyuru yok; g\xFCn\xFCn meselesi \xDClkem'de.")];for(const s of l){
@@ -51,21 +51,20 @@ DIL?.kod]);if(yeni===anahtar){kirli=!0;return}anahtar=yeni;{const{x,c,t}=tabela;
 orgia, serif",x.fillText(\u00E7("{ulke} Matbaas\u0131",{ulke:ulkeAdi(d.ulke??"")}).toLocaleUpperCase(DIL?.yerel??"tr"),c.width/2,50,c.width-40),t.needsUpdate=!0}const n0=Math.min(3,d.sayfalar.length),
 n1=Math.max(0,d.sayfalar.length-3);sayfalar.forEach(s=>{const sy=d.sayfalar[s.i];if(s.g.visible=!!sy,!sy)return;const k=s.i<3?n0:n1,j=s.i%3;s.g.position.x=(j-(k-1)/2)*SAYFA_ARA+(s.i>=3?SAYFA_ARA/2:0),
 sayfaCiz(s,sy)});const n=matbaaYigin(d.okunma);yigin.forEach((m,i)=>{m.visible=i<n}),levhaYaz(yiginLv,\u00E7("{n} okunma",{n:sayi(d.okunma)}),{boy:30}),panoYaz(),masalar.forEach((m,i)=>levhaYaz(m.lv,d.
-yazarlar[i]?matbaaKisa(d.yazarlar[i].ad,18):\u00E7("Bo\u015F masa"),{boy:d.yazarlar[i]?28:24,renk:d.yazarlar[i]?"#F4EEDC":"#B9AE95"}));const[oz,ust]=masaModel?MODEL_MASA.oturak:[-.8,.495],oy=kalabalikOtur(
-ust,OLCEK);if(kalabalik.yaz(d.yazarlar.map((y,i)=>{const[ten]=gorunusRenkleri(y.ad,y.id);return{x:MASA_X[i],z:MASA_Z+oz,y:oy,yon:0,olcek:OLCEK,giysi:["#4B5D73","#6B4E3D","#3F5249","#7A3E48"][i%4],ten,
-tohum:y.id,eylem:"otur_bekle",faz:i*.37}})),kalabalik.guncelle(0),kapEl){const ds=kapEl.dataset,v={sayfa:String(d.sayfalar.length),yazar:String(d.yazarlar.length),yigin:String(n),baski:d.baski?"1":"0",
-pano:String(d.pano.length)};for(const[k,x]of Object.entries(v))ds[k]!==x&&(ds[k]=x)}kirli=!0}const YON=new THREE.Vector3(0,.55,1).normalize(),YON_DAR=new THREE.Vector3(0,.7,1).normalize();let odakX=[-1,
-1];function kameraKur(){kamera.aspect=w/h,kamera.clearViewOffset();const pay=Math.max(.2,(odakX[1]-odakX[0])/2),mer=(odakX[0]+odakX[1])/2,dar=w*pay/h<1.3,on=MASA_Z+.6,n=[[-W/2,0,on],[W/2,0,on],[-W/2,H,
--D/2],[W/2,H,-D/2]].map(([a,b,c])=>new THREE.Vector3(a,b,c));kameraSigdir(THREE,kamera,n,dar?YON_DAR:YON,{x:.99*pay,ust:.96,alt:-.97}),Math.abs(mer)>.001&&kamera.setViewOffset(w,h,-mer/2*w,0,w,h),kirli=
-!0}const isin=new THREE.Raycaster,imlec=new THREE.Vector2;tuval.addEventListener("pointerup",e=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();imlec.set((e.clientX-rr.left)/rr.width*2-1,
--((e.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(imlec,kamera);const vur=isin.intersectObjects(tiklanir.filter(x=>x.nesne.visible).map(x=>x.nesne),!0)[0];if(!vur)return;let o=vur.object;for(;o&&
-!tiklanir.some(x=>x.nesne===o);)o=o.parent;const t=tiklanir.find(x=>x.nesne===o);t&&dinleyici.sec?.(t.ad)});const api={get etiket(){return \u00E7("Matbaa (3B): bask\u0131 makinesi, iplerde man\u015Fetler, gazet\
-e y\u0131\u011F\u0131n\u0131, sabah b\xFClteninin panosu ve yazarlar\u0131n masalar\u0131")},sahne,kamera,get kareMs(){return gorunur?donuyor()?telefon()?50:33:500:1e3},dinle(ad,fn){dinleyici[ad]=fn},
-kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),
-anahtar="",d.baski&&(donusBitis=performance.now()+MATBAA_DONUS_MS),yaz()},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y},d.baski&&d.sonMakale!==
-sonMakale&&(donusBitis=performance.now()+MATBAA_DONUS_MS),sonMakale=d.sonMakale,yaz()},get donuyor(){return donuyor()},kalite(k){isik.castShadow=k!=="dusuk",modelli.kalite(k),kirli=!0},boyut(gen,yuk){
-w=gen,h=yuk,kameraKur()},odak(x0=-1,x1=1){const y=[Math.max(-1,x0),Math.min(1,x1)];y[0]===odakX[0]&&y[1]===odakX[1]||(odakX=y,kameraKur())},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){
-acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(!gorunur)return;const dn=donuyor();if(kapEl&&kapEl.dataset.donuyor!==(dn?"1":"0")&&(kapEl.
-dataset.donuyor=dn?"1":"0"),!dn)return;const a=Math.min(.1,dt||.016);silindirler.forEach((s,i)=>{s.rotation.x+=a*(i===1?-5:5)}),disliler.forEach((g,i)=>{g.rotation.x+=a*(i?-3.4:2.6)}),kagit.t.offset.y=
-(kagit.t.offset.y+a*.8)%1,deste.scale.y=.16*(.85+.3*(t*.7%1));for(const s of sayfalar)s.g.visible&&(s.m.rotation.x=Math.sin(t*1.5+s.i*.9)*.08);kalabalik.guncelle(t),kirli=!0},cizilmeli(){const c=kirli;
-return kirli=!1,c}};return kuruldu=!0,api}Parcalar.tamam("uc_98zzq_matbaa3b","2026-12-23-d0f81237-d8096a21");
+yazarlar[i]?matbaaKisa(d.yazarlar[i].ad,18):\u00E7("Bo\u015F masa"),{boy:d.yazarlar[i]?28:24,renk:d.yazarlar[i]?"#F4EEDC":"#B9AE95"}));const[oz,oy]=masaModel?MODEL_MASA.oturak:[-.8,.36];if(kalabalik.yaz(
+d.yazarlar.map((y,i)=>{const[ten]=gorunusRenkleri(y.ad,y.id);return{x:MASA_X[i],z:MASA_Z+oz,y:oy,yon:0,olcek:OLCEK,giysi:["#4B5D73","#6B4E3D","#3F5249","#7A3E48"][i%4],ten,eylem:"otur_bekle",faz:i*.37}})),
+kalabalik.guncelle(0),kapEl){const ds=kapEl.dataset,v={sayfa:String(d.sayfalar.length),yazar:String(d.yazarlar.length),yigin:String(n),baski:d.baski?"1":"0",pano:String(d.pano.length)};for(const[k,x]of Object.
+entries(v))ds[k]!==x&&(ds[k]=x)}kirli=!0}const YON=new THREE.Vector3(0,.55,1).normalize(),YON_DAR=new THREE.Vector3(0,.7,1).normalize();let odakX=[-1,1];function kameraKur(){kamera.aspect=w/h,kamera.clearViewOffset();
+const pay=Math.max(.2,(odakX[1]-odakX[0])/2),mer=(odakX[0]+odakX[1])/2,dar=w*pay/h<1.3,on=MASA_Z+.6,n=[[-W/2,0,on],[W/2,0,on],[-W/2,H,-D/2],[W/2,H,-D/2]].map(([a,b,c])=>new THREE.Vector3(a,b,c));kameraSigdir(
+THREE,kamera,n,dar?YON_DAR:YON,{x:.99*pay,ust:.96,alt:-.97}),Math.abs(mer)>.001&&kamera.setViewOffset(w,h,-mer/2*w,0,w,h),kirli=!0}const isin=new THREE.Raycaster,imlec=new THREE.Vector2;tuval.addEventListener(
+"pointerup",e=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();imlec.set((e.clientX-rr.left)/rr.width*2-1,-((e.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(imlec,kamera);const vur=isin.
+intersectObjects(tiklanir.filter(x=>x.nesne.visible).map(x=>x.nesne),!0)[0];if(!vur)return;let o=vur.object;for(;o&&!tiklanir.some(x=>x.nesne===o);)o=o.parent;const t=tiklanir.find(x=>x.nesne===o);t&&
+dinleyici.sec?.(t.ad)});const api={get etiket(){return \u00E7("Matbaa (3B): bask\u0131 makinesi, iplerde man\u015Fetler, gazete y\u0131\u011F\u0131n\u0131, sabah b\xFClteninin panosu ve yazarlar\u0131n masalar\u0131")},
+sahne,kamera,get kareMs(){return gorunur?donuyor()?telefon()?50:33:500:1e3},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<
+"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),anahtar="",d.baski&&(donusBitis=performance.now()+MATBAA_DONUS_MS),yaz()},get cizimSayisi(){
+let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y},d.baski&&d.sonMakale!==sonMakale&&(donusBitis=performance.now()+MATBAA_DONUS_MS),sonMakale=d.sonMakale,yaz()},get donuyor(){
+return donuyor()},kalite(k){isik.castShadow=k!=="dusuk",modelli.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},odak(x0=-1,x1=1){const y=[Math.max(-1,x0),Math.min(1,x1)];y[0]===odakX[0]&&y[1]===
+odakX[1]||(odakX=y,kameraKur())},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){
+if(!gorunur)return;const dn=donuyor();if(kapEl&&kapEl.dataset.donuyor!==(dn?"1":"0")&&(kapEl.dataset.donuyor=dn?"1":"0"),!dn)return;const a=Math.min(.1,dt||.016);silindirler.forEach((s,i)=>{s.rotation.
+x+=a*(i===1?-5:5)}),disliler.forEach((g,i)=>{g.rotation.x+=a*(i?-3.4:2.6)}),kagit.t.offset.y=(kagit.t.offset.y+a*.8)%1,deste.scale.y=.16*(.85+.3*(t*.7%1));for(const s of sayfalar)s.g.visible&&(s.m.rotation.
+x=Math.sin(t*1.5+s.i*.9)*.08);kalabalik.guncelle(t),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}};return kuruldu=!0,api}Parcalar.tamam("uc_98zzq_matbaa3b","2026-12-22-1b2cdcc4-e6b5e5e3");
