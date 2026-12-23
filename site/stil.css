@@ -960,11 +960,28 @@ img { max-width: 100%; display: block; }
 }
 
 /* Gerçek istemcinin ek görünümü (apps/arayuz/kaynak/stil.css üstüne): açılış, giriş ve kayıt, karakter, tatbikat, ayarlar. */
-
 /* Gizli öğe her zaman gizli (D-345): öğenin kendi biçemi (display: flex …) tarayıcının [hidden] kuralını ezince gizli öğe ekranda boş bir
    kutu olarak kalıyordu (meydanın sol üstünde beyaz hap, giyinme köşesinde boş 2B çerçevesi; önceden tek tek düzeltilenler: .form,
    .oda-2b, .kucuk-cip …). Yeni oyunun uçtan ucu her ekranda "gizli ama görünen öğe yok" diye denetler. */
 [hidden]:not([hidden="until-found"]) { display: none !important; }
+
+/* ---------- Dillerin yazısı (D-388; apps/istemci/yazi, SIL OFL) ----------
+   Figtree ve Fraunces Kiril, Yunan ve Arap harflerini taşımaz. Kiril ve Yunan harfleri aynı aile adıyla eklenir (Manrope ve Literata'dan;
+   yalnız o harfler görününce iner), Arap harfleri yalnız Arapça arayüzde. Japonca ve Korece cihazın yazı tipiyle. */
+@font-face { font-family: "Figtree"; src: url(yazi/govde_kiril.447c49583b1b735c.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Figtree"; src: url(yazi/govde_kiril_ek.3c09135e88bbfcd8.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Figtree"; src: url(yazi/govde_yunan.e507c109c31789b3.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: "Fraunces"; src: url(yazi/baslik_kiril.df20f1a8ca3c1549.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Fraunces"; src: url(yazi/baslik_kiril_ek.7be72c7ae574166a.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Fraunces"; src: url(yazi/baslik_yunan.393643556e420af4.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: "Civora Arap"; src: url(yazi/arap.ce85091f020920b6.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+:root:lang(ar) { --f-govde: "Civora Arap", "Figtree", system-ui, sans-serif; --f-baslik: "Civora Arap", "Figtree", system-ui, sans-serif; }
+:root:lang(ja) { --f-govde: "Figtree", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", system-ui, sans-serif; --f-baslik: "Figtree", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", system-ui, sans-serif; }
+:root:lang(ko) { --f-govde: "Figtree", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif; --f-baslik: "Figtree", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif; }
+:root:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+/* Dil seçimi (giriş ekranı): küre ve cihazın kendi listesi */
+.dil-sec { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; color: var(--orman); font-size: 0.875rem; }
+.dil-sec select { appearance: none; border: 0; background: none; color: inherit; font: inherit; font-weight: 650; min-height: 48px; max-width: 132px; padding: 0 2px; text-overflow: ellipsis; text-decoration: underline; text-underline-offset: 3px; }
 
 .baslangic { min-height: 100dvh; display: grid; place-items: center; align-content: center; gap: 14px; color: var(--soluk); font-weight: 600; }
 .baslangic img { animation: nefes 1.6s ease-in-out infinite; }
@@ -1048,66 +1065,90 @@ img { max-width: 100%; display: block; }
   .giris-iki .form.iki-sutun { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; align-items: start; }
   .giris-iki .form.iki-sutun > .form-sutun { display: flex; flex-direction: column; gap: 8px; }
 }
-}
 
 /* ---------- Karakter (172 ülke, D-103): seçili ülke, dünya haritası, arama ve süzgeç, liste ---------- */
 .giris-kart.genis { width: min(560px, 100%); }
 
-/* ---------- Giriş filmi (D-274, D-277; 10a_tanitim.js): tam ekran video, son cümle ve amblem. Dikey telefonda video ekranı doldurur
-   (oranı farklıysa kenarlardan biraz kırpılır), geniş ekranda ortada durur. Cümle alt üçte birde: altın çizgi uzar, yazı yükselir. ---------- */
-.tanitim { position: fixed; inset: 0; z-index: 130; background: #07110E; color: #FBF6EA; overflow: hidden; animation: tanitim-gir 0.35s ease;
+/* ---------- Açılış perdesi (D-390; sayfa.html, 10b_perde.js; adı .acilis-perde: .perde oyunun pencerelerinin zeminidir): stüdyonun logosundan sonra yükleme ekranı; film de aynı çubuğu kullanır ---------- */
+.acilis-perde { transition: opacity 0.5s ease, visibility 0.5s; }
+.acilis-perde.gizli { opacity: 0; visibility: hidden; pointer-events: none; }
+.perde-yukleme { position: absolute; inset: 0; transition: opacity 0.45s ease, visibility 0.45s; }
+.acilis-perde[data-asama="yukleme"] .perde-yukleme { opacity: 1; visibility: visible; }
+.perde-resim { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+.perde-resim:not([src]) { display: none; }
+.acilis-perde[data-asama="yukleme"] .perde-resim { animation: perde-yaklas 16s ease-out both; }
+@keyframes perde-yaklas { from { transform: scale(1.07); } to { transform: none; } }
+.perde-yukleme::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(9, 20, 17, 0.12) 0%, rgba(9, 20, 17, 0.18) 34%, rgba(9, 20, 17, 0.9) 100%); }
+.perde-ic { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 7vh); width: min(480px, 64vw); margin: 0 auto; display: grid; gap: 9px; }
+.perde-ad { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 8px; }
+.perde-ad img { width: clamp(44px, 15vh, 72px); height: auto; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45)); }
+.perde-ad b { font-family: var(--f-baslik); font-weight: 600; font-size: clamp(34px, 11vh, 58px); line-height: 1; letter-spacing: 0.08em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55); }
+.yukleme-cubuk { position: relative; height: 6px; border-radius: 999px; overflow: hidden; background: rgba(251, 246, 234, 0.26); }
+.yukleme-cubuk i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #C98A2B, var(--altin) 60%, #FFE2A0); transform: scaleX(0);
+  transform-origin: left; transition: transform 0.25s linear; }
+.yukleme-cubuk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent); transform: translateX(-100%);
+  animation: yukleme-parla 1.8s ease-in-out infinite; }
+@keyframes yukleme-parla { 60%, 100% { transform: translateX(100%); } }
+.yukleme-yazi { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; font-size: 0.8125rem; font-weight: 650; line-height: 1.25; color: rgba(251, 246, 234, 0.94);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+.yukleme-yazi b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acilis-perde .baslangic-ilerleme { width: 100%; }
+.acilis-perde .baslangic-ilerleme p { color: #FBF6EA; }
+.acilis-perde .baslangic-ilerleme .sn, .acilis-perde .baslangic-ilerleme ul { color: rgba(251, 246, 234, 0.76); }
+.acilis-perde .baslangic-ilerleme li[data-durum="tamam"] { color: var(--altin); }
+.acilis-perde .baslangic-ilerleme .baslangic-cubuk { display: none; }
+
+/* ---------- Giriş filmi (D-274, D-277, D-390; 10a_tanitim.js): yatay ekranı doldurur (çok geniş ya da dar ekranda kenarlardan biraz kırpılır;
+   kareye yakın ekranda ve dikeyde bütün görünür). Altta yükleme çubuğu; amblem ortada; son cümle sağda (karakter yapımının kartının yeri):
+   altın çizgi uzar, yazı yükselir. Konumlar filmin görüntüsüne göredir: sağdan sola yazılan dilde de aynı yanda. ---------- */
+.tanitim { position: fixed; inset: 0; z-index: 130; background: #07110E; color: #FBF6EA; overflow: hidden;
   transition: opacity 0.55s ease, visibility 0.55s; }
-@keyframes tanitim-gir { from { opacity: 0; } }
 .tanitim.kapaniyor { opacity: 0; visibility: hidden; pointer-events: none; }
 .tanitim-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #07110E; }
-@media (min-aspect-ratio: 4/5) { .tanitim-video { object-fit: contain; } }
+@media (max-aspect-ratio: 8/5) { .tanitim-video { object-fit: contain; } }
 .tanitim-golge { position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 17, 14, 0.38) 0%, rgba(7, 17, 14, 0) 16%, rgba(7, 17, 14, 0) 50%, rgba(7, 17, 14, 0.66) 100%); }
-.tanitim-yazi { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 14vh); width: min(88vw, 560px, 50vh); margin: 0 auto;
-  text-align: center; font-family: var(--f-baslik); font-weight: 500; font-size: clamp(26px, 7.4vw, 40px); line-height: 1.16; text-wrap: balance;
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4); opacity: 0; transform: translateY(12px);
+  background: linear-gradient(180deg, rgba(7, 17, 14, 0.2) 0%, rgba(7, 17, 14, 0) 16%, rgba(7, 17, 14, 0) 72%, rgba(7, 17, 14, 0.72) 100%); }
+.tanitim-yazi { position: absolute; /*rtl:ignore*/ left: 50%; /*rtl:ignore*/ right: 5vw; top: 50%; margin: 0; padding: 0 12px;
+  text-align: center; font-family: var(--f-baslik); font-weight: 500; font-size: clamp(26px, 5.4vw, 60px); line-height: 1.14; text-wrap: balance;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4); opacity: 0; transform: translateY(calc(-50% + 14px));
   transition: opacity 0.55s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: none; }
-.tanitim-yazi::before { content: ""; display: block; width: 0; height: 2px; margin: 0 auto 14px; border-radius: 2px; background: var(--altin);
+.tanitim-yazi::before { content: ""; display: block; width: 0; height: 2px; margin: 0 auto 16px; border-radius: 2px; background: var(--altin);
   transition: width 0.9s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1); }
-/* Yazının arkasında yumuşak gölge (açık zeminde de okunur; yazıyla belirir, söner) */
-.tanitim-yazi::after { content: ""; position: absolute; z-index: -1; inset: -48px -12vw -36px;
-  background: radial-gradient(ellipse at 50% 58%, rgba(7, 17, 14, 0.5), rgba(7, 17, 14, 0) 68%); }
-.tanitim-yazi.gorunur { opacity: 1; transform: none; }
-.tanitim-yazi.gorunur::before { width: 44px; }
+.tanitim-yazi.gorunur { opacity: 1; transform: translateY(-50%); }
+.tanitim-yazi.gorunur::before { width: 52px; }
 /* Amblem ve CİVORA (D-277): temanın çözüldüğü anda ışıklı dünyanın üstünde netleşir (bulanıktan keskine), kahramana kesmeden önce söner */
-.tanitim-logo { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 13vh); display: flex; flex-direction: column; align-items: center;
-  gap: 8px; pointer-events: none; opacity: 0; filter: blur(8px); transform: scale(1.04);
-  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.3s ease; }
-.tanitim-logo img { filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.5)); }
-.tanitim-logo .tanitim-ad { text-shadow: 0 3px 24px rgba(0, 0, 0, 0.55); }
+.tanitim-logo { position: absolute; inset: 0 0 6vh; display: flex; align-items: center; justify-content: center; gap: 2.4vw; pointer-events: none; opacity: 0; filter: blur(8px);
+  transform: scale(1.04); transition: opacity 0.2s ease, filter 0.2s ease, transform 0.3s ease; }
+.tanitim-logo::before { content: ""; position: absolute; z-index: -1; inset: 8% 6%; background: radial-gradient(ellipse at 50% 50%, rgba(6, 12, 26, 0.72), rgba(6, 12, 26, 0) 68%); }
+.tanitim-logo img { width: clamp(72px, 27vh, 190px); height: auto; filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.5)); }
+.tanitim-ad { font-family: var(--f-baslik); font-weight: 600; font-size: clamp(44px, 23vh, 160px); line-height: 1; letter-spacing: 0.08em; text-shadow: 0 3px 24px rgba(0, 0, 0, 0.55); }
 .tanitim.logo-gorunur .tanitim-logo { opacity: 1; filter: none; transform: none;
   transition: opacity 0.12s ease, filter 0.35s ease-out, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.tanitim-giris { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
-  padding: calc(env(safe-area-inset-top, 0px) + 24px) var(--kenar-sag) calc(env(safe-area-inset-bottom, 0px) + 9vh) var(--kenar); }
-.tanitim-giris { justify-content: flex-end; transition: opacity 0.5s ease, visibility 0.5s;
-  background: linear-gradient(180deg, rgba(7, 17, 14, 0.1) 0%, rgba(7, 17, 14, 0.18) 38%, rgba(7, 17, 14, 0.85) 100%); }
-.tanitim-giris img { filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.4)); }
-.tanitim-giris small { margin-top: 4px; font-size: 0.71875rem; font-weight: 700; letter-spacing: 0.2em; color: var(--altin); }
-.tanitim-ad { font-family: var(--f-baslik); font-weight: 600; font-size: clamp(40px, 12vw, 58px); line-height: 1; letter-spacing: 0.08em;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); }
-.tanitim-izle { min-width: 230px; min-height: 52px; justify-content: center; font-size: 1.0625rem; }
-.tanitim-izle { margin-top: 16px; }
-.tanitim-izle[aria-busy="true"] { opacity: 0.75; }
-.tanitim-izle[aria-busy="true"] .ik { animation: nefes 1.2s ease-in-out infinite; }
-.tanitim-not { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 0.8125rem; color: rgba(251, 246, 234, 0.8); }
-.tanitim-not .ik { width: 15px; height: 15px; }
-.tanitim:not([data-durum="baslangic"]):not([data-durum="yukleniyor"]) .tanitim-giris { opacity: 0; visibility: hidden; pointer-events: none; }
-.tanitim[data-durum="yukleniyor"] .tanitim-giris { opacity: 1; }
-.tanitim-gec { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 14px); right: var(--kenar-sag); display: inline-flex;
-  align-items: center; gap: 2px; min-height: 40px; padding: 8px 10px 8px 16px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px;
-  background: rgba(7, 17, 14, 0.4); color: #FBF6EA; font: inherit; font-size: 0.875rem; font-weight: 650; cursor: pointer;
+@media (orientation: portrait) {
+  .tanitim-yazi { /*rtl:ignore*/ left: 6vw; /*rtl:ignore*/ right: 6vw; top: 74%; }
+  .tanitim-logo { gap: 4vw; }
+  .tanitim-logo img { width: 17vw; }
+  .tanitim-ad { font-size: 12vw; }
+}
+/* Yükleme çubuğu filmin saatiyle dolar (biçemin canlandırması: oyun altta kurulurken takılmaz; film takılınca o da bekler) */
+.tanitim-yukleme { position: absolute; left: var(--kenar); right: var(--kenar-sag); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); display: grid; gap: 6px; }
+.tanitim .yukleme-cubuk i { transition: none; animation: yukleme-dol linear both paused; }
+.tanitim.akiyor .yukleme-cubuk i { animation-play-state: running; }
+@keyframes yukleme-dol { from { transform: scaleX(0); } to { transform: scaleX(0.99); } }
+.tanitim-gec, .tanitim-ses { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 14px); right: var(--kenar-sag); display: inline-flex;
+  align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px;
+  background: rgba(7, 17, 14, 0.5); color: #FBF6EA; font: inherit; font-size: 0.875rem; font-weight: 650; cursor: pointer;
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity 0.4s ease, visibility 0.4s, background 0.2s ease; }
-.tanitim-gec:hover { background: rgba(7, 17, 14, 0.6); }
-.tanitim-gec .ik { width: 17px; height: 17px; }
-.tanitim-gec:focus-visible, .tanitim .dugme:focus-visible { outline: 2px solid rgba(251, 246, 234, 0.9); outline-offset: 4px; }
+.tanitim-gec { gap: 2px; padding-right: 10px; }
+.tanitim-gec:hover, .tanitim-ses:hover { background: rgba(7, 17, 14, 0.66); }
+.tanitim-gec .ik, .tanitim-ses .ik { width: 17px; height: 17px; }
+.tanitim-gec:focus-visible, .tanitim-ses:focus-visible { outline: 2px solid rgba(251, 246, 234, 0.9); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  .tanitim-yazi, .tanitim-logo, .tanitim.logo-gorunur .tanitim-logo { transform: none; filter: none; transition: opacity 0.3s ease; }
+  .tanitim-yazi, .tanitim-yazi.gorunur { transform: translateY(-50%); transition: opacity 0.3s ease; }
+  .tanitim-logo, .tanitim.logo-gorunur .tanitim-logo { transform: none; filter: none; transition: opacity 0.3s ease; }
   .tanitim-yazi::before { transition: none; }
+  .acilis-perde[data-asama="yukleme"] .perde-resim, .yukleme-cubuk::after { animation: none; }
 }
 .ulke-bayrak { width: 34px; height: 24px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); flex: none; }
 .ulke-secili { border: 2px solid var(--orman); border-radius: 16px; background: #fff; padding: 12px 14px; display: grid; gap: 6px; }
@@ -5914,7 +5955,7 @@ body.oyun-modu:has(#meydan-alt-sayfa:not([hidden])) :is(.oyun-sag, .oyun-eylem, 
 .oyun-gorev-ik.yuz svg { width: 100%; height: 100%; }
 /* Görev şeridi (Faz 1, Gün 3): üstte ortada sıradaki hamle; kapıya kalan yol. Dar yatay ekranda üst sıranın altına iner. */
 .oyun-gorev { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); pointer-events: auto;
-  display: flex; align-items: center; gap: 8px; max-width: min(380px, calc(100vw - 520px)); min-height: 46px; padding: 4px 10px 4px 4px;
+  display: flex; align-items: center; gap: 8px; max-width: min(380px, calc(100vw - 480px)); min-height: 46px; padding: 4px 10px 4px 4px;
   border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.85); background: rgba(16, 30, 26, 0.72); color: #FFFFFF; font: inherit;
   text-align: left; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
 .oyun-gorev-ik { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--altin); color: #3B2A0C; }
@@ -6933,6 +6974,7 @@ svg.salla .penalti2b-file { animation: penalti-file 0.5s ease-out; }
   body.yer-modu .yer-rehber { top: calc(66px + env(safe-area-inset-top, 0px)); }
   body.yer-modu .yer-rehber-yuz { width: 52px; height: 52px; }
   body.yer-modu .yer-rehber-soz { font-size: 0.84375rem; }
+  body.yer-modu .yer-rehber-balon { max-height: calc(100vh - 82px); }   /* söz kesilmesin: altı boş, ekranın dibine dek iner */
 }
 
 /* ---------- Meclis yer ekranı (D-301; Faz 2, 3. hafta; 27_ulke.js): genel kurul salonu tam ekran, paneller sağda (bu dönem, oylamalar,
@@ -8690,6 +8732,30 @@ svg.zil .gucolcer2b-parilti { animation: gucolcer2b-parla 0.8s ease-out 0.54s; }
 }
 .meydan-balon-ic .balon-ceviri { width: 12px; height: 12px; margin-right: 3px; vertical-align: -2px; opacity: 0.8; }
 
+/* ---------- Uzun sözcüklü diller (D-388) ---------- */
+/* Türkçe ve İngilizce dışındaki dillerde kutusuna sığmayan uzun sözcük bölünür: telefonda dilin heceleme kuralıyla (kısa çizgiyle),
+   kuralı olmayan yerde sığdığı yerden. Tek satırlık dar yerlerde yazı küçülür (20h_uzun_yazi.js). Korecede sözcük bölünmez, Japoncada
+   satır öbek sonunda kırılır. */
+:root:not(:lang(tr), :lang(en)) { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+/* Yan yana dizilen karolarda ad ve alt yazı iki satıra iner; düğme kabından geniş olmaz (sığmazsa 20h_uzun_yazi.js küçültür) */
+:root:not(:lang(tr)) .dugme { max-width: 100%; }
+:root:not(:lang(tr)) .bilgi-kutusu > .dugme { flex: none; }
+:root:not(:lang(tr)) .spor-antrenman-kart { grid-template-columns: minmax(0, 1fr); }
+:root:not(:lang(tr)) .spor-kart-bas > * { min-width: 0; }
+:root:not(:lang(tr)) .ev-is b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-overflow: clip; line-height: 1.15; }
+:root:not(:lang(tr)) :is(.ev-is small, .yuz-kutu > span:last-child, .op .pazar-urun b, .op .pazar-urun .kucuk, .sehir-yer small) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; }
+/* Dar telefonda (667 px) karonun adı biraz küçülür ("Tezgâhlar" sığsın), alt yazısı Türkçede de iki satıra iner ("Önerilen seviye 5") */
+@media (max-width: 760px) { .ev-is b { font-size: 0.8125rem; letter-spacing: -0.01em; } .ev-is small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-overflow: clip; line-height: 1.15; } }
+/* Pazarın malları üç satıra dek (uzun birleşik adlar); evin özet satırı ve ekranın üst yazısı iki satıra iner */
+:root:not(:lang(tr), :lang(en)) .op .pazar-urunler .pazar-urun b { -webkit-line-clamp: 3; font-size: 0.8125rem; line-height: 1.12; }
+:root:lang(es) .op .pazar-urunler .pazar-urun b { font-size: 0.71875rem; line-height: 1.18; }
+:root:not(:lang(tr), :lang(en)) body.yer-modu .ev-yer-ekran #oda-ziyaret .oda-ozet > span { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; }
+:root:not(:lang(tr), :lang(en)) .yer-ad small { white-space: normal; text-wrap: balance; }
+:root:not(:lang(tr), :lang(en)) .etkinlik-sayac small { min-width: 0; overflow-wrap: anywhere; letter-spacing: 0; }
+:root:lang(fr) .oyun-yuvarlak span { letter-spacing: -0.04em; }
+:root:lang(ko) { word-break: keep-all; hyphens: manual; }
+:root:lang(ja) { word-break: auto-phrase; line-break: strict; hyphens: manual; }
+
 /* Telefonun içindeki eski ekranlar (D-291): dar ekranın kuralları, .tel-eski önekiyle (tools/istemci/tel_dar.ts) */
 .tel-eski .dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tel-eski .uc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -9067,3 +9133,5 @@ svg.zil .gucolcer2b-parilti { animation: gucolcer2b-parla 0.8s ease-out 0.54s; }
 .tel-eski #tur-kare-paylas .tur-kare-dugmeler { gap: 6px; }
 .tel-eski #tur-kare-paylas form { grid-template-columns: 1fr; }
 .tel-eski #tur-kare-onizleme { max-width: 340px; justify-self: center; }
+.tel-eski .ev-is b { font-size: 0.8125rem; letter-spacing: -0.01em; }
+.tel-eski .ev-is small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-overflow: clip; line-height: 1.15; }

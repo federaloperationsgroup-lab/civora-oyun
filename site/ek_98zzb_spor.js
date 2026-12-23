@@ -1,18 +1,18 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/spor",{async ac(kap){let v=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,gorunus,secilen=null,rekorSekme="sehir";const siralama={country:null,world:null},siralamaHata={country:null,
 world:null},salon=SporSalonu.ac(),ben=()=>Durum.v.ozet?.character??{},R=()=>sporKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.scrollIntoView({behavior:hareketAzalt?
 "auto":"smooth",block:"start"}),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".spor-paneller",kap);if(!yerModu()||
-!p){salon.odak(-1,1);return}const sol=p.getBoundingClientRect().left-12,ust=($(".yer-ust",kap)?.getBoundingClientRect().bottom??0)+6;salon.odak(-1,Math.max(-.3,Math.min(1,sol/Math.max(1,innerWidth)*2-
-1)),1-2*ust/Math.max(1,innerHeight))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function aletOdakla(tur){const a=me().active,hedef=(a?null:$(`#spor-kart-${CSS.escape(tur)}`,kap))??
-$("#spor-antrenman",kap);if(hedef){hedef.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),hedef.classList.remove("vurgu-yan"),hedef.offsetWidth,hedef.classList.add("vurgu-yan"),$(
-a?"#spor-vazgec":`[data-spor-basla='${CSS.escape(tur)}']`,hedef)?.focus({preventScroll:!0});for(const b of $$("[data-spor-alet]",kap))b.setAttribute("aria-pressed",String(b.dataset.sporAlet===(a?.kind??
-tur)))}}salon.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="alet"&&yerModu()){aletOdakla(id);return}if(ad==="alet"){git(me().active?"#spor-antrenman":`#spor-kart-${id}`);return}
-if(ad==="tablo"){git("#spor-rekor");return}if(ad==="aletler"){git("#spor-aletler");return}if(ad==="antrenor"){git("#spor-antrenorler");return}git("#spor-seviye")});const antrenorler=()=>v?.gym?.trainers??
-[],seciliAntrenor=()=>{const t=antrenorler().find(x=>x.trainer_id===secilen);return t&&!t.me&&t.here&&Number(t.left)>0?t:null},oranlar=antrenor=>({antrenor,proje:Number(v?.gym?.project_ppm??0),durum:v?.
-gym?.equipment?Number(v.gym.equipment.condition_ppm):null});async function yukle(){try{const[x,bak]=await Promise.all([Sunucu.cagir("gym"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,
-Durum.kurallar().catch(()=>null)]);v=x,gorunus===void 0&&(gorunus=bak?.look??null),saatFarki=v?.server_time?Date.parse(v.server_time)-Date.now():saatFarki,hata=null}catch(e){hata=e}}function sureliHtml(a){
-const bas=Date.parse(a.starts_at),son2=Date.parse(a.ends_at),oran=Math.max(0,Math.min(1,(simdi()-bas)/Math.max(1,son2-bas))),kalan=Math.max(0,Math.ceil((son2-simdi())/1e3)),arkadas=(v.gym?.trainees??[]).
-filter(x=>x.partner&&!x.me);return`<section class="kart" id="spor-antrenman" data-spor-sure="${esc(a.kind)}">
+!p){salon.odak(-1,1);return}const ust=($(".yer-ust",kap)?.getBoundingClientRect().bottom??0)+6;salon.odak(...acikPay(p),1-2*ust/Math.max(1,innerHeight))}const boyutDinle=()=>odakYaz();addEventListener(
+"resize",boyutDinle);function aletOdakla(tur){const a=me().active,hedef=(a?null:$(`#spor-kart-${CSS.escape(tur)}`,kap))??$("#spor-antrenman",kap);if(hedef){hedef.scrollIntoView({behavior:hareketAzalt?
+"auto":"smooth",block:"center"}),hedef.classList.remove("vurgu-yan"),hedef.offsetWidth,hedef.classList.add("vurgu-yan"),$(a?"#spor-vazgec":`[data-spor-basla='${CSS.escape(tur)}']`,hedef)?.focus({preventScroll:!0});
+for(const b of $$("[data-spor-alet]",kap))b.setAttribute("aria-pressed",String(b.dataset.sporAlet===(a?.kind??tur)))}}salon.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="alet"&&
+yerModu()){aletOdakla(id);return}if(ad==="alet"){git(me().active?"#spor-antrenman":`#spor-kart-${id}`);return}if(ad==="tablo"){git("#spor-rekor");return}if(ad==="aletler"){git("#spor-aletler");return}
+if(ad==="antrenor"){git("#spor-antrenorler");return}git("#spor-seviye")});const antrenorler=()=>v?.gym?.trainers??[],seciliAntrenor=()=>{const t=antrenorler().find(x=>x.trainer_id===secilen);return t&&
+!t.me&&t.here&&Number(t.left)>0?t:null},oranlar=antrenor=>({antrenor,proje:Number(v?.gym?.project_ppm??0),durum:v?.gym?.equipment?Number(v.gym.equipment.condition_ppm):null});async function yukle(){try{
+const[x,bak]=await Promise.all([Sunucu.cagir("gym"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Durum.kurallar().catch(()=>null)]);v=x,gorunus===void 0&&(gorunus=bak?.look??null),saatFarki=
+v?.server_time?Date.parse(v.server_time)-Date.now():saatFarki,hata=null}catch(e){hata=e}}function sureliHtml(a){const bas=Date.parse(a.starts_at),son2=Date.parse(a.ends_at),oran=Math.max(0,Math.min(1,
+(simdi()-bas)/Math.max(1,son2-bas))),kalan=Math.max(0,Math.ceil((son2-simdi())/1e3)),arkadas=(v.gym?.trainees??[]).filter(x=>x.partner&&!x.me);return`<section class="kart" id="spor-antrenman" data-spo\
+r-sure="${esc(a.kind)}">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("S\xFCren antrenman\u0131n")} \xB7 ${esc(bolgeAdi(a.region_id))}</p>
           <h2 class="b2">${ikon(sporIkon(a.kind))} ${esc(sporAdi(a.kind))}</h2></div><span class="cip deniz">${\u00E7("S\xFCr\xFCyor")}</span></div>
         <div class="cubuk deniz" style="margin-top:4px"><i id="spor-ilerleme" style="width:${(oran*100).toFixed(1)}%"></i></div>
@@ -304,4 +304,4 @@ siralama[kapsam]=await Sunucu.cagir("gym_ranking",{p_scope:kapsam}),siralamaHata
 kapsam).catch(()=>{}),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});if(await yukle(),!kap.isConnected)return salon.kapat(),removeEventListener("resize",boyutDinle),()=>{};ciz();const b1=Durum.
 dinle("olay",({olay,yuk})=>{/^gym\./.test(olay)&&tazele().then(()=>{olay==="gym.completed"&&!kapandi&&salon.oyna(yuk?.data?.record_taken||yuk?.data?.city_record?"rekor":"bitti")})});let son=Date.now();
 const saat=setInterval(()=>{if(kapandi||document.hidden)return;sayacYaz();const a=me().active,bitti=a&&Date.parse(a.ends_at)<=simdi();Date.now()-son>=(bitti?1e4:3e4)&&(son=Date.now(),tazele())},1e3);return()=>{
-kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-23-900d65ab-4b542b4");
+kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-23-2650bed9-6e77dc1c");

@@ -31,9 +31,11 @@
   Cache-Control: public, max-age=31536000, immutable
 /veri/*
   Cache-Control: no-cache
-/veri/en.js
+# Dil katalogları (D-388): ?v= ile istenir
+/dil/*
   Cache-Control: public, max-age=31536000, immutable
-/veri/en_acilis.js
+# Yazı dosyaları (D-388): dosya adı içeriğin özetini taşır
+/yazi/*
   Cache-Control: public, max-age=31536000, immutable
 /img/*
   Cache-Control: public, max-age=86400

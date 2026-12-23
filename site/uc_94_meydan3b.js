@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (uc_94_meydan3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (uc_94_meydan3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydan3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.3,1e3);let w=1,h=1,
 kirli=!0,kapEl=null,etiketKap=null,gorunur=!0,gozcu=null,kaliteAdi=typeof Gorunum=="object"?Gorunum.kalite():"orta";const hareketAzalt=matchMedia("(prefers-reduced-motion: reduce)").matches;let simge=null,
 simgeAnahtar="",saygi=null,simgePus=()=>{},sehirK=null,sehirP=null,sehirAnahtar="",sehirEvler=[],evYafta={},evYer=new Map,sehirIsletmeler=[],atolyeYer=new Map;const SAYGI_YUKSEL=13,SAYGI_FOV=20,SAYGI_ALT=12;
@@ -170,24 +170,21 @@ fenerParca.length=0;const fenerEkle=(o,x,z)=>{o.userData.fener=[x,z],fenerParca.
 Group;sahne.add(donatiGrup);const tasDonati=M("#D8CCB4"),tasDonatiKoyu=M("#B9AA8C"),pirinc=M("#C9A227",{metalness:.6,roughness:.35}),demirDonati=M("#3A3F45",{metalness:.4,roughness:.5}),copMat=M("#2F4\
 A3A",{roughness:.6}),toplu=(geo,mat,yerler2,renkler=null)=>{const im=new THREE.InstancedMesh(geo,mat,yerler2.length),m4=new THREE.Matrix4,e=new THREE.Euler,q=new THREE.Quaternion,v=new THREE.Vector3,s1=new THREE.
 Vector3(1,1,1);return yerler2.forEach(([x,y,z,rx=0],i)=>{m4.compose(v.set(x,y,z),q.setFromEuler(e.set(rx,0,0)),s1),im.setMatrixAt(i,m4),renkler&&im.setColorAt(i,new THREE.Color(renkler[i%renkler.length]))}),
-im.castShadow=!0,im},TEPSI=[[-.3,-.12],[-.1,-.12],[.1,-.12],[-.3,.12],[-.1,.12],[.1,.12],[-.2,0],[0,0]];function arabaTepsisi(lez){const B={halka:()=>[new THREE.TorusGeometry(.075,.03,6,14),Math.PI/2,
-.9],yassi:()=>[new THREE.CylinderGeometry(.085,.085,.025,14),0,.86],cubuk:()=>[new THREE.CylinderGeometry(.028,.028,.2,8).rotateZ(Math.PI/2),0,.87],top:()=>[new THREE.SphereGeometry(.045,10,8),0,.89],
-ucgen:()=>[new THREE.CylinderGeometry(.08,.08,.035,3),0,.86],corek:()=>[new THREE.SphereGeometry(.065,10,8).scale(1,.6,1),0,.88],sis:()=>[new THREE.BoxGeometry(.2,.035,.035),0,.87],kutu:()=>[new THREE.
-BoxGeometry(.15,.06,.09),0,.88],kase:()=>[new THREE.CylinderGeometry(.07,.045,.06,12),0,.88],dilim:()=>[new THREE.CylinderGeometry(.1,.1,.02,3),0,.86]},[geo,rx,y]=(B[lez?.bicim]??B.halka)();return toplu(
-geo,M(lez?.renk??"#C98A4B"),TEPSI.map(([x,z],i)=>[x,y+(i>=6?.05:0),z,rx]))}function arabaTabelasi(ad){const p=tuvalDoku(256,80);p.g.fillStyle="#F4EFE3",p.g.fillRect(0,0,256,80),p.g.fillStyle="#B23A30",
-p.g.fillRect(0,0,256,7),p.g.fillRect(0,73,256,7),p.g.fillStyle="#2B211C",p.g.font="bold 38px system-ui, sans-serif",p.g.textAlign="center",p.g.textBaseline="middle";let yazi=String(ad);for(;yazi.length>
-3&&p.g.measureText(yazi).width>236;)yazi=yazi.slice(0,-2)+"\u2026";p.g.fillText(yazi,128,42),p.t.needsUpdate=!0;const lev=new THREE.Mesh(new THREE.PlaneGeometry(.96,.3),new THREE.MeshStandardMaterial(
-{map:p.t,roughness:.7}));return lev.position.set(0,.57,.306),lev}let arabaDurum=null;function donatilariKur(S){for(const c of[...donatiGrup.children])donatiGrup.remove(c),c.userData.model||c.traverse(
-o=>o.geometry?.dispose());const koy=(g,x,z,yon=0)=>{g.position.set(x,.02,z),g.rotation.y=yon,donatiGrup.add(g)},simitM=meydanModeli("meydan_simit"),cesmeM=meydanModeli("meydan_cesme"),cicekM=S.donati?
-meydanModeli("meydan_ciceklik"):null,copM=S.donati?meydanModeli("meydan_cop"):null,lez=d.yerel?.lezzet??null,simitci=d.yerel?.simitci??!0;if(arabaDurum={model:!!(simitM&&simitci),bicim:simitM&&simitci?
-null:lez?.bicim??"halka",tabela:!simitci&&lez?.ad?String(lez.ad):null},simitM&&simitci)koy(simitM.clone(),Y.simit.x,Y.simit.z,Y.simit.yon);else{const g=new THREE.Group;g.add(kutu(1.1,.5,.6,M("#B23A30"),
-0,.32,0),kutu(1,.05,.54,tahta,0,.82,0));for(const s of[-1,1]){const t=silindir(.27,.27,.06,demirDonati,0,0,0,16);t.rotation.x=Math.PI/2,t.position.set(-.2,.27,s*.34),g.add(t)}g.add(kutu(.42,.04,.46,demirDonati,
-.74,.7,0),kutu(.05,.36,.05,demirDonati,.48,0,0)),g.add(arabaTepsisi(lez)),!simitci&&lez?.ad&&g.add(arabaTabelasi(lez.ad)),koy(g,Y.simit.x,Y.simit.z,Y.simit.yon)}if(cesmeM)koy(cesmeM.clone(),Y.cesme.x,
-Y.cesme.z,Y.cesme.yon);else{const g=new THREE.Group;g.add(kutu(1.2,1.5,.5,tasDonati,0,0,-.15),kutu(.6,.8,.04,tasDonatiKoyu,0,.45,.12),kutu(1.4,.12,.64,tasDonatiKoyu,0,1.5,-.15)),g.add(kutu(1,.3,.34,tasDonati,
-0,0,.28));const musluk=silindir(.03,.03,.16,pirinc,0,0,0,8);musluk.rotation.x=Math.PI/2,musluk.position.set(0,.72,.2),g.add(musluk),koy(g,Y.cesme.x,Y.cesme.z,Y.cesme.yon)}if(bahce.cesme(donatiGrup,!!cesmeM),
-!!S.donati){if(cicekM)for(const[x,z]of Y.ciceklik)koy(cicekM.clone(),x,z);else{const cicekler=[];for(const[x,z]of Y.ciceklik){donatiGrup.add(kutu(2,.45,.6,tasDonati,x,.02,z),kutu(1.86,.14,.46,M("#5E8C\
-4A"),x,.47,z));for(let i=0;i<9;i++)cicekler.push([x-.8+i*.2,.66+i%2*.03,z+(i%2?.1:-.1)])}donatiGrup.add(toplu(new THREE.SphereGeometry(.075,8,6),M("#FFFFFF"),cicekler,["#C8433A","#E07A8E","#D9534F","#\
-F09AA8"]))}for(const[x,z]of Y.cop)copM?koy(copM.clone(),x,z):donatiGrup.add(silindir(.27,.22,.85,copMat,x,.02,z,12))}}const cay=new THREE.Group,masaMat=M("#F1EBDD"),ayakMat=M("#4A4F55",{metalness:.4,roughness:.5}),
+im.castShadow=!0,im},TEPSI=[[-.3,-.12],[-.1,-.12],[.1,-.12],[-.3,.12],[-.1,.12],[.1,.12],[-.2,0],[0,0]];function arabaTepsisi(lez){const[geo,rx,y]=yerelLezzetGeo(THREE,lez?.bicim);return toplu(geo,M(lez?.
+renk??"#C98A4B"),TEPSI.map(([x,z],i)=>[x,y+(i>=6?.05:0),z,rx]))}function arabaTabelasi(ad){const p=tuvalDoku(256,80);p.g.fillStyle="#F4EFE3",p.g.fillRect(0,0,256,80),p.g.fillStyle="#B23A30",p.g.fillRect(
+0,0,256,7),p.g.fillRect(0,73,256,7),p.g.fillStyle="#2B211C",p.g.font="bold 38px system-ui, sans-serif",p.g.textAlign="center",p.g.textBaseline="middle";let yazi=String(ad);for(;yazi.length>3&&p.g.measureText(
+yazi).width>236;)yazi=yazi.slice(0,-2)+"\u2026";p.g.fillText(yazi,128,42),p.t.needsUpdate=!0;const lev=new THREE.Mesh(new THREE.PlaneGeometry(.96,.3),new THREE.MeshStandardMaterial({map:p.t,roughness:.7}));
+return lev.position.set(0,.57,.306),lev}let arabaDurum=null;function donatilariKur(S){for(const c of[...donatiGrup.children])donatiGrup.remove(c),c.userData.model||c.traverse(o=>o.geometry?.dispose());
+const koy=(g,x,z,yon=0)=>{g.position.set(x,.02,z),g.rotation.y=yon,donatiGrup.add(g)},simitM=meydanModeli("meydan_simit"),cesmeM=meydanModeli("meydan_cesme"),cicekM=S.donati?meydanModeli("meydan_cicek\
+lik"):null,copM=S.donati?meydanModeli("meydan_cop"):null,lez=d.yerel?.lezzet??null,simitci=d.yerel?.simitci??!0;if(arabaDurum={model:!!(simitM&&simitci),bicim:simitM&&simitci?null:lez?.bicim??"halka",
+tabela:!simitci&&lez?.ad?String(lez.ad):null},simitM&&simitci)koy(simitM.clone(),Y.simit.x,Y.simit.z,Y.simit.yon);else{const g=new THREE.Group;g.add(kutu(1.1,.5,.6,M("#B23A30"),0,.32,0),kutu(1,.05,.54,
+tahta,0,.82,0));for(const s of[-1,1]){const t=silindir(.27,.27,.06,demirDonati,0,0,0,16);t.rotation.x=Math.PI/2,t.position.set(-.2,.27,s*.34),g.add(t)}g.add(kutu(.42,.04,.46,demirDonati,.74,.7,0),kutu(
+.05,.36,.05,demirDonati,.48,0,0)),g.add(arabaTepsisi(lez)),!simitci&&lez?.ad&&g.add(arabaTabelasi(lez.ad)),koy(g,Y.simit.x,Y.simit.z,Y.simit.yon)}if(cesmeM)koy(cesmeM.clone(),Y.cesme.x,Y.cesme.z,Y.cesme.
+yon);else{const g=new THREE.Group;g.add(kutu(1.2,1.5,.5,tasDonati,0,0,-.15),kutu(.6,.8,.04,tasDonatiKoyu,0,.45,.12),kutu(1.4,.12,.64,tasDonatiKoyu,0,1.5,-.15)),g.add(kutu(1,.3,.34,tasDonati,0,0,.28));
+const musluk=silindir(.03,.03,.16,pirinc,0,0,0,8);musluk.rotation.x=Math.PI/2,musluk.position.set(0,.72,.2),g.add(musluk),koy(g,Y.cesme.x,Y.cesme.z,Y.cesme.yon)}if(bahce.cesme(donatiGrup,!!cesmeM),!!S.
+donati){if(cicekM)for(const[x,z]of Y.ciceklik)koy(cicekM.clone(),x,z);else{const cicekler=[];for(const[x,z]of Y.ciceklik){donatiGrup.add(kutu(2,.45,.6,tasDonati,x,.02,z),kutu(1.86,.14,.46,M("#5E8C4A"),
+x,.47,z));for(let i=0;i<9;i++)cicekler.push([x-.8+i*.2,.66+i%2*.03,z+(i%2?.1:-.1)])}donatiGrup.add(toplu(new THREE.SphereGeometry(.075,8,6),M("#FFFFFF"),cicekler,["#C8433A","#E07A8E","#D9534F","#F09AA\
+8"]))}for(const[x,z]of Y.cop)copM?koy(copM.clone(),x,z):donatiGrup.add(silindir(.27,.22,.85,copMat,x,.02,z,12))}}const cay=new THREE.Group,masaMat=M("#F1EBDD"),ayakMat=M("#4A4F55",{metalness:.4,roughness:.5}),
 sandalyeMat=M("#2F6F6A"),bardakMat=new THREE.MeshStandardMaterial({color:"#B5521E",roughness:.25,transparent:!0,opacity:.85}),cayMasaGrup=new THREE.Group,semaverMat=M("#C9A227",{metalness:.7,roughness:.3});
 cay.add(cayMasaGrup);function cayMasalariKur(){for(const c of[...cayMasaGrup.children])cayMasaGrup.remove(c),c.userData.model||c.traverse(o=>o.geometry?.dispose());const takim=meydanModeli("meydan_cay\
 _masasi"),semaver=meydanModeli("meydan_semaver");if(semaver){const k=semaver.clone();k.position.set(16.4,.95,6.2),k.traverse(o=>{o.userData.git="cay"}),cayMasaGrup.add(k)}else{const s=silindir(.22,.26,
@@ -326,29 +323,31 @@ d.ulke??null,m.tabelaMat.map?.dispose(),m.tabelaMat.map=tabelaDokusu(d.ulke?ulke
 let kapiVeri=[],kapiYafta={},kapiHedef=null;function kapiYaftalari(){if(etiketKap){for(const[ad,el]of Object.entries(kapiYafta))(!kapilar[ad]||el.parentNode!==etiketKap)&&(el.remove(),delete kapiYafta[ad]);
 for(const k of kapiVeri){if(!kapilar[k.kapi])continue;let el=kapiYafta[k.kapi];el||(el=document.createElement("button"),el.type="button",el.tabIndex=-1,el.dataset.kapi=k.kapi,el.addEventListener("clic\
 k",e=>{e.stopPropagation(),dokunusTepkisi({object:{userData:{git:"kapi:"+k.kapi}}}),dinleyici.git?.("kapi:"+k.kapi)}),etiketKap.appendChild(el),kapiYafta[k.kapi]=el);const kapali=!!(k.kilitli||k.seviye),
-ic=`${ikon(kapali?"lock":k.ik)}<span><b>${esc(k.ad)}</b><small>${esc(k.durum)}</small></span>`;el._ic!==ic&&(el.innerHTML=ic,el._ic=ic,el._w=0);const sinif="meydan-kapi"+(kapali?" kilitli":"")+(kapiHedef===
-k.kapi?" yuruyor":"");el.className!==sinif&&(el.className=sinif),kapiSolukYaz(kapilar[k.kapi],kapali)}etiketKonumla()}}let kilitDoku=null;function kilitRozetDokusu(){if(kilitDoku)return kilitDoku;const p=tuvalDoku(
-128,128),g=p.g;return g.clearRect(0,0,128,128),g.fillStyle="rgba(24, 22, 28, 0.82)",g.beginPath(),g.arc(64,64,60,0,Math.PI*2),g.fill(),g.strokeStyle="rgba(255, 255, 255, 0.85)",g.lineWidth=5,g.beginPath(),
-g.arc(64,64,56,0,Math.PI*2),g.stroke(),g.strokeStyle="#F4EFE6",g.lineWidth=9,g.lineCap="round",g.beginPath(),g.arc(64,54,15,Math.PI,0),g.lineTo(79,62),g.moveTo(49,54),g.lineTo(49,62),g.stroke(),g.fillStyle=
-"#F4EFE6",g.beginPath(),g.roundRect(38,60,52,38,8),g.fill(),g.fillStyle="rgba(24, 22, 28, 0.9)",g.beginPath(),g.arc(64,76,6,0,Math.PI*2),g.fill(),g.fillRect(61,78,6,11),p.t.needsUpdate=!0,kilitDoku=p.
-t,kilitDoku}function kapiSolukYaz(kp,kapali){!kp||kp.soluk===kapali||(kp.soluk=kapali,kp.tabelaMat.color.set(kapali?"#8C8C8C":"#FFFFFF"),kapali&&!kp.kilitRozet&&(kp.kilitRozet=new THREE.Sprite(new THREE.
-SpriteMaterial({map:kilitRozetDokusu(),transparent:!0,depthWrite:!1})),kp.kilitRozet.scale.set(.9,.9,1),kp.kilitRozet.position.set(.7,Math.min(2.2,kp.boy*.55),0),kp.kilitRozet.renderOrder=4,kp.g.add(kp.
-kilitRozet)),kp.kilitRozet&&(kp.kilitRozet.visible=kapali),kirli=!0)}function kapiYaftaKonumla(){for(const[ad,el]of Object.entries(kapiYafta)){const k=kapilar[ad];if(!k)continue;const yakin=kam.mod===
-"kus"||kapiHedef===ad||Math.hypot(k.yer.nokta[0]-kam.hedef.x,k.yer.nokta[1]-kam.hedef.z)<11,nokta=_n.set(k.yer.kemer[0],(k.yer.kemer[2]??0)+k.boy+.9,k.yer.kemer[1]),p=ekranKonumu(nokta),kenar=p.x<36?"\
-sol":p.x>w-36?"sag":"";(el.dataset.kenar??"")!==kenar&&(el.dataset.kenar=kenar),yerlestir(el,nokta,"kapi",yakin)}}function yereBak(e){const ben=benP?oyuncular.get(benP):null;if(!e||!ben||kam.mod!=="ar\
-ka"||kam.kolda)return!1;const fx=e.x-ben.x,fz=e.z-ben.z;return Math.hypot(fx,fz)<.5?!1:(arkaDondur(Math.atan2(-fx,-fz)),kirli=!0,!0)}function evYaftaSecimi(){const l=sehirEvler.filter(h2=>h2.region_id===
-d.bolge&&evYer.has(h2.house_id)),satilik=l.filter(h2=>h2.for_sale&&!h2.mine),oyuncu=satilik.filter(h2=>h2.seller==="player").sort((a,b)=>a.price-b.price).slice(0,3),sehirden=Object.keys(SEHIR_MAHALLE_BANT).
-map(z=>satilik.filter(h2=>h2.seller==="city"&&h2.zone===z).sort((a,b)=>a.no-b.no)[0]).filter(Boolean);return[...l.filter(h2=>h2.mine),...oyuncu,...sehirden]}function evYaftalari(){if(evYer=new Map((sehirK?.
-evYerleri??[]).map(e=>[e.id,e])),atolyeYer=new Map((sehirK?.atolyeYerleri??[]).map(e=>[e.slot,e])),!etiketKap)return;const secim=sehirP?evYaftaSecimi():[],isletmeler=sehirP?sehirIsletmeler.map((co,i)=>({
-co,yer:atolyeYer.get(i)})).filter(x=>x.yer):[],anahtarlar=new Set([...secim.map(h2=>h2.house_id),...isletmeler.map(x=>"isletme:"+x.co.company_id)]);for(const[id,el]of Object.entries(evYafta))(!anahtarlar.
-has(id)||el.parentNode!==etiketKap)&&(el.remove(),delete evYafta[id]);const yafta=(anahtar,tikla2)=>{let el=evYafta[anahtar];return el||(el=document.createElement("button"),el.type="button",el.tabIndex=
--1,el.dataset.ev=anahtar,el.addEventListener("click",e=>{e.stopPropagation(),tikla2()}),etiketKap.appendChild(el),evYafta[anahtar]=el),el},yaz2=(el,ic,sinif,yer,menzil)=>{el._ic!==ic&&(el.innerHTML=ic,
-el._ic=ic,el._w=0),el.className!==sinif&&(el.className=sinif),el._yer=yer,el._menzil=menzil};for(const h2 of secim)yaz2(yafta(h2.house_id,()=>dinleyici.ev?.(h2.house_id)),h2.mine?`${ikon("house")}<spa\
-n><b>${esc(\u00E7("Evim"))}</b><small>${esc(\u00E7("Senin evin"))}</small></span>`:`${ikon("key-round")}<span><b>${esc(\u00E7("Sat\u0131l\u0131k"))}</b><small>${esc(\u00E7("{kr} kr",{kr:kr(h2.price)}))}\
-</small></span>`,"meydan-kapi meydan-ev "+(h2.mine?"evim":"satilik"),evYer.get(h2.house_id),h2.mine?160:60);for(const{co,yer}of isletmeler){const id=co.company_id;yaz2(yafta("isletme:"+id,()=>dinleyici.
-isletme?.(id)),`${ikon(ISLETME_IKON[co.recipe_id]??"factory")}<span><b>${esc(co.name)}</b><small>${esc(co.mine?\u00E7("Senin i\u015Fletmen"):co.producing?\u00E7("\xDCretimde"):\u00E7("Durgun"))}</smal\
-l></span>`,"meydan-kapi meydan-ev isletme"+(co.mine?" evim":co.producing?" uretimde":""),yer,co.mine?160:60)}etiketKonumla()}function evYaftaKonumla(){for(const el of Object.values(evYafta)){const e=el.
-_yer;if(!e){el.dataset.uzak="1";continue}const u=Math.hypot(e.x-kam.hedef.x,e.z-kam.hedef.z);yerlestir(el,_n.set(e.x,e.yuk+1.2,e.z),"kapi",kam.mod==="kus"||u<(el._menzil??60))}}const kalabalik=kalabalikKur(
+ic=`${ikon(k.kilitli?"lock":k.seviye?"star":k.ik)}<span><b>${esc(k.ad)}</b><small>${esc(k.durum)}</small></span>`;el._ic!==ic&&(el.innerHTML=ic,el._ic=ic,el._w=0);const sinif="meydan-kapi"+(kapali?" k\
+ilitli":"")+(kapiHedef===k.kapi?" yuruyor":"");el.className!==sinif&&(el.className=sinif),kapiSolukYaz(kapilar[k.kapi],kapali,!k.kilitli)}etiketKonumla()}}const rozetDoku={};function kapiRozetDokusu(oneri){
+const ad=oneri?"yildiz":"kilit";if(rozetDoku[ad])return rozetDoku[ad];const p=tuvalDoku(128,128),g=p.g;if(g.clearRect(0,0,128,128),g.fillStyle="rgba(24, 22, 28, 0.82)",g.beginPath(),g.arc(64,64,60,0,Math.
+PI*2),g.fill(),g.strokeStyle="rgba(255, 255, 255, 0.85)",g.lineWidth=5,g.beginPath(),g.arc(64,64,56,0,Math.PI*2),g.stroke(),oneri){g.fillStyle="#F5C553",g.beginPath();for(let i=0;i<10;i++){const r=i%2?
+16:37,a=-Math.PI/2+i*Math.PI/5;g.lineTo(64+r*Math.cos(a),66+r*Math.sin(a))}return g.closePath(),g.lineJoin="round",g.lineWidth=6,g.strokeStyle="#F5C553",g.fill(),g.stroke(),p.t.needsUpdate=!0,rozetDoku[ad]=
+p.t}return g.strokeStyle="#F4EFE6",g.lineWidth=9,g.lineCap="round",g.beginPath(),g.arc(64,54,15,Math.PI,0),g.lineTo(79,62),g.moveTo(49,54),g.lineTo(49,62),g.stroke(),g.fillStyle="#F4EFE6",g.beginPath(),
+g.roundRect(38,60,52,38,8),g.fill(),g.fillStyle="rgba(24, 22, 28, 0.9)",g.beginPath(),g.arc(64,76,6,0,Math.PI*2),g.fill(),g.fillRect(61,78,6,11),p.t.needsUpdate=!0,rozetDoku[ad]=p.t}function kapiSolukYaz(kp,kapali,oneri=!1){
+!kp||kp.soluk===kapali&&kp.oneri===oneri||(kp.soluk=kapali,kp.oneri=oneri,kp.tabelaMat.color.set(kapali?"#8C8C8C":"#FFFFFF"),kapali&&!kp.kilitRozet&&(kp.kilitRozet=new THREE.Sprite(new THREE.SpriteMaterial(
+{map:kapiRozetDokusu(oneri),transparent:!0,depthWrite:!1})),kp.kilitRozet.scale.set(.9,.9,1),kp.kilitRozet.position.set(.7,Math.min(2.2,kp.boy*.55),0),kp.kilitRozet.renderOrder=4,kp.g.add(kp.kilitRozet)),
+kp.kilitRozet&&(kp.kilitRozet.visible=kapali,kapali&&(kp.kilitRozet.material.map=kapiRozetDokusu(oneri))),kirli=!0)}function kapiYaftaKonumla(){for(const[ad,el]of Object.entries(kapiYafta)){const k=kapilar[ad];
+if(!k)continue;const yakin=kam.mod==="kus"||kapiHedef===ad||Math.hypot(k.yer.nokta[0]-kam.hedef.x,k.yer.nokta[1]-kam.hedef.z)<11,nokta=_n.set(k.yer.kemer[0],(k.yer.kemer[2]??0)+k.boy+.9,k.yer.kemer[1]),
+p=ekranKonumu(nokta),kenar=p.x<36?"sol":p.x>w-36?"sag":"";(el.dataset.kenar??"")!==kenar&&(el.dataset.kenar=kenar),yerlestir(el,nokta,"kapi",yakin)}}function yereBak(e){const ben=benP?oyuncular.get(benP):
+null;if(!e||!ben||kam.mod!=="arka"||kam.kolda)return!1;const fx=e.x-ben.x,fz=e.z-ben.z;return Math.hypot(fx,fz)<.5?!1:(arkaDondur(Math.atan2(-fx,-fz)),kirli=!0,!0)}function evYaftaSecimi(){const l=sehirEvler.
+filter(h2=>h2.region_id===d.bolge&&evYer.has(h2.house_id)),satilik=l.filter(h2=>h2.for_sale&&!h2.mine),oyuncu=satilik.filter(h2=>h2.seller==="player").sort((a,b)=>a.price-b.price).slice(0,3),sehirden=Object.
+keys(SEHIR_MAHALLE_BANT).map(z=>satilik.filter(h2=>h2.seller==="city"&&h2.zone===z).sort((a,b)=>a.no-b.no)[0]).filter(Boolean);return[...l.filter(h2=>h2.mine),...oyuncu,...sehirden]}function evYaftalari(){
+if(evYer=new Map((sehirK?.evYerleri??[]).map(e=>[e.id,e])),atolyeYer=new Map((sehirK?.atolyeYerleri??[]).map(e=>[e.slot,e])),!etiketKap)return;const secim=sehirP?evYaftaSecimi():[],isletmeler=sehirP?sehirIsletmeler.
+map((co,i)=>({co,yer:atolyeYer.get(i)})).filter(x=>x.yer):[],anahtarlar=new Set([...secim.map(h2=>h2.house_id),...isletmeler.map(x=>"isletme:"+x.co.company_id)]);for(const[id,el]of Object.entries(evYafta))
+(!anahtarlar.has(id)||el.parentNode!==etiketKap)&&(el.remove(),delete evYafta[id]);const yafta=(anahtar,tikla2)=>{let el=evYafta[anahtar];return el||(el=document.createElement("button"),el.type="butto\
+n",el.tabIndex=-1,el.dataset.ev=anahtar,el.addEventListener("click",e=>{e.stopPropagation(),tikla2()}),etiketKap.appendChild(el),evYafta[anahtar]=el),el},yaz2=(el,ic,sinif,yer,menzil)=>{el._ic!==ic&&(el.
+innerHTML=ic,el._ic=ic,el._w=0),el.className!==sinif&&(el.className=sinif),el._yer=yer,el._menzil=menzil};for(const h2 of secim)yaz2(yafta(h2.house_id,()=>dinleyici.ev?.(h2.house_id)),h2.mine?`${ikon(
+"house")}<span><b>${esc(\u00E7("Evim"))}</b><small>${esc(\u00E7("Senin evin"))}</small></span>`:`${ikon("key-round")}<span><b>${esc(\u00E7("Sat\u0131l\u0131k"))}</b><small>${esc(\u00E7("{kr} kr",{kr:kr(
+h2.price)}))}</small></span>`,"meydan-kapi meydan-ev "+(h2.mine?"evim":"satilik"),evYer.get(h2.house_id),h2.mine?160:60);for(const{co,yer}of isletmeler){const id=co.company_id;yaz2(yafta("isletme:"+id,
+()=>dinleyici.isletme?.(id)),`${ikon(ISLETME_IKON[co.recipe_id]??"factory")}<span><b>${esc(co.name)}</b><small>${esc(co.mine?\u00E7("Senin i\u015Fletmen"):co.producing?\u00E7("\xDCretimde"):\u00E7("Du\
+rgun"))}</small></span>`,"meydan-kapi meydan-ev isletme"+(co.mine?" evim":co.producing?" uretimde":""),yer,co.mine?160:60)}etiketKonumla()}function evYaftaKonumla(){for(const el of Object.values(evYafta)){
+const e=el._yer;if(!e){el.dataset.uzak="1";continue}const u=Math.hypot(e.x-kam.hedef.x,e.z-kam.hedef.z);yerlestir(el,_n.set(e.x,e.yuk+1.2,e.z),"kapi",kam.mod==="kus"||u<(el._menzil??60))}}const kalabalik=kalabalikKur(
 THREE,MEYDAN_YAYA+1+2+4+3+6+MEYDAN_MITING+MEYDAN_TARAFTAR),CAYCI_YOL=[[16.95,6.8],[16.95,MEYDAN_CAY_KORIDOR],[MEYDAN_YER.cay.x0+.8,MEYDAN_CAY_KORIDOR],[16.95,MEYDAN_CAY_KORIDOR],[16.95,6.8]],SIMITCI=(()=>{
 const c=Math.cos(Y.simit.yon),s=Math.sin(Y.simit.yon);return{x:Y.simit.x+.2*c-.75*s,z:Y.simit.z-.2*s-.75*c}})();sahne.add(kalabalik.grup);const can=new THREE.Mesh(new THREE.ConeGeometry(.1,.16,12,1,!0),
 M("#C9A227",{metalness:.65,roughness:.3,side:THREE.DoubleSide}));can.castShadow=!0,sahne.add(can);const TELLAL=new THREE.Vector3(Y.tellal.x,.02,Y.tellal.z),BASKAN=new THREE.Vector3(-1.2,Y.sahne.yuk+.02,
@@ -884,4 +883,4 @@ secici+", .oyun-sag, #tostlar, #meydan-alt-sayfa"))&&degisti()}),gozcu.observe(d
 simdi.has(el)||kabuk.unobserve(el);for(const el of simdi)izlenen.has(el)||kabuk.observe(el);izlenen=simdi;const a=kap.getBoundingClientRect();kutular=[];for(const el of simdi){if(el===kap)continue;const b=el.
 getBoundingClientRect();if(!b.width||!b.height||b.right<a.left||b.left>a.right||b.bottom<a.top||b.top>a.bottom)continue;const p=el.id==="oyun-kol"&&el.classList.contains("basili")?30:el.classList.contains(
 "tost")?20:6;kutular.push({x0:b.left-a.left-p,x1:b.right-a.left+p,y0:b.top-a.top-p,y1:b.bottom-a.top+p})}return kutular}function olcu(el){return olculer.has(el)||(boyut?.observe(el),olculer.set(el,{en:el.
-offsetWidth||80,boy:el.offsetHeight||25})),olculer.get(el)}return{bagla,birak,oku,olcu,degisti}}Parcalar.tamam("uc_94_meydan3b","2026-12-23-900d65ab-4b542b4");
+offsetWidth||80,boy:el.offsetHeight||25})),olculer.get(el)}return{bagla,birak,oku,olcu,degisti}}Parcalar.tamam("uc_94_meydan3b","2026-12-23-2650bed9-6e77dc1c");

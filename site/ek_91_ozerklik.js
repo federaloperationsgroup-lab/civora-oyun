@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_91_ozerklik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_91_ozerklik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/bolge",{async ac(kap){let s=null,bolge=ozkBakilan;ozkBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac();sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#ozk-adaylar",
 kap):$("#ozk-oy",kap)??$("#ozk-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"};let secilenAd=null;
 async function yukle(){[s]=await Promise.all([Sunucu.cagir("autonomy_status",{p_region:bolge}),Durum.ozet(),Durum.kurallar()])}const r=()=>s.rule,bk=()=>s.independence?.rule??(()=>{const c=Durum.v.kurallar?.
@@ -132,8 +132,8 @@ et da\u011F\u0131l\u0131r.",{gun:sayi(k.state.unprotectedDays)})}</p>
         ${acik&&adlar.length?`<p class="aciklama" style="margin-top:10px">${\u00E7("Dilek\xE7e {gun} g\xFCn imzaya a\xE7\u0131k kal\u0131r. B\xF6lgenin \u015Fu an {n} se\xE7meni var: e\u015Fik {esik} imza ({oran}, en az {min}). E\u015Fik do\
 lunca ulusal meclis \xFC\xE7te iki \xE7o\u011Funlukla oylar.",{gun:sayi(k.petition.days),n:sayi(secmen),esik:sayi(bgmEsik(k,secmen)),oran:ppmYuzde(k.petition.thresholdPpm),min:sayi(k.petition.minSignatures)})}\
 </p>
-          <label class="alan"><span>${\u00E7("Yeni devletin ad\u0131")}</span><select id="bgm-ad">${adlar.map(x=>`<option value="${esc(x.id)}"${secilenAd===x.id?" selected":""}>${esc(DIL.kod==="en"?x.
-en:x.tr)}</option>`).join("")}</select></label>
+          <label class="alan"><span>${\u00E7("Yeni devletin ad\u0131")}</span><select id="bgm-ad">${adlar.map(x=>`<option value="${esc(x.id)}"${secilenAd===x.id?" selected":""}>${esc(DIL.sec(x.tr,x.en))}\
+</option>`).join("")}</select></label>
           <div class="satir"><button class="dugme altin" id="bgm-dilekce">${ikon("castle")}${\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k dilek\xE7esi a\xE7")}</button></div>`:acik?`<p class="kucuk">${\u00E7(
 "Listede bo\u015F ad kalmad\u0131; \u015Fu an yeni devlet kurulamaz.")}</p>`:""}
       </section>`}function savasYoluKarti(){const w=s.independence?.war,k=bk();if(!w||!k?.war)return"";const b=w.blocker;if(b?.code==="INDEPENDENCE_WAR_NO_REJECTION")return"";const acik=!b&&s.me.voter,
@@ -151,8 +151,8 @@ u" data-bgm-savas-yolu="${b?"engel":"acik"}">
         ${acik&&adlar.length?`<p class="aciklama" style="margin-top:10px">${\u00E7("Dilek\xE7e {gun} g\xFCn imzaya a\xE7\u0131k kal\u0131r. B\xF6lgenin \u015Fu an {n} se\xE7meni var: e\u015Fik {esik} imza ({oran}, en az {min}). E\u015Fik do\
 lunca sava\u015F ilan edilir; ilk tur {hazirlik} g\xFCn sonra.",{gun:sayi(k.war.petition.days),n:sayi(secmen),esik:sayi(bgmSavasEsik(k,secmen)),oran:ppmYuzde(k.war.petition.thresholdPpm),min:sayi(k.war.
 petition.minSignatures),hazirlik:sayi(k.war.prepDays)})}</p>
-          <label class="alan"><span>${\u00E7("Kurulacak devletin ad\u0131")}</span><select id="bgm-savas-ad">${adlar.map(x=>`<option value="${esc(x.id)}"${secilenAd===x.id?" selected":""}>${esc(DIL.kod===
-"en"?x.en:x.tr)}</option>`).join("")}</select></label>
+          <label class="alan"><span>${\u00E7("Kurulacak devletin ad\u0131")}</span><select id="bgm-savas-ad">${adlar.map(x=>`<option value="${esc(x.id)}"${secilenAd===x.id?" selected":""}>${esc(DIL.sec(
+x.tr,x.en))}</option>`).join("")}</select></label>
           <div class="satir"><button class="dugme mercan" id="bgm-savas-dilekce">${ikon("swords")}${\u00E7("Sava\u015F yolunun dilek\xE7esini a\xE7")}</button></div>`:acik?`<p class="kucuk">${\u00E7("\
 Listede bo\u015F ad kalmad\u0131; \u015Fu an yeni devlet kurulamaz.")}</p>`:""}
       </section>`}function savasKarti(d){const w=d.war??{},c=w.campaign??{},me=w.me??{},k=bk(),taraf=devletGorunumAdi(w.state),ulke2=ulkeAdi(d.country_id),hazirlik=c.status==="preparing",durum=c.paused?
@@ -357,14 +357,14 @@ oy:Number(s.drive?.turnout??0),secmen:s.drive?.referendum_voters??null},gonder:a
  at\u0131ld\u0131."),"vote")},sonra:()=>tazele()})});$("#bgm-ad",kap)?.addEventListener("change",e=>{secilenAd=e.target.value}),$("#bgm-dilekce",kap)?.addEventListener("click",()=>{const ind=s.independence,
 bkr=bk(),ad=$("#bgm-ad",kap)?.value??ind?.names?.[0]?.id,x=(ind?.names??[]).find(n=>n.id===ad);x&&(secilenAd=ad,onay({ust:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k"),baslik:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k dilek\xE7esi\
  a\xE7"),govde:`<p class="aciklama">${\u00E7("\xD6nerilen devlet: {devlet}. Ba\u015Flatan olarak ad\u0131n herkese g\xF6r\xFCn\xFCr; ilk imzay\u0131 sen atars\u0131n. {gun} g\xFCn i\xE7inde {esik} imza toplan\u0131rsa ulusal meclis \xFC\xE7te iki \xE7o\
-\u011Funlukla oylar.",{devlet:`<b>${esc(DIL.kod==="en"?x.en:x.tr)}</b>`,gun:sayi(bkr.petition.days),esik:sayi(bgmEsik(bkr,ind.voters??0))})}</p>`,ad:\u00E7("Dilek\xE7eyi a\xE7"),ik:"castle",is:async()=>{
-await Sunucu.yap("independence_petition_open",{p_name:ad}),tost(\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k dilek\xE7esi a\xE7\u0131ld\u0131; ilk imzay\u0131 sen att\u0131n."),"castle")}}))}),$("#bgm-sava\
-s-ad",kap)?.addEventListener("change",e=>{secilenAd=e.target.value}),$("#bgm-savas-dilekce",kap)?.addEventListener("click",()=>{const w=s.independence?.war,bkr=bk(),ad=$("#bgm-savas-ad",kap)?.value??w?.
-names?.[0]?.id,x=(w?.names??[]).find(n=>n.id===ad);!x||!bkr?.war||(secilenAd=ad,onay({ust:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k sava\u015F\u0131"),baslik:\u00E7("Sava\u015F yolunun dilek\xE7esini a\xE7"),
-govde:`<p class="aciklama">${\u00E7("Kurulacak devlet: {devlet}. Ba\u015Flatan olarak ad\u0131n herkese g\xF6r\xFCn\xFCr; ilk imzay\u0131 sen atars\u0131n. {gun} g\xFCn i\xE7inde {esik} imza toplan\u0131rsa ba\u011F\u0131ms\u0131zl\u0131k sava\u015F\u0131 ilan edilir. S\
-ava\u015F kaybedilirse ba\u015Flatan olarak siciline kay\u0131t d\xFC\u015Fer.",{devlet:`<b>${esc(DIL.kod==="en"?x.en:x.tr)}</b>`,gun:sayi(bkr.war.petition.days),esik:sayi(bgmSavasEsik(bkr,w.voters??0))})}\
-</p>`,ad:\u00E7("Dilek\xE7eyi a\xE7"),sinif:"mercan",ik:"swords",is:async()=>{await Sunucu.yap("independence_war_petition_open",{p_name:ad}),tost(\u00E7("Sava\u015F yolunun dilek\xE7esi a\xE7\u0131ld\u0131; ilk imzay\u0131 sen\
- att\u0131n."),"swords")}}))}),$("#bgm-katil",kap)?.addEventListener("click",()=>onay({ust:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k sava\u015F\u0131"),baslik:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k taraf\u0131na kat\u0131l"),
+\u011Funlukla oylar.",{devlet:`<b>${esc(DIL.sec(x.tr,x.en))}</b>`,gun:sayi(bkr.petition.days),esik:sayi(bgmEsik(bkr,ind.voters??0))})}</p>`,ad:\u00E7("Dilek\xE7eyi a\xE7"),ik:"castle",is:async()=>{await Sunucu.
+yap("independence_petition_open",{p_name:ad}),tost(\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k dilek\xE7esi a\xE7\u0131ld\u0131; ilk imzay\u0131 sen att\u0131n."),"castle")}}))}),$("#bgm-savas-ad",kap)?.addEventListener(
+"change",e=>{secilenAd=e.target.value}),$("#bgm-savas-dilekce",kap)?.addEventListener("click",()=>{const w=s.independence?.war,bkr=bk(),ad=$("#bgm-savas-ad",kap)?.value??w?.names?.[0]?.id,x=(w?.names??
+[]).find(n=>n.id===ad);!x||!bkr?.war||(secilenAd=ad,onay({ust:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k sava\u015F\u0131"),baslik:\u00E7("Sava\u015F yolunun dilek\xE7esini a\xE7"),govde:`<p class="acikl\
+ama">${\u00E7("Kurulacak devlet: {devlet}. Ba\u015Flatan olarak ad\u0131n herkese g\xF6r\xFCn\xFCr; ilk imzay\u0131 sen atars\u0131n. {gun} g\xFCn i\xE7inde {esik} imza toplan\u0131rsa ba\u011F\u0131ms\u0131zl\u0131k sava\u015F\u0131 ilan edilir. Sava\u015F kaybedilirse ba\u015Fl\
+atan olarak siciline kay\u0131t d\xFC\u015Fer.",{devlet:`<b>${esc(DIL.sec(x.tr,x.en))}</b>`,gun:sayi(bkr.war.petition.days),esik:sayi(bgmSavasEsik(bkr,w.voters??0))})}</p>`,ad:\u00E7("Dilek\xE7eyi a\xE7"),
+sinif:"mercan",ik:"swords",is:async()=>{await Sunucu.yap("independence_war_petition_open",{p_name:ad}),tost(\u00E7("Sava\u015F yolunun dilek\xE7esi a\xE7\u0131ld\u0131; ilk imzay\u0131 sen att\u0131n."),
+"swords")}}))}),$("#bgm-katil",kap)?.addEventListener("click",()=>onay({ust:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k sava\u015F\u0131"),baslik:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k taraf\u0131na kat\u0131l"),
 govde:`<p class="aciklama">${\u00E7("Bu sava\u015Fta ba\u011F\u0131ms\u0131zl\u0131k taraf\u0131nda vurursun ve sand\u0131\u011Fa koyabilirsin. Kat\u0131l\u0131m geri al\u0131nmaz. Sava\u015F kaybedilirse en \xE7ok hasar verenler siciline kay\u0131t d\xFC\u015Fer.")}\
 </p>`,ad:\u00E7("Kat\u0131l"),sinif:"mercan",ik:"user-round-plus",is:async()=>{await Sunucu.yap("independence_war_join",{p_drive:s.drive.drive_id}),tost(\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k taraf\u0131na kat\u0131ld\u0131n."),
 "swords")}}));for(const b of $$("[data-bgm-cephe]",kap))b.addEventListener("click",()=>{try{sessionStorage.setItem("civora.kampanya",b.dataset.bgmCephe)}catch{}Kabuk.git("ulke/cephe")});$("#bgm-sandik\
@@ -402,4 +402,4 @@ kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>
 const b5=ulke?Sunucu.Canli.dinle("movement:"+ulke,olay=>{/^autonomy\./.test(olay)&&tazele()},{katilinca:()=>{katildi&&tazele(),katildi=!0}}):()=>{},b2=Durum.dinle("devlet",()=>tazele()),b3=Sunucu.Canli.
 dinle("public:campaign",(olay,yuk)=>{const x=yuk?.data??{},w=s?.drive?.war;!w?.campaign_id||x.campaign_id!==w.campaign_id||/^(independence\.war_|war\.(round_closed|campaign_closed|paused|resuming|cancelled))/.
 test(olay)&&tazele()}),saat=setInterval(()=>{!kapandi&&document.visibilityState==="visible"&&sandik.el.isConnected&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),b2(),b3(),b5(),clearInterval(saat),
-sandik.kapat()}}}),Parcalar.tamam("ek_91_ozerklik","2026-12-23-900d65ab-4b542b4");
+sandik.kapat()}}}),Parcalar.tamam("ek_91_ozerklik","2026-12-23-2650bed9-6e77dc1c");

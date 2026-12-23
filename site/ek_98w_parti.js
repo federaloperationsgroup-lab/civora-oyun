@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98w_parti.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98w_parti.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/parti",{async ac(kap){let v=null,durdur=()=>{},uyeGoster=50,istekGoster=30,bagisTaslak="",bagisOdak=!1;const merkez=PartiMerkezi.ac(),liderIsaret={e:null,id:null};let ittifakSira=null,
 ittifakSiraAnahtar=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("parti");yerTanis("parti");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;async function yukle(){const[p,liste,kurallar,,g,r]=await Promise.
 all([Sunucu.cagir("my_party"),Sunucu.cagir("parties").catch(()=>null),Durum.kurallar(),Durum.ozet(),Sunucu.cagir("alliances").catch(()=>null),Sunucu.cagir("rallies").catch(()=>null),partiRenkleriYukle()]);
@@ -107,9 +107,9 @@ v.ozet?.character?.location)??rehberUlke;return{soz:`${tanisti?yerelSelam(yerelA
 a\u015F\u0131nca ittifak ve miting de.")} ${ic.soz}`,eylem:ic.eylem}}function kaydir(hedef){const k=$(hedef,kap);if(!k)return;k.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});const pn=k.
 closest(".op")??k;pn.classList.add("vurgu-yan"),setTimeout(()=>pn.classList.remove("vurgu-yan"),2400)}function rizaEylem(e){e?.tur==="git"?Kabuk.git(e.rota):e?.tur==="kaydir"&&kaydir(e.hedef)}const yerModu=()=>document.
 body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap),ust=$(".yer-ust",kap);if(!yerModu()||!p){merkez.odak(-1,1,-1,1);return}
-const W=Math.max(1,innerWidth),H=Math.max(1,innerHeight),x1=Math.max(-.3,Math.min(1,(p.getBoundingClientRect().left-12)/W*2-1)),alt=ust?ust.getBoundingClientRect().bottom:0;merkez.odak(-1,x1,-1,Math.min(
-1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){durdur();const p=v.p,kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu();if(!p){merkez.birak();
-const ist=v.liste?.my_request;kap.innerHTML=`<div class="sayfa yer-ekran parti-yer-ekran parti-yok-ekran" id="parti-ekran" data-parti="" style="--bolum:${PARTI_BOLUM}">
+const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;merkez.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",
+boyutDinle);function ciz(){durdur();const p=v.p,kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu();if(!p){merkez.birak();const ist=v.liste?.my_request;kap.innerHTML=`<div class="sayfa yer-ekra\
+n parti-yer-ekran parti-yok-ekran" id="parti-ekran" data-parti="" style="--bolum:${PARTI_BOLUM}">
           ${yerUstHtml({ust:\u00E7("Parti merkezi"),ad:\u00E7("Partin yok"),kapi:"parti"})}
           <div class="sayfa-bas"><div>${ulkeUst(Durum.v.ozet?.character?.citizenship,\u00E7("Parti"))}<h1 class="b1">${\u00E7("Parti merkezi")}</h1>
             <p class="aciklama">${\u00E7("Bir partinin \xFCyesi de\u011Filsin.")}</p></div></div>
@@ -196,4 +196,4 @@ $("#parti-ayril",kap)?.addEventListener("click",()=>pencere({ust:\u00E7("Parti")
 {ad:\u00E7("Ayr\u0131l"),sinif:"mercan",is:()=>islem("party_leave",{},\u00E7("Partiden ayr\u0131ld\u0131n."),"door-open")}]}))}async function islem(fn,args,mesaj,ik){try{await Sunucu.yap(fn,args),tost(
 mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("parti-olay",()=>tazele()),b2=Durum.
 dinle("olay",({olay})=>{/^party\./.test(olay)&&tazele()}),b3=Durum.dinle("ulke-olay",({olay})=>{/^(party\.|election\.(alliance|candidacy_opened|voting_opened))/.test(olay)&&tazele()});return()=>{durdur(),
-b1(),b2(),b3(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),merkez.kapat()}}}),Parcalar.tamam("ek_98w_parti","2026-12-23-900d65ab-4b542b4");
+b1(),b2(),b3(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),merkez.kapat()}}}),Parcalar.tamam("ek_98w_parti","2026-12-23-2650bed9-6e77dc1c");

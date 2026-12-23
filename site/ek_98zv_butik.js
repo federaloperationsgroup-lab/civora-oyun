@@ -1,21 +1,20 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98zv_butik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98zv_butik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/butik",{async ac(kap){let v=null,w=null,moda=null,kapsam="world",model=null,kapandi=!1,gorunus,deneme=null;try{kapsam=sessionStorage.getItem("civora.butik.kapsam")==="city"?"city":
 "world",model=sessionStorage.getItem("civora.butik.model")||null}catch{}model&&!GIYSI_MODELLER.includes(model)&&!BUTIK_YUVA_SUZGEC[model]&&(model=null);const ben=()=>Durum.v.ozet?.character??{},sahne=ButikSahnesi.
 ac(),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".butik-paneller",kap);if(!yerModu()||!p){sahne.odak(-1,1);return}
-const sol=p.getBoundingClientRect().left-12,ust=($(".yer-ust",kap)?.getBoundingClientRect().bottom??0)+6;sahne.odak(-1,Math.max(-.3,Math.min(1,sol/Math.max(1,innerWidth)*2-1)),1-2*ust/Math.max(1,innerHeight))}
-const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);async function yukle(){const[b,g,bak,m]=await Promise.all([Sunucu.cagir("boutique",{p_scope:kapsam,p_model:model}),Sunucu.cagir("wa\
-rdrobe").catch(()=>null),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Sunucu.cagir("fashionweek").catch(()=>null)]);v=b,w=g,moda=m,gorunus===void 0&&(gorunus=bak?.look??null)}const B=()=>v?.
-rule?.boutique??butikKurali(),T=()=>v?.rule?.tailoring??terzilikKurali(),alimKalan=()=>Math.max(0,Number(B().buyerPerDay??5)-Number(v?.bought_today??0)),gardiropDolu=()=>w&&(w.garments??[]).length>=Number(
-T().wardrobeMax??30),ikinciOran=()=>sayi(Number(B().secondHand?.capPpm??7e5)/1e4),ilan=id=>(v?.listings??[]).find(x=>x.garment_id===id)??null,kimYazisi=x=>x.second_hand&&x.maker_name?\u00E7("dikti: {a\
-d}",{ad:x.maker_name}):"",rafKalemleri=()=>B().house?.items??[],rafKalan=()=>Math.max(0,Number(B().house?.perDay??3)-Number(v?.house_bought_today??0)),rafKalem=id=>rafKalemleri().find(k=>k.id===id)??null,
-rafDenemesi=k=>({tur:"raf",id:k.id,model:k.model,color1:Number(k.color1),color2:Number(k.color2),pattern:Number(k.pattern??0),quality:1,fiyat:Number(k.priceCr)}),ilanDenemesi=x=>({tur:"ilan",id:x.garment_id,
-model:x.model,color1:Number(x.color1),color2:Number(x.color2),pattern:Number(x.pattern??0),quality:Number(x.quality??1),fiyat:Number(x.price_cr)});function denemeGorunusu(x){const temel=gorunus??varsayilanGorunus(
-ben().name||"?"),parca={model:x.model,renk:x.color1,renk2:x.color2,kalite:x.quality,...x.pattern>0?{desen:x.pattern}:{}},yuva=giysiYuvasi(x.model);return yuva?{...temel,takilar:{...temel.takilar&&typeof temel.
-takilar=="object"?temel.takilar:{},[yuva]:parca}}:{...temel,giysi:parca}}const sahneYaz=()=>{const b=ben();sahne.yaz({v,ben:{id:b.id,ad:b.name,gorunus:deneme?denemeGorunusu(deneme):gorunus,ulke:b.citizenship??
-null}})},denemeEngeli=x=>(x.tur==="raf"?rafKalan()<=0?\u00E7("Bug\xFCnk\xFC raf al\u0131m hakk\u0131n bitti"):null:alimKalan()<=0?\u00E7("Bug\xFCnk\xFC al\u0131m hakk\u0131n bitti"):null)??(gardiropDolu()?
-\u00E7("Gard\u0131robun dolu"):null);function kartHtml(x){const benim=!!x.mine,engel=benim?null:alimKalan()<=0?\u00E7("Bug\xFCnk\xFC al\u0131m hakk\u0131n bitti"):gardiropDolu()?\u00E7("Gard\u0131robun dol\
-u"):null,yuva=x.slot??giysiYuvasi(x.model);return`<article class="butik-kart${benim?" benim":""}" data-butik="${esc(x.garment_id)}" data-model="${esc(x.model)}" data-fiyat="${Number(x.price_cr)}"${x.second_hand?
-' data-ikinci="1"':""}>
+const ust=($(".yer-ust",kap)?.getBoundingClientRect().bottom??0)+6;sahne.odak(...acikPay(p),1-2*ust/Math.max(1,innerHeight))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);async function yukle(){
+const[b,g,bak,m]=await Promise.all([Sunucu.cagir("boutique",{p_scope:kapsam,p_model:model}),Sunucu.cagir("wardrobe").catch(()=>null),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Sunucu.
+cagir("fashionweek").catch(()=>null)]);v=b,w=g,moda=m,gorunus===void 0&&(gorunus=bak?.look??null)}const B=()=>v?.rule?.boutique??butikKurali(),T=()=>v?.rule?.tailoring??terzilikKurali(),alimKalan=()=>Math.
+max(0,Number(B().buyerPerDay??5)-Number(v?.bought_today??0)),gardiropDolu=()=>w&&(w.garments??[]).length>=Number(T().wardrobeMax??30),ikinciOran=()=>sayi(Number(B().secondHand?.capPpm??7e5)/1e4),ilan=id=>(v?.
+listings??[]).find(x=>x.garment_id===id)??null,kimYazisi=x=>x.second_hand&&x.maker_name?\u00E7("dikti: {ad}",{ad:x.maker_name}):"",rafKalemleri=()=>B().house?.items??[],rafKalan=()=>Math.max(0,Number(
+B().house?.perDay??3)-Number(v?.house_bought_today??0)),rafKalem=id=>rafKalemleri().find(k=>k.id===id)??null,rafDenemesi=k=>({tur:"raf",id:k.id,model:k.model,color1:Number(k.color1),color2:Number(k.color2),
+pattern:Number(k.pattern??0),quality:1,fiyat:Number(k.priceCr)}),ilanDenemesi=x=>({tur:"ilan",id:x.garment_id,model:x.model,color1:Number(x.color1),color2:Number(x.color2),pattern:Number(x.pattern??0),
+quality:Number(x.quality??1),fiyat:Number(x.price_cr)});function denemeGorunusu(x){const temel=gorunus??varsayilanGorunus(ben().name||"?"),parca={model:x.model,renk:x.color1,renk2:x.color2,kalite:x.quality,
+...x.pattern>0?{desen:x.pattern}:{}},yuva=giysiYuvasi(x.model);return yuva?{...temel,takilar:{...temel.takilar&&typeof temel.takilar=="object"?temel.takilar:{},[yuva]:parca}}:{...temel,giysi:parca}}const sahneYaz=()=>{
+const b=ben();sahne.yaz({v,ben:{id:b.id,ad:b.name,gorunus:deneme?denemeGorunusu(deneme):gorunus,ulke:b.citizenship??null}})},denemeEngeli=x=>(x.tur==="raf"?rafKalan()<=0?\u00E7("Bug\xFCnk\xFC raf al\u0131m hakk\u0131\
+n bitti"):null:alimKalan()<=0?\u00E7("Bug\xFCnk\xFC al\u0131m hakk\u0131n bitti"):null)??(gardiropDolu()?\u00E7("Gard\u0131robun dolu"):null);function kartHtml(x){const benim=!!x.mine,engel=benim?null:
+alimKalan()<=0?\u00E7("Bug\xFCnk\xFC al\u0131m hakk\u0131n bitti"):gardiropDolu()?\u00E7("Gard\u0131robun dolu"):null,yuva=x.slot??giysiYuvasi(x.model);return`<article class="butik-kart${benim?" benim":
+""}" data-butik="${esc(x.garment_id)}" data-model="${esc(x.model)}" data-fiyat="${Number(x.price_cr)}"${x.second_hand?' data-ikinci="1"':""}>
         <span class="butik-resim">${giysiSvg(x.model,x.color1,x.color2,x.quality,{etiket:giysiModelAdi(x.model),desen:x.pattern})}</span>
         <div class="butik-bilgi"><b>${esc(giysiModelAdi(x.model))}</b>
           <span class="kucuk">${esc(giysiKumasYazisi(x.color1,x.color2,x.pattern))}${yuva?" \xB7 "+esc(GIYSI_YUVA_AD[yuva]??""):""}</span>
@@ -177,4 +176,4 @@ x&&dene(ilanDenemesi(x))};for(const b of $$("[data-raf-dene]",kap))b.onclick=()=
 "[data-butik-cek]",kap))b.onclick=()=>isle(b,async()=>{await Sunucu.yap("boutique_unlist",{p_garment:b.dataset.butikCek}),tost(\u00E7("Sat\u0131\u015Ftan \xE7ekildi; giysi gard\u0131robunda."),"undo-2"),
 await tazele()})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Durum.kurallar().catch(()=>null),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(boutique\.|hobby\.completed|garment\.gift|travel\.arrived)/.
 test(olay)&&tazele()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),
-sahne.kapat()}}}),Parcalar.tamam("ek_98zv_butik","2026-12-23-900d65ab-4b542b4");
+sahne.kapat()}}}),Parcalar.tamam("ek_98zv_butik","2026-12-23-2650bed9-6e77dc1c");

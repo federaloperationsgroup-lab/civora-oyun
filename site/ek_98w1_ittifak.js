@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98w1_ittifak.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98w1_ittifak.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/miting",{async ac(kap){let r=null,secili=null,durdur=()=>{},kapandi=!1;const sahne=MitingSahne.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti("miting");yerTanis("miting");let ilkCizim=!0,
 ilkIpucu=null,ipucuDegisti=!1;try{secili=sessionStorage.getItem("civora.miting"),sessionStorage.removeItem("civora.miting")}catch{}async function yukle(){[r]=await Promise.all([Sunucu.cagir("rallies"),
 Durum.ozet()])}const sec=()=>(r.live??[]).find(x=>x.rally_id===secili)??(r.live??[])[0]??null;function rizaSozu(s){const ic=mitingRizaSozu({r,s});if(ilkIpucu??=ic.soz,ic.soz!==ilkIpucu&&(ipucuDegisti=
@@ -20,10 +20,9 @@ return`<section class="op miting-secili" id="miting-secili" data-miting-secili="
       </section>`}function sonHtml(){const l=r.recent??[];return l.length?`<section class="op miting-son" id="miting-son">${opBasHtml("takvim","calendar",\u00E7("Son 7 g\xFCn"),\u00E7("Biten mitingler\
  \xB7 {n}",{n:l.length}))}
         <div class="op-liste">${l.map(x=>mitingSatiri(x,{git:!1})).join("")}</div></section>`:""}function odakYaz(){const p=$(".yer-paneller",kap),ust=$(".yer-ust",kap);if(!(document.body.classList.contains(
-"yer-modu")&&matchMedia("(orientation: landscape)").matches)||!p){sahne.odak(-1,1,-1,1);return}const W=Math.max(1,innerWidth),H=Math.max(1,innerHeight),x1=Math.max(-.3,Math.min(1,(p.getBoundingClientRect().
-left-12)/W*2-1)),alt=ust?ust.getBoundingClientRect().bottom:0;sahne.odak(-1,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){durdur();
-const s=sec();secili=s?.rally_id??null;const kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu(s),ulke=r.country_id;kap.innerHTML=`<div class="sayfa yer-ekran miting-yer-ekran" id="miting-ekran\
-" data-miting="${esc(s?.rally_id??"")}" style="--bolum:${MITING_BOLUM}">
+"yer-modu")&&matchMedia("(orientation: landscape)").matches)||!p){sahne.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;sahne.odak(
+x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){durdur();const s=sec();secili=s?.rally_id??null;const kayma=$(".yer-paneller",kap)?.
+scrollTop??0,riza=rizaSozu(s),ulke=r.country_id;kap.innerHTML=`<div class="sayfa yer-ekran miting-yer-ekran" id="miting-ekran" data-miting="${esc(s?.rally_id??"")}" style="--bolum:${MITING_BOLUM}">
         ${yerUstHtml({ust:\u00E7("{ulke} \xB7 miting meydan\u0131",{ulke:ulkeAdi(ulke)}),ad:s?s.party??"":\u00E7("Meydan bo\u015F"),kapi:"miting"})}
         <div class="sayfa-bas"><div>${ulkeUst(ulke,\u00E7("Miting"))}<h1 class="b1">${\u00E7("Miting meydan\u0131")}</h1>
           <p class="aciklama">${r.campaign?\u00E7("Se\xE7im kampanyas\u0131 s\xFCr\xFCyor."):\u00E7("\u015Eu an se\xE7im kampanyas\u0131 yok.")}</p></div></div>
@@ -39,4 +38,4 @@ kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza.eylem)}),OyunDili.canland
 in artt\u0131."),"mic")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}function rizaEylem(e){e?.tur==="katil"?katil():e?.tur==="git"?Kabuk.git(e.rota):e?.tur==="kaydir"&&$(e.hedef,kap)?.scrollIntoView(
 {behavior:hareketAzalt?"auto":"smooth",block:"start"})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{olay==="party.ra\
 lly"&&tazele()}),t=setInterval(()=>{!document.hidden&&(r?.live??[]).length&&tazele()},2e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(t),removeEventListener("resize",boyutDinle),YerRehberi.birak(
-yr),sahne.kapat()}}}),Parcalar.tamam("ek_98w1_ittifak","2026-12-23-900d65ab-4b542b4");
+yr),sahne.kapat()}}}),Parcalar.tamam("ek_98w1_ittifak","2026-12-23-2650bed9-6e77dc1c");

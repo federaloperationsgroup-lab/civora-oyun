@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_95_meydan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("meydan/meydan",{async ac(kap){let sc=null,d=null,kapandi=!1,yer=null,dinleBirak=null,sonTellal,hedefeDonuldu=!1;const kart=MeydanSahnesi.ac();kart.oyunKamerasi(!0);let oyunEk=null;const benimUlke=()=>Durum.
 v.ozet?.character?.citizenship??null;let ms=null,kanalBirak=null,kalp=null,kalpMs=0,durumZaman=null,sonEylem=0,giriyor=null,dbEylem=!1;const kisiler=new Map,yuruS={son:0,pencere:0,n:0,bekleyen:null,zaman:null},
 kol={v:[0,0],aktif:!1,zaman:null,gonderZaman:null,engel:!1};let benYerel=null;const benimki=()=>ms?kisiler.get(ms.presence_id)??null:null,senlik=meydanSenlik({d:()=>d,ms:()=>ms,kisiler,kart,benimki:()=>benimki(),
@@ -484,15 +484,15 @@ al"?sokakCal():sokakSayfa()});return}if(isl){const id=isl.company_id;kart.isletm
 git("sehir/uretim")}:{ad:\u00E7("\u0130\u015Fletme"),alt:isl.name,ik:ISLETME_IKON[isl.recipe_id]??"factory",kilit:null,is:()=>isletmeKart(id)});return}if(ar){const U=URUN[ar.item];oyunEk.eylemYaz({ad:U.
 al,alt:ar.open?\u00E7("{kr} kredi",{kr:kr(ar.price)}):\u00E7("Kapal\u0131"),ik:U.ik,kilit:null,is:()=>arabaKart()});return}if(ev){const id=ev.house_id;kart.evBak(id),oyunEk.eylemYaz(ev.mine?{ad:\u00E7(
 "Evine gir"),alt:\u00E7("Evim"),ik:"house",kilit:null,is:()=>Kabuk.git("sehir/ev")}:{ad:\u00E7("Sat\u0131l\u0131k"),alt:\u00E7("{kr} kr",{kr:kr(ev.price)}),ik:"key-round",kilit:null,is:()=>evKart(id)});
-return}oyunEk.eylemYaz(k?{ad:\u00E7("Gir"),alt:MEYDAN_KAPI[k].ad,ik:"door-open",kilit,is:()=>kapiyaGit(k)}:null)}}function gorevGuncelle(){if(!oyunEk)return;if(d?.yolda&&d.yol){oyunEk.gorevYaz({ust:\u00E7(
-"Yoldas\u0131n"),ad:\u00E7("{a} \u2192 {b}",{a:bolgeAdi(d.yol.from),b:bolgeAdi(d.yol.to)}),ik:"route",mesafe:null,hazir:!1,rehber:null}),kart.hedefOk(null,null),kart.rehberGorev(null);return}const h=typeof Hamle==
-"object"?Hamle.ilk():null,k=h?hamleKapisi(h):null,y=k?ms?.rule?.doors?.[k]:null,ben=y?kart.kendiYer():null,u=ben?Math.hypot(Number(y.x)/100-ben.x,Number(y.z)/100-ben.z):null,uzak=u!=null&&u>2.8,rehber=h?
-hamleRehberi(h):null;oyunEk.gorevYaz(h?{ust:h.tur==="hazir"?\u00E7("\xD6d\xFCl\xFCn haz\u0131r"):h.tur==="adim"?h.ust:\u00E7("S\u0131radaki"),ad:h.ad,ik:h.tur==="hazir"?"gift":h.ik??"compass",mesafe:uzak?
-Math.round(u):null,hazir:h.tur==="hazir",rehber}:null),kart.hedefOk(uzak?Number(y.x)/100:null,uzak?Number(y.z)/100:null),kart.rehberGorev(rehber),uzak&&!hedefeDonuldu&&h?.tur==="adim"&&Hamle.ilkGun&&kart.
-hedefeDon?.()&&(hedefeDonuldu=!0)}function rehberKonus(k){const R=REHBER[k];if(!R)return;const h=typeof Hamle=="object"?Hamle.ilk():null,sahip=h?hamleRehberi(h):null,onun=sahip===k,is=h?onun?\u00E7("S\
-\u0131radaki i\u015Fin: {ad}",{ad:h.ad}):\u00E7("S\u0131radaki i\u015Fin i\xE7in {kim} seni bekliyor: {ad}",{kim:REHBER[sahip]?.ad??"",ad:h.ad}):"",tanisti=rehberTanisti(k);tanisti||rehberTanis(k);const hv=hediyeRehberi(),
-onda=hv===k,seri=Number(hediye?.streak??0),hediyeYazi=onda?`<div class="rehber-hediye"><span class="rehber-hediye-ik" aria-hidden="true">${ikon("gift")}</span><p><b>${esc(\u00E7("G\xFCn\xFCn hediyesi"))}\
-</b>
+return}oyunEk.eylemYaz(k?{ad:\u00E7("Gir"),alt:MEYDAN_KAPI[k].ad,ik:"door-open",kilit,oneri:!kapiKilidi(k),is:()=>kapiyaGit(k)}:null)}}function gorevGuncelle(){if(!oyunEk)return;if(d?.yolda&&d.yol){oyunEk.
+gorevYaz({ust:\u00E7("Yoldas\u0131n"),ad:\u00E7("{a} \u2192 {b}",{a:bolgeAdi(d.yol.from),b:bolgeAdi(d.yol.to)}),ik:"route",mesafe:null,hazir:!1,rehber:null}),kart.hedefOk(null,null),kart.rehberGorev(null);
+return}const h=typeof Hamle=="object"?Hamle.ilk():null,k=h?hamleKapisi(h):null,y=k?ms?.rule?.doors?.[k]:null,ben=y?kart.kendiYer():null,u=ben?Math.hypot(Number(y.x)/100-ben.x,Number(y.z)/100-ben.z):null,
+uzak=u!=null&&u>2.8,rehber=h?hamleRehberi(h):null;oyunEk.gorevYaz(h?{ust:h.tur==="hazir"?\u00E7("\xD6d\xFCl\xFCn haz\u0131r"):h.tur==="adim"?h.ust:\u00E7("S\u0131radaki"),ad:h.ad,ik:h.tur==="hazir"?"g\
+ift":h.ik??"compass",mesafe:uzak?Math.round(u):null,hazir:h.tur==="hazir",rehber}:null),kart.hedefOk(uzak?Number(y.x)/100:null,uzak?Number(y.z)/100:null),kart.rehberGorev(rehber),uzak&&!hedefeDonuldu&&
+h?.tur==="adim"&&Hamle.ilkGun&&kart.hedefeDon?.()&&(hedefeDonuldu=!0)}function rehberKonus(k){const R=REHBER[k];if(!R)return;const h=typeof Hamle=="object"?Hamle.ilk():null,sahip=h?hamleRehberi(h):null,
+onun=sahip===k,is=h?onun?\u00E7("S\u0131radaki i\u015Fin: {ad}",{ad:h.ad}):\u00E7("S\u0131radaki i\u015Fin i\xE7in {kim} seni bekliyor: {ad}",{kim:REHBER[sahip]?.ad??"",ad:h.ad}):"",tanisti=rehberTanisti(
+k);tanisti||rehberTanis(k);const hv=hediyeRehberi(),onda=hv===k,seri=Number(hediye?.streak??0),hediyeYazi=onda?`<div class="rehber-hediye"><span class="rehber-hediye-ik" aria-hidden="true">${ikon("gif\
+t")}</span><p><b>${esc(\u00E7("G\xFCn\xFCn hediyesi"))}</b>
           ${esc(\u00E7("{ad} bug\xFCn sana k\xFC\xE7\xFCk bir hediye ay\u0131rd\u0131.",{ad:R.kisa}))}${seri>0?` ${esc(\u00E7("Serin {n} g\xFCn; bug\xFCn al\u0131rsan {m} olur.",{n:seri,m:seri+1}))}`:
 ""}</p></div>`:hv?`<p class="aciklama">${esc(\u00E7("Bug\xFCn g\xFCn\xFCn hediyesini {ad} veriyor; ona da u\u011Fra.",{ad:REHBER[hv]?.ad??""}))}</p>`:"";pencere({ust:R.rol,baslik:R.ad,ses:"rehber_balo\
 n",govde:`<div class="rehber-konusma"><span class="avatar" aria-hidden="true">${avatarSvg(R.ad,R.look)}</span><p>${esc(tanisti?rehberGununSozu(k):R.soz)}</p></div>
@@ -542,4 +542,4 @@ kapandi=!0,clearInterval(saat),clearInterval(macSaat),clearTimeout(gecikme),clea
 clearTimeout(kol.zaman),clearTimeout(kol.gonderZaman),kart.kolda(!1),kart.hedefOk(null),kart.rehberGorev(null),oyunEk?.birak(),oyunEk=null,telefonBirak?.(),telefonBirak=null,typeof Telefon=="object"&&
 Telefon.acik&&Telefon.kapat(),clearInterval(kalp),clearTimeout(durumZaman),clearTimeout(yuruS.zaman),clearTimeout(kapiNiyet?.zaman),clearInterval(kursuSaat),clearTimeout(kursuYurutZaman),clearInterval(
 sokakSaat),clearTimeout(sokakZaman),SahneMuzik.durdur(),document.removeEventListener("visibilitychange",gorunurluk),kanalBirak?.(),ms&&MeydanYolu.cik().catch(()=>{})}}}),Parcalar.tamam("ek_95_meydan",
-"2026-12-23-900d65ab-4b542b4");
+"2026-12-23-2650bed9-6e77dc1c");

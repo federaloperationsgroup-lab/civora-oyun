@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/belediye",{async ac(kap){let s=null,bolge=bldBakilan;bldBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac(),oda=BelediyeOdasi.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti(
 "belediye");yerTanis("belediye");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;const sira=sahneSirasiKur();let saatFarki=0;sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#bld-adaylar",kap):$("#bld-oy",kap)??
 $("#bld-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"},duzen={tur:"maraton",gun:"",saat:"15:00",
@@ -198,10 +198,10 @@ join("")}</div>
 rehberUlke;return{soz:`${tanisti?yerelSelam(yerelAn(yerelSaatDilimi(u)).saat):\u00E7("Ho\u015F geldin! Buras\u0131 belediye binas\u0131: ba\u015Fkentin sakinleri ba\u015Fkan\u0131 se\xE7er, ba\u015Fkan b\xFCt\xE7eyi projelere ve sakinlere harca\
 r; her kuru\u015F herkese a\xE7\u0131k.")} ${ic.soz}`,eylem:ic.eylem}}function rizaEylem(e){if(e?.tur==="baskent"){bolge=null,tazele();return}if(e?.tur!=="kaydir")return;const k=$(e.hedef,kap);k&&(k.scrollIntoView(
 {behavior:hareketAzalt?"auto":"smooth",block:"start"}),k.classList.add("vurgu-yan"),setTimeout(()=>k.classList.remove("vurgu-yan"),2400))}const yerModu=()=>document.body.classList.contains("yer-modu")&&
-matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap),ust=$(".yer-ust",kap);if(!yerModu()||!p){oda.odak(-1,1,-1,1),sandik.odak?.(-1,1,-1,1);return}const W=Math.
-max(1,innerWidth),H=Math.max(1,innerHeight),x1=Math.max(-.3,Math.min(1,(p.getBoundingClientRect().left-12)/W*2-1)),y1=ust?Math.min(1,1-2*(ust.getBoundingClientRect().bottom+8)/H):1;oda.odak(-1,x1,-1,y1),
-sandik.odak?.(-1,x1,-1,y1)}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){if(durdur(),!s.municipality){sira.cikar(oda),sira.cikar(sandik);const riza2=rizaSozu();kap.
-innerHTML=`<div class="sayfa sayfa-dar yer-ekran bld-yer-ekran bld-yok-ekran" id="bld-ekran" data-bld-bolge-ekran="${esc(s.region_id??"")}" style="--bolum:${BLD_BOLUM}">
+matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap),ust=$(".yer-ust",kap);if(!yerModu()||!p){oda.odak(-1,1,-1,1),sandik.odak?.(-1,1,-1,1);return}const H=Math.
+max(1,innerHeight),[x0,x1]=acikPay(p),y1=ust?Math.min(1,1-2*(ust.getBoundingClientRect().bottom+8)/H):1;oda.odak(x0,x1,-1,y1),sandik.odak?.(x0,x1,-1,y1)}const boyutDinle=()=>odakYaz();addEventListener(
+"resize",boyutDinle);function ciz(){if(durdur(),!s.municipality){sira.cikar(oda),sira.cikar(sandik);const riza2=rizaSozu();kap.innerHTML=`<div class="sayfa sayfa-dar yer-ekran bld-yer-ekran bld-yok-ek\
+ran" id="bld-ekran" data-bld-bolge-ekran="${esc(s.region_id??"")}" style="--bolum:${BLD_BOLUM}">
           ${yerUstHtml({ust:\u00E7("Belediye"),ad:bolgeAdi(s.region_id),kapi:"belediye"})}
           <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Belediye")}</p><h1 class="b1">${esc(bolgeAdi(s.region_id))}</h1>
           <p class="aciklama">${\u00E7("Belediye ba\u015Fkan\u0131 yaln\u0131z ba\u015Fkentte se\xE7ilir; bu \u015Fehir ba\u015Fkent de\u011Fil.")}</p></div></div>
@@ -287,4 +287,4 @@ kr:kr(alt),amac:esc(ozkAmac(odeme.amac))})}</p>`,ad:\u00E7("\xD6de"),ik:"hand-co
 tutar="",odeme.q="",odeme.secilen=null,odeme.sonuc=null,tost(\u00E7("\xD6deme yap\u0131ld\u0131; resm\xEE kayda girdi."),"hand-coins")}})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});
 await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{/^(mayor\.|municipal\.|cityevent\.|construction\.)/.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||document.visibilityState!=="vi\
 sible"||(sandik.el.isConnected?tazele():s?.municipality&&oda.el.isConnected&&(s.projects??[]).some(p=>p.project?.status==="building")&&oda.yaz(s,saatFarki))},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(
-saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-23-900d65ab-4b542b4");
+saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-23-2650bed9-6e77dc1c");

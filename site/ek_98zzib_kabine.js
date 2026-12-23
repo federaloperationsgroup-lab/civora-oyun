@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/kabine",{async ac(kap){let k=null,durdur=()=>{},kapandi=!1,secili=null,adaylar=null,arama={q:"",sonuc:null},vurgu=null,defterSuz="",defterTum=!1;const sahne=KabineSahne.ac(),yr=YerRehberi.
 durum(),tanisti=yerTanisti("kabine");yerTanis("kabine");let ilkCizim=!0,ilkIpucu=null,ipucuDegisti=!1;async function yukle(){[k]=await Promise.all([Sunucu.cagir("cabinet_view"),Durum.ozet()]),secili&&
 (!k.enabled||k.role!=="president"||(k.ministries??[]).some(x=>x.ministry===secili&&(x.minister||x.offer)))&&(secili=null,arama={q:"",sonuc:null})}function rizaSozu(){const ic=kabineRizaSozu(k);if(ilkIpucu??=
@@ -124,10 +124,10 @@ for(const b of $$("[data-kabine-sec]",kap))b.onclick=()=>teklifEt(b.dataset.kabi
 "click",()=>{defterTum=!0,ciz()})}sahne.sec(m=>{if(!k)return;if(m==="baskan"){$("#kabine-liste",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});return}const x=bakanlik(m);if(k.
 role==="president"&&!x.minister&&!x.offer){adayAc(m);return}vurgu=m,ciz(),$(`[data-bakanlik="${m}"]`,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"})});function rizaEylem(e){
 e?.tur==="aday"?adayAc(e.m):e?.tur==="kaydir"?$(e.hedef,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"}):e?.tur==="git"&&Kabuk.git(e.rota)}function odakYaz(){const p=$(".yer\
--paneller",kap),ust=$(".yer-ust",kap);if(!(document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches)||!p){sahne.odak(-1,1,-1,1);return}const W=Math.max(1,innerWidth),
-H=Math.max(1,innerHeight),x1=Math.max(-.3,Math.min(1,(p.getBoundingClientRect().left-12)/W*2-1)),alt=ust?ust.getBoundingClientRect().bottom:0;sahne.odak(-1,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();
-addEventListener("resize",boyutDinle);function ciz(){if(kapandi)return;durdur();const kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu(),ulke=k.country_id;if(kap.innerHTML=`<div class="sayfa y\
-er-ekran kabine-yer-ekran" id="kabine-ekran" data-rol="${esc(k.role??"")}" style="--bolum:${KABINE_BOLUM}">
+-paneller",kap),ust=$(".yer-ust",kap);if(!(document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches)||!p){sahne.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),
+[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;sahne.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){if(kapandi)
+return;durdur();const kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu(),ulke=k.country_id;if(kap.innerHTML=`<div class="sayfa yer-ekran kabine-yer-ekran" id="kabine-ekran" data-rol="${esc(k.role??
+"")}" style="--bolum:${KABINE_BOLUM}">
         ${yerUstHtml({ust:\u00E7("{ulke} \xB7 kabine odas\u0131",{ulke:ulkeAdi(ulke)}),ad:k.president?.name??\u00E7("Ba\u015Fkanl\u0131k bo\u015F"),kapi:"kabine"})}
         <div class="sayfa-bas"><div>${ulkeUst(ulke,\u00E7("Kabine"))}<h1 class="b1">${\u00E7("Kabine odas\u0131")}</h1>
           <p class="aciklama">${\u00E7("Ba\u015Fkan be\u015F bakanl\u0131\u011Fa bakan atar: Savunma, Maliye, Ticaret, \u0130\xE7i\u015Fleri, D\u0131\u015Fi\u015Fleri.")}</p></div></div>
@@ -141,4 +141,4 @@ kayma)}yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza.eylem)
 ()=>setTimeout(tazele,1500))}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{(/^cabinet\./.test(olay)||/^office\.(ended|installed)$/.
 test(olay)||/^parliament\.motion_(opened|voted|closed)$/.test(olay)&&(yuk?.data?.kind==="censure"||(k?.censures??[]).some(g=>g.motion_id===yuk?.data?.motion_id)))&&tazele()}),b2=Durum.dinle("olay",({olay})=>{
 /^cabinet\./.test(olay)&&tazele()});return()=>{kapandi=!0,durdur(),b1(),b2(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),sahne.kapat()}}}),Parcalar.tamam("ek_98zzib_kabine","2026-12-\
-23-900d65ab-4b542b4");
+23-2650bed9-6e77dc1c");

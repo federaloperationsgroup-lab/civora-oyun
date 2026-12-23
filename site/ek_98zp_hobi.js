@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98zp_hobi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98zp_hobi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/hobiler",{async ac(kap){let v=null,kapandi=!1,durdur=()=>{};const sahne=HobiSahnesi.ac();sahne.dinle("sec",ad=>{const el=$({mutfak:"#hobi-mutfak",diller:"#hobi-diller",kiler:"#hobi\
 -kiler",terzi:"#hobi-terzi"}[ad]??"#hobi-seans",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vu\
 rgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let gorunus,bekleyenZaman=null,kirli=!1,bekleyen=!1,kapaliAcik=!1,terziKapaliAcik=!1,takiKapaliAcik=!1,sonRenk=[5,1],sonKumas=1,sonDesen=0;kap.addEventListener(
@@ -48,8 +48,8 @@ return`<div class="liste-satir hobi-dil" data-hobi-dil="${esc(l.lang)}"><span cl
             <div class="alt">${esc(\u00E7("seviye {n} / {m}",{n:sayi(l.level),m:sayi(r.max??100)}))}${son?" \xB7 "+esc(\u00E7("{b} i\xE7in {n} puan",{b:son.band,n:sayi(son.left)})):""}</div>
             ${engel?`<div class="alt saglik-engel">${esc(engel)}</div>`:""}</div>
           <button class="dugme kucuk-d" data-hobi-calis="${esc(l.lang)}" ${kapali?"disabled":""}>${ikon("book-open")}${\u00E7("\xC7al\u0131\u015F (+{n})",{n:kaz})}</button></div>`},tum=Object.entries(
-hobiKurali().languages??{}).filter(([k])=>!bilinen.has(k)).sort(([a,x],[b,y])=>(a===burada?-1:b===burada?1:0)||(DIL.kod==="en"?x.en:x.tr).localeCompare(DIL.kod==="en"?y.en:y.tr,DIL.yerel)),yeniEngel=seansEngeli();
-return`<section class="kart" id="hobi-diller"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Dil \xF6\u011Frenme")}</p>
+hobiKurali().languages??{}).filter(([k])=>!bilinen.has(k)).sort(([a],[b])=>(a===burada?-1:b===burada?1:0)||dilAdi(a).localeCompare(dilAdi(b),DIL.yerel)),yeniEngel=seansEngeli();return`<section class="\
+kart" id="hobi-diller"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Dil \xF6\u011Frenme")}</p>
           <h2 class="b2">${\u00E7("Diller")}</h2></div><span class="ik-kutu">${ikon("languages")}</span></div>
         ${ana?`<div class="bilgi-kutusu" id="hobi-ana-dil">${ikon("globe")}<span>${esc(\u00E7("Ana dilin {dil} (C2). Karakterinin a\xE7\u0131ld\u0131\u011F\u0131 \xFClkenin dilidir; de\u011Fi\u015Fmez.",
 {dil:dilAdi(ana.lang)}))}</span></div>`:""}
@@ -58,8 +58,8 @@ nd\u0131r\u0131r.",{dil:dilAdi(burada),n:ek}))}</p>`:""}
         ${ogrenilen.length?`<div class="liste" style="margin-top:10px">${ogrenilen.map(satir).join("")}</div>`:`<p class="bos" style="margin-top:10px">${\u00E7("Hen\xFCz yabanc\u0131 dil \xE7al\u0131\u015Fmad\u0131n. A\u015Fa\u011F\u0131dan \
 bir dil se\xE7: her seans {n} puan (A1 i\xE7in 10 puan).",{n:hobiKazanc(0)})}</p>`}
         <form class="form" id="hobi-dil-form" novalidate style="margin-top:12px">
-          <label class="alan"><span>${\u00E7("Yeni bir dil")}</span><select name="dil">${tum.map(([k,x])=>`<option value="${esc(k)}">${esc(DIL.kod==="en"?x.en:x.tr)}${k===burada?" \xB7 "+esc(\u00E7("b\
-urada +{n}",{n:ek})):""}</option>`).join("")}</select></label>
+          <label class="alan"><span>${\u00E7("Yeni bir dil")}</span><select name="dil">${tum.map(([k])=>`<option value="${esc(k)}">${esc(dilAdi(k))}${k===burada?" \xB7 "+esc(\u00E7("burada +{n}",{n:ek})):
+""}</option>`).join("")}</select></label>
           <div class="oneri-dugmeler"><button class="dugme altin" type="submit" ${yeniEngel?"disabled":""}>${ikon("book-open")}${\u00E7("\xC7al\u0131\u015Fmaya ba\u015Fla")}</button></div>
           ${yeniEngel?`<p class="kucuk saglik-engel">${esc(yeniEngel)}</p>`:""}
         </form>
@@ -231,4 +231,4 @@ r?.meal?.recipe)}),"undo-2"),await tazele()});const f=$("#hobi-dil-form",kap);f?
 ype=submit]",f),()=>basla("language",dil))})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()}),arkaTazele=tazeleyici(async()=>{if(await yukle(),!kapandi){if(kirli){bekleyen=!0;return}ciz()}});
 await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(hobby\.|meal\.|travel\.arrived|mood\.|venue\.meal_|homeparty\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazeleIste()},3e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyenZaman),
-sahne.kapat()}}}),Parcalar.tamam("ek_98zp_hobi","2026-12-23-900d65ab-4b542b4");
+sahne.kapat()}}}),Parcalar.tamam("ek_98zp_hobi","2026-12-23-2650bed9-6e77dc1c");

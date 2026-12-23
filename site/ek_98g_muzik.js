@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/muzik",{async ac(kap){let v=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},oda=ProvaOdasi.ac();oda.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&
 profilAc(id,()=>tazele());return}if(ad==="calgi"){sahneRolu();return}const el=$({afis:"#muzik-ayar",gosterge:"#muzik-provalar",pano:"#muzik-repertuvar"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?
 "auto":"smooth",block:"start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.m?.rule??Durum.v.kurallar?.data?.culture??
@@ -61,7 +61,8 @@ n} BPM",{n:Number(s.tempo)})} \xB7 ${esc(muzikTon(s.key_no))}</span></div>
 pan>`}</div>
           ${tas?`<div class="muzik-ilerleme" role="img" aria-label="${esc(\u00E7("{n} / {max} birim yaz\u0131ld\u0131",{n:Number(s.units),max:Number(S.maxUnits??16)}))}"><span style="width:${Math.round(
 Number(s.units)/Number(S.maxUnits??16)*100)}%"></span>
-              <i style="left:${Math.round(Number(S.minUnits??4)/Number(S.maxUnits??16)*100)}%"></i><i style="left:${Math.round(Number(S.fullUnits??8)/Number(S.maxUnits??16)*100)}%"></i></div>
+              <i style="inset-inline-start:${Math.round(Number(S.minUnits??4)/Number(S.maxUnits??16)*100)}%"></i><i style="inset-inline-start:${Math.round(Number(S.fullUnits??8)/Number(S.maxUnits??16)*
+100)}%"></i></div>
             <p class="kucuk">${\u00E7("{n} / {max} birim \xB7 en az {min} birimle biter; {tam} birimden k\u0131sa \u015Fark\u0131n\u0131n kalitesi oranla d\xFC\u015F\xFCk kal\u0131r.",{n:Number(s.units),
 max:Number(S.maxUnits??16),min:Number(S.minUnits??4),tam:Number(S.fullUnits??8)})}</p>`:""}
           <p class="kucuk">${yazarlar?tas?\u00E7("Yazanlar: {liste}",{liste:yazarlar}):\u00E7("Besteciler: {liste}",{liste:yazarlar}):\u00E7("Hen\xFCz kimse yazmad\u0131.")}</p>
@@ -532,4 +533,4 @@ tost(\u00E7("Kasadan {ulke} hazinesine {kr} kredi ba\u011F\u0131\u015Fland\u0131
 kapandi||ciz()});await yukle(),ciz();const ayir=KonserHedef.ayirAl();ayir&&(B()&&yetki("rehearse")?konserAyir(ayir.bolge):tost(B()?\u00E7("Konseri y\xF6netici ya da vekil ay\u0131r\u0131r."):\u00E7("K\
 onser vermek i\xE7in \xF6nce bir gruba kat\u0131l ya da grup kur."),"circle-alert"));const b1=Durum.dinle("olay",({olay})=>{/^band\./.test(olay)?(yakinda(),konusmaTazele()):/^(concert\.|instrument\.|contest\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),
-kanalBirak=null,kanal=null,oda.kapat(),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-23-900d65ab-4b542b4");
+kanalBirak=null,kanal=null,oda.kapat(),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-23-2650bed9-6e77dc1c");

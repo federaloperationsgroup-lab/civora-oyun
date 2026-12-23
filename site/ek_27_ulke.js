@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ozet",{async ac(kap){let o=null,g=null,isb=null,hk=null,cs=null,yv=null,ek=null;const baskent=BaskentSahnesi.ac();baskent.dinle("sec",ad=>{const rota={meclis:"ulke/meclis",kisla:"ul\
 ke/cephe",depo:"sehir/is",hazine:"ulke/ekonomi"}[ad];rota&&Kabuk.git(rota)});async function yukle(){[o,g,isb,hk,cs,ek,yv]=await Promise.all([Sunucu.cagir("country_overview"),Sunucu.cagir("customs").catch(
 ()=>null),Sunucu.cagir("coop_status").catch(()=>null),Sunucu.cagir("movement_status").catch(()=>null),Sunucu.cagir("capital_scene").catch(()=>null),Sunucu.cagir("seizure_status").catch(()=>null),Sunucu.
@@ -352,11 +352,11 @@ remove("vurgu-yan"),vurgu=null)},2400))}function vurguSurdur(){if(!vurgu||perfor
 vurgu.hedef,kap)?.scrollIntoView({block:"start"})}async function rizaEylem(e){if(e?.tur==="git"){Kabuk.git(e.rota);return}if(e?.tur==="ogretici"){await vatandaslikOgreticisi()&&tazele();return}e?.tur===
 "kaydir"&&kaydir(e.hedef)}const yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const sahne=$("#secim-ekran",kap)?.dataset.sahne,
 hedef=sahne==="sandik"?sandik:sahne==="gece"?gece:null;for(const x of[sandik,gece])x!==hedef&&x.odak(-1,1,-1,1);if(!hedef)return;const p=$(".yer-paneller",kap),ust=$(".yer-ust",kap);if(!yerModu()||!p){
-hedef.odak(-1,1,-1,1);return}const W=Math.max(1,innerWidth),H=Math.max(1,innerHeight),x1=Math.max(-.3,Math.min(1,(p.getBoundingClientRect().left-12)/W*2-1)),ustler=[ust,...sahne==="gece"?$$("#secim-ge\
-cesi > .kart-bas, #secim-gecesi > .sg-sekmeler",kap):[]].filter(Boolean),alt=Math.max(0,...ustler.map(x=>x.getBoundingClientRect().bottom)),y1=ustler.length?Math.min(1,1-2*(alt+8)/H):1;hedef.odak(-1,x1,
--1,y1)}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){durdur();const e=v.s.election,sonuc=e&&["runoff","certified"].includes(e.stage)?e.results:null,kayma=$(".yer-\
-paneller",kap)?.scrollTop??0,riza=rizaSozu(),sandikVar=!!(e&&SANDIK_ASAMA.includes(e.stage)),geceVar=!!(sonuc||v.s.last_results),sahne=sandikVar?"sandik":geceVar?"gece":"yok",asamaAd=e?ASAMA[e.stage]??
-e.stage:\u00E7("Planl\u0131 se\xE7im yok"),araAcik=!!v.by?.election;kap.innerHTML=`<div class="sayfa yer-ekran secim-yer-ekran" id="secim-ekran" data-sahne="${sahne}" style="--bolum:${SECIM_BOLUM}">
+hedef.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),ustler=[ust,...sahne==="gece"?$$("#secim-gecesi > .kart-bas, #secim-gecesi > .sg-sekmeler",kap):[]].filter(Boolean),alt=Math.
+max(0,...ustler.map(x=>x.getBoundingClientRect().bottom)),y1=ustler.length?Math.min(1,1-2*(alt+8)/H):1;hedef.odak(x0,x1,-1,y1)}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){
+durdur();const e=v.s.election,sonuc=e&&["runoff","certified"].includes(e.stage)?e.results:null,kayma=$(".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu(),sandikVar=!!(e&&SANDIK_ASAMA.includes(e.stage)),
+geceVar=!!(sonuc||v.s.last_results),sahne=sandikVar?"sandik":geceVar?"gece":"yok",asamaAd=e?ASAMA[e.stage]??e.stage:\u00E7("Planl\u0131 se\xE7im yok"),araAcik=!!v.by?.election;kap.innerHTML=`<div clas\
+s="sayfa yer-ekran secim-yer-ekran" id="secim-ekran" data-sahne="${sahne}" style="--bolum:${SECIM_BOLUM}">
         ${yerUstHtml({ust:\u00E7("{ulke} se\xE7imi",{ulke:ulkeAdi(v.s.country_id)}),ad:asamaAd,kapi:"secim"})}
         <div class="sayfa-bas"><div>${ulkeUst(v.s.country_id,\u00E7("Se\xE7im"))}<div class="baslik-satir tarihli"><h1 class="b1">${e?e.kind==="founding"?\u00E7("Kurucu Meclis se\xE7imi"):e.kind==="ea\
 rly"?\u00E7("Ola\u011Fan\xFCst\xFC se\xE7im"):\u00E7("Ba\u015Fkan ve meclis se\xE7imi"):\u00E7("Se\xE7im")}</h1>${e&&siradakiAn(e)?tarihRozeti(siradakiAn(e),{etiket:SIRADAKI_AD[e.stage]??"",saat:!0,canli:!0}):
@@ -524,13 +524,13 @@ Kabuk.git(e.rota);return}if(e?.tur!=="oylama"&&e?.tur!=="kaydir")return;const se
 "auto":"smooth",block:"start"}),k.classList.add("vurgu-yan"),vurgu={sec,bitis:performance.now()+2400},setTimeout(()=>{vurgu?.sec===sec&&performance.now()>=vurgu.bitis-50&&($(sec,kap)?.classList.remove(
 "vurgu-yan"),vurgu=null)},2400))}function vurguSurdur(){if(!vurgu||performance.now()>=vurgu.bitis){vurgu=null;return}$(vurgu.sec,kap)?.classList.add("vurgu-yan")}const yerModu=()=>document.body.classList.
 contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap),ust=$(".yer-ust",kap),alt=$("#salon-secili",kap);if(!yerModu()||!p){salon.odak(-1,
-1,-1,1);return}const W=Math.max(1,innerWidth),H=Math.max(1,innerHeight),x1=Math.max(-.3,Math.min(1,(p.getBoundingClientRect().left-12)/W*2-1)),y1=ust?Math.min(1,1-2*(ust.getBoundingClientRect().bottom+
-44)/H):1,y0=alt&&alt.getClientRects().length?Math.max(-1,1-2*(alt.getBoundingClientRect().top-6)/H):-1;salon.odak(-1,x1,y1-y0>.6?y0:-1,y1-y0>.6?y1:1)}const boyutDinle=()=>odakYaz();addEventListener("r\
-esize",boyutDinle);function ciz(){durdur();const o=v.o,r=rol(),acik=typeof gundemSirasi=="function"?gundemSirasi(v.m.filter(m=>m.status==="open")):v.m.filter(m=>m.status==="open"),kapanan=v.m.filter(m=>m.
-status!=="open"),kayma=$(".yer-paneller",kap)?.scrollTop??0,sozTaslak=$("form[data-soz-form] textarea",kap)?.value??null,riza=rizaSozu(r),dolu=o.parliament.members.length,toplam=Number(o.parliament.seats),
-yasa=`<div class="yasa-bant">${ikon("scroll-text")}<span><b>${\u00E7("Y\xFCr\xFCrl\xFCkte:")}</b> ${\u00E7("sat\u0131\u015F vergisi {s} \xB7 maa\u015F vergisi {m} \xB7 vatanda\u015Fl\u0131k {v}",{s:ppmYuzde(
-o.sales_tax_ppm),m:ppmYuzde(o.wage_tax_ppm),v:esc((POLITIKA[o.citizenship_policy]?.ad??o.citizenship_policy).toLocaleLowerCase(DIL.yerel))})}${v.g?" \xB7 "+\u00E7("g\xFCmr\xFCk {yasa}",{yasa:esc(gumrukOzet(
-v.g.law))}):""}${o.at_war?" \xB7 "+\u00E7("sava\u015Fta"):""}</span></div>`;if(kap.innerHTML=`<div class="sayfa yer-ekran meclis-yer-ekran" id="meclis-ekran" style="--bolum:${MECLIS_BOLUM}">
+1,-1,1);return}const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),y1=ust?Math.min(1,1-2*(ust.getBoundingClientRect().bottom+44)/H):1,y0=alt&&alt.getClientRects().length?Math.max(-1,1-2*(alt.getBoundingClientRect().
+top-6)/H):-1;salon.odak(x0,x1,y1-y0>.6?y0:-1,y1-y0>.6?y1:1)}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){durdur();const o=v.o,r=rol(),acik=typeof gundemSirasi=="\
+function"?gundemSirasi(v.m.filter(m=>m.status==="open")):v.m.filter(m=>m.status==="open"),kapanan=v.m.filter(m=>m.status!=="open"),kayma=$(".yer-paneller",kap)?.scrollTop??0,sozTaslak=$("form[data-soz\
+-form] textarea",kap)?.value??null,riza=rizaSozu(r),dolu=o.parliament.members.length,toplam=Number(o.parliament.seats),yasa=`<div class="yasa-bant">${ikon("scroll-text")}<span><b>${\u00E7("Y\xFCr\xFCrl\xFCkte:")}\
+</b> ${\u00E7("sat\u0131\u015F vergisi {s} \xB7 maa\u015F vergisi {m} \xB7 vatanda\u015Fl\u0131k {v}",{s:ppmYuzde(o.sales_tax_ppm),m:ppmYuzde(o.wage_tax_ppm),v:esc((POLITIKA[o.citizenship_policy]?.ad??
+o.citizenship_policy).toLocaleLowerCase(DIL.yerel))})}${v.g?" \xB7 "+\u00E7("g\xFCmr\xFCk {yasa}",{yasa:esc(gumrukOzet(v.g.law))}):""}${o.at_war?" \xB7 "+\u00E7("sava\u015Fta"):""}</span></div>`;if(kap.
+innerHTML=`<div class="sayfa yer-ekran meclis-yer-ekran" id="meclis-ekran" style="--bolum:${MECLIS_BOLUM}">
         ${yerUstHtml({ust:\u00E7("{ulke} Meclisi",{ulke:ulkeAdi(o.country_id)}),ad:\u00E7("{n} / {toplam} sandalye dolu",{n:dolu,toplam}),kapi:"meclis"})}
         <div class="meclis-bas resimli" style="--meclis-resim:url('img/baslik_meclis.webp')">
           <div>${ulkeUst(o.country_id,\u00E7("{n} / {toplam} sandalye dolu",{n:o.parliament.members.length,toplam:Number(o.parliament.seats)}))}<h1 class="b1">${\u00E7("Meclis")}</h1>
@@ -711,4 +711,4 @@ swords",govde:`<p class="aciklama">${\u00E7("Sald\u0131r\u0131 <b>{koken}</b> b\
 yap("campaign_declare",{p_authorization:yetki,p_target_region:hedef,p_origin_region:koken});tost(\u00E7("Sava\u015F ilan edildi. \u0130lk tur: {zaman}.",{zaman:saatYaz(s.first_round_at)}),"swords"),Durum.
 askerlik().catch(()=>{}),await tazele()}})}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{olay==="parliament.motion_voted"&&
 salon.oy(yuk?.data),/^(parliament\.|office\.|tax\.|citizenship\.policy|country\.war_)/.test(olay)&&tazele()});return()=>{durdur(),b1(),salon.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_27_ulke","2026-12-23-900d65ab-4b542b4");
+Parcalar.tamam("ek_27_ulke","2026-12-23-2650bed9-6e77dc1c");

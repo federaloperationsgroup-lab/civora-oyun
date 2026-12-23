@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- İçerik güvenlik politikası (D-098): derlemede yazılır (tools/istemci/build.ts); satır içi betiklerin özetleri dahil -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-WLOwKMvao8DrH08upfT7Xn1tMLylbxtOCYLnunpmKAM=' 'sha256-giThEOMW4Do3v1pD4DFxykUR2FGrMQhFktwaw9saBSA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co wss://civora-oda-768582.fly.dev; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-WLOwKMvao8DrH08upfT7Xn1tMLylbxtOCYLnunpmKAM=' 'sha256-CscW54iAQdr04UgHUohO8wCLxN6ud2q2kYURU70CPj8=' 'sha256-vFefHWQZb/rxLFyC+d1RAVLbpjUcGOe5AYkLgC/v9/0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co wss://civora-oda-768582.fly.dev; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Civora</title>
 <meta name="description" content="Civora: gerçek dünya haritasında, ülkeleri oyuncuların yönettiği strateji oyunu.">
@@ -33,11 +33,73 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
-<link rel="stylesheet" href="stil.css?v=2026-12-23-900d65ab-4b542b4">
+<!-- Açılış perdesi (D-390; 10b_perde.js): stil.css ve oyunun dosyaları inmeden ilk görünen Orvunda Games logosu. Yükleme ekranının biçemi istemci.css'te -->
+<style>
+  .acilis-perde { position: fixed; inset: 0; z-index: 140; overflow: hidden; background: #0C1118; color: #FBF6EA; }
+  .perde-studyo { position: absolute; inset: 0; display: grid; place-items: center; }
+  .perde-studyo div { position: relative; width: min(94vw, 116vh); aspect-ratio: 1100 / 871; }   /* ekranı doldurur: yatay telefonda yüksekliğin %92'si */
+  .perde-studyo img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .perde-studyo img:first-child { clip-path: inset(0 0 30.6% 0); }
+  .perde-studyo img:last-child { clip-path: inset(69.4% 0 0 0); }
+  .perde-yukleme { opacity: 0; visibility: hidden; }
+  .acilis-perde[data-asama="studyo"] .perde-studyo img:first-child { animation: studyo-amblem 2s ease-out both; }
+  .acilis-perde[data-asama="studyo"] .perde-studyo img:last-child { animation: studyo-ad 2s ease-out both; }
+  @keyframes studyo-amblem { 0% { opacity: 0; transform: scale(0.94); } 16% { opacity: 1; transform: none; } 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  @keyframes studyo-ad { 0%, 8% { opacity: 0; transform: translateY(1.4vh); } 26% { opacity: 1; transform: none; } 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .perde-studyo img { transform: none !important; } }
+</style>
 <script type="importmap">{"imports":{"three":"./three/0.160.0/three.module.min.js","three/addons/":"./three/0.160.0/addons/"}}</script>
 </head>
 <body>
+<div class="acilis-perde" id="perde">
+  <div class="perde-studyo"><div role="img" aria-label="Orvunda Games"><img src="img/orvunda_games.webp" alt="" fetchpriority="high"><img src="img/orvunda_games.webp" alt=""></div></div>
+  <div class="perde-yukleme">
+    <img class="perde-resim" data-src="img/acilis_yatay.webp" alt="">
+    <div class="perde-ic">
+      <span class="perde-ad"><img src="img/amblem.png" alt="" width="72" height="72"><b>CİVORA</b></span>
+      <div class="yukleme-cubuk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="perde-yazi"><i></i></div>
+      <p class="yukleme-yazi"><span id="perde-yazi" role="status">Civora açılıyor…</span><b></b></p>
+    </div>
+  </div>
+</div>
+<script>
+  // Her açılışta önce stüdyonun logosu (2 sn, tam ekran; resmi 3 sn'de gelmezse atlanır), sonra yükleme ekranı ya da giriş filmi (10b_perde.js; o
+  // dosya inene dek yükleme ekranı). Aynı sekmede yeniden yüklenince (dil, yeni sürüm) logo yinelenmez. Otomasyonda perde yoktur (sınama
+  // civora.perde = "goster" ile açar). Bu betik biçem dosyalarından öncedir: logo onları beklemez.
+  (function () {
+    var P = document.getElementById("perde"), sec = null, gosterildi = false;
+    try {
+      sec = localStorage.getItem("civora.perde");
+      gosterildi = sessionStorage.getItem("civora.studyo") === "1";
+      sessionStorage.setItem("civora.studyo", "1");
+    } catch (e) { /* depolama kapalı */ }
+    if (sec !== "goster" && navigator.webdriver) { P.parentNode.removeChild(P); return; }
+    var C = window.CivoraPerde = { bitti: false, bitince: [], yukleme: yukleme }, logo = P.querySelector(".perde-studyo img"), basladi = false;
+    function yukleme() {
+      var r = P.querySelector(".perde-resim");
+      if (!r.getAttribute("src")) r.src = r.getAttribute("data-src");
+      P.setAttribute("data-asama", "yukleme");
+    }
+    function bitti() {
+      if (C.bitti) return;
+      C.bitti = true;
+      if (!C.bitince.length) yukleme();
+      for (var i = 0; i < C.bitince.length; i++) C.bitince[i]();
+    }
+    function studyo() {
+      if (basladi || C.bitti) return;
+      basladi = true;
+      P.setAttribute("data-asama", "studyo");
+      setTimeout(bitti, 2000);
+    }
+    if (gosterildi) bitti();
+    else if (logo.complete && logo.naturalWidth) studyo();
+    else { logo.onload = studyo; logo.onerror = bitti; setTimeout(function () { if (!basladi) bitti(); }, 3000); }
+  })();
+</script>
+<!-- Biçem dosyaları perdenin ardında: tarayıcı bunlar inerken perdeyi (logoyu) hemen çizer (head'de olsalar ilk çizimi bekletirlerdi) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
+<link rel="stylesheet" id="stil" href="stil.css?v=2026-12-23-2650bed9-6e77dc1c">
 <div id="uygulama" aria-live="polite">
   <div class="baslangic" id="baslangic">
     <img src="img/amblem.png" alt="" width="72" height="72">
@@ -58,22 +120,33 @@
       oturumlu = !!o && typeof o === "object" && typeof o.access_token === "string" && !!o.access_token;
       if (o !== null && !oturumlu) localStorage.removeItem("civora.oturum");
     } catch (e) { /* depolama kapalı veya oturum bozuk: yalnız açılış */ }
-    var t = String((navigator.languages && navigator.languages[0]) || navigator.language || "tr").toLowerCase();
-    var en = s === "en" || (s !== "tr" && t.indexOf("tr") !== 0);
-    if (en) { document.documentElement.lang = "en"; document.getElementById("baslangic-yazi").textContent = "Loading Civora…"; }
+    // Dil: 00_dil.js ile aynı kural (bu cihazda seçilen; yoksa cihazın dil listesindeki ilk bilinen; yoksa İngilizce). Tablo derlemede yazılır.
+    var D = {"diller":{"tr":["Civora açılıyor…","Civora açılıyor… bağlantın yavaş görünüyor.",0],"en":["Loading Civora…","Loading Civora… your connection seems slow.",0],"es":["Cargando Civora…","Cargando Civora… tu conexión parece lenta.",0],"pt":["Carregando Civora…","Carregando Civora… sua conexão parece lenta.",0],"de":["Civora wird geladen…","Civora wird geladen… deine Verbindung scheint langsam zu sein.",0],"fr":["Chargement de Civora…","Chargement de Civora… la connexion semble lente.",0],"it":["Caricamento di Civora…","Caricamento di Civora… la connessione sembra lenta.",0],"nl":["Civora laden…","Civora laden… je verbinding lijkt traag.",0],"pl":["Civora się ładuje…","Civora się ładuje… twoje połączenie wydaje się wolne.",0],"ro":["Se încarcă Civora…","Se încarcă Civora… conexiunea pare lentă.",0],"hu":["Civora betöltése…","Civora betöltése… úgy tűnik, lassú a kapcsolatod.",0],"cs":["Civora se načítá…","Civora se načítá… tvé připojení vypadá pomalé.",0],"hr":["Civora se učitava…","Civora se učitava… veza se čini sporom.",0],"sr":["Civora se učitava…","Civora se učitava… veza deluje sporo.",0],"bg":["Civora се зарежда…","Civora се зарежда… връзката ти изглежда бавна.",0],"el":["Το Civora φορτώνει…","Το Civora φορτώνει… η σύνδεσή σου φαίνεται αργή.",0],"ru":["Загрузка Civora…","Загрузка Civora… соединение, похоже, медленное.",0],"uk":["Civora завантажується…","Civora завантажується… зв’язок, здається, повільний.",0],"sv":["Civora laddas…","Civora laddas… din anslutning verkar långsam.",0],"da":["Civora indlæses…","Civora indlæses… din forbindelse virker langsom.",0],"no":["Laster Civora…","Laster Civora… forbindelsen din virker treg.",0],"fi":["Civora latautuu…","Civora latautuu… yhteytesi vaikuttaa hitaalta.",0],"ar":["جارٍ تحميل Civora…","جارٍ تحميل Civora… يبدو أن اتصالك بطيء.",1],"ja":["Civoraを読み込み中…","Civoraを読み込み中…接続が遅いようです。",0],"ko":["Civora 불러오는 중…","Civora 불러오는 중… 연결이 느린 것 같아요.",0]},"yakin":{"nb":"no","nn":"no","bs":"hr","cnr":"sr","sh":"sr","me":"sr","mo":"ro","be":"ru","ca":"es","gl":"es","eu":"es"}};
+    var bilinen = function (x) { var k = String(x || "").toLowerCase().split(/[-_]/)[0]; k = D.yakin[k] || k; return D.diller[k] ? k : null; };
+    var cihaz = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]), dil = s && D.diller[s] ? s : null;
+    for (var c = 0; !dil && c < cihaz.length; c++) dil = bilinen(cihaz[c]);
+    if (!dil) dil = cihaz.length && cihaz[0] ? "en" : "tr";
+    if (dil !== "tr") {
+      document.documentElement.lang = dil;
+      document.getElementById("baslangic-yazi").textContent = D.diller[dil][0];
+      var py = document.getElementById("perde-yazi");
+      if (py) py.textContent = D.diller[dil][0];
+      // Sağdan sola yazılan dil (Arapça): aynalanmış stil dosyası
+      if (D.diller[dil][2]) { document.documentElement.dir = "rtl"; var st = document.getElementById("stil"); st.href = st.href.replace("stil.css", "stil_rtl.css"); }
+    }
     if (oturumlu) {
-      var onYukle = en ? ["veri/en.js", "app.js"] : ["app.js"];
+      var onYukle = dil !== "tr" ? ["dil/" + dil + ".js", "app.js"] : ["app.js"];
       for (var j = 0; j < onYukle.length; j++) {
         var l = document.createElement("link");
-        l.rel = "preload"; l.as = "script"; l.href = onYukle[j] + "?v=2026-12-23-900d65ab-4b542b4";
+        l.rel = "preload"; l.as = "script"; l.href = onYukle[j] + "?v=2026-12-23-2650bed9-6e77dc1c";
         document.head.appendChild(l);
       }
     }
-    var parcalar = en ? [["veri/en_acilis.js", "en_acilis"], ["acilis.js", "acilis"]]
-                      : [["acilis.js", "acilis"]];
+    var parcalar = dil !== "tr" ? [["dil/" + dil + "_acilis.js", "dil_acilis"], ["acilis.js", "acilis"]]
+                                : [["acilis.js", "acilis"]];
     for (var i = 0; i < parcalar.length; i++) {
       var b = document.createElement("script");
-      b.src = parcalar[i][0] + "?v=2026-12-23-900d65ab-4b542b4";
+      b.src = parcalar[i][0] + "?v=2026-12-23-2650bed9-6e77dc1c";
       b.async = false;
       b.setAttribute("data-parca", parcalar[i][1]);
       b.onerror = function () { this.setAttribute("data-parca-durum", "hata"); };
@@ -82,13 +155,14 @@
     // Yavaş bağlantı (D-246; TEK-12): açılış parçası 10 saniyede gelmediyse yazı söyler (oyun dosyasının ilerlemesini açılış gösterir)
     setTimeout(function () {
       var y = document.getElementById("baslangic-yazi");
-      if (y && typeof Parcalar === "undefined") y.textContent = en ? "Loading Civora… your connection seems slow." : "Civora açılıyor… bağlantın yavaş görünüyor.";
+      if (y && typeof Parcalar === "undefined") y.textContent = D.diller[dil][1];
+      if ((y = document.getElementById("perde-yazi")) && typeof Parcalar === "undefined") y.textContent = D.diller[dil][1];
     }, 10000);
   })();
 </script>
 <div class="tostlar" id="tostlar" role="status" aria-live="polite"></div>
 <noscript><p class="noscript">Civora'yı oynamak için tarayıcında JavaScript açık olmalı. · <span lang="en">To play Civora, JavaScript must be enabled in your browser.</span></p></noscript>
-<!-- Açılış betiği yalnız acilis.js'i ekler. app.js ve İngilizce katalog oturumdan sonra, uc.js ise 3B gerektiğinde
+<!-- Açılış betiği yalnız acilis.js'i ekler. app.js ve dilin kalan kataloğu oturumdan sonra, uc.js ise 3B gerektiğinde
      00a_parcalar.js tarafından yüklenir. Dönen oyuncunun dosyaları önceden indirilir. -->
 </body>
 </html>

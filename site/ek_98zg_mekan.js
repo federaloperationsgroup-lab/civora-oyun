@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98zg_mekan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (ek_98zg_mekan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/mekanlar",{async ac(kap){let r=null,hata=null;const bildiri=mekanBildiri;mekanBildiri=null,await Durum.kurallar().catch(()=>null);async function yukle(){try{r=await MekanYolu.burada(),
 hata=null}catch(e){hata=e}}function ciz(){if(hata&&!r){kap.innerHTML=`<div class="sayfa"><div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(hata))}</span></div>
           <button class="dugme ikincil" style="margin-top:14px" id="mekan-yeniden">${\u00E7("Yeniden dene")}</button></div>`,$("#mekan-yeniden",kap).onclick=()=>tazele();return}const sis=r.system,venues=r.
@@ -127,8 +127,8 @@ v><span class="ik-kutu">${ikon("wallet")}</span></div>
             <p class="kucuk">${esc(\u00E7("Hesab\u0131nda {kr} kredi var.",{kr:kr(krediVar())}))}</p></div>`:`<p class="kucuk">${\u00E7("Kasaya yaln\u0131z sahibi koyar ve \xE7eker.")}</p>`}</section>`}
 function tezgahHtml(m,sahibi){return`<section class="kart" id="mekanim-tezgah"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Tezg\xE2h")}</p><h2 class="b2">${esc(\u00E7("{n} / {m} erzak",{n:sayi(
 m.stock??0),m:sayi(m.stock_max??0)}))}</h2></div><span class="ik-kutu">${ikon("croissant")}</span></div>
-        <p class="kucuk">${esc(\u00E7("Yiyecek (tost, simit, at\u0131\u015Ft\u0131rmal\u0131k, kahvalt\u0131) sat\u0131l\u0131nca tezg\xE2htan bir erzak t\xFCkenir. Tezg\xE2ha \xE7antandan koyars\u0131n; mek\xE2n\u0131n \u015Fehrinde olmal\u0131s\u0131n. \xC7antanda {n} erzak.",
-{n:sayi(Durum.stok("erzak@1"))}))}</p>
+        <p class="kucuk">${esc(\u00E7("Yiyecek (tost, {lezzet}, at\u0131\u015Ft\u0131rmal\u0131k, kahvalt\u0131) sat\u0131l\u0131nca tezg\xE2htan bir erzak t\xFCkenir. Tezg\xE2ha \xE7antandan koyars\u0131n; mek\xE2n\u0131n \u015Fehrinde olmal\u0131s\u0131n. \xC7antanda {n} erza\
+k.",{n:sayi(Durum.stok("erzak@1")),lezzet:yerelLezzetAdi()}))}</p>
         <div class="form mekanim-form" data-mekanim-tezgah><label class="alan"><span>${\u00E7("Adet")}</span><input name="adet" inputmode="numeric" autocomplete="off" placeholder="${\u00E7("\xD6rn. 10")}\
 "></label>
           <div class="satir" style="flex-wrap:wrap;gap:8px"><button class="dugme kucuk-d" type="button" data-tezgah="koy">${ikon("plus")}${\u00E7("Tezg\xE2ha koy")}</button>
@@ -302,4 +302,4 @@ name,govde:`<p class="aciklama">${\u00E7("Mek\xE2n kapan\u0131r ve geri a\xE7\u0
 {ad:\u00E7("Kapat"),sinif:"mercan",ikon:"x",is:()=>mekanIsle(null,async()=>{await MekanYolu.kapat(v.venue_id),tost(\u00E7("Mek\xE2n\u0131n kapand\u0131: {ad}.",{ad:v.name}),"x"),Durum.ozet().catch(()=>{});
 try{sessionStorage.removeItem("civora.mekanim")}catch{}Kabuk.git("sehir/mekanlar")})}]})})}const tazele=tazeleyici(async()=>{await yukle(),ciz()}),arkaTazele=tazeleyici(async()=>{if(await yukle(),kirli){
 bekleyen=!0;return}ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^venue\./.test(olay)&&tazeleIste()}),saat=setInterval(()=>{!document.hidden&&!$(":focus",kap)&&tazeleIste()},6e4);
-return()=>{b1(),clearInterval(saat),kap.removeEventListener("input",degisti),kap.removeEventListener("change",degisti)}}}),Parcalar.tamam("ek_98zg_mekan","2026-12-23-900d65ab-4b542b4");
+return()=>{b1(),clearInterval(saat),kap.removeEventListener("input",degisti),kap.removeEventListener("change",degisti)}}}),Parcalar.tamam("ek_98zg_mekan","2026-12-23-2650bed9-6e77dc1c");
