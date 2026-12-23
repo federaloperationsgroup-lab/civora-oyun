@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (uc_94l_senlik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2e181e09-572ef55a (uc_94l_senlik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function senlikKur(THREE,sahne,o){const grup=new THREE.Group;grup.visible=!1,grup.name="senlik",sahne.add(grup);const S=MEYDAN_SENLIK,m4=new THREE.Matrix4,q=new THREE.Quaternion,e=new THREE.Euler,v=new THREE.
 Vector3,sv=new THREE.Vector3,renk=new THREE.Color;function agKur(parcalar2){let n=0;for(const g of parcalar2)n+=g.attributes.position.count;const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(
 n*3);let k=0;for(const g of parcalar2)g.computeVertexNormals(),pos.set(g.attributes.position.array,k*3),nor.set(g.attributes.normal.array,k*3),col.set(g.attributes.color.array,k*3),k+=g.attributes.position.
@@ -31,8 +31,8 @@ computeBoundingSphere(),grup.add(ampuller);const G=yerler.gucolcer,gulle=o.golge
 metalness:.2})));gulle.name="senlik_gulle",gulle.position.set(0,G_TABAN,RAY_Z),G.add(gulle);const parilti=(()=>{const t=o.tuvalDoku(64,64),g=t.g,r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(
 0,"rgba(255,247,214,1)"),r.addColorStop(.35,"rgba(255,214,120,0.75)"),r.addColorStop(1,"rgba(255,200,90,0)"),g.fillStyle=r,g.fillRect(0,0,64,64),t.t.needsUpdate=!0;const s=new THREE.Sprite(new THREE.SpriteMaterial(
 {map:t.t,transparent:!0,depthWrite:!1,blending:THREE.AdditiveBlending}));return s.visible=!1,s.renderOrder=6,s.position.set(0,3.32,RAY_Z+.05),G.add(s),s})(),YUKSEKLIK={kusursuz:1,yesil:.74,sari:.48,iska:.18};
-let atis=null,zilSayisi=0;const ORKESTRA=[{eylem:"prova",look:{ten:2,sacRenk:0,sac:"kisa",sakal:"biyik",yuz:"neseli",beden:"orta",kiyafet:"yelek",renk:2,zemin:0}},{eylem:"darbukaCal",look:{ten:3,sacRenk:1,
-sac:"kivircik",sakal:"yok",yuz:"gulec",beden:"iri",kiyafet:"gunluk",renk:4,zemin:0}},{eylem:"klarnetCal",look:{ten:1,sacRenk:2,sac:"yan",sakal:"sakal",yuz:"neseli",beden:"ince",kiyafet:"takim",renk:1,
+let atis=null,zilSayisi=0;const ORKESTRA=[{eylem:"prova",look:{ten:2,sacRenk:0,sac:"kisa",sakal:"biyik",yuz:"e_sakin",beden:"orta",kiyafet:"yelek",renk:2,zemin:0}},{eylem:"darbukaCal",look:{ten:3,sacRenk:1,
+sac:"kivircik",sakal:"yok",yuz:"k_gulec",beden:"iri",kiyafet:"gunluk",renk:4,zemin:0}},{eylem:"klarnetCal",look:{ten:1,sacRenk:2,sac:"yan",sakal:"sakal",yuz:"e_kararli",beden:"ince",kiyafet:"takim",renk:1,
 zemin:0}}],orkestra=[];function orkestraKur(){orkestra.length||typeof figurParcasi!="function"||ORKESTRA.forEach((c,i)=>{const fp=figurParcasi(THREE);fp.grup.scale.setScalar(o.olcek),fp.kur({ad:"",gorunus:c.
 look,ulke:null,rutbe:{sira:0,sayi:12},ek:null});const kok=new THREE.Group;kok.add(fp.grup);const[x,z]=S.orkestra[i];kok.position.set(x,o.sahneYuk+.03,z),kok.rotation.y=i===0?.25:i===2?-.25:0,kok.visible=
 !1,kok.name="senlik_orkestra",grup.add(kok),orkestra.push({fp,kok,eylem:c.eylem})})}let orkestraTam=!1,acik=!1,sahneBos=!0,gece=0;const api={grup,yerler,get acik(){return acik},get orkestraTam(){return orkestraTam},
@@ -46,4 +46,4 @@ s>=0&&s<1.2?ust:G_TABAN,s>=1.2&&(atis=null);else if(s<0)h=G_TABAN;else if(s<CIK)
 IN;h=ust+(G_TABAN-ust)*u*u}else atis=null;const tepe=s>=(o.hareketAzalt?0:CIK);atis&&!atis.vurdu&&s>=0&&(atis.vurdu=!0,atis.ses?.("tokmak_vur",1)),atis&&atis.zil&&!atis.caldi&&tepe&&(atis.caldi=!0,zilSayisi++,
 atis.ses?.("guc_zil",.9)),gulle.position.y=h;const pz=atis&&atis.zil&&tepe?(s-(o.hareketAzalt?0:CIK))/.7:1;parilti.visible=pz<1&&!o.hareketAzalt,parilti.visible&&(parilti.material.opacity=1-pz*pz,parilti.
 scale.setScalar(.5+pz*1.2)),surer=!0}else parilti.visible&&(parilti.visible=!1);return surer},get durum(){return{acik,orkestra:orkestraTam?orkestra.filter(c=>c.kok.visible).length:0,ampul:ampulYer.length,
-ucgen,gulle:Math.round(gulle.position.y*100)/100,parilti:parilti.visible,atis:!!atis,zil:zilSayisi}}};return api}Parcalar.tamam("uc_94l_senlik3b","2026-12-22-1b2cdcc4-e6b5e5e3");
+ucgen,gulle:Math.round(gulle.position.y*100)/100,parilti:parilti.visible,atis:!!atis,zil:zilSayisi}}};return api}Parcalar.tamam("uc_94l_senlik3b","2026-12-23-2e181e09-572ef55a");

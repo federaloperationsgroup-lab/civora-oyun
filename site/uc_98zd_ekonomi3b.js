@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (uc_98zd_ekonomi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2e181e09-572ef55a (uc_98zd_ekonomi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const EKONOMI_TEZGAH=[[-5.4,-.95,.35],[-4.05,-1.5,.15],[-2.75,-1.8,.06]],EKONOMI_RENK={hazine:"#D9A548",belediye:"#367F70",ithalat:"#23395B",ihracat:"#C65A3B"};function ekonomi3bKur(THREE,cizici){if(!cizici.
 kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,90);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={
 ulke:null,alisveris:0,hacim:0,sonSaat:0,enCok:[],son:[],hazine:0,belediye:0,vergiGun:{},vergiSaat:{},kamyonHazine:0,kamyonBelediye:0,ithalat:0,ihracat:0,ortaklar:[],siparis:0,stok:[],gece:0};const dinleyici={},
@@ -58,27 +58,27 @@ y[i+1][0]-y[i][0],y[i+1][1]-y[i][1])]}s-=L}return[y[0][0],y[0][1],0]},kargoKamyo
 2;j++)k.add(sandik(null,.14+j*.24,.54,0,.2));const bayrakMat=new THREE.MeshStandardMaterial({color:"#87938C",side:THREE.DoubleSide,roughness:.7}),bayrak=new THREE.Mesh(new THREE.PlaneGeometry(.3,.2),bayrakMat);
 bayrak.position.set(.5,.95,0),k.add(bayrak,kutu(.02,.45,.02,demir,.35,.52,0)),k.visible=!1,sahne.add(k),kargoKamyonlari.push({k,ith,bayrakMat,bayrak,faz:i%4*.25})}const kalabalik=kalabalikKur(THREE,16);
 sahne.add(kalabalik.grup);let kalabalikAnahtar="";function kisileriYaz(){const liste=[];tezgahlar.forEach((t,i)=>{const[x,z]=tezgahNoktasi(i,0,-.6);liste.push({x,z,yon:EKONOMI_TEZGAH[i][2],eylem:"bekl\
-e",olcek:.9,giysi:CARSI_TENTE[(i*2+3)%8],faz:i*.21})});for(let k=0;k<Math.min(10,d.sonSaat);k++){const i=k%tezgahlar.length,[x0,z0]=tezgahNoktasi(i,-.3+k%3*.3,.75),yol=[[x0,z0],[x0+1.4,z0+.9],[x0+2.6,
-z0+.4],[x0+1.2,z0-.1],[x0,z0]];liste.push({eylem:"yuru",yol,hiz:.3+k%4*.05,olcek:.85,faz:k*.137})}const ka=JSON.stringify(liste.map(x=>[x.x,x.z,x.eylem,x.yol?.[0]]));ka!==kalabalikAnahtar&&(kalabalikAnahtar=
-ka,kalabalik.yaz(liste))}const karis=(a,b,t)=>"#"+[0,2,4].map(i=>Math.round(parseInt(a.slice(1+i,3+i),16)*(1-t)+parseInt(b.slice(1+i,3+i),16)*t).toString(16).padStart(2,"0")).join(""),lambaIsik=new THREE.
-PointLight("#FFD08A",0,18,1.4);lambaIsik.position.set(.5,3.2,.2),sahne.add(lambaIsik);function geceUygula(){const g=d.gece??0;gunes.intensity=2.2*(1-g*.85),yari.intensity=1.25-g*.42;const yan=g>.45?Math.
-min(1,(g-.45)/.3):0;lambaIsik.intensity=yan*3.2;for(const t of tezgahlar)t.fener.material.emissiveIntensity=yan*1.8;yolMat.color.set(karis("#4B4F52","#2A2E33",g))}function yaz(){tezgahlar.forEach((t,i)=>{
-const u=d.enCok[i]??null,n=u?Math.min(4,1+Math.floor(Math.log2(Math.max(1,Number(u.qty)))/2)):0,ka=`${u?.asset??""}|${n}`;if(ka!==t.anahtar){t.anahtar=ka,t.sandiklar.clear();for(let k=0;k<n;k++)t.sandiklar.
-add(sandik(u.asset.split("@")[0],-.45+k*.32,.82,.02,.3))}}),panoCiz(),kayanCiz(),tabelaCiz(),altinYaz(),kisileriYaz(),belediyeBayrak.material.color.set(d.ulke?ulkeRenk(d.ulke):"#87938C"),vergiKamyonlari.
-forEach((v,i)=>{v.k.visible=v.hz?i<d.kamyonHazine:i-4<d.kamyonBelediye});const ortak=i=>d.ortaklar[i%Math.max(1,d.ortaklar.length)]?.country_id??null;kargoKamyonlari.forEach((v,i)=>{const n=v.ith?Math.
-min(4,d.ithalat):Math.min(4,d.ihracat);v.k.visible=(v.ith?i:i-4)<n;const u=ortak(i);v.bayrakMat.color.set(u?ulkeRenk(u):"#87938C")}),geceUygula(),kapEl&&Object.assign(kapEl.dataset,api.durum),kirli=!0}
-function araclariYerlestir(t){const duruk=hareketAzalt;for(const[i,v]of vergiKamyonlari.entries()){if(!v.k.visible)continue;const y=VERGI_YOL[v.hz?"hazine":"belediye"],f=duruk?.2+i%4*.18:((t/22+v.faz)%
-1+1)%1,u=f<.5?f*2:(1-f)*2,[x,z,yon]=yolNokta(y,Math.min(.999,u));v.k.position.set(x,0,z),v.k.rotation.y=yon+Math.PI/2+(f<.5?0:Math.PI),v.k.children.at(-1).visible=f<.5}for(const[i,v]of kargoKamyonlari.
-entries()){if(!v.k.visible)continue;const f=duruk?.15+i%4*.2:((t/18+v.faz)%1+1)%1,x=v.ith?-KG/2-1.5+f*(KG/2+1.5):f*(KG/2+2.5);v.k.position.set(x,0,YOL_Z+(v.ith?-.22:.22)),v.k.rotation.y=Math.PI,v.bayrak.
-rotation.y=duruk?0:Math.sin(t*3+i)*.25}}const YON=new THREE.Vector3(0,.7,1).normalize(),YON_DAR=new THREE.Vector3(0,1,1).normalize();function kameraKur(){kamera.aspect=w/h;const dar=w/h<1.5,[x0,x1]=dar?
-[-4.8,6]:[-KG/2,KG/2],n=[[x0,-.14,YOL_Z+.5],[x1,-.14,YOL_Z+.5],[x0,1.9,-KD/2],[x1,2.2,-KD/2],[0,3.9,PZ]].map(([x,y,z])=>new THREE.Vector3(x,y,z));kameraSigdir(THREE,kamera,n,dar?YON_DAR:YON,{x:.97,ust:.95,
-alt:-.95}),kirli=!0}const isin=new THREE.Raycaster,imlec=new THREE.Vector2,hedefler=()=>[...tezgahlar.map(t=>[t.g,"pazar"]),[hazineGrup,"hazine"],[kasa,"hazine"],[belediyeGrup,"belediye"],[panoGrup,"p\
-ano"]];tuval.addEventListener("pointerup",e=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();imlec.set((e.clientX-rr.left)/rr.width*2-1,-((e.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(
-imlec,kamera);const h2=hedefler();let o=isin.intersectObjects(h2.map(([g])=>g),!0)[0]?.object;for(;o&&o!==sahne;){const x=h2.find(([g])=>g===o);if(x){dinleyici.sec?.(x[1]);return}o=o.parent}});const api={
-get etiket(){return \u00E7("Ekonomi panosu (3B): tezg\xE2hlar, pano, hazine ve belediye, vergi kamyonlar\u0131, d\u0131\u015F ticaret")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?
-1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(
-x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kirli=!0},get durum(){return{alisveris:String(d.alisveris),kamyonHazine:String(d.kamyonHazine),kamyonBelediye:String(d.kamyonBelediye),ithalat:String(
-Math.min(4,d.ithalat)),ihracat:String(Math.min(4,d.ihracat)),altin:String(ekonomiAltin(d.hazine)),hazine:String(d.hazine),enCok:d.enCok[0]?.asset??""}},get cizimSayisi(){let n=0;return sahne.traverseVisible(
-o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y},yaz()},kalite(k){gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){gorunur&&
-(hareketAzalt||(kalabalik.guncelle(t),kayan.t.offset.x=t*.035%1,belediyeBayrak.rotation.y=Math.sin(t*2.6)*.25),araclariYerlestir(t),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}
-Parcalar.tamam("uc_98zd_ekonomi3b","2026-12-22-1b2cdcc4-e6b5e5e3");
+e",olcek:.9,tip:"esnaf",giysi:CARSI_TENTE[(i*2+3)%8],faz:i*.21})});for(let k=0;k<Math.min(10,d.sonSaat);k++){const i=k%tezgahlar.length,[x0,z0]=tezgahNoktasi(i,-.3+k%3*.3,.75),yol=[[x0,z0],[x0+1.4,z0+
+.9],[x0+2.6,z0+.4],[x0+1.2,z0-.1],[x0,z0]];liste.push({eylem:"yuru",yol,hiz:.3+k%4*.05,olcek:.85,faz:k*.137})}const ka=JSON.stringify(liste.map(x=>[x.x,x.z,x.eylem,x.yol?.[0]]));ka!==kalabalikAnahtar&&
+(kalabalikAnahtar=ka,kalabalik.yaz(liste))}const karis=(a,b,t)=>"#"+[0,2,4].map(i=>Math.round(parseInt(a.slice(1+i,3+i),16)*(1-t)+parseInt(b.slice(1+i,3+i),16)*t).toString(16).padStart(2,"0")).join(""),
+lambaIsik=new THREE.PointLight("#FFD08A",0,18,1.4);lambaIsik.position.set(.5,3.2,.2),sahne.add(lambaIsik);function geceUygula(){const g=d.gece??0;gunes.intensity=2.2*(1-g*.85),yari.intensity=1.25-g*.42;
+const yan=g>.45?Math.min(1,(g-.45)/.3):0;lambaIsik.intensity=yan*3.2;for(const t of tezgahlar)t.fener.material.emissiveIntensity=yan*1.8;yolMat.color.set(karis("#4B4F52","#2A2E33",g))}function yaz(){tezgahlar.
+forEach((t,i)=>{const u=d.enCok[i]??null,n=u?Math.min(4,1+Math.floor(Math.log2(Math.max(1,Number(u.qty)))/2)):0,ka=`${u?.asset??""}|${n}`;if(ka!==t.anahtar){t.anahtar=ka,t.sandiklar.clear();for(let k=0;k<
+n;k++)t.sandiklar.add(sandik(u.asset.split("@")[0],-.45+k*.32,.82,.02,.3))}}),panoCiz(),kayanCiz(),tabelaCiz(),altinYaz(),kisileriYaz(),belediyeBayrak.material.color.set(d.ulke?ulkeRenk(d.ulke):"#8793\
+8C"),vergiKamyonlari.forEach((v,i)=>{v.k.visible=v.hz?i<d.kamyonHazine:i-4<d.kamyonBelediye});const ortak=i=>d.ortaklar[i%Math.max(1,d.ortaklar.length)]?.country_id??null;kargoKamyonlari.forEach((v,i)=>{
+const n=v.ith?Math.min(4,d.ithalat):Math.min(4,d.ihracat);v.k.visible=(v.ith?i:i-4)<n;const u=ortak(i);v.bayrakMat.color.set(u?ulkeRenk(u):"#87938C")}),geceUygula(),kapEl&&Object.assign(kapEl.dataset,
+api.durum),kirli=!0}function araclariYerlestir(t){const duruk=hareketAzalt;for(const[i,v]of vergiKamyonlari.entries()){if(!v.k.visible)continue;const y=VERGI_YOL[v.hz?"hazine":"belediye"],f=duruk?.2+i%
+4*.18:((t/22+v.faz)%1+1)%1,u=f<.5?f*2:(1-f)*2,[x,z,yon]=yolNokta(y,Math.min(.999,u));v.k.position.set(x,0,z),v.k.rotation.y=yon+Math.PI/2+(f<.5?0:Math.PI),v.k.children.at(-1).visible=f<.5}for(const[i,
+v]of kargoKamyonlari.entries()){if(!v.k.visible)continue;const f=duruk?.15+i%4*.2:((t/18+v.faz)%1+1)%1,x=v.ith?-KG/2-1.5+f*(KG/2+1.5):f*(KG/2+2.5);v.k.position.set(x,0,YOL_Z+(v.ith?-.22:.22)),v.k.rotation.
+y=Math.PI,v.bayrak.rotation.y=duruk?0:Math.sin(t*3+i)*.25}}const YON=new THREE.Vector3(0,.7,1).normalize(),YON_DAR=new THREE.Vector3(0,1,1).normalize();function kameraKur(){kamera.aspect=w/h;const dar=w/
+h<1.5,[x0,x1]=dar?[-4.8,6]:[-KG/2,KG/2],n=[[x0,-.14,YOL_Z+.5],[x1,-.14,YOL_Z+.5],[x0,1.9,-KD/2],[x1,2.2,-KD/2],[0,3.9,PZ]].map(([x,y,z])=>new THREE.Vector3(x,y,z));kameraSigdir(THREE,kamera,n,dar?YON_DAR:
+YON,{x:.97,ust:.95,alt:-.95}),kirli=!0}const isin=new THREE.Raycaster,imlec=new THREE.Vector2,hedefler=()=>[...tezgahlar.map(t=>[t.g,"pazar"]),[hazineGrup,"hazine"],[kasa,"hazine"],[belediyeGrup,"bele\
+diye"],[panoGrup,"pano"]];tuval.addEventListener("pointerup",e=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();imlec.set((e.clientX-rr.left)/rr.width*2-1,-((e.clientY-rr.top)/rr.height)*
+2+1),isin.setFromCamera(imlec,kamera);const h2=hedefler();let o=isin.intersectObjects(h2.map(([g])=>g),!0)[0]?.object;for(;o&&o!==sahne;){const x=h2.find(([g])=>g===o);if(x){dinleyici.sec?.(x[1]);return}
+o=o.parent}});const api={get etiket(){return \u00E7("Ekonomi panosu (3B): tezg\xE2hlar, pano, hazine ve belediye, vergi kamyonlar\u0131, d\u0131\u015F ticaret")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||
+hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{
+gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kirli=!0},get durum(){return{alisveris:String(d.alisveris),kamyonHazine:String(d.kamyonHazine),kamyonBelediye:String(d.kamyonBelediye),
+ithalat:String(Math.min(4,d.ithalat)),ihracat:String(Math.min(4,d.ihracat)),altin:String(ekonomiAltin(d.hazine)),hazine:String(d.hazine),enCok:d.enCok[0]?.asset??""}},get cizimSayisi(){let n=0;return sahne.
+traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y},yaz()},kalite(k){gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){
+gorunur&&(hareketAzalt||(kalabalik.guncelle(t),kayan.t.offset.x=t*.035%1,belediyeBayrak.rotation.y=Math.sin(t*2.6)*.25),araclariYerlestir(t),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}
+Parcalar.tamam("uc_98zd_ekonomi3b","2026-12-23-2e181e09-572ef55a");

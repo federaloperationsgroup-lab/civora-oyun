@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (uc_70_sokak3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2e181e09-572ef55a (uc_70_sokak3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sokak3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,80);let w=1,h=1,
 kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={ilanlar:[],polis:0,jandarma:0,kacak:0,benimKamyon:!1,gece:0};const dinleyici={},etkinMi=()=>cizici.etkin===api,M=(renk,ek={})=>new THREE.MeshStandardMaterial(
 {color:renk,roughness:.8,...ek}),golgeli=m=>(m.castShadow=!0,m.receiveShadow=!0,m),kutu=(gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=golgeli(new THREE.Mesh(new THREE.BoxGeometry(gx,gy,gz),mat));return m.position.
@@ -31,21 +31,21 @@ return;t.anahtar=anahtar,t.sandiklar.clear();const urun=l.asset.split("@")[0],ma
 k/2)*.34,.02),s.add(kutu(.32,.32,.32,sandikMat)),mat){const e=new THREE.Mesh(etiketGeo,mat);e.position.set(0,.16,.165),s.add(e)}t.sandiklar.add(s)}t.g.userData.ilan=l.id,t.g.traverse(o=>{o.userData.ilan=
 l.id})})}const kalabalik=kalabalikKur(THREE,12);sahne.add(kalabalik.grup);let kisiAnahtar="";function kisileriYaz(){const polisN=Math.min(3,d.polis),anahtar=`${d.ilanlar.length}|${polisN}`;if(anahtar===
 kisiAnahtar)return;kisiAnahtar=anahtar;const liste=[];d.ilanlar.slice(0,SOKAK_TEZGAH.length).forEach((l,i)=>{liste.push({x:SOKAK_TEZGAH[i]+.42,z:-1.32,yon:polisN?.9:0,eylem:"bekle",olcek:.95,giysi:"#2\
-A2A30",alt:"#1E1E22",kapuson:"#2A2A30",faz:i*.31})});for(let k=0;k<polisN;k++)liste.push({x:5.9+k%2*.5,z:.9-k*.55,yon:-Math.PI/2-.3,eylem:"bekle",olcek:.92,giysi:"#1F2A44",alt:"#1A2236",sapka:"#1F2A44",
-faz:k*.4});kalabalik.yaz(liste)}const ARABA_OLCEK=1.5/1.25,MODEL_LAMBA=[-.01,.54],KAMYON_OLCEK=2.2/1.9,MODEL_KASA=.437*KAMYON_OLCEK,HAKI=new THREE.Color("#7F9468"),modelli=yerModelleri(THREE,{kalite:typeof Gorunum==
-"object"?Gorunum.kalite():"orta",kirlet:()=>{kirli=!0}}),tekerMat=M("#16161A"),arabaKod=(k,govde,ust)=>{k.add(kutu(1.5,.42,.75,M(govde,{roughness:.5}),0,.12,0),kutu(.8,.32,.7,M(ust,{roughness:.4}),-.1,
-.54,0));for(const x of[-.5,.5])for(const z of[-.36,.36]){const t=golgeli(new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.1,12).rotateX(Math.PI/2),tekerMat));t.position.set(x,.15,z),k.add(t)}},polisArabalari=[
-0,1,2].map(i=>{const g=new THREE.Group,siren=new THREE.Mesh(new THREE.BoxGeometry(.16,.08,.5),new THREE.MeshBasicMaterial({color:"#FF3B30"}));return g.add(siren),g.userData.siren=siren,modelli.kur(g,"\
-karakol_araba",k=>arabaKod(k,"#1F2A44","#EFEDE6"),m=>{m?(siren.scale.set(.09*ARABA_OLCEK/.16,.04*ARABA_OLCEK/.08,.25*ARABA_OLCEK/.5),siren.position.set(MODEL_LAMBA[0]*ARABA_OLCEK,(MODEL_LAMBA[1]+.02)*
-ARABA_OLCEK,0)):(siren.scale.set(1,1,1),siren.position.set(-.1,.74,0))},ARABA_OLCEK),g.position.set(SG/2+1.6+i*.1,0,1.6-i*1.25),g.rotation.y=Math.PI/2,g.visible=!1,sahne.add(g),g}),jandarma=new THREE.
-Group;modelli.kur(jandarma,"karakol_araba",k=>arabaKod(k,"#46553A","#E9E6DA"),(m,model)=>{!m||model.userData.haki||(model.userData.haki=!0,model.traverse(o=>{o.isMesh&&(o.material=o.material.clone(),o.
-material.color.multiply(HAKI))}))},ARABA_OLCEK),jandarma.visible=!1,sahne.add(jandarma);const brandaMat=M("#4E4A3A",{roughness:.95}),brandaGeo={govde:new THREE.BoxGeometry(1.08,.42,.8).translate(0,.21,
-0),tepe:new THREE.CylinderGeometry(.4,.4,1.08,14,1,!1,0,Math.PI).rotateZ(Math.PI/2).scale(1,.45,1).translate(0,.42,0)},kamyonYap=()=>{const g=new THREE.Group,isaret=new THREE.Mesh(new THREE.OctahedronGeometry(
-.16,0),new THREE.MeshBasicMaterial({color:"#E2B54A"}));g.add(isaret),g.userData.isaret=isaret;const branda=new THREE.Group;return branda.add(golgeli(new THREE.Mesh(brandaGeo.govde,brandaMat)),golgeli(
-new THREE.Mesh(brandaGeo.tepe,brandaMat))),branda.position.set(-.42,MODEL_KASA,0),g.add(branda),modelli.kur(g,"yol_kamyon",k=>{k.add(kutu(.7,.75,.8,M("#5C6B7A",{roughness:.5}),.85,.15,0),kutu(1.5,.95,
-.85,brandaMat,-.25,.15,0));for(const x of[-.7,.85])for(const z of[-.4,.4]){const t=golgeli(new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.1,12).rotateX(Math.PI/2),tekerMat));t.position.set(x,.17,z),
-k.add(t)}},m=>{branda.visible=m,isaret.position.set(m?-.42:-.25,m?MODEL_KASA+.95:1.45,0)},KAMYON_OLCEK),g.visible=!1,sahne.add(g),g},kamyonlar=[kamyonYap(),kamyonYap()],YON=new THREE.Vector3(0,.55,1).
-normalize(),YON_DAR=new THREE.Vector3(0,.62,1).normalize();let kamAnahtar="";const kamAnahtari=()=>`${Math.max(1,Math.min(SOKAK_TEZGAH.length,d.ilanlar.length))}|${d.polis>0?1:0}`;function kameraKur(){
+A2A30",alt:"#1E1E22",kapuson:"#2A2A30",faz:i*.31})});for(let k=0;k<polisN;k++)liste.push({x:5.9+k%2*.5,z:.9-k*.55,yon:-Math.PI/2-.3,eylem:"bekle",olcek:.92,tip:"asker",giysi:"#1F2A44",alt:"#1A2236",sapka:"\
+#1F2A44",faz:k*.4});kalabalik.yaz(liste)}const ARABA_OLCEK=1.5/1.25,MODEL_LAMBA=[-.01,.54],KAMYON_OLCEK=2.2/1.9,MODEL_KASA=.437*KAMYON_OLCEK,HAKI=new THREE.Color("#7F9468"),modelli=yerModelleri(THREE,
+{kalite:typeof Gorunum=="object"?Gorunum.kalite():"orta",kirlet:()=>{kirli=!0}}),tekerMat=M("#16161A"),arabaKod=(k,govde,ust)=>{k.add(kutu(1.5,.42,.75,M(govde,{roughness:.5}),0,.12,0),kutu(.8,.32,.7,M(
+ust,{roughness:.4}),-.1,.54,0));for(const x of[-.5,.5])for(const z of[-.36,.36]){const t=golgeli(new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.1,12).rotateX(Math.PI/2),tekerMat));t.position.set(x,
+.15,z),k.add(t)}},polisArabalari=[0,1,2].map(i=>{const g=new THREE.Group,siren=new THREE.Mesh(new THREE.BoxGeometry(.16,.08,.5),new THREE.MeshBasicMaterial({color:"#FF3B30"}));return g.add(siren),g.userData.
+siren=siren,modelli.kur(g,"karakol_araba",k=>arabaKod(k,"#1F2A44","#EFEDE6"),m=>{m?(siren.scale.set(.09*ARABA_OLCEK/.16,.04*ARABA_OLCEK/.08,.25*ARABA_OLCEK/.5),siren.position.set(MODEL_LAMBA[0]*ARABA_OLCEK,
+(MODEL_LAMBA[1]+.02)*ARABA_OLCEK,0)):(siren.scale.set(1,1,1),siren.position.set(-.1,.74,0))},ARABA_OLCEK),g.position.set(SG/2+1.6+i*.1,0,1.6-i*1.25),g.rotation.y=Math.PI/2,g.visible=!1,sahne.add(g),g}),
+jandarma=new THREE.Group;modelli.kur(jandarma,"karakol_araba",k=>arabaKod(k,"#46553A","#E9E6DA"),(m,model)=>{!m||model.userData.haki||(model.userData.haki=!0,model.traverse(o=>{o.isMesh&&(o.material=o.
+material.clone(),o.material.color.multiply(HAKI))}))},ARABA_OLCEK),jandarma.visible=!1,sahne.add(jandarma);const brandaMat=M("#4E4A3A",{roughness:.95}),brandaGeo={govde:new THREE.BoxGeometry(1.08,.42,
+.8).translate(0,.21,0),tepe:new THREE.CylinderGeometry(.4,.4,1.08,14,1,!1,0,Math.PI).rotateZ(Math.PI/2).scale(1,.45,1).translate(0,.42,0)},kamyonYap=()=>{const g=new THREE.Group,isaret=new THREE.Mesh(
+new THREE.OctahedronGeometry(.16,0),new THREE.MeshBasicMaterial({color:"#E2B54A"}));g.add(isaret),g.userData.isaret=isaret;const branda=new THREE.Group;return branda.add(golgeli(new THREE.Mesh(brandaGeo.
+govde,brandaMat)),golgeli(new THREE.Mesh(brandaGeo.tepe,brandaMat))),branda.position.set(-.42,MODEL_KASA,0),g.add(branda),modelli.kur(g,"yol_kamyon",k=>{k.add(kutu(.7,.75,.8,M("#5C6B7A",{roughness:.5}),
+.85,.15,0),kutu(1.5,.95,.85,brandaMat,-.25,.15,0));for(const x of[-.7,.85])for(const z of[-.4,.4]){const t=golgeli(new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.1,12).rotateX(Math.PI/2),tekerMat));
+t.position.set(x,.17,z),k.add(t)}},m=>{branda.visible=m,isaret.position.set(m?-.42:-.25,m?MODEL_KASA+.95:1.45,0)},KAMYON_OLCEK),g.visible=!1,sahne.add(g),g},kamyonlar=[kamyonYap(),kamyonYap()],YON=new THREE.
+Vector3(0,.55,1).normalize(),YON_DAR=new THREE.Vector3(0,.62,1).normalize();let kamAnahtar="";const kamAnahtari=()=>`${Math.max(1,Math.min(SOKAK_TEZGAH.length,d.ilanlar.length))}|${d.polis>0?1:0}`;function kameraKur(){
 kamera.aspect=w/h;const dar=w/h<1.5;kamAnahtar=kamAnahtari();const dolu=SOKAK_TEZGAH.slice(0,Math.max(1,Math.min(SOKAK_TEZGAH.length,d.ilanlar.length))),[x0,x1]=dar?[Math.min(-1.8,Math.min(...dolu)-.9),
 d.polis>0?7:Math.max(2.9,Math.max(...dolu)+.9)]:[-SG/2,SG/2+1.8],n=[[x0,0,1.5],[x1,0,1.5],[x0,2.4,-SD/2],[x1,2.4,-SD/2]].map(([a,b,c])=>new THREE.Vector3(a,b,c));kameraSigdir(THREE,kamera,n,dar?YON_DAR:
 YON,dar?{x:.98,ust:.55,alt:-.95}:{x:.98,ust:.95,alt:-.95}),kirli=!0}const isin=new THREE.Raycaster,imlec=new THREE.Vector2;tuval.addEventListener("pointerup",e=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();
@@ -63,4 +63,4 @@ const f=(t*.35+k/4)%1;m.position.set(1.8+Math.sin(t+k)*.1,.1+f*1.6,.75),m.scale.
 a.userData.siren.material.color.set(hareketAzalt?"#3A6BFF":yan?"#FF3B30":"#3A6BFF");if(polisIsik.intensity=polisArabalari[0].visible&&!hareketAzalt?4:0,polisIsik.color.set(yan?"#FF3B30":"#3A6BFF"),jandarma.
 visible){const f=hareketAzalt?.5:t*.12%1;jandarma.position.set(SG/2+2.6,0,3.2-f*6.4),jandarma.rotation.y=Math.PI/2}kamyonlar.forEach((k,i)=>{if(!k.visible)return;const f=hareketAzalt?.35+i*.3:(t*.07+i*
 .5)%1;if(f<.75)k.position.set(-SG/2+.8+f/.75*(SG+1.6),0,.55-i*.05),k.rotation.y=0;else{const u=(f-.75)/.25;k.position.set(SG/2+2.4,0,.55-u*3.4),k.rotation.y=Math.PI/2*Math.min(1,u*3)}}),kirli=!0},cizilmeli(){
-const c=kirli;return kirli=!1,c}};return geceUygula(),api}Parcalar.tamam("uc_70_sokak3b","2026-12-22-1b2cdcc4-e6b5e5e3");
+const c=kirli;return kirli=!1,c}};return geceUygula(),api}Parcalar.tamam("uc_70_sokak3b","2026-12-23-2e181e09-572ef55a");

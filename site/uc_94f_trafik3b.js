@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (uc_94f_trafik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2e181e09-572ef55a (uc_94f_trafik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirTrafik3bKur(THREE,grup,ag,D,{G,M,kendi,yan=1,kalite="orta"}){const GORUS=kalite==="dusuk"?150:kalite==="yuksek"?260:220,TEKER_UZAK=90,_m=new THREE.Matrix4,_m2=new THREE.Matrix4,_q=new THREE.
 Quaternion,_v=new THREE.Vector3,_s=new THREE.Vector3,_c=new THREE.Color,_y=new THREE.Vector3(0,1,0),_x=new THREE.Vector3(1,0,0),_d={};function birlestir(parcalar){const pos=[],nor=[],col=[];for(const[
 g0,renk]of parcalar){const g2=g0.index?g0.toNonIndexed():g0;g2.attributes.normal||g2.computeVertexNormals();const p=g2.attributes.position.array,n=g2.attributes.normal.array,c=g2.attributes.color?.array;
@@ -44,19 +44,25 @@ setUsage(THREE.DynamicDrawUsage);const seritAg=im(G(new THREE.BoxGeometry(1,1,1)
 getContext("2d"),r=g.createRadialGradient(32,26,2,32,32,32);r.addColorStop(0,"rgba(255,236,190,0.9)"),r.addColorStop(.45,"rgba(255,226,160,0.35)"),r.addColorStop(1,"rgba(255,220,150,0)"),g.fillStyle=r,
 g.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(c);return t.colorSpace=THREE.SRGBColorSpace,kendi.doku.add(t),t})(),huzme=im(G(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2)),M("#FFFFFF",{map:isikDokusu,
 transparent:!0,depthWrite:!1,blending:THREE.AdditiveBlending,roughness:1,emissive:"#FFE2A8",emissiveMap:isikDokusu,emissiveIntensity:0,opacity:0}),araclar.length);huzme.receiveShadow=!1,huzme.renderOrder=
-2;const RENK_FAR=new THREE.Color("#FFF4D6"),RENK_STOP=new THREE.Color("#E0281E"),RENK_TAKSI=new THREE.Color("#FFD24A"),RENK_MAVI=new THREE.Color("#2E6BFF"),RENK_KIRMIZI=new THREE.Color("#FF2A2A");let ni=0,
-ns=0,nt=0,nh=0,geceOran=0;const _M0=new THREE.Matrix4,aracMatrisi=(x,z,hx,hz)=>(_q.setFromAxisAngle(_y,Math.atan2(hx,hz)),_M0.compose(_v.set(x,0,z),_q,_s.set(1,1,1))),yerel=(sx,sy,sz,x,y,z)=>_m2.compose(
-_v.set(x,y,z),_q.identity(),_s.set(sx,sy,sz));function aracYaz(a,x,z,hx,hz,yakin,hareket){const t=tipler[BICIM_TUR[a.tur]];if(!t)return;const b=t.b,M0=aracMatrisi(x,z,hx,hz);if(t.boya.setMatrixAt(t.i,
-M0),t.sus.setMatrixAt(t.i,M0),t.cam.setMatrixAt(t.i,M0),t.boya.setColorAt(t.i,_c.set(a.renk)),t.i++,yakin){const don=(a.yuruyus??0)/b.r;for(const u of b.akslar)for(const sg of[1,-1])_q.setFromAxisAngle(
-_x,don),_m2.compose(_v.set(sg*b.iz,b.r,u),_q,_s.set(.21,b.r,b.r)),teker.setMatrixAt(nt++,_m.multiplyMatrices(M0,_m2))}if(!hareket)return;const lamba=(sx,sy,sz,u,v,xx,renk)=>{isik.setMatrixAt(ni,_m.multiplyMatrices(
-M0,yerel(sx,sy,sz,xx,v,u))),isik.setColorAt(ni++,renk)};for(const sg of[1,-1])lamba(.3,.11,.05,b.far.u,b.far.v,sg*b.far.x,RENK_FAR),lamba(.26,.12,.05,b.stop.u,b.stop.v,sg*b.stop.x,RENK_STOP);if(a.tur===
-"taksi"&&lamba(.52,.16,.2,-.25,b.tavan+.1,0,RENK_TAKSI),a.tur==="polis"){lamba(.4,.1,.22,-.2,b.tavan+.07,.21,RENK_MAVI),lamba(.4,.1,.22,-.2,b.tavan+.07,-.21,RENK_KIRMIZI);for(const sg of[1,-1])ns<4&&seritAg.
-setMatrixAt(ns++,_m.multiplyMatrices(M0,yerel(.012,.14,3.6,sg*(b.en/2+.006),.6,0)))}geceOran>.05&&nh<huzme.instanceMatrix.count&&huzme.setMatrixAt(nh++,_m.multiplyMatrices(M0,yerel(3.4,1,7,0,.03,b.boy/
-2+3.4)))}let parkSon=null,parkSay={},parkTeker=0;const _p={},arkada=(kam,x,z,u)=>u>30&&kam.fx!=null&&((x-kam.x)*kam.fx+(z-kam.z)*kam.fz)/u<-.35;function ciz(kam,zorla=!1){if(zorla||!parkSon||Math.hypot(
-kam.x-parkSon.x,kam.z-parkSon.z)>12){parkSon={x:kam.x,z:kam.z};for(const t of Object.values(tipler))t.i=0;nt=0;for(const a of parkta){const u=Math.hypot(a.x-kam.x,a.z-kam.z);u>GORUS||aracYaz(a,a.x,a.z,
-a.hx,a.hz,u<TEKER_UZAK,!1)}parkSay=Object.fromEntries(Object.entries(tipler).map(([k,t])=>[k,t.i])),parkTeker=nt}else{for(const[k,t]of Object.entries(tipler))t.i=parkSay[k]??0;nt=parkTeker}ni=0,ns=0,nh=
-0;for(const a of araclar){sehirTrafikDurus(D,a,_p);const u=Math.hypot(_p.x-kam.x,_p.z-kam.z);u>GORUS||arkada(kam,_p.x,_p.z,u)||aracYaz(a,_p.x,_p.z,_p.hx,_p.hz,u<TEKER_UZAK,!0)}for(const t of Object.values(
-tipler)){for(const m of[t.boya,t.sus,t.cam])m.count=t.i,m.instanceMatrix.needsUpdate=!0;t.boya.instanceColor.needsUpdate=!0}teker.count=nt,teker.instanceMatrix.needsUpdate=!0,isik.count=ni,isik.instanceMatrix.
-needsUpdate=!0,isik.instanceColor.needsUpdate=!0,seritAg.count=ns,seritAg.instanceMatrix.needsUpdate=!0,huzme.count=nh,huzme.instanceMatrix.needsUpdate=!0}function gece(oran){geceOran=oran,isikMat.color.
-setScalar(.5+.55*oran),huzme.material.opacity=.55*oran,huzme.material.emissiveIntensity=.6*oran}return{ciz,gece,get sayi(){return{hareket:araclar.length,park:parkta.length,cizilen:Object.values(tipler).
-reduce((t,x)=>t+x.i,0),teker:nt,isik:ni,huzme:nh,gece:geceOran}}}}Parcalar.tamam("uc_94f_trafik3b","2026-12-22-1b2cdcc4-e6b5e5e3");
+2;let yenile=!1;const yeni=aracKumesi(THREE,grup,{sayilar:Object.fromEntries(Object.keys(BICIM).map(ad=>[ad,say(ad)])),yan,kalite,kendi,hazirOl:()=>{yenile=!0}}),RENK_FAR=new THREE.Color("#FFF4D6"),RENK_STOP=new THREE.
+Color("#E0281E"),RENK_TAKSI=new THREE.Color("#FFD24A"),RENK_MAVI=new THREE.Color("#2E6BFF"),RENK_KIRMIZI=new THREE.Color("#FF2A2A");let ni=0,ns=0,nt=0,nh=0,geceOran=0;const _M0=new THREE.Matrix4,aracMatrisi=(x,z,hx,hz)=>(_q.
+setFromAxisAngle(_y,Math.atan2(hx,hz)),_M0.compose(_v.set(x,0,z),_q,_s.set(1,1,1))),yerel=(sx,sy,sz,x,y,z)=>_m2.compose(_v.set(x,y,z),_q.identity(),_s.set(sx,sy,sz));function direksiyon(a,x,z,hx,hz){if(!trafikIleri(
+D,a,3,_t))return 0;const dx=_t.x-x,dz=_t.z-z;return Math.max(-.55,Math.min(.55,Math.atan2(dx*hz-dz*hx,dx*hx+dz*hz)*1.7))}function aracYaz(a,x,z,hx,hz,u,hareket){const ad=BICIM_TUR[a.tur],t=tipler[ad],
+yakin=u<TEKER_UZAK;if(!t)return;let fren=!1;hareket&&(fren=a.v<.25||a.v<(a.cizV??0)-.012,a.cizV=a.v);const model=yeni?.yaz(ad,a.renk,x,z,hx,hz,u,yakin,hareket?fren?2:1:0,a.tur==="polis"?1:a.tur==="tak\
+si"&&a.renk===SARI?2:0,a.yuruyus??0,hareket&&u<34?direksiyon(a,x,z,hx,hz):0);if(model&&!hareket)return;const b=model?yeniBicim(ad):t.b,M0=aracMatrisi(x,z,hx,hz);if(!model&&(t.boya.setMatrixAt(t.i,M0),
+t.sus.setMatrixAt(t.i,M0),t.cam.setMatrixAt(t.i,M0),t.boya.setColorAt(t.i,_c.set(a.renk)),t.i++,yakin)){const don=(a.yuruyus??0)/b.r;for(const e of b.akslar)for(const sg of[1,-1])_q.setFromAxisAngle(_x,
+don),_m2.compose(_v.set(sg*b.iz,b.r,e),_q,_s.set(.21,b.r,b.r)),teker.setMatrixAt(nt++,_m.multiplyMatrices(M0,_m2))}if(!hareket)return;const lamba=(sx,sy,sz,u2,v,xx,renk)=>{isik.setMatrixAt(ni,_m.multiplyMatrices(
+M0,yerel(sx,sy,sz,xx,v,u2))),isik.setColorAt(ni++,renk)};if(!model)for(const sg of[1,-1])lamba(.3,.11,.05,b.far.u,b.far.v,sg*b.far.x,RENK_FAR),lamba(.26,.12,.05,b.stop.u,b.stop.v,sg*b.stop.x,RENK_STOP);
+if(a.tur==="taksi"&&lamba(.52,.16,.2,-.25,b.tavan+.1,0,RENK_TAKSI),a.tur==="polis"&&(lamba(.4,.1,.22,-.2,b.tavan+.07,.21,RENK_MAVI),lamba(.4,.1,.22,-.2,b.tavan+.07,-.21,RENK_KIRMIZI),!model))for(const sg of[
+1,-1])ns<4&&seritAg.setMatrixAt(ns++,_m.multiplyMatrices(M0,yerel(.012,.14,3.6,sg*(b.en/2+.006),.6,0)));geceOran>.05&&nh<huzme.instanceMatrix.count&&huzme.setMatrixAt(nh++,_m.multiplyMatrices(M0,yerel(
+3.4,1,7,0,.03,b.boy/2+3.4)))}let parkSon=null,parkSay={},parkTeker=0;const _p={},_t={},SARI=SEHIR_TRAFIK.taksi.TUR,bicimler={},yeniBicim=ad=>bicimler[ad]??=(()=>{const v=yeni.olcu(ad);return{boy:v.boy,
+en:v.en,tavan:v.tavan}})(),arkada=(kam,x,z,u)=>u>30&&kam.fx!=null&&((x-kam.x)*kam.fx+(z-kam.z)*kam.fz)/u<-.35;function ciz(kam,zorla=!1){const parkYeni=zorla||yenile||!parkSon||Math.hypot(kam.x-parkSon.
+x,kam.z-parkSon.z)>(yeni?5:12);if(yenile=!1,yeni?.basla(!parkYeni),parkYeni){parkSon={x:kam.x,z:kam.z};for(const t of Object.values(tipler))t.i=0;nt=0;for(const a of parkta){const u=Math.hypot(a.x-kam.
+x,a.z-kam.z);u>GORUS||aracYaz(a,a.x,a.z,a.hx,a.hz,u,!1)}yeni?.parkBitti(),parkSay=Object.fromEntries(Object.entries(tipler).map(([k,t])=>[k,t.i])),parkTeker=nt}else{for(const[k,t]of Object.entries(tipler))
+t.i=parkSay[k]??0;nt=parkTeker}ni=0,ns=0,nh=0;for(const a of araclar){sehirTrafikDurus(D,a,_p);const u=Math.hypot(_p.x-kam.x,_p.z-kam.z);u>GORUS||arkada(kam,_p.x,_p.z,u)||aracYaz(a,_p.x,_p.z,_p.hx,_p.
+hz,u,!0)}yeni?.bitir();for(const t of Object.values(tipler)){for(const m of[t.boya,t.sus,t.cam])m.count=t.i,m.instanceMatrix.needsUpdate=!0;t.boya.instanceColor.needsUpdate=!0}teker.count=nt,teker.instanceMatrix.
+needsUpdate=!0,isik.count=ni,isik.instanceMatrix.needsUpdate=!0,isik.instanceColor.needsUpdate=!0,seritAg.count=ns,seritAg.instanceMatrix.needsUpdate=!0,huzme.count=nh,huzme.instanceMatrix.needsUpdate=
+!0}function gece(oran){geceOran=oran,yeni?.gece(oran),isikMat.color.setScalar(.5+.55*oran),huzme.material.opacity=.55*oran,huzme.material.emissiveIntensity=.6*oran}return{ciz,gece,birak:()=>yeni?.birak(),
+get modeller(){return yeni?{...yeni.sayi,hazir:Object.keys(tipler).filter(ad=>yeni.hazir(ad))}:null},get sayi(){const m=yeni?.sayi??{},mt=(m.teker??0)+(m.teker_uzak??0),mg=Object.entries(m).reduce((t,[
+k,n])=>t+(/_(yakin|orta|uzak)$/.test(k)&&!k.startsWith("teker")?n:0),0);return{hareket:araclar.length,park:parkta.length,cizilen:Object.values(tipler).reduce((t,x)=>t+x.i,0)+mg,modelli:mg,teker:nt+mt,
+isik:ni,huzme:nh,gece:geceOran}}}}Parcalar.tamam("uc_94f_trafik3b","2026-12-23-2e181e09-572ef55a");
