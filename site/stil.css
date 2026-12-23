@@ -1100,7 +1100,7 @@ img { max-width: 100%; display: block; }
 .acilis-perde .baslangic-ilerleme .baslangic-cubuk { display: none; }
 
 /* ---------- Giriş filmi (D-274, D-277, D-390; 10a_tanitim.js): yatay ekranı doldurur (çok geniş ya da dar ekranda kenarlardan biraz kırpılır;
-   kareye yakın ekranda ve dikeyde bütün görünür). Altta yükleme çubuğu; amblem ortada; son cümle sağda (karakter yapımının kartının yeri):
+   kareye yakın ekranda ve dikeyde bütün görünür). Altta yükleme çubuğu; son cümle ve amblem sağda (karakter yapımının kartının yeri):
    altın çizgi uzar, yazı yükselir. Konumlar filmin görüntüsüne göredir: sağdan sola yazılan dilde de aynı yanda. ---------- */
 .tanitim { position: fixed; inset: 0; z-index: 130; background: #07110E; color: #FBF6EA; overflow: hidden;
   transition: opacity 0.55s ease, visibility 0.55s; }
@@ -1117,14 +1117,15 @@ img { max-width: 100%; display: block; }
   transition: width 0.9s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .tanitim-yazi.gorunur { opacity: 1; transform: translateY(-50%); }
 .tanitim-yazi.gorunur::before { width: 52px; }
-/* Amblem ve CİVORA (D-277): temanın çözüldüğü anda ışıklı dünyanın üstünde netleşir (bulanıktan keskine), kahramana kesmeden önce söner */
-.tanitim-logo { position: absolute; inset: 0 0 6vh; display: flex; align-items: center; justify-content: center; gap: 2.4vw; pointer-events: none; opacity: 0; filter: blur(8px);
-  transform: scale(1.04); transition: opacity 0.2s ease, filter 0.2s ease, transform 0.3s ease; }
-.tanitim-logo::before { content: ""; position: absolute; z-index: -1; inset: 8% 6%; background: radial-gradient(ellipse at 50% 50%, rgba(6, 12, 26, 0.72), rgba(6, 12, 26, 0) 68%); }
-.tanitim-logo img { width: clamp(72px, 27vh, 190px); height: auto; filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.5)); }
-.tanitim-ad { font-family: var(--f-baslik); font-weight: 600; font-size: clamp(44px, 23vh, 160px); line-height: 1; letter-spacing: 0.08em; text-shadow: 0 3px 24px rgba(0, 0, 0, 0.55); }
+/* Amblem ve CİVORA (D-277, D-390): şarkının sonunda "Civora!" diye bağırıldığı anda, kaidedeki kahramanın yanında (karakter yapımının
+   kartının yeri) büyükten yerine oturur ve film kapanana dek kalır. Yeri filmin görüntüsüne göre: sağdan sola yazılan dilde de aynı yanda */
+.tanitim-logo { position: absolute; /*rtl:ignore*/ left: 35%; /*rtl:ignore*/ right: 3vw; top: 0; bottom: 9vh; display: flex; align-items: center; justify-content: center; gap: 1.8vw;
+  pointer-events: none; opacity: 0; filter: blur(10px); transform: scale(1.4); transition: opacity 0.2s ease, filter 0.2s ease, transform 0.3s ease; }
+.tanitim-logo::before { content: ""; position: absolute; z-index: -1; inset: 4% -4%; background: radial-gradient(ellipse at 50% 50%, rgba(255, 214, 140, 0.16), rgba(255, 214, 140, 0) 66%); }
+.tanitim-logo img { width: clamp(64px, min(24vh, 11.5vw), 190px); height: auto; filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.5)); }
+.tanitim-ad { font-family: var(--f-baslik); font-weight: 600; font-size: clamp(38px, min(20.5vh, 9.8vw), 160px); line-height: 1; letter-spacing: 0.07em; text-shadow: 0 3px 24px rgba(0, 0, 0, 0.55); }
 .tanitim.logo-gorunur .tanitim-logo { opacity: 1; filter: none; transform: none;
-  transition: opacity 0.12s ease, filter 0.35s ease-out, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  transition: opacity 0.07s linear, filter 0.2s ease-out, transform 0.42s cubic-bezier(0.18, 1.5, 0.4, 1); }
 @media (orientation: portrait) {
   .tanitim-yazi { /*rtl:ignore*/ left: 6vw; /*rtl:ignore*/ right: 6vw; top: 74%; }
   .tanitim-logo { gap: 4vw; }

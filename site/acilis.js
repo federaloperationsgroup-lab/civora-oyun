@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2650bed9-6e77dc1c (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-205c8f40-1f53da4c (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const IKON={activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />',anchor:'<path d="M12 6v16" /> <path d="m1\
 9 13 2-1a9 9 0 0 1-18 0l2 1" /> <path d="M9 11h6" /> <circle cx="12" cy="4" r="2" />',anvil:'<path d="M7 10H6a4 4 0 0 1-4-4 1 1 0 0 1 1-1h4" /> <path d="M7 5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1 7 7 0 0 1-7\
  7H8a1 1 0 0 1-1-1z" /> <path d="M9 12v5" /> <path d="M15 12v5" /> <path d="M5 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1" />',armchair:'<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-\
@@ -289,10 +289,10 @@ e967.m4a",para_git:"ses/para_git.c29ebf6000e1611e.m4a",pencere:"ses/pencere.4fa9
 6f75.m4a",savas_kalp:"ses/savas_kalp.73a0af5accf7aa75.m4a",savas_patlama_1:"ses/savas_patlama_1.1309c69b09871082.m4a",savas_patlama_2:"ses/savas_patlama_2.cfb3fb4e7fdc68bb.m4a",seviye:"ses/seviye.57d8\
 fa8da1d4fcb5.m4a",su_sicrama:"ses/su_sicrama.106dc998fba57e0a.m4a",tamam:"ses/tamam.7dc2161462f80477.m4a",telefon_ac:"ses/telefon_ac.651c2c36f6f3f999.m4a",telefon_titresim:"ses/telefon_titresim.275c17\
 786ac40733.m4a",tokmak_vur:"ses/tokmak_vur.af5c8e1d0f7fff31.m4a",top_sekme:"ses/top_sekme.1289614f743b9905.m4a",top_vurus:"ses/top_vurus.f2868b3590e4ef68.m4a",uyari:"ses/uyari.4c4b88e6cdf8625d.m4a",vurus:"\
-ses/vurus.e76e26300f5633b5.m4a",yolculuk:"ses/yolculuk.43197b0f6fb403f9.m4a",zil:"ses/zil.6a3fa9c4263b94ce.m4a"},muzik:{sehir:"ses/sehir.27d023a369c42113.m4a",tema:"ses/tema.fa73bd8e474913e6.m4a"},ortam:{
+ses/vurus.e76e26300f5633b5.m4a",yolculuk:"ses/yolculuk.43197b0f6fb403f9.m4a",zil:"ses/zil.6a3fa9c4263b94ce.m4a"},muzik:{sehir:"ses/sehir.27d023a369c42113.m4a",tema:"ses/tema.2820b3becb994404.m4a"},ortam:{
 atolye_ortam:"ses/atolye_ortam.b82428e8801fbb9c.m4a",kafe_ortam:"ses/kafe_ortam.ef58c8cf61d089fd.m4a",kulup_ortam:"ses/kulup_ortam.d9ccd6674e0e458f.m4a",meydan_fiskiye:"ses/meydan_fiskiye.a7e2f70dd8fd\
 6133.m4a",meydan_gece:"ses/meydan_gece.1ef1c9846f26b6f4.m4a",meydan_kalabalik:"ses/meydan_kalabalik.8e0b7f415aedc26c.m4a",meydan_ortam:"ses/meydan_ortam.f1eb778ab37d4425.m4a",meydan_trafik:"ses/meydan\
-_trafik.3305d78b407455db.m4a",savas_ortam:"ses/savas_ortam.37f07338ab529731.m4a"}},TANITIM_DOSYALARI={video:"tanitim/tanitim.5fcaa4d69bccac35.mp4",poster:"tanitim/tanitim.a2edb80912653eed.jpg",sure_ms:16e3},
+_trafik.3305d78b407455db.m4a",savas_ortam:"ses/savas_ortam.37f07338ab529731.m4a"}},TANITIM_DOSYALARI={video:"tanitim/tanitim.7d5ee18e8ed023f3.mp4",poster:"tanitim/tanitim.4932ace0d03d4e3c.jpg",sure_ms:20917},
 DIL_LISTESI={tr:{ad:"T\xFCrk\xE7e",yerel:"tr-TR"},en:{ad:"English",yerel:"en-US"},es:{ad:"Espa\xF1ol",yerel:"es-419"},pt:{ad:"Portugu\xEAs",yerel:"pt-BR"},de:{ad:"Deutsch",yerel:"de-DE"},fr:{ad:"Fran\xE7\
 ais",yerel:"fr-FR"},it:{ad:"Italiano",yerel:"it-IT"},nl:{ad:"Nederlands",yerel:"nl-NL"},pl:{ad:"Polski",yerel:"pl-PL"},ro:{ad:"Rom\xE2n\u0103",yerel:"ro-RO"},hu:{ad:"Magyar",yerel:"hu-HU"},cs:{ad:"\u010Ce\u0161\
 tina",yerel:"cs-CZ"},hr:{ad:"Hrvatski",yerel:"hr-HR"},sr:{ad:"Srpski",yerel:"sr-Latn-RS"},bg:{ad:"\u0411\u044A\u043B\u0433\u0430\u0440\u0441\u043A\u0438",yerel:"bg-BG",yazi:"kiril"},el:{ad:"\u0395\u03BB\u03BB\u03B7\u03BD\u03B9\u03BA\u03AC",
@@ -312,7 +312,7 @@ asil.call(this,arap?"\u200F"+metin+"\u200F":metin,...kalan)}}function \u00E7(met
 "string")s=k;else if(k&&typeof k=="object"){const n=typeof d?.n=="string"?DIL.oku(d.n):Number(d?.n??(typeof d?.kr=="string"?DIL.oku(d.kr):0));s=k[DIL.cogul.select(Number.isFinite(n)?n:0)]??k.other??metin}}
 return d?s.replace(/\{(\w+)\}/g,(m,a)=>a in d?typeof d[a]=="number"?d[a].toLocaleString(DIL.yerel):String(d[a]??""):m):s}const \u00E7v=(metin,d)=>metin==null?"":\u00E7(String(metin),d),veri=x=>x,listeYaz=l=>new Intl.
 ListFormat(DIL.yerel,{type:"conjunction"}).format(l.map(String));function dunyaAdlariniDileUydur(dunya){if(DIL.kod!=="tr"&&dunya)for(const grup of[dunya.ulkeler,dunya.bolgeler])for(const[id,x]of Object.
-entries(grup??{})){const ad=DIL.katalog["yer::"+id]??x.en;ad&&(x.ad=ad)}}const Parcalar=(()=>{const SURUM="2026-12-23-2650bed9-6e77dc1c";let dunyaYolu=null,yeniSurum=null,sonDenetim=0,denetimSozu=null;
+entries(grup??{})){const ad=DIL.katalog["yer::"+id]??x.en;ad&&(x.ad=ad)}}const Parcalar=(()=>{const SURUM="2026-12-23-205c8f40-1f53da4c";let dunyaYolu=null,yeniSurum=null,sonDenetim=0,denetimSozu=null;
 const sozler=new Map;function surumBulundu(s){if(!(typeof s!="string"||!s||s===SURUM||s===yeniSurum)){yeniSurum=s;try{dispatchEvent(new CustomEvent("civora-surum",{detail:{surum:s}}))}catch{}}}function denetle({
 zorla=!1}={}){if(denetimSozu)return denetimSozu;if(!zorla&&Date.now()-sonDenetim<6e4)return Promise.resolve(yeniSurum);sonDenetim=Date.now();try{denetimSozu=fetch(`surum.json?t=${Date.now()}`,{cache:"\
 no-store"}).then(r=>r.ok?r.json():null).then(j=>(surumBulundu(j?.surum),yeniSurum),()=>yeniSurum).finally(()=>{denetimSozu=null})}catch{return denetimSozu=null,Promise.resolve(yeniSurum)}return denetimSozu}
@@ -1527,12 +1527,12 @@ orum i\xE7in yeni s\xFCr\xFCm\xFC okuyup kabul et.")}</span></div>`:"";pencere({
       <p class="kucuk"><a href="gizlilik.html" target="_blank" rel="noopener">${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131n tamam\u0131")}</a></p>`,dugmeler:kabul?[{ad:\u00E7("Sonra")},{ad:\u00E7(
 "Kabul ediyorum"),sinif:"altin",ikon:"badge-check",is:async()=>{try{await Sunucu.cagir("chat_accept_terms"),await Durum.ozet(),tost(\u00E7("Topluluk kurallar\u0131n\u0131 kabul ettin."),"badge-check")}catch(e){
 tost(hataMetni(e),"circle-alert")}}}]:[{ad:\u00E7("Kapat")}]})}document.addEventListener("click",e=>{e.target instanceof Element&&e.target.closest("[data-topluluk-kural]")&&(e.preventDefault(),toplulukKurallari())});
-const Tanitim=(()=>{const ANAHTAR="civora.tanitim",D=typeof TANITIM_DOSYALARI=="object"&&TANITIM_DOSYALARI?.video?TANITIM_DOSYALARI:null,YAZILAR=[[14.4,16.2,()=>\u00E7("\u015Eimdi s\u0131ra sende.")]],
-LOGO=[12.3,13.95],BASLAMA_SINIRI=12e3,TAKILMA_SINIRI=8e3,SON_SINIRI=2e4;let kok=null,video=null,birak=null,raf=0,zaman=0,durum="",yazi=-1,arkadaDurdu=!1,sonra=null,kapaninca=null,logo=!1,elle=!1,hazirMi=!1;
+const Tanitim=(()=>{const ANAHTAR="civora.tanitim",D=typeof TANITIM_DOSYALARI=="object"&&TANITIM_DOSYALARI?.video?TANITIM_DOSYALARI:null,YAZILAR=[[16.86,18.75,()=>\u00E7("\u015Eimdi s\u0131ra sende.")]],
+LOGO=[19.2,60],BASLAMA_SINIRI=12e3,TAKILMA_SINIRI=8e3,SON_SINIRI=2e4;let kok=null,video=null,birak=null,raf=0,zaman=0,durum="",yazi=-1,arkadaDurdu=!1,sonra=null,kapaninca=null,logo=!1,elle=!1,hazirMi=!1;
 const oku=()=>{try{return localStorage.getItem(ANAHTAR)}catch{return null}},yaz=v=>{try{localStorage.setItem(ANAHTAR,v)}catch{}},depoVar=()=>{try{return localStorage.setItem(ANAHTAR+".sinama","1"),localStorage.
-removeItem(ANAHTAR+".sinama"),!0}catch{return!1}},deneme=k=>k?.startsWith("2:")&&Number(k.slice(2))||0;function ilkMi(){if(!D)return!1;const k=oku();return k==="goster"?!0:k==="2"||deneme(k)>=3||!depoVar()?
+removeItem(ANAHTAR+".sinama"),!0}catch{return!1}},deneme=k=>k?.startsWith("3:")&&Number(k.slice(2))||0;function ilkMi(){if(!D)return!1;const k=oku();return k==="goster"?!0:k==="3"||deneme(k)>=3||!depoVar()?
 !1:!navigator.webdriver&&!hareketAzalt&&!navigator.connection?.saveData}const yaziSirasi=t=>YAZILAR.findIndex(([b,s])=>t>=b&&t<s),durumYaz=d=>{durum=d,kok&&(kok.dataset.durum=d)};function ac({elle:e=!1,
-sonra:s=null}={}){if(!D||kok)return!1;elle=e,elle||yaz(`2:${deneme(oku())+1}`),yazi=-1,logo=!1,hazirMi=!1,sonra=typeof s=="function"?s:null,kapaninca=null,arkadaDurdu=!1,kok=document.createElement("di\
+sonra:s=null}={}){if(!D||kok)return!1;elle=e,elle||yaz(`3:${deneme(oku())+1}`),yazi=-1,logo=!1,hazirMi=!1,sonra=typeof s=="function"?s:null,kapaninca=null,arkadaDurdu=!1,kok=document.createElement("di\
 v"),kok.className="tanitim",kok.id="tanitim",kok.setAttribute("role","dialog"),kok.setAttribute("aria-modal","true"),kok.setAttribute("aria-label",\u00E7("Civora tan\u0131t\u0131m\u0131")),kok.innerHTML=
 `
       <video class="tanitim-video" playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"
@@ -1552,7 +1552,7 @@ r");const sessiz=typeof Ses=="object"&&!Ses.acik&&!Ses.muzikAcik;if(elle)!birak&
 volume=typeof Ses=="object"?Ses.ogeGucu("tema"):1}catch{}}clearTimeout(zaman),zaman=setTimeout(()=>{durum==="yukleniyor"&&kapat({not:elle})},BASLAMA_SINIRI),oynat()}function oynat(){video?.play()?.catch?.(
 e=>{if(durum==="yukleniyor")if(/^NotAllowed/.test(e?.name??"")&&!video.muted){video.muted=!0;const d=$("[data-tanitim-ses]",kok);d&&(d.hidden=!1),oynat()}else/^Abort/.test(e?.name??"")||kapat({not:elle})})}
 function sesAc(){const d=kok&&$("[data-tanitim-ses]",kok);!d||d.hidden||!video||(d.hidden=!0,video.muted=!1,video.paused&&durum==="oynuyor"&&video.play().catch(()=>{video.muted=!0,video.play().catch(()=>{})}))}
-function oynuyor(){clearTimeout(zaman),durum==="yukleniyor"&&(durumYaz("oynuyor"),elle||yaz("2")),kok?.classList.add("akiyor"),raf||(raf=requestAnimationFrame(kare))}function takildi(){durum==="oynuyo\
+function oynuyor(){clearTimeout(zaman),durum==="yukleniyor"&&(durumYaz("oynuyor"),elle||yaz("3")),kok?.classList.add("akiyor"),raf||(raf=requestAnimationFrame(kare))}function takildi(){durum==="oynuyo\
 r"&&(kok.classList.remove("akiyor"),clearTimeout(zaman),zaman=setTimeout(()=>{durum==="oynuyor"&&video&&video.readyState<3&&!video.paused&&kapat({not:elle})},TAKILMA_SINIRI))}function bitti(){if(durum===
 "oynuyor"){if(elle||hazirMi)return kapat();durumYaz("son"),clearTimeout(zaman),zaman=setTimeout(()=>kapat(),SON_SINIRI)}}function hazir(){hazirMi=!0,durum==="son"&&kapat()}function kare(){if(raf=0,!video||
 !kok)return;const t=video.currentTime,suruyor=durum==="oynuyor"||durum==="son",i=suruyor?yaziSirasi(t):-1;i!==yazi&&yaziGoster(i);const l=suruyor&&t>=LOGO[0]&&t<LOGO[1];l!==logo&&(logo=l,kok.classList.
@@ -1563,7 +1563,7 @@ return}e.key==="Tab"&&(e.preventDefault(),$$("button",kok).find(b=>!b.hidden)?.f
 birak=null,yazi=-1,sonra=null,kapaninca=null,logo=!1,durum="",clearTimeout(zaman),cancelAnimationFrame(raf),raf=0,document.removeEventListener("visibilitychange",gorunurluk),document.removeEventListener(
 "keydown",tus,!0);const alt=$("#uygulama");if(alt&&(alt.inert=!1),k.classList.add("kapaniyor"),b)b(.5);else{typeof Ses=="object"&&Ses.kis("tanitim",!1);const g=v.volume;for(let i=1;i<=10;i++)setTimeout(
 ()=>{try{v.volume=Math.max(0,g*(1-i/10))}catch{}},i*50)}setTimeout(()=>{try{v.pause(),v.removeAttribute("src"),v.load()}catch{}k.remove()},600),not&&tost(\u00E7("Tan\u0131t\u0131m a\xE7\u0131lamad\u0131. Ayarlar \u2192 Ba\u015Flang\u0131\xE7\
-'tan yeniden izleyebilirsin."),"info");for(const g of[s,f])if(g)try{g()}catch(e){console.error(e)}}return{ilkMi,ac,basla,hazir,kapat,yaziSirasi,YAZILAR,LOGO,FILM:"2",ilkAcilis(secenek={}){return!ilkMi()||
+'tan yeniden izleyebilirsin."),"info");for(const g of[s,f])if(g)try{g()}catch(e){console.error(e)}}return{ilkMi,ac,basla,hazir,kapat,yaziSirasi,YAZILAR,LOGO,FILM:"3",ilkAcilis(secenek={}){return!ilkMi()||
 !ac(secenek)?!1:(Perde.film(),!0)},get acik(){return!!kok},get durum(){return durum},get hazirMi(){return hazirMi},get varMi(){return!!D},get saniye(){return D?Math.round(D.sure_ms/1e3):0}}})(),Perde=(()=>{
 const C=typeof CivoraPerde=="object"?CivoraPerde:null;let el=C?$("#perde"):null,hedef=.05,oran=0,saat=0,bitiyor=!1,hazirMi=!1,filmde=!1;const bekle=ms=>new Promise(r=>setTimeout(r,ms)),yuzde2=new Intl.
 NumberFormat(DIL.yerel,{style:"percent"}),kilitle=d=>{const a=$("#uygulama");a&&(a.inert=d)};el&&kilitle(!0);function cubukYaz(kok,x){const c=kok&&$(".yukleme-cubuk",kok);c&&($("i",c).style.transform=
