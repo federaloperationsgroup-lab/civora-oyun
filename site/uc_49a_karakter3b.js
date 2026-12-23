@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-c4e68eea-8c75e95d (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-f4717b00-8ead472c (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KARAKTER_VERI={olcek:2.5,boy:2.18,kemikler:["kalca","bel","gogus","boyun","bas","ustkolSol","onkolSol","elSol","ustkolSag","onkolSag","elSag","uylukSol","baldirSol","ayakSol","uylukSag","baldirS\
 ag","ayakSag"],iskelet:{kalca:[0,.9658,-.008],bel:[0,1.0943,-.0149],gogus:[0,1.2227,-.0219],boyun:[0,1.4476,-.034],bas:[0,1.5584,-.04],ustkolSol:[-.254,1.3816,-.0379],ustkolSag:[.254,1.3816,-.0379],onkolSol:[
 -.3833,1.1394,-.0436],onkolSag:[.3833,1.1394,-.0436],elSol:[-.5291,.9372,.0126],elSag:[.5291,.9372,.0126],uylukSol:[-.1077,.8707,-.008],uylukSag:[.1077,.8707,-.008],baldirSol:[-.1576,.4904,.0518],baldirSag:[
@@ -581,4 +581,4 @@ g.r**2))},birak(){for(const a of aglar.values())a.mesh.material.dispose(),karakt
 .9,.92,.86,.88,.92,.94,.88,.9,.94,.95],orta:[1,1,1,1,1,1,1,1,1,1],iri:[1.13,1.1,1.16,1.14,1.12,1.1,1.15,1.13,1.1,1.07]}[beden]??[1,1,1,1,1,1,1,1,1,1],k=Math.max(0,Math.min(5,Number(kas)||0)),w=Math.max(
 -1,Math.min(1,(Number(kilo)||0)/100)),c=kadin?[.93,.95,.87,.9,1.04,1.02,.87,.95,.88,.92]:[1,1,1,1,1,1,1,1,1,1],o=(i,a,b)=>T[i]*c[i]*(1+a*k)*(1+b*w),v=(x,z)=>({x,y:1,z});return{gogus:v(o(0,.045,.09),o(
 1,.035,.1)),bel:v(o(2,.008,.2),o(3,.004,.34)),kalca:v(o(4,.01,.13),o(5,.01,.15)),kol:o(6,.065,.09),onkol:1+(o(6,.05,.06)-1)*.8,uyluk:o(7,.032,.12),baldir:1+(o(7,.03,.06)-1)*.8,boyun:v(o(8,.03,.08),o(8,
-.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-23-c4e68eea-8c75e95d");
+.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-23-f4717b00-8ead472c");

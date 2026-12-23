@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-c4e68eea-8c75e95d (ek_32_diplomasi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-f4717b00-8ead472c (ek_32_diplomasi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/diplomasi",{async ac(kap){let v=null;const secim={ulke:null,tur:"non_aggression",gun:null,bolgeler:new Set,bicimler:{}},BICIM_AD={direct:\u00E7("Do\u011Frudan y\xF6netim"),autonomous:\u00E7(
 "\xD6zerk b\xF6lge")},salon=DiplomasiSalonu.ac();async function yukle(){const[ulke,liste,kurallar,harita,koal,isb,,masa]=await Promise.all([Sunucu.cagir("country_overview"),Sunucu.cagir("treaties"),Durum.
 kurallar(),Durum.harita(!0),Sunucu.cagir("coalition_status"),Sunucu.cagir("coop_status").catch(()=>null),Durum.ozet(),Sunucu.cagir("diplomacy_tables").catch(()=>null)]);v={ulke,liste,kurallar,harita,koal,
@@ -196,4 +196,4 @@ x.regime])))),await Sunucu.yap("treaty_counter",{p_treaty:t.treaty_id,p_terms:sa
 tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("diplomasi",()=>tazele()),b2=Durum.dinle("ulke-olay",({
 olay})=>{/^(parliament\.motion_closed|country\.war_|office\.installed|coalition\.)/.test(olay)&&tazele()}),b3=Durum.dinle("koalisyon",()=>tazele()),b4=Durum.dinle("olay",({olay,yuk})=>{olay==="chat.me\
 ssage"&&yuk?.data?.channel==="diplomacy"&&tazele()}),salonSaat=setInterval(()=>{!document.hidden&&salon.el.isConnected&&salon.yaz({biz:biz(),liste:v.liste,kampanyalar:v.ulke.campaigns??[]})},3e5);return()=>{
-b1(),b2(),b3(),b4(),clearInterval(salonSaat),salon.kapat()}}}),Parcalar.tamam("ek_32_diplomasi","2026-12-23-c4e68eea-8c75e95d");
+b1(),b2(),b3(),b4(),clearInterval(salonSaat),salon.kapat()}}}),Parcalar.tamam("ek_32_diplomasi","2026-12-23-f4717b00-8ead472c");

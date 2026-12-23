@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-c4e68eea-8c75e95d (uc_94g_meydan_birlesim3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-f4717b00-8ead472c (uc_94g_meydan_birlesim3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydanBirlesimKur(THREE,kaynak,kalite=()=>"orta"){const cizim=new THREE.Scene;cizim.matrixWorldAutoUpdate=!1;for(const k of["environment","background","fog"])Object.defineProperty(cizim,k,{get:()=>kaynak[k],
 set:x=>{kaynak[k]=x},configurable:!0});const gorus=new THREE.Frustum,pv=new THREE.Matrix4,kure=new THREE.Sphere,yerel=new THREE.Matrix4,dunya=new THREE.Matrix4,normal=new THREE.Matrix3,renk=new THREE.
 Color,sinir=new WeakMap,grup=new Map,ortak=new Map,tekler=new Map,levhalar=new Set,atlas=meydanTabelaAtlasi(THREE),modeller=meydanModelAtlasi(THREE),bakis=new THREE.Vector3;let piksel=0,golge=null,kare=0;
@@ -85,4 +85,4 @@ k.kat.delete(n));k.kat.size||(k.yer&&k.yer.s.dolu.delete(k.yer.i),kayit.delete(g
 const p=g.attributes.position,d=g.index.array,kutu=new Map,carpan=n/(2*g.boundingSphere.radius),hucre=new Array(p.count);for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),no=(Math.round(
 x*carpan)*128+Math.round(y*carpan))*128+Math.round(z*carpan);let h=kutu.get(no);h||(h={x:0,y:0,z:0,n:0},kutu.set(no,h)),h.x+=x,h.y+=y,h.z+=z,h.n++,hucre[i]=h}let j=0;for(let i=0;i<d.length;i+=3){const a=hucre[d[i]],
 b=hucre[d[i+1]],c=hucre[d[i+2]];a===b||b===c||c===a||(d[j++]=d[i],d[j++]=d[i+1],d[j++]=d[i+2])}for(let i=0;i<p.count;i++){const h=hucre[i];h.n>1&&p.setXYZ(i,h.x/h.n,h.y/h.n,h.z/h.n)}g.setDrawRange(0,j)}
-Parcalar.tamam("uc_94g_meydan_birlesim3b","2026-12-23-c4e68eea-8c75e95d");
+Parcalar.tamam("uc_94g_meydan_birlesim3b","2026-12-23-f4717b00-8ead472c");
