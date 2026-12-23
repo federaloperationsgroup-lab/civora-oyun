@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2260785a-c702c597 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-c4e68eea-8c75e95d (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DUNYA={ulkeler:{AFG:{ad:"Afganistan",en:"Afghanistan",baskent:"AFG-01",tz:"Asia/Kabul",renk:"#7F9FCB",iso2:"AF"},DEU:{ad:"Almanya",en:"Germany",baskent:"DEU-01",tz:"Europe/Berlin",renk:"#D9A441",
 iso2:"DE"},USA:{ad:"Amerika Birle\u015Fik Devletleri",en:"United States of America",baskent:"USA-01",tz:"America/New_York",renk:"#79A86F",iso2:"US"},AGO:{ad:"Angola",baskent:"AGO-01",tz:"Africa/Luanda",
 renk:"#79A86F",iso2:"AO"},ARG:{ad:"Arjantin",en:"Argentina",baskent:"ARG-01",tz:"America/Argentina/Buenos_Aires",renk:"#7F9FCB",iso2:"AR"},ALB:{ad:"Arnavutluk",en:"Albania",baskent:"ALB-01",tz:"Europe\
@@ -1150,8 +1150,8 @@ some(c=>c.awake),muafVar=ulkeler.some(c=>c.exempt),acikYazi=dunyadaki>0&&ulkeler
       <p class="aciklama" id="karakter-aciklama">${\u00E7("Ad\u0131n oyunda herkese g\xF6r\xFCn\xFCr. \xDClken, oy verece\u011Fin ve u\u011Fruna sava\u015Faca\u011F\u0131n yerdir.")} ${acikYazi} ${\u00E7(
 "Sonra de\u011Fi\u015Ftirebilirsin ama sava\u015F s\u0131ras\u0131nda beklemen gerekir.")}</p>
       <form class="form" id="karakter-form" novalidate>
-        <label class="alan"><span>${\u00E7("Karakter ad\u0131")}</span><input name="ad" required minlength="${s.name.min}" maxlength="${s.name.max}" autocomplete="nickname" autocapitalize="words">
-          <small>${\u00E7("{min}\u2013{max} karakter. Ger\xE7ek ad\u0131n\u0131 yazmak zorunda de\u011Filsin.",{min:s.name.min,max:s.name.max})}</small></label>
+        <label class="alan"><span>${\u00E7("Karakter ad\u0131")}</span><input name="ad" required minlength="${s.name.min-1}" maxlength="${s.name.max}" autocomplete="nickname" autocapitalize="words">
+          <small>${\u00E7("{min}\u2013{max} karakter. Ger\xE7ek ad\u0131n\u0131 yazmak zorunda de\u011Filsin.",{min:adEnAz(s.name.min),max:s.name.max})}</small></label>
         <div class="alan"><span>${\u00E7("\xDClke")}</span>
           <div class="ulke-secili" id="ulke-secili" aria-live="polite">${seciliKart()}</div>
           <div class="ulke-harita" id="ulke-harita"><p class="kucuk">${\u00E7("Harita y\xFCkleniyor\u2026")}</p></div>
@@ -1180,17 +1180,17 @@ if(byId.has(id)){secili=id,$("#ulke-secili").innerHTML=seciliKart();for(const x 
 a").addEventListener("click",e=>{const p=e.target.closest("[data-ulke]");p&&sec(p.dataset.ulke)}),$("#ulkeler").addEventListener("click",e=>{const b=e.target.closest("[data-ulke]");b&&sec(b.dataset.ulke)}),
 $("#ulke-ara").addEventListener("input",e=>{arama=e.target.value,$("#ulkeler").innerHTML=liste()}),$("#ulke-suzgec")?.addEventListener("click",e=>{const b=e.target.closest("[data-suzgec]");if(b){suzgec=
 b.dataset.suzgec;for(const x of $$("#ulke-suzgec [data-suzgec]"))x.setAttribute("aria-pressed",String(x===b));$("#ulkeler").innerHTML=liste()}}),$("#cikis").onclick=()=>Uygulama.cikis(),$("#karakter-f\
-orm").addEventListener("submit",async e=>{e.preventDefault();const ad=String(new FormData(e.target).get("ad")??"").trim().replace(/\s+/g," "),yer=$(".form-mesaj"),d=$("button[type=submit]",e.target);if(ad.
-length<s.name.min||ad.length>s.name.max){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("Ad {min}\u2013{max} karakter olmal\u0131.",{min:s.name.min,max:s.name.max})}</sp\
-an></div>`;return}if(!secili){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("Bir \xFClke se\xE7.")}</span></div>`;return}d.disabled=!0;try{await Sunucu.cagir("character\
-_create",{p_name:ad,p_country_id:secili}),await Sunucu.cagir("chat_accept_terms").catch(()=>{}),tost(\u00E7("Karakterin a\xE7\u0131ld\u0131. Ba\u015Flang\u0131\xE7 paketin \xE7antanda!"),"party-popper"),
-await Uygulama.oturumAcildi()}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,d.disabled=!1}}),$("#karakter-form input[name=ad]").focus()}
-return{ac}})(),KarakterYapim=(()=>{const DEPO="civora.yapim.taslak",BASLANGIC={ten:1,sacRenk:2,sac:"yan",sakal:"yok",yuz:"e_karizmatik",beden:"orta",kiyafet:"yelek",renk:1,zemin:0},KADRAJ={ust:.86,alt:.01},
-AD={min:3,max:24};let kok=null,s=null,hesapli=!1,secenekler=null,a3=null,mod="",kapandi=!0,gonderiliyor=!1,adZaman=0,listeAcik=!1,arama="";const adimlar=()=>hesapli&&!s.onayVerildi?["gorunus","kiyafet",
-"ad","ulke"]:["gorunus","kiyafet","ad","onay","ulke"],kaydet=()=>{try{sessionStorage.setItem(DEPO,JSON.stringify(s))}catch{}},oku=()=>{try{return JSON.parse(sessionStorage.getItem(DEPO)??"null")}catch{
-return null}},gorunusGecerli=g=>g&&typeof g=="object"&&["ten","sacRenk","renk"].every(k=>Number.isInteger(g[k]));async function ac({secenek=null}={}){hesapli=!!Sunucu.Giris.oturum,secenekler=secenek;const eski=oku();
-s={adim:0,gorunus:{...BASLANGIC},ad:"",yas:!1,kural:!1,onayVerildi:!1,ulke:null,...eski??{}},gorunusGecerli(s.gorunus)||(s.gorunus={...BASLANGIC}),s.gorunus=gorunusYeni(s.gorunus),hesapli||(s.onayVerildi=
-!1),s.adim=Math.max(0,Math.min(adimlar().length-1,Number(s.adim)||0)),kapandi=!1,$("#uygulama").innerHTML=`
+orm").addEventListener("submit",async e=>{e.preventDefault();const ad=String(new FormData(e.target).get("ad")??"").trim().replace(/\s+/g," "),yer=$(".form-mesaj"),d=$("button[type=submit]",e.target);if(adAgirligi(
+ad)<s.name.min||ad.length>s.name.max){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("Ad {min}\u2013{max} karakter olmal\u0131.",{min:adEnAz(s.name.min),max:s.name.max})}\
+</span></div>`;return}if(!secili){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("Bir \xFClke se\xE7.")}</span></div>`;return}d.disabled=!0;try{await Sunucu.cagir("chara\
+cter_create",{p_name:ad,p_country_id:secili}),await Sunucu.cagir("chat_accept_terms").catch(()=>{}),tost(\u00E7("Karakterin a\xE7\u0131ld\u0131. Ba\u015Flang\u0131\xE7 paketin \xE7antanda!"),"party-po\
+pper"),await Uygulama.oturumAcildi()}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,d.disabled=!1}}),$("#karakter-form input[name=\
+ad]").focus()}return{ac}})(),KarakterYapim=(()=>{const DEPO="civora.yapim.taslak",BASLANGIC={ten:1,sacRenk:2,sac:"yan",sakal:"yok",yuz:"e_karizmatik",beden:"orta",kiyafet:"yelek",renk:1,zemin:0},KADRAJ={
+ust:.86,alt:.01},AD={min:3,max:24};let kok=null,s=null,hesapli=!1,secenekler=null,a3=null,mod="",kapandi=!0,gonderiliyor=!1,adZaman=0,listeAcik=!1,arama="";const adimlar=()=>hesapli&&!s.onayVerildi?["\
+gorunus","kiyafet","ad","ulke"]:["gorunus","kiyafet","ad","onay","ulke"],kaydet=()=>{try{sessionStorage.setItem(DEPO,JSON.stringify(s))}catch{}},oku=()=>{try{return JSON.parse(sessionStorage.getItem(DEPO)??
+"null")}catch{return null}},gorunusGecerli=g=>g&&typeof g=="object"&&["ten","sacRenk","renk"].every(k=>Number.isInteger(g[k]));async function ac({secenek=null}={}){hesapli=!!Sunucu.Giris.oturum,secenekler=
+secenek;const eski=oku();s={adim:0,gorunus:{...BASLANGIC},ad:"",yas:!1,kural:!1,onayVerildi:!1,ulke:null,...eski??{}},gorunusGecerli(s.gorunus)||(s.gorunus={...BASLANGIC}),s.gorunus=gorunusYeni(s.gorunus),
+hesapli||(s.onayVerildi=!1),s.adim=Math.max(0,Math.min(adimlar().length-1,Number(s.adim)||0)),kapandi=!1,$("#uygulama").innerHTML=`
       <div class="yapim" id="yapim" data-adim="">
         <div class="yapim-sahne" id="yapim-sahne"><div class="yapim-yuk" id="yapim-yuk" role="status"><span class="yapim-halka" aria-hidden="true"></span></div></div>
         <header class="yapim-ust">
@@ -1235,9 +1235,9 @@ function kartCiz(){const kart=$("#yapim-kart");if(!kart)return;const l=adimlar()
 K.faces,\u00E7("Y\xFCz")))+renkler("ten",K.skin??TEN,\u00E7("Ten"))+cipler("sac",K.hairStyles,\u00E7("Sa\xE7"))+renkler("sacRenk",K.hairColor??SAC,\u00E7("Sa\xE7 rengi"))+(yeni&&gorunusYuzu(s.gorunus).
 kadin?"":cipler("sakal",K.beards,\u00E7("Sakal")))}if(ad==="kiyafet")return cipler("beden",K.bodies??GORUNUS_VARSAYILAN_KURAL.bodies,\u00E7("Beden"))+cipler("kiyafet",K.outfits.filter(x=>!x.uniform),\u00E7(
 "K\u0131yafet"))+renkler("renk",K.outfitColors??GIYSI,\u00E7("K\u0131yafet rengi"));if(ad==="ad")return`<label class="alan"><span>${\u00E7("Karakter ad\u0131")}</span>
-      <input id="yapim-ad" name="ad" required minlength="${AD.min}" maxlength="${AD.max}" autocomplete="nickname" autocapitalize="words" value="${esc(s.ad)}">
-      <small>${\u00E7("{min}\u2013{max} karakter. Ad\u0131n kaidenin levhas\u0131nda g\xF6r\xFCn\xFCr.",{min:AD.min,max:AD.max})}</small></label>`;if(ad==="onay")return`<label class="onay"><input type\
-="checkbox" id="yapim-yas" ${s.yas?"checked":""}><span>${\u00E7("18 ya\u015F\u0131ndan b\xFCy\xFC\u011F\xFCm.")}</span></label>
+      <input id="yapim-ad" name="ad" required minlength="${AD.min-1}" maxlength="${AD.max}" autocomplete="nickname" autocapitalize="words" value="${esc(s.ad)}">
+      <small>${\u00E7("{min}\u2013{max} karakter. Ad\u0131n kaidenin levhas\u0131nda g\xF6r\xFCn\xFCr.",{min:adEnAz(AD.min),max:AD.max})}</small></label>`;if(ad==="onay")return`<label class="onay"><in\
+put type="checkbox" id="yapim-yas" ${s.yas?"checked":""}><span>${\u00E7("18 ya\u015F\u0131ndan b\xFCy\xFC\u011F\xFCm.")}</span></label>
       <label class="onay"><input type="checkbox" id="yapim-kural" ${s.kural?"checked":""}><span>${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 okudum, kabul ediyorum.")}</span></label>
       <p class="kucuk onay-baglanti"><a href="gizlilik.html" target="_blank" rel="noopener">${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 oku")}</a></p>
       <p class="kucuk"><button class="baglanti" type="button" data-topluluk-kural>${\u00E7("Topluluk kurallar\u0131n\u0131 oku")}</button></p>
@@ -1275,20 +1275,20 @@ ke-ara",kap)?.addEventListener("input",e=>{arama=e.target.value,$("#yapim-ulkele
 k",()=>{const K=gorunusKurali(),r=Math.random,sec=l=>l[Math.floor(r()*l.length)],g={...s.gorunus};ad==="gorunus"?Object.assign(g,{ten:Math.floor(r()*(K.skin??TEN).length),sacRenk:Math.floor(r()*(K.hairColor??
 SAC).length),...gorunusRastgele(r,K)}):Object.assign(g,{beden:sec(K.bodies??GORUNUS_VARSAYILAN_KURAL.bodies).id,kiyafet:sec(K.outfits.filter(x=>!x.uniform)).id,renk:Math.floor(r()*(K.outfitColors??GIYSI).
 length)}),s.gorunus=g,kaydet(),icerikYenile(ad),figurYenile("selamla")}),$("#yapim-geri")?.addEventListener("click",()=>{gonderiliyor||(s.adim=Math.max(0,s.adim-1),kaydet(),mesaj(""),kartCiz())}),$("#\
-yapim-ileri")?.addEventListener("click",ileri);async function ileri(){if(gonderiliyor)return;const l=adimlar(),simdi=l[s.adim];if(mesaj(""),simdi==="ad"){const a=s.ad.trim();if(a.length<AD.min||a.length>
-AD.max){mesaj(\u00E7("Ad {min}\u2013{max} karakter olmal\u0131.",{min:AD.min,max:AD.max})),$("#yapim-ad")?.focus();return}}if(simdi==="onay"){if(!s.yas||!s.kural){mesaj(\u00E7("Devam etmek i\xE7in iki on\
-ay\u0131 da i\u015Faretlemelisin."));return}if(!Sunucu.Giris.oturum&&(await isle(async()=>{await Sunucu.Giris.misafir(),s.onayVerildi=!0,kaydet()}),!Sunucu.Giris.oturum))return}if(simdi==="ulke")return baslat();
-s.adim=Math.min(l.length-1,s.adim+1),kaydet(),kartCiz();const yeni=adimlar()[s.adim];yeni==="ulke"&&ulkeleriGetir(),figurYenile(yeni==="ad"||yeni==="ulke"?"selamla":null)}async function isle(is){gonderiliyor=
-!0;const d=$("#yapim-ileri");d&&(d.disabled=!0);try{await is()}catch(e){mesaj(hataMetni(e))}finally{gonderiliyor=!1;const d2=$("#yapim-ileri");d2&&(d2.disabled=!1)}}async function baslat(){const a=s.ad.
-trim();if(!s.ulke){mesaj(\u00E7("Bir \xFClke se\xE7."));return}await isle(async()=>{try{await Sunucu.cagir("character_create",{p_name:a,p_country_id:s.ulke})}catch(e){if(/^NAME_/.test(String(e?.kod??""))){
-s.adim=adimlar().indexOf("ad"),kaydet(),kartCiz();const y=$("#yapim-mesaj");y&&(y.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div>`);return}throw e}await Sunucu.
-cagir("chat_accept_terms").catch(()=>{}),await Sunucu.yap("look_save",{p_look:s.gorunus}).catch(e=>console.warn("g\xF6r\xFCn\xFCm kaydedilemedi:",e));try{sessionStorage.removeItem(DEPO)}catch{}tost(\u00E7(
-"Karakterin a\xE7\u0131ld\u0131. Ba\u015Flang\u0131\xE7 paketin \xE7antanda!"),"party-popper"),kapat(),await Uygulama.oturumAcildi()})}}async function ulkeleriGetir(){if(secenekler){ulkeHazir();return}
-try{const sec=await Sunucu.cagir("character_options");if(kapandi)return;if(sec?.has_character)return kapat(),Uygulama.oturumAcildi();secenekler=sec,ulkeHazir()}catch(e){const y=$("#yapim-mesaj");y&&(y.
-innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div>`)}}function ulkeHazir(){const l=ulkeListesi();(!s.ulke||!l.some(c=>c.id===s.ulke))&&(s.ulke=oneri()),
-kaydet(),adimlar()[s.adim]==="ulke"&&(icerikYenile("ulke"),figurYenile())}return{ac,goster,kapat,BASLANGIC,KADRAJ,get acik(){return!kapandi},get gorunur(){return!kapandi&&!!kok?.classList.contains("ac\
-ik")},get adim(){return s?adimlar()[s.adim]:null},get mod(){return mod}}})(),yenileDugmesi=id=>`<button class="yenile-dugme" type="button" id="${id}" aria-label="${esc(\u00E7("Yenile"))}" title="${esc(
-\u00E7("Yenile"))}">${ikon("rotate-cw")}</button>`;function yenileBagla(b,is){b&&(b.onclick=async()=>{if(b.getAttribute("aria-busy")!=="true"){b.setAttribute("aria-busy","true");try{await is()}catch(e){
+yapim-ileri")?.addEventListener("click",ileri);async function ileri(){if(gonderiliyor)return;const l=adimlar(),simdi=l[s.adim];if(mesaj(""),simdi==="ad"){const a=s.ad.trim();if(adAgirligi(a)<AD.min||a.
+length>AD.max){mesaj(\u00E7("Ad {min}\u2013{max} karakter olmal\u0131.",{min:adEnAz(AD.min),max:AD.max})),$("#yapim-ad")?.focus();return}}if(simdi==="onay"){if(!s.yas||!s.kural){mesaj(\u00E7("Devam et\
+mek i\xE7in iki onay\u0131 da i\u015Faretlemelisin."));return}if(!Sunucu.Giris.oturum&&(await isle(async()=>{await Sunucu.Giris.misafir(),s.onayVerildi=!0,kaydet()}),!Sunucu.Giris.oturum))return}if(simdi===
+"ulke")return baslat();s.adim=Math.min(l.length-1,s.adim+1),kaydet(),kartCiz();const yeni=adimlar()[s.adim];yeni==="ulke"&&ulkeleriGetir(),figurYenile(yeni==="ad"||yeni==="ulke"?"selamla":null)}async function isle(is){
+gonderiliyor=!0;const d=$("#yapim-ileri");d&&(d.disabled=!0);try{await is()}catch(e){mesaj(hataMetni(e))}finally{gonderiliyor=!1;const d2=$("#yapim-ileri");d2&&(d2.disabled=!1)}}async function baslat(){
+const a=s.ad.trim();if(!s.ulke){mesaj(\u00E7("Bir \xFClke se\xE7."));return}await isle(async()=>{try{await Sunucu.cagir("character_create",{p_name:a,p_country_id:s.ulke})}catch(e){if(/^NAME_/.test(String(
+e?.kod??""))){s.adim=adimlar().indexOf("ad"),kaydet(),kartCiz();const y=$("#yapim-mesaj");y&&(y.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div>`);return}
+throw e}await Sunucu.cagir("chat_accept_terms").catch(()=>{}),await Sunucu.yap("look_save",{p_look:s.gorunus}).catch(e=>console.warn("g\xF6r\xFCn\xFCm kaydedilemedi:",e));try{sessionStorage.removeItem(
+DEPO)}catch{}tost(\u00E7("Karakterin a\xE7\u0131ld\u0131. Ba\u015Flang\u0131\xE7 paketin \xE7antanda!"),"party-popper"),kapat(),await Uygulama.oturumAcildi()})}}async function ulkeleriGetir(){if(secenekler){
+ulkeHazir();return}try{const sec=await Sunucu.cagir("character_options");if(kapandi)return;if(sec?.has_character)return kapat(),Uygulama.oturumAcildi();secenekler=sec,ulkeHazir()}catch(e){const y=$("#\
+yapim-mesaj");y&&(y.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div>`)}}function ulkeHazir(){const l=ulkeListesi();(!s.ulke||!l.some(c=>c.id===s.ulke))&&
+(s.ulke=oneri()),kaydet(),adimlar()[s.adim]==="ulke"&&(icerikYenile("ulke"),figurYenile())}return{ac,goster,kapat,BASLANGIC,KADRAJ,get acik(){return!kapandi},get gorunur(){return!kapandi&&!!kok?.classList.
+contains("acik")},get adim(){return s?adimlar()[s.adim]:null},get mod(){return mod}}})(),yenileDugmesi=id=>`<button class="yenile-dugme" type="button" id="${id}" aria-label="${esc(\u00E7("Yenile"))}" \
+title="${esc(\u00E7("Yenile"))}">${ikon("rotate-cw")}</button>`;function yenileBagla(b,is){b&&(b.onclick=async()=>{if(b.getAttribute("aria-busy")!=="true"){b.setAttribute("aria-busy","true");try{await is()}catch(e){
 tost(hataMetni(e),"circle-alert")}finally{b.removeAttribute("aria-busy")}}})}const Kabuk=(()=>{const BOLUMLER=[{id:"dunya",ad:\u00E7("D\xFCnya"),ik:"globe",alt:[["harita",\u00E7("Harita"),"globe"]]},{
 id:"sehir",ad:\u00E7("\u015Eehrim"),ik:"building",alt:[["sehir",\u00E7("\u015Eehir"),"castle"],["belediye",\u00E7("Belediye"),"landmark"],["is",\u00E7("\xC7al\u0131\u015F"),"briefcase-business"],["ure\
 tim",\u00E7("\xDCretim"),"factory"],["odalar",\u00E7("Odalar"),"network"],["pazar",\u00E7("Pazar"),"store"],["butik",\u00E7("Butik"),"shopping-bag"],["depo",\u00E7("Depo"),"warehouse"],["ev",\u00E7("E\
@@ -1973,7 +1973,7 @@ vitrin.kapat()}}});function kurallariKabul(){toplulukKurallari({kabul:!0})}const
 id,bolgeAdi=id=>DUNYA.bolgeler?.[id]?.ad??id,KESIM={left:{ad:\u00E7("Sol kanat"),agirlik:3},center:{ad:\u00E7("Merkez"),agirlik:4},right:{ad:\u00E7("Sa\u011F kanat"),agirlik:3}},DURUS={assault:{ad:\u00E7(
 "Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan manevra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>{const pay=Number(
 ppm)/1e4;return \u00E7("%{n}",{n:pay.toLocaleString(DIL.yerel,{maximumFractionDigits:Math.abs(pay-50)<.01?7:2})})},CEPHE_IZLE="izle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7(
-"Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},SURUM="2026-12-23-2260785a-c702c597";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim",
+"Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},SURUM="2026-12-23-c4e68eea-8c75e95d";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim",
 "ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),
 ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7("\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.
 ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7("\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),
@@ -10484,12 +10484,12 @@ clearTimeout(zaman),zaman=setTimeout(function bak(){acik&&Sunucu.cagir("my_sanct
 return{ac,get acik(){return acik}}})();function adYenileIste(){const ch=Durum.v.ozet?.character;!ch?.name_reset||document.querySelector("#ad-yenile-form")||pencereForm({ust:\u00E7("Moderasyon"),baslik:\u00E7(
 "Yeni bir ad se\xE7"),onayAd:\u00E7("Ad\u0131 kaydet"),onayIkon:"id-card",govde:`<div class="bilgi-kutusu" id="ad-yenile-form">${ikon("id-card")}<span>${\u00E7('Karakterinin ad\u0131 topluluk kurallar\u0131na u\
 ymad\u0131\u011F\u0131 i\xE7in kald\u0131r\u0131ld\u0131; \u015Fimdilik "{ad}" g\xF6r\xFCn\xFCyorsun. Yeni ad\u0131n\u0131 bir kez se\xE7ebilirsin.',{ad:esc(ch.name)})}</span></div>
-      <label class="alan"><span>${\u00E7("Yeni ad")}</span><input name="ad" minlength="3" maxlength="24" required autocomplete="off"></label>`,is:async d=>{const ad=String(d.get("ad")??"").trim().replace(
-/\s+/g," ");if([...ad].length<3||[...ad].length>24)throw new Error(\u00E7("Ad {min}\u2013{max} karakter olmal\u0131.",{min:3,max:24}));await Sunucu.yap("character_rename",{p_name:ad}),await Durum.ozet(),
-tost(\u00E7("Yeni ad\u0131n kaydedildi: {ad}",{ad}),"badge-check")}})}const AD_KALDIRMA_YER={party:\u00E7("\xDClkem \u2192 Parti"),unit:\u00E7("\xDClkem \u2192 Birlik"),band:\u00E7("Hayat\u0131m \u2192 M\xFCzik"),
-newspaper:\u00E7("Hayat\u0131m \u2192 Medya"),group:\u00E7("Sohbet \u2192 \xD6zel"),venue:\u00E7("\u015Eehrim \u2192 Mek\xE2nlar \u2192 Y\xF6net"),pet:\u00E7("Hayat\u0131m \u2192 Evcil hayvan"),club:\u00E7(
-"\u015Eehrim \u2192 Stadyum \u2192 Kul\xFCb\xFCn sayfas\u0131"),channel:\u00E7("Hayat\u0131m \u2192 Medya \u2192 Kanal"),vehicle:\u00E7("Hayat\u0131m \u2192 Ara\xE7lar\u0131m"),football_team:\u00E7("\u015E\
-ehrim \u2192 Hal\u0131 saha \u2192 Mahalle ligi")};function gazeteAdiYenile(g,sonra){pencereForm({ust:\u00E7("Gazete"),baslik:\u00E7("Gazetene yeni ad koy"),onayAd:\u00E7("Ad\u0131 kaydet"),onayIkon:"\
+      <label class="alan"><span>${\u00E7("Yeni ad")}</span><input name="ad" minlength="2" maxlength="24" required autocomplete="off"></label>`,is:async d=>{const ad=String(d.get("ad")??"").trim().replace(
+/\s+/g," ");if(adAgirligi(ad)<3||[...ad].length>24)throw new Error(\u00E7("Ad {min}\u2013{max} karakter olmal\u0131.",{min:adEnAz(3),max:24}));await Sunucu.yap("character_rename",{p_name:ad}),await Durum.
+ozet(),tost(\u00E7("Yeni ad\u0131n kaydedildi: {ad}",{ad}),"badge-check")}})}const AD_KALDIRMA_YER={party:\u00E7("\xDClkem \u2192 Parti"),unit:\u00E7("\xDClkem \u2192 Birlik"),band:\u00E7("Hayat\u0131m \u2192 M\
+\xFCzik"),newspaper:\u00E7("Hayat\u0131m \u2192 Medya"),group:\u00E7("Sohbet \u2192 \xD6zel"),venue:\u00E7("\u015Eehrim \u2192 Mek\xE2nlar \u2192 Y\xF6net"),pet:\u00E7("Hayat\u0131m \u2192 Evcil hayvan"),
+club:\u00E7("\u015Eehrim \u2192 Stadyum \u2192 Kul\xFCb\xFCn sayfas\u0131"),channel:\u00E7("Hayat\u0131m \u2192 Medya \u2192 Kanal"),vehicle:\u00E7("Hayat\u0131m \u2192 Ara\xE7lar\u0131m"),football_team:\u00E7(
+"\u015Eehrim \u2192 Hal\u0131 saha \u2192 Mahalle ligi")};function gazeteAdiYenile(g,sonra){pencereForm({ust:\u00E7("Gazete"),baslik:\u00E7("Gazetene yeni ad koy"),onayAd:\u00E7("Ad\u0131 kaydet"),onayIkon:"\
 newspaper",govde:`<div class="bilgi-kutusu">${ikon("newspaper")}<span>${\u00E7("Gazetenin ad\u0131 topluluk kurallar\u0131na uymad\u0131\u011F\u0131 i\xE7in kald\u0131r\u0131ld\u0131 ({ad}). Yeni ad\u0131 bir kez se\xE7ebilirsin.",
 {ad:esc(g.name??"")})}</span></div>
       <label class="alan"><span>${\u00E7("Gazetenin ad\u0131")}</span><input name="ad" minlength="3" maxlength="40" required autocomplete="off"></label>`,is:async d=>{await Sunucu.yap("newspaper_renam\
@@ -15137,4 +15137,4 @@ ene ba\u011Fl\u0131 de\u011Fildir.")}</p>
       <button class="dugme ikincil kucuk-d" data-git="sehir/spor">${ikon("dumbbell")}${\u00E7("Spor salonu")}</button>
       <button class="dugme sade kucuk-d" data-git="hayat/ayarlar">${ikon("settings")}${\u00E7("G\xF6r\xFCn\xFC\u015F\xFCm sabit kals\u0131n")}</button>
     </div>
-  </section>`}Parcalar.tamam("app","2026-12-23-2260785a-c702c597");
+  </section>`}Parcalar.tamam("app","2026-12-23-c4e68eea-8c75e95d");
