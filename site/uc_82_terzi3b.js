@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-205c8f40-1f53da4c (uc_82_terzi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-2260785a-c702c597 (uc_82_terzi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const TERZI_KIYAFETLER=["gunluk","takim","tulum","kazak","spor","yelek","uniforma"];function terziAynaKur(THREE,gen,yuk,cozunurluk=512){const dokuMatrisi=new THREE.Matrix4,hedef=new THREE.WebGLRenderTarget(
 cozunurluk,cozunurluk,{type:THREE.HalfFloatType}),yansiyan=new THREE.ShaderMaterial({uniforms:{renk:{value:new THREE.Color("#B4BBBE")},doku:{value:hedef.texture},dokuMatrisi:{value:dokuMatrisi}},vertexShader:`\
 uniform mat4 dokuMatrisi;
@@ -68,4 +68,4 @@ noktalar=dar=>(dar?[[-2.05,Y0,-.35],[-2.05,2.45,-.95],[2.28,Y0,-.15],[2.28,2.6,-
 Vector3(...p));let anahtar="";function giydir({kiyafet,renk,uniformaAcik}){const k=`${renk}|${uniformaAcik?1:0}`;if(k!==anahtar){anahtar=k;for(const[id,a]of askilar)a.giysi&&a.kanca.remove(a.giysi),a.
 giysi=terziGiysiKur(THREE,mat,id,renk),a.giysi.userData.kilit.visible=id==="uniforma"&&!uniformaAcik,a.kanca.add(a.giysi)}for(const[id,a]of askilar){const bos=id===kiyafet;a.giysi.visible===bos&&(a.salla=
 performance.now()),a.giysi.visible=!bos}}return{grup,askilar,ayna,aynaGrup,aynaNokta,noktalar,giydir,tiklanir:()=>[...askilar.values()].map(a=>a.giysi).filter(g=>g?.visible),kalite:k=>modelli.kalite(k)}}
-Parcalar.tamam("uc_82_terzi3b","2026-12-23-205c8f40-1f53da4c");
+Parcalar.tamam("uc_82_terzi3b","2026-12-23-2260785a-c702c597");
