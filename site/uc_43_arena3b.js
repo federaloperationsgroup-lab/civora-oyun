@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-f4717b00-8ead472c (uc_43_arena3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (uc_43_arena3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function arena3bKur(THREE,birlestir,cizici,tekrar=!1){if(!cizici.kur())throw new Error("webgl-yok");const PPM=1e6,KES=["left","center","right"],KISA={left:\u00E7("Sol"),center:\u00E7("Merkez"),right:\u00E7(
 "Sa\u011F")},LANE_X={left:-4.3,center:0,right:4.3},LANE_W=3.9,Z_UC=10.2,Z_MENZIL=8.4,IZ_BEN="#FFE066",IZ_BIZ="#FF9F68",IZ_ONLAR="#C98BFF",payZ=onlarPay=>(onlarPay/PPM-.5)*2*Z_MENZIL,sahne=new THREE.Scene,
 kamera=new THREE.PerspectiveCamera(36,1,.5,300),tuval=tekrar?null:cizici.renderer.domElement;let w=1,h=1,kirli=!0,ciz=!1,kaliteAdi="orta",hizliAn=0,oncekiIz=0,kap=null,etiketKap=null,kapUst=null;const etiketler={},
@@ -63,23 +63,23 @@ if(hareketAzalt)return;const bos=patlamalar.find(x=>x.t>=1)??patlamalar[0],c=fx?
 .5:.35,bos.olcek=final?2.7:buyuk?1.25:.75,buyuk&&his?.carpma(bos.yer,final,kaliteAdi==="dusuk")}function nisanKesim(k){nisanNokta.set(LANE_X[k],0,Math.min(simdiZ[k]-2,nisanNokta.z)),kirli=!0}function ekranKonumu(nokta){
 return _p.copy(nokta).project(kamera),{x:(_p.x*.5+.5)*w,y:(-_p.y*.5+.5)*h,arkada:_p.z>1,disarida:Math.abs(_p.x)>1.1||Math.abs(_p.y)>1.1}}function etiketleriKur(){if(etiketKap){for(const k of KES){const el=document.
 createElement("div");el.className="ar-etiket",el.dataset.kesim3b=k,etiketKap.appendChild(el),etiketler[k]=el}etiketleriYaz()}}function etiketleriYaz(){for(const k of KES){const el=etiketler[k];if(!el)
-continue;const biz=d.pay[k],bizde=biz>=PPM/2,yan=bizde?"biz":"onlar";tekrar&&el.style.setProperty("--kanat",biz===PPM/2?"#EDCF93":d[yan].renk),el.className=`ar-etiket ${yan}${!d.izleyici&&k===d.kesim?
-" ar-etiket-sec":""}`,el.innerHTML=`<b>${KISA[k]}</b> ${\u00E7("%{n}",{n:Math.round(Math.max(biz,PPM-biz)/1e4)})} <small>${d.izleyici?esc(d[yan].kod):bizde?\u00E7("bizde"):\u00E7("onlarda")}</small>`}
-if(tekrar)for(const k of KES)etiketGen[k]=etiketler[k].offsetWidth||100}let sinir={ust:0,alt:1e6};function etiketKonumla(){const engeller=[...sinir.engeller??[]],kanatlar={},ortaX=tekrar?ekranKonumu(v1.
-set(0,.15,simdiZ.center)).x:0;for(const k of KES){const el=etiketler[k];if(!el?.isConnected)continue;const p=ekranKonumu(v1.set(LANE_X[k],.15,simdiZ[k]));if(tekrar&&k!=="center"){const mesafe=4+(etiketGen[k]+
-etiketGen.center)/2;p.x=k==="left"?Math.min(p.x,ortaX-mesafe):Math.max(p.x,ortaX+mesafe)}const y=Math.min(sinir.alt-14,Math.max(sinir.ust+14,p.y));kanatlar[k]={x:p.x,y,gen:100,boy:21},engeller.push(kanatlar[k]),
-his&&engeller.push(his.engel(k,simdiZ[k],ekranKonumu)),el.style.transform=`translate(${p.x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`}kanatlar.center&&birlik.konumla(kanatlar,kalabalik,ekranKonumu,
-sinir,engeller,w,h),kalabalik?.etiketler(etiketKap,ekranKonumu,sinir,engeller)}function onPlan(){if(!kap)return[];const r=kap.getBoundingClientRect();return[...kap.querySelectorAll("#ar-soz-ac, #ar-so\
-z-akis, #ar-ipucu")].filter(el=>!el.hidden).map(el=>{const b=el.getBoundingClientRect();return{x:b.left-r.left+b.width/2,y:b.top-r.top+b.height/2,gen:b.width,boy:b.height}})}function bosAlan(){if(!kap)
-return{ust:0,alt:h};const r=kap.getBoundingClientRect();let ust=0,alt=h,sag=w;const ustEl=kap.querySelector(".ar-ust"),altEl=kap.querySelector(".ar-alt");ustEl&&(ust=ustEl.getBoundingClientRect().bottom-
-r.top);for(const el of kap.querySelectorAll(".ilk5")){const e=el.getBoundingClientRect();e.right-r.left>w*.3&&e.left-r.left<w*.7?ust=Math.max(ust,e.bottom-r.top):e.left-r.left>=w*.7&&(sag=Math.min(sag,
-e.left-r.left))}return altEl&&(alt=altEl.getBoundingClientRect().top-r.top),alt>ust+40?(alt-ust<140&&(ust=Math.max(0,alt-140)),{ust:ust+10,alt:alt-6,sag,engeller:onPlan()}):{ust:0,alt:h}}function kameraKur(){
-kamera.zoom=1,kamera.aspect=w/h,sinir=bosAlan();const{ust,alt}=sinir,orta=(ust+alt)/2,yatay=!tekrar&&kamera.aspect>1.4&&!!kap?.closest?.(".kisla-cephe");kamera.fov=tekrar?10:yatay?16:36;const aci=THREE.
-MathUtils.degToRad(tekrar?12:kamera.aspect<1?66:yatay?16:62),kaydir=tekrar?-.08:yatay?.035:0;kamera.setViewOffset(w,h,yatay?(typeof DIL=="object"&&DIL.sag?-1:1)*w*.115:0,h/2-orta+(alt-ust)*kaydir,w,h);
-for(let uz=16;uz<140;uz+=1){kamera.position.set(0,Math.sin(aci)*uz,Math.cos(aci)*uz),kamera.lookAt(0,0,0),kamera.updateProjectionMatrix(),kamera.updateMatrixWorld();const uzak=ekranKonumu(tekrar?v1.set(
-0,3.57,-11.5):v1.set(0,.9,-9.8)),yakin=ekranKonumu(tekrar?v1.set(0,0,11.7):v1.set(0,.6,9.8)),solYakin=ekranKonumu(v1.set(-6.4,0,9.8)),sagYakin=ekranKonumu(v1.set(6.4,0,9.8));if(uzak.y>=ust&&yakin.y<=alt&&
-solYakin.x>=4&&sagYakin.x<=w-4)break}his?.boyut(),kirli=!0}function kaymayiDurdur(){his?.dur(),orduYaz(),kirli=!0}function efektBirak(){birlik.birak(),his?.birak(kap,yari),his=null,vurusFx?.temizle(),
-vurusFx=null,izler.length=izMesh.count=patlamaAg.count=0;for(const p of patlamalar)p.t=1;nisan.scale.setScalar(1)}const etkinMi=()=>cizici.etkin===api&&!d.izleyici;let basla=null;function zeminNoktasi(e){
+continue;const biz=d.pay[k],bizde=biz>=PPM/2,yan=bizde?"biz":"onlar";tekrar?el.style.setProperty("--kanat",biz===PPM/2?"#EDCF93":d[yan].renk):el.style.background=yaziZemini(d[yan].renk),el.className=`\
+ar-etiket ${yan}${!d.izleyici&&k===d.kesim?" ar-etiket-sec":""}`,el.innerHTML=`<b>${KISA[k]}</b> ${\u00E7("%{n}",{n:Math.round(Math.max(biz,PPM-biz)/1e4)})} <small>${d.izleyici?esc(d[yan].kod):bizde?\u00E7(
+"bizde"):\u00E7("onlarda")}</small>`}if(tekrar)for(const k of KES)etiketGen[k]=etiketler[k].offsetWidth||100}let sinir={ust:0,alt:1e6};function etiketKonumla(){const engeller=[...sinir.engeller??[]],kanatlar={},
+ortaX=tekrar?ekranKonumu(v1.set(0,.15,simdiZ.center)).x:0;for(const k of KES){const el=etiketler[k];if(!el?.isConnected)continue;const p=ekranKonumu(v1.set(LANE_X[k],.15,simdiZ[k]));if(tekrar&&k!=="ce\
+nter"){const mesafe=4+(etiketGen[k]+etiketGen.center)/2;p.x=k==="left"?Math.min(p.x,ortaX-mesafe):Math.max(p.x,ortaX+mesafe)}const y=Math.min(sinir.alt-14,Math.max(sinir.ust+14,p.y));kanatlar[k]={x:p.
+x,y,gen:100,boy:21},engeller.push(kanatlar[k]),his&&engeller.push(his.engel(k,simdiZ[k],ekranKonumu)),el.style.transform=`translate(${p.x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`}kanatlar.
+center&&birlik.konumla(kanatlar,kalabalik,ekranKonumu,sinir,engeller,w,h),kalabalik?.etiketler(etiketKap,ekranKonumu,sinir,engeller)}function onPlan(){if(!kap)return[];const r=kap.getBoundingClientRect();
+return[...kap.querySelectorAll("#ar-soz-ac, #ar-soz-akis, #ar-ipucu")].filter(el=>!el.hidden).map(el=>{const b=el.getBoundingClientRect();return{x:b.left-r.left+b.width/2,y:b.top-r.top+b.height/2,gen:b.
+width,boy:b.height}})}function bosAlan(){if(!kap)return{ust:0,alt:h};const r=kap.getBoundingClientRect();let ust=0,alt=h,sag=w;const ustEl=kap.querySelector(".ar-ust"),altEl=kap.querySelector(".ar-alt");
+ustEl&&(ust=ustEl.getBoundingClientRect().bottom-r.top);for(const el of kap.querySelectorAll(".ilk5")){const e=el.getBoundingClientRect();e.right-r.left>w*.3&&e.left-r.left<w*.7?ust=Math.max(ust,e.bottom-
+r.top):e.left-r.left>=w*.7&&(sag=Math.min(sag,e.left-r.left))}return altEl&&(alt=altEl.getBoundingClientRect().top-r.top),alt>ust+40?(alt-ust<140&&(ust=Math.max(0,alt-140)),{ust:ust+10,alt:alt-6,sag,engeller:onPlan()}):
+{ust:0,alt:h}}function kameraKur(){kamera.zoom=1,kamera.aspect=w/h,sinir=bosAlan();const{ust,alt}=sinir,orta=(ust+alt)/2,yatay=!tekrar&&kamera.aspect>1.4&&!!kap?.closest?.(".kisla-cephe");kamera.fov=tekrar?
+10:yatay?16:36;const aci=THREE.MathUtils.degToRad(tekrar?12:kamera.aspect<1?66:yatay?16:62),kaydir=tekrar?-.08:yatay?.035:0;kamera.setViewOffset(w,h,yatay?(typeof DIL=="object"&&DIL.sag?-1:1)*w*.115:0,
+h/2-orta+(alt-ust)*kaydir,w,h);for(let uz=16;uz<140;uz+=1){kamera.position.set(0,Math.sin(aci)*uz,Math.cos(aci)*uz),kamera.lookAt(0,0,0),kamera.updateProjectionMatrix(),kamera.updateMatrixWorld();const uzak=ekranKonumu(
+tekrar?v1.set(0,3.57,-11.5):v1.set(0,.9,-9.8)),yakin=ekranKonumu(tekrar?v1.set(0,0,11.7):v1.set(0,.6,9.8)),solYakin=ekranKonumu(v1.set(-6.4,0,9.8)),sagYakin=ekranKonumu(v1.set(6.4,0,9.8));if(uzak.y>=ust&&
+yakin.y<=alt&&solYakin.x>=4&&sagYakin.x<=w-4)break}his?.boyut(),kirli=!0}function kaymayiDurdur(){his?.dur(),orduYaz(),kirli=!0}function efektBirak(){birlik.birak(),his?.birak(kap,yari),his=null,vurusFx?.
+temizle(),vurusFx=null,izler.length=izMesh.count=patlamaAg.count=0;for(const p of patlamalar)p.t=1;nisan.scale.setScalar(1)}const etkinMi=()=>cizici.etkin===api&&!d.izleyici;let basla=null;function zeminNoktasi(e){
 const r=tuval.getBoundingClientRect();return imlec.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),isin.setFromCamera(imlec,kamera),isin.ray.intersectPlane(zemin,new THREE.Vector3)}
 const kesimBul=x=>KES.reduce((en,k)=>Math.abs(LANE_X[k]-x)<Math.abs(LANE_X[en]-x)?k:en,"center");function nisanAl(p){if(!p||Math.abs(p.z)>11.5||Math.abs(p.x)>7.2)return null;const k=kesimBul(p.x);return nisanNokta.
 set(p.x,0,Math.min(p.z,simdiZ[k]-1.2)),hizliAn=performance.now()+600,kirli=!0,k!==d.kesim&&(d.kesim=k,orduYaz(),etiketleriYaz(),dinleyici.kesim?.(k)),k}tuval?.addEventListener("pointerdown",e=>{etkinMi()&&
@@ -147,4 +147,4 @@ if(bitti)return;if(!uygun()){birak();return}const m=dakika[i];!m||m===son||(a.du
 sahip,kaymaMs:Math.min(460,dakikaMs*.68)}),m.bak&&a.cevir(m.bak,Math.min(800,dakikaMs*.86)),son=m)}function olc(){return{tick:son?.tick??0,pay:{...son?.pay},devir:son?.devir??0,kamera:bitti?null:a.his()?.
 kamera??null,etkin:!bitti&&cizici.etkin===a}}function birak(){bitti||(bitti=!0,kayit.kapat=null,cizici.ustKapat(a),a.tekrarBirak(),cizici.renderer.domElement.parentElement===kap&&cizici.renderer.domElement.
 remove())}try{const kutu=document.createElement("div");return kutu.className="etiketler",kap.appendChild(kutu),a.kapBagla(kap,kutu),goster(0),cizici.ustAc(a,kap)?(kayit.kapat=birak,{goster,olc,birak}):
-(birak(),null)}catch(hata){throw birak(),hata}}Parcalar.tamam("uc_43_arena3b","2026-12-23-f4717b00-8ead472c");
+(birak(),null)}catch(hata){throw birak(),hata}}Parcalar.tamam("uc_43_arena3b","2026-12-23-01e5a28c-2eb7d36d");

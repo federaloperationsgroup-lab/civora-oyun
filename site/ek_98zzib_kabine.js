@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-f4717b00-8ead472c (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/kabine",{async ac(kap){let k=null,durdur=()=>{},kapandi=!1,secili=null,adaylar=null,arama={q:"",sonuc:null},vurgu=null,defterSuz="",defterTum=!1;const sahne=KabineSahne.ac(),yr=YerRehberi.
 durum(),tanisti=yerTanisti("kabine");yerTanis("kabine");let ilkCizim=!0,ilkIpucu=null,ipucuDegisti=!1;async function yukle(){[k]=await Promise.all([Sunucu.cagir("cabinet_view"),Durum.ozet()]),secili&&
 (!k.enabled||k.role!=="president"||(k.ministries??[]).some(x=>x.ministry===secili&&(x.minister||x.offer)))&&(secili=null,arama={q:"",sonuc:null})}function rizaSozu(){const ic=kabineRizaSozu(k);if(ilkIpucu??=
@@ -29,8 +29,8 @@ tir${vurgu===x.ministry?" vurgu-yan":""}" data-bakanlik="${esc(x.ministry)}" dat
         <div><b>${esc(b.tam)}</b><small>${alt}</small>${gensoru}<small class="kabine-alan">${esc(b.alan)}</small></div>
         ${dugme}</div>`}function listeHtml(){const dolu=(k.ministries??[]).filter(x=>x.minister).length;return`<section class="op kabine-liste" id="kabine-liste" data-dolu="${dolu}">
         ${opBasHtml("kabine","briefcase-business",\u00E7("Kabine"),\u00E7("{n}/5 bakanl\u0131k dolu",{n:dolu}))}
-        ${k.president?`<p class="kucuk">${\u00E7("Ba\u015Fkan {ad}",{ad:`<b>${esc(k.president.name??"")}</b>`})}${partiCip(k.president.party)}${k.role==="president"?" \xB7 "+\u00E7("son 24 saatte {n}/\
-{m} teklif",{n:Number(k.offers_used??0),m:Number(k.rule?.offersPerDay??10)}):""}</p>`:`<p class="op-not">${ikon("info")}<span>${esc(\u00E7("Ba\u015Fkanl\u0131k bo\u015F: kabine yok. Vek\xE2let eden bakan atayamaz."))}\
+        ${k.president?`<p class="kucuk">${\u00E7("Ba\u015Fkan \xB7 {ad}",{ad:`<b>${esc(k.president.name??"")}</b>`})}${partiCip(k.president.party)}${k.role==="president"?" \xB7 "+\u00E7("son 24 saatte\
+ {n}/{m} teklif",{n:Number(k.offers_used??0),m:Number(k.rule?.offersPerDay??10)}):""}</p>`:`<p class="op-not">${ikon("info")}<span>${esc(\u00E7("Ba\u015Fkanl\u0131k bo\u015F: kabine yok. Vek\xE2let eden bakan atayamaz."))}\
 </span></p>`}
         <div class="op-liste">${(k.ministries??[]).map(satirHtml).join("")}</div>
       </section>`}function adayHtml(){if(!secili||k.role!=="president")return"";const liste=arama.sonuc??adaylar,b=KABINE_BAKANLIK[secili]??{};return`<section class="op kabine-aday" id="kabine-aday" d\
@@ -141,4 +141,4 @@ kayma)}yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza.eylem)
 ()=>setTimeout(tazele,1500))}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{(/^cabinet\./.test(olay)||/^office\.(ended|installed)$/.
 test(olay)||/^parliament\.motion_(opened|voted|closed)$/.test(olay)&&(yuk?.data?.kind==="censure"||(k?.censures??[]).some(g=>g.motion_id===yuk?.data?.motion_id)))&&tazele()}),b2=Durum.dinle("olay",({olay})=>{
 /^cabinet\./.test(olay)&&tazele()});return()=>{kapandi=!0,durdur(),b1(),b2(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),sahne.kapat()}}}),Parcalar.tamam("ek_98zzib_kabine","2026-12-\
-23-f4717b00-8ead472c");
+23-01e5a28c-2eb7d36d");

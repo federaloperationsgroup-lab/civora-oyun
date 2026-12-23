@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-f4717b00-8ead472c (ek_98zzh_millet.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (ek_98zzh_millet.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/tarih",{async ac(kap){let t=null,h=null,sekme="tarih",kapandi=!1,hata3b=!1,muzeAyr="",ulke=null,acikUlkeler=[],kars=null,karsB=null,karsHata=null;const muzeMod=()=>Gorunum.uc()&&!hata3b?
 "3b":"2b";try{sekme=sessionStorage.getItem("civora.tarih")||"tarih"}catch{}try{ulke=sessionStorage.getItem(TARIH_ULKE)||null,sessionStorage.removeItem(TARIH_ULKE)}catch{}try{karsB=sessionStorage.getItem(
 TARIH_KARSI)||null,sessionStorage.removeItem(TARIH_KARSI)}catch{}const benimUlke=()=>Durum.v.ozet?.character?.citizenship??null,baskasi=()=>!!t&&t.country_id!==benimUlke(),ulkeYaz=u=>{ulke=u&&u!==benimUlke()?
@@ -55,8 +55,8 @@ section class="kart kabine-foto-kart" id="muze-kabine" style="margin-top:16px"><
 "><div class="kabine-foto-cerceve">
               ${b.slice(0,yari).map(m=>kisi(m,bk(m),!1)).join("")}${kisi(f.president,null,!0)}${b.slice(yari).map(m=>kisi(m,bk(m),!1)).join("")}</div>
             <figcaption><b>${esc(\u00E7("{yil} kabinesi",{yil:muzeYil(f.term_start??f.taken_at)}))}</b>
-              <span class="kucuk">${esc(\u00E7("Ba\u015Fkan {ad}",{ad:f.president?.name??\u00E7("Silinmi\u015F hesap")}))} \xB7 ${esc(f.reason==="term_end"?\u00E7("d\xF6nemin sonu"):\u00E7("ba\u015Fkan ayr\
-\u0131ld\u0131"))} \xB7 ${esc(gunYaz(f.taken_at))}</span>
+              <span class="kucuk">${esc(\u00E7("Ba\u015Fkan \xB7 {ad}",{ad:f.president?.name??\u00E7("Silinmi\u015F hesap")}))} \xB7 ${esc(f.reason==="term_end"?\u00E7("d\xF6nemin sonu"):\u00E7("ba\u015Fka\
+n ayr\u0131ld\u0131"))} \xB7 ${esc(gunYaz(f.taken_at))}</span>
               <span class="kucuk">${esc(b.map(m=>\u00E7("{bakanlik}: {ad}",{bakanlik:bakanlikTamAdi(m.ministry),ad:m.name??\u00E7("Silinmi\u015F hesap")})).join(" \xB7 "))}</span></figcaption></figure\
 >`}).join("")}</div>`:`<p class="bos">${\u00E7("Hen\xFCz kabine foto\u011Fraf\u0131 yok: ba\u015Fkan\u0131n kabinesi d\xF6nemin sonunda foto\u011Fraflan\u0131r.")}</p>`}
       </section>`}function muzeHtml(){const st=h.stats??{},kupalar=[...(h.cups??[]).map(c=>({at:c.at,ik:kupaIkonu(c),ad:c.national?\u00E7("Mill\xEE tak\u0131m \xB7 {kupa}",{kupa:kupaAdi(c)}):\u00E7("{\
@@ -154,4 +154,4 @@ t.country_id)&&karsAc()};$("#karsi-ulke",kap)?.addEventListener("change",e=>{kar
 muzeBirak()}async function ulkeDegistir(u){ulkeYaz(u),muzeAyr="";try{await yukle()}catch(e){tost(hataMetni(e),"circle-alert")}sekme==="karsilastir"&&t&&await karsYukle(),kapandi||ciz()}async function karsAc(){
 kars=null,karsHata=null,!kapandi&&sekme==="karsilastir"&&ciz(),await karsYukle(),!kapandi&&sekme==="karsilastir"&&ciz()}const tazele=tazeleyici(async()=>{await yukle(),sekme==="karsilastir"&&await karsYukle(),
 ciz()});await Promise.all([yukle(),ulkeleriYukle(),Durum.kurallar().catch(()=>null)]),sekme==="karsilastir"&&await karsYukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{!baskasi()&&/^(nation\.(goal_|drill_|holiday|anthem)|office\.installed|country\.war_closed|region\.annexed)/.
-test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{sekme==="muze"&&t&&h&&ciz()});return()=>{kapandi=!0,b1(),b2(),muzeBirak()}}}),Parcalar.tamam("ek_98zzh_millet","2026-12-23-f4717b00-8ead472c");
+test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{sekme==="muze"&&t&&h&&ciz()});return()=>{kapandi=!0,b1(),b2(),muzeBirak()}}}),Parcalar.tamam("ek_98zzh_millet","2026-12-23-01e5a28c-2eb7d36d");

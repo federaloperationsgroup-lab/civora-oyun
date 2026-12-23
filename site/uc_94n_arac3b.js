@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-f4717b00-8ead472c (uc_94n_arac3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (uc_94n_arac3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const ARAC_SINIR={dusuk:[0,42],orta:[24,65],yuksek:[34,95]},ARAC_GLSL={renk:`aM = texture2D(uMaske, vMapUv).rgb; aD = floor(vColor.rg * 0.5 + 0.002); vec3 aBoya = max(vColor - vec3(aD * 2.0, 0.0), 0.0\
 );
   if (aD.y > 0.5) { float yan = step(0.6, abs(vYer.x)) * (1.0 - step(1.86, abs(vYer.z))), f = max(fwidth(vYer.y), 0.002);
@@ -51,4 +51,4 @@ ince.i+4<=ince.im.instanceMatrix.count?ince:kaba;for(let e=0;e<2;e++)for(const s
 _x,donme*sg/v.r),_q.multiply(_q2),_m2.compose(_v.set(sg*v.iz[e],v.r,v.akslar[e]),_q,_s.set(v.tekerEn,v.r,v.r)),w.im.setMatrixAt(w.i++,_m.multiplyMatrices(_M,_m2))}}return!0},bitir(){for(const k of hepsi)
 k.im.count=k.i,k.im.visible=k.i>0,k.im.instanceMatrix.needsUpdate=!0,k.renk&&(k.renk.needsUpdate=!0)},gece(oran){uGece.value=oran},get sayi(){return Object.fromEntries(hepsi.map(k=>[k.im.name.slice(7),
 k.i]))},birak(){birakildi=!0;for(const t of Object.values(turler))for(const k of Object.values(t.surum)){if(!k.ayna){for(const a of["position","normal","uv"])k.geo.deleteAttribute(a);k.geo.index=null}
-k.geo.dispose(),k.mat.dispose(),k.im.dispose(),karakterBirak(k.ad,k.p)}for(const k of[ince,kaba,temas])k.im.dispose()}}}Parcalar.tamam("uc_94n_arac3b","2026-12-23-f4717b00-8ead472c");
+k.geo.dispose(),k.mat.dispose(),k.im.dispose(),karakterBirak(k.ad,k.p)}for(const k of[ince,kaba,temas])k.im.dispose()}}}Parcalar.tamam("uc_94n_arac3b","2026-12-23-01e5a28c-2eb7d36d");

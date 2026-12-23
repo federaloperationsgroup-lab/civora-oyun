@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-f4717b00-8ead472c (uc_98zd_ekonomi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-01e5a28c-2eb7d36d (uc_98zd_ekonomi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const EKONOMI_TEZGAH=[[-5.4,-.95,.35],[-4.05,-1.5,.15],[-2.75,-1.8,.06]],EKONOMI_RENK={hazine:"#D9A548",belediye:"#367F70",ithalat:"#23395B",ihracat:"#C65A3B"};function ekonomi3bKur(THREE,cizici){if(!cizici.
 kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,90);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={
 ulke:null,alisveris:0,hacim:0,sonSaat:0,enCok:[],son:[],hazine:0,belediye:0,vergiGun:{},vergiSaat:{},kamyonHazine:0,kamyonBelediye:0,ithalat:0,ihracat:0,ortaklar:[],siparis:0,stok:[],gece:0};const dinleyici={},
@@ -14,15 +14,15 @@ sahne.add(kutu(KG,.14,KD,new THREE.MeshStandardMaterial({map:tas.t,roughness:.95
 panoM.position.set(0,2.55,PZ+.06);const panoGrup=new THREE.Group;panoGrup.add(panoM,kutu(4.2,2.36,.08,tahtaKoyu,0,1.37,PZ),kutu(.14,1.4,.14,tahtaKoyu,-1.75,0,PZ),kutu(.14,1.4,.14,tahtaKoyu,1.75,0,PZ));
 const kayan=tuvalDoku(2048,64);kayan.t.wrapS=THREE.RepeatWrapping,kayan.t.repeat.set(.5,1);const kayanM=new THREE.Mesh(new THREE.PlaneGeometry(4,.22),new THREE.MeshBasicMaterial({map:kayan.t}));kayanM.
 position.set(0,1.26,PZ+.07),panoGrup.add(kayanM),sahne.add(panoGrup);let panoYazili="",kayanYazili="";function panoCiz(){const satirlar=[\u00E7("Son 24 saat: {n} al\u0131\u015Fveri\u015F \xB7 {kr} kr",
-{n:sayi(d.alisveris),kr:kr(d.hacim)}),...d.enCok.slice(0,3).map((u,i)=>\u00E7("{i}. {urun}: {n} adet \xB7 {kr} kr",{i:i+1,urun:varlikAdi(u.asset),n:sayi(u.qty),kr:kr(u.volume_cr)})),\u00E7("Vergi (24 \
-sa): hazine {h} \xB7 belediye {b} kr",{h:kr(d.vergiGun.hazine??0),b:kr(d.vergiGun.belediye??0)}),\u00E7("D\u0131\u015F ticaret yolda: ithalat {i} \xB7 ihracat {e}",{i:sayi(d.ithalat),e:sayi(d.ihracat)})],
-anahtar=JSON.stringify([satirlar,d.ulke,d.enCok.length]);if(anahtar===panoYazili)return;panoYazili=anahtar;const g=pano.g;g.fillStyle="#22302A",g.fillRect(0,0,1024,560),g.fillStyle="#E9C46A",g.textAlign=
-"center",g.textBaseline="middle",g.font='700 54px Georgia, "Times New Roman", serif',g.fillText(\u00E7("{ulke} ekonomisi",{ulke:ulkeAdi(d.ulke)}),512,52,960),g.fillStyle="rgba(233,196,106,0.35)",g.fillRect(
-40,92,944,3),g.textAlign="left",g.font='600 40px Georgia, "Times New Roman", serif',satirlar.forEach((s,i)=>{g.fillStyle=i===0?"#FFFFFF":i<=d.enCok.slice(0,3).length?"#BFE3C8":"#EDEBDF",g.fillText(s,52,
-142+i*64,920)}),d.enCok.length||(g.fillStyle="#9FB0A6",g.fillText(\u00E7("Son 24 saatte bu \xFClkede al\u0131\u015Fveri\u015F olmad\u0131."),52,206,920)),pano.t.needsUpdate=!0}function kayanCiz(){const metin=d.
-son.length?d.son.map(x=>\u00E7("{n} {urun} \xB7 {kr} kr",{n:sayi(x.qty),urun:varlikAdi(x.asset),kr:kr(x.unit_price)})).join("   \u2022   ")+"   \u2022   ":\u00E7("Pazar sessiz: yeni al\u0131\u015Fveri\u015F bekleniy\
-or.")+"   \u2022   ";if(metin===kayanYazili)return;kayanYazili=metin;const g=kayan.g;g.fillStyle="#121A16",g.fillRect(0,0,2048,64),g.fillStyle="#9BE39B",g.textBaseline="middle",g.font='600 34px "Figtr\
-ee", system-ui, sans-serif';const gen=Math.max(1,g.measureText(metin).width);for(let x=12;x<2048;x+=gen)g.fillText(metin,x,34);kayan.t.needsUpdate=!0}const yukleyici=new THREE.TextureLoader,etiketMat=new Map,
+{n:sayi(d.alisveris),kr:kr(d.hacim)}),...d.enCok.length?d.enCok.slice(0,3).map((u,i)=>\u00E7("{i}. {urun}: {n} adet \xB7 {kr} kr",{i:i+1,urun:varlikAdi(u.asset),n:sayi(u.qty),kr:kr(u.volume_cr)})):[\u00E7(
+"Son 24 saatte bu \xFClkede al\u0131\u015Fveri\u015F olmad\u0131.")],\u00E7("Vergi (24 sa): hazine {h} \xB7 belediye {b} kr",{h:kr(d.vergiGun.hazine??0),b:kr(d.vergiGun.belediye??0)}),\u00E7("D\u0131\u015F tica\
+ret yolda: ithalat {i} \xB7 ihracat {e}",{i:sayi(d.ithalat),e:sayi(d.ihracat)})],anahtar=JSON.stringify([satirlar,d.ulke,d.enCok.length]);if(anahtar===panoYazili)return;panoYazili=anahtar;const g=pano.
+g;g.fillStyle="#22302A",g.fillRect(0,0,1024,560),g.fillStyle="#E9C46A",g.textAlign="center",g.textBaseline="middle",g.font='700 54px Georgia, "Times New Roman", serif',g.fillText(\u00E7("{ulke} ekonom\
+isi",{ulke:ulkeAdi(d.ulke)}),512,52,960),g.fillStyle="rgba(233,196,106,0.35)",g.fillRect(40,92,944,3),g.textAlign="left",g.font='600 40px Georgia, "Times New Roman", serif',satirlar.forEach((s,i)=>{g.
+fillStyle=i===0?"#FFFFFF":i<=d.enCok.slice(0,3).length?"#BFE3C8":i===1&&!d.enCok.length?"#9FB0A6":"#EDEBDF",g.fillText(s,52,142+i*64,920)}),pano.t.needsUpdate=!0}function kayanCiz(){const metin=d.son.
+length?d.son.map(x=>\u00E7("{n} {urun} \xB7 {kr} kr",{n:sayi(x.qty),urun:varlikAdi(x.asset),kr:kr(x.unit_price)})).join("   \u2022   ")+"   \u2022   ":\u00E7("Pazar sessiz: yeni al\u0131\u015Fveri\u015F bekleniyor.")+
+"   \u2022   ";if(metin===kayanYazili)return;kayanYazili=metin;const g=kayan.g;g.fillStyle="#121A16",g.fillRect(0,0,2048,64),g.fillStyle="#9BE39B",g.textBaseline="middle",g.font='600 34px "Figtree", s\
+ystem-ui, sans-serif';const gen=Math.max(1,g.measureText(metin).width);for(let x=12;x<2048;x+=gen)g.fillText(metin,x,34);kayan.t.needsUpdate=!0}const yukleyici=new THREE.TextureLoader,etiketMat=new Map,
 urunEtiketi=urun=>{if(!URUN[urun])return null;if(!etiketMat.has(urun)){const t=yukleyici.load(urunResim(urun),()=>{kirli=!0});t.colorSpace=THREE.SRGBColorSpace,etiketMat.set(urun,new THREE.MeshBasicMaterial(
 {map:t,transparent:!0,alphaTest:.05}))}return etiketMat.get(urun)},sandikMat=M("#B07A4A",{roughness:.85}),etiketGeo=new THREE.PlaneGeometry(.26,.26);function sandik(urun,x,y,z,s=.34){const g=new THREE.
 Group;g.position.set(x,y,z),g.add(kutu(s,s,s,sandikMat),kutu(s+.02,.04,s+.02,tahtaKoyu,0,s*.7,0));const mat=urun?urunEtiketi(urun):null;if(mat){const e=new THREE.Mesh(etiketGeo,mat);e.scale.setScalar(
@@ -81,4 +81,4 @@ gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kirli=!0},g
 ithalat:String(Math.min(4,d.ithalat)),ihracat:String(Math.min(4,d.ihracat)),altin:String(ekonomiAltin(d.hazine)),hazine:String(d.hazine),enCok:d.enCok[0]?.asset??""}},get cizimSayisi(){let n=0;return sahne.
 traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y},yaz()},kalite(k){gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){
 gorunur&&(hareketAzalt||(kalabalik.guncelle(t),kayan.t.offset.x=t*.035%1,belediyeBayrak.rotation.y=Math.sin(t*2.6)*.25),araclariYerlestir(t),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}
-Parcalar.tamam("uc_98zd_ekonomi3b","2026-12-23-f4717b00-8ead472c");
+Parcalar.tamam("uc_98zd_ekonomi3b","2026-12-23-01e5a28c-2eb7d36d");
