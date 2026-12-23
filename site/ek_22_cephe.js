@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2e181e09-572ef55a (ek_22_cephe.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_22_cephe.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/cephe",{async ac(kap){let kapanan=[];const yayinlariOku=eski=>Sunucu.cagir("campaigns").then(liste=>(kapanan=liste.filter(x=>x.rounds?.some(r=>r.status==="closed")),kislaCanliSeferler(
 liste))).catch(()=>eski);let[a,yayinlar]=await Promise.all([Durum.askerlik(),yayinlariOku([])]),oturum=null,sonuc=null,secim={kesim:"center",durus:"assault",vurus:0},gonderiliyor=!1,bitis=null;const tatbikatKarti=()=>{
 const d=a.drill,hak=d.daily_limit-d.sessions_last_24h;return oturum?adimKarti():`<section class="kart">
@@ -14,8 +14,8 @@ eyimine dokunmaz.")}${a.basic_training_done?"":" "+\u00E7("\u0130lk tatbikat\u01
 \u00E7("Silah: en \xE7ok {n}. kalite (se\xE7im)",{n:Number(a.soldier.weapon_max)})}</span>`:""}
         </div>
       </section>`},bitisKutusu=()=>`<div class="${bitis.won?"bilgi-kutusu":"hata-kutusu"}" style="margin-top:12px">${ikon(bitis.won?"trophy":"circle-alert")}
-      <span>${bitis.won?\u00E7("Tatbikat\u0131 kazand\u0131n!"):\u00E7("Bu tatbikat\u0131 bot kazand\u0131; bir daha dene.")} ${\u00E7("Ortalama pay: <b>{pay}</b>.",{pay:payYuzde(bitis.total_x10/bitis.
-steps_total/10)})}
+      <span>${bitis.won?\u00E7("Tatbikat\u0131 kazand\u0131n!"):\u00E7("Bu tatbikat\u0131 bot kazand\u0131; bir daha dene.")} ${\u00E7("Ortalama pay\u0131n <b>{pay}</b>. Kazanmak i\xE7in %50\u2019yi ge\xE7melisin.",
+{pay:payYuzde(bitis.total_x10/bitis.steps_total/10)})}
       ${bitis.ilk?\u00E7("Temel asker\xEE e\u011Fitimin tamamland\u0131: art\u0131k ger\xE7ek cepheye kat\u0131labilirsin."):""}</span></div>`,adimKarti=()=>{const s=a.soldier,dusman=new Map((oturum.next_enemy??
 []).map(e=>[e.sector,e])),plan=oturum.mode!=="hits",adimlar=Array.from({length:oturum.steps_total},(_,i)=>{const r=sonucGecmisi[i];return`<i class="${r?r>5e6?"kazandi":"kaybetti":i===oturum.steps_done?
 "simdi":""}"></i>`}).join("");return`<section class="kart" aria-live="polite">
@@ -110,4 +110,4 @@ slice(CEPHE_IZLE.length));const b1=Durum.dinle("askerlik",x=>{const anahtar=l=>(
 b3=Durum.dinle("olay",({olay})=>{/^nation\.patrol_/.test(olay)&&Millet.cepheCiz(mil)}),b4=Durum.dinle("ulke-olay",({olay})=>{/^country\.war_|^war\.(round_|campaign_)/.test(olay)&&(Durum.askerlik().catch(
 ()=>{}),secili||yayinlariTazele())}),kislaSaat=setInterval(()=>{!document.hidden&&$("#kisla-ekran",kap)?.dataset.gorunum==="kisla"&&(kislaCiz(),yayinlariTazele())},3e4);return()=>{kapandi=!0,clearInterval(
 kislaSaat),ozetKapat?.(),b1(),b2(),b3(),b4(),mil._dur?.(),arenaBirak&&arenaBirak(),sahne.kapat(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr)}}}),Parcalar.tamam("ek_22_cephe","2026-12\
--23-2e181e09-572ef55a");
+-23-900d65ab-4b542b4");

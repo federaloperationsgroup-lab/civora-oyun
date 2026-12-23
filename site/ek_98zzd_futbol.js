@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2e181e09-572ef55a (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/futbol",{async ac(kap){let v=null,mac=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,izlenen=futbolIzlenecek;futbolIzlenecek=null;let sonCanli=0,sonGenel=0,yoklamaZaman=null,sonEvre=null;
 const saha=HaliSaha.ac(),spiker=MacSpikeri.ac("futbol-spiker"),ben=()=>Durum.v.ozet?.character??{},R=()=>futbolKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.
 scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="ben"){git("#futbol-ben");return}git("#futbol-macim")});
@@ -10,7 +10,7 @@ stats?.penalti,oynadi=Number(p?.played??0)>0,atladi=Number(p?.auto??0)>0,yapti=o
         <p class="ust-yazi">${ikon("whistle")} ${esc(yapti?\u00E7("Penalt\u0131 antrenman\u0131"):\u00E7("{ad} \xB7 G\xF6n\xFCll\xFC rehber",{ad:REHBER.ece.ad}))}</p>
         <h2 class="b2">${esc(yapti?\u00E7("Ni\u015Fan\u0131n\u0131 tazele"):\u00E7("Penalt\u0131 antrenman\u0131"))}</h2>
         <p class="aciklama">${esc(oynadi?\u00E7("En iyi antrenman\u0131n: {g} / 3 gol.",{g:Math.round(Number(p.best_score??0)*3/100)}):atladi?\u00E7("Antrenman\u0131 atlam\u0131\u015Ft\u0131n; istedi\u011Fin zaman deneyebilir\
-sin."):\u00E7("Ak\u015Fam mahalle ma\xE7\u0131 var; ma\xE7ta penalt\u0131 olursa \u015Futu sen \xE7ekeceksin! \xDC\xE7 at\u0131\u015Fla \u0131s\u0131n."))}</p>
+sin."):\u00E7("\xDC\xE7 penalt\u0131yla \u0131s\u0131n. Oynayabilece\u011Fin ma\xE7lar\u0131 a\u015Fa\u011F\u0131daki programdan kontrol et."))}</p>
         <p class="kucuk">${esc(\u00E7("Para, puan ya da beceri vermez; ma\xE7tan \xF6nce ni\u015Fan almay\u0131 \xF6\u011Fretir."))}</p>
         <div class="pencere-dugmeler"><button type="button" class="dugme ${yapti?"ikincil":"altin"}" id="penalti-ac">${ikon("goal")}${esc(yapti?\u00E7("Yeniden antrenman"):\u00E7("Antrenmana ba\u015Fla"))}\
 </button></div>
@@ -363,4 +363,4 @@ x>150&&x<bekle&&(bekle=x)}const Z=futbolZaman();for(const x of[-el+300,Z.yari-el
 hidden){sonrakiYoklama();return}const evre=mac?.phase;canli?(await canliYukle(),mac?.phase!==evre||mac?.phase==="finished"||Date.now()-sonGenel>3e4?(await yukle(),!kapandi&&!mesgul&&!document.querySelector(
 ".perde")&&ciz()):canliCiz()):(await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()),sonEvre=mac?.phase??null,sonrakiYoklama()},Math.max(150,bekle))}if(await yukle(),!kap.isConnected)
 return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{/^football\./.test(olay)&&tazele().then(()=>sonrakiYoklama())});return()=>{kapandi=!0,b1(),clearTimeout(yoklamaZaman),
-kararKapat(),saha.kapat(),spiker.kapat()}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-23-2e181e09-572ef55a");
+kararKapat(),saha.kapat(),spiker.kapat()}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-23-900d65ab-4b542b4");

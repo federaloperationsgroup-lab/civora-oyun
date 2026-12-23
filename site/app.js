@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2e181e09-572ef55a (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DUNYA={ulkeler:{AFG:{ad:"Afganistan",en:"Afghanistan",baskent:"AFG-01",tz:"Asia/Kabul",renk:"#7F9FCB",iso2:"AF"},DEU:{ad:"Almanya",en:"Germany",baskent:"DEU-01",tz:"Europe/Berlin",renk:"#D9A441",
 iso2:"DE"},USA:{ad:"Amerika Birle\u015Fik Devletleri",en:"United States of America",baskent:"USA-01",tz:"America/New_York",renk:"#79A86F",iso2:"US"},AGO:{ad:"Angola",baskent:"AGO-01",tz:"Africa/Luanda",
 renk:"#79A86F",iso2:"AO"},ARG:{ad:"Arjantin",en:"Argentina",baskent:"ARG-01",tz:"America/Argentina/Buenos_Aires",renk:"#7F9FCB",iso2:"AR"},ALB:{ad:"Arnavutluk",en:"Albania",baskent:"ALB-01",tz:"Europe\
@@ -1238,8 +1238,8 @@ kadin?"":cipler("sakal",K.beards,\u00E7("Sakal")))}if(ad==="kiyafet")return cipl
       <small>${\u00E7("{min}\u2013{max} karakter. Ad\u0131n kaidenin levhas\u0131nda g\xF6r\xFCn\xFCr.",{min:AD.min,max:AD.max})}</small></label>`;if(ad==="onay")return`<label class="onay"><input type\
 ="checkbox" id="yapim-yas" ${s.yas?"checked":""}><span>${\u00E7("18 ya\u015F\u0131ndan b\xFCy\xFC\u011F\xFCm.")}</span></label>
       <label class="onay"><input type="checkbox" id="yapim-kural" ${s.kural?"checked":""}><span>${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 okudum, kabul ediyorum.")}</span></label>
-      <p class="kucuk onay-baglanti"><a href="gizlilik.html" target="_blank" rel="noopener">${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 oku")}</a> \xB7
-        <button class="baglanti" type="button" data-topluluk-kural>${\u00E7("Topluluk kurallar\u0131n\u0131 oku")}</button></p>
+      <p class="kucuk onay-baglanti"><a href="gizlilik.html" target="_blank" rel="noopener">${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131 oku")}</a></p>
+      <p class="kucuk"><button class="baglanti" type="button" data-topluluk-kural>${\u00E7("Topluluk kurallar\u0131n\u0131 oku")}</button></p>
       <p class="kucuk">${\u00E7("Misafir olarak ba\u015Flars\u0131n: ilerlemen bu cihazda kal\u0131r. Be\u011Fenirsen Ayarlar'dan e-posta ekleyip kal\u0131c\u0131 yapabilirsin.")}</p>`;if(!secenekler)
 return`<p class="yuk-kart">${\u00E7("\xDClkeler y\xFCkleniyor\u2026")}</p>`;const ulkeler=ulkeListesi(),c=ulkeler.find(x=>x.id===s.ulke);return`${c?`<div class="yapim-ulke" id="yapim-ulke-secili"><spa\
 n class="ulke-bayrak" style="background:${DUNYA.ulkeler?.[c.id]?.renk??"#87938C"}"></span>
@@ -1383,23 +1383,23 @@ n></div>
 const ad=o.character?.name??"";o.character?.id&&Gorunus.iste([o.character.id]),$("#oyuncu-cip").setAttribute("aria-label",\u00E7("Profilim: {ad}",{ad})),$("#oyuncu-cip").innerHTML=`<span class="avatar\
 " aria-hidden="true">${avatarSvg(ad,...avatarSecim(o.character?.id))}</span>
       <span><span class="kabuk-ust-ad">${esc(ad)}</span><br><span class="kabuk-ust-alt">${esc([s?\u00E7("{n}. seviye \xB7 {r}",{n:Number(s.level),r:\u00E7v(s.rank_name)}):"",Sunucu.Giris.misafirMi?\u00E7(
-"Misafir"):""].filter(Boolean).join(" \xB7 "))}</span></span>`,surecYaz(),typeof SayfaUst=="object"&&SayfaUst.degerYaz(),UstSigdir.uygula($(".ust-ic")),kazanc&&Kazanc.goster(kazanc)}const SUREC=()=>({
-work:{ad:\u00E7("\u0130\u015F"),ik:"briefcase-business",rota:"sehir/is"},training:{ad:\u00E7("E\u011Fitim"),ik:"graduation-cap",rota:"hayat/egitim"},travel:{ad:\u00E7("Yolculuk"),ik:"route",rota:"sehi\
-r/yol"},gym:{ad:\u00E7("Antrenman"),ik:"dumbbell",rota:"sehir/spor"},hobby:{ad:\u00E7("Hobi"),ik:"chef-hat",rota:"hayat/hobiler"},police:{ad:\u00E7("Vardiya"),ik:"shield",rota:"sehir/golge"},line:{ad:\u00E7(
-"Hat vardiyas\u0131"),ik:"train-front",rota:"ulke/isbirligi"}}),SUREC_YAZILARI=new Set(["system_job_start","job_accept","job_complete","training_start","training_cancel","travel_start","travel_cancel",
-"travel_arrive","gym_start","gym_cancel","hobby_start","hobby_cancel","tailor_start","police_start","line_work","minigame_start"]);let surecTazeleZaman=null,surecAnahtar="",yazildiDinleniyor=!1;const surecTazelenen=new Set;
-function surecTazele(){clearTimeout(surecTazeleZaman),surecTazeleZaman=setTimeout(kurulumla(()=>Durum.ozet().catch(()=>{})),300)}function surecler(){const l=Array.isArray(Durum.v.ozet?.activity)?Durum.
-v.ozet.activity:[],tanim=SUREC(),simdi=Date.now();return l.map(x=>({x,t:tanim[x?.kind],bas:Date.parse(x?.starts_at),son:Date.parse(x?.ends_at)})).filter(({t,bas,son})=>t&&Number.isFinite(bas)&&Number.
-isFinite(son)&&son>bas).map(({x,t,bas,son})=>({...t,kind:x.kind,bas,son,bitis:x.ends_at,baslangic:x.starts_at,oran:Math.min(1,Math.max(0,(simdi-bas)/(son-bas))),kalan:son-simdi,bitti:simdi>=son})).sort(
-(a,b)=>a.son-b.son)}const surecKisa=ms=>{const dk=Math.max(1,Math.ceil(ms/6e4));return dk>=120?\u00E7("{s} sa",{s:Math.floor(dk/60)}):\u00E7("{d} dk",{d:dk})};function surecYaz(){if(!kurulu)return;const l=surecler();
-for(const x of l)if(x.bitti){const a=x.kind+"|"+x.bitis;surecTazelenen.has(a)||(surecTazelenen.add(a),clearTimeout(surecTazeleZaman),surecTazeleZaman=setTimeout(kurulumla(()=>Durum.ozet().catch(()=>{})),
-4e3))}const b=$("#ust-surec");if(b){const x=l[0],anahtar=x?[x.kind,x.bitti,l.length].join("|"):"";if(anahtar!==surecAnahtar&&(surecAnahtar=anahtar,b.hidden=!x,b.classList.toggle("bitti",!!x?.bitti),b.
-dataset.surec=x?.kind??"",b.innerHTML=x?`${ikon(x.bitti?"check":x.ik)}<span class="surec-yazi"></span>${l.length>1?`<span class="surec-sayi">+${l.length-1}</span>`:""}<i class="surec-cubuk"></i>`:"",UstSigdir.
-uygula($(".ust-ic"))),x&&$(".surec-yazi",b)){const yuzde2=Math.round(x.oran*100);$(".surec-yazi",b).textContent=x.bitti?\u00E7("Bitti"):surecKisa(x.kalan),$(".surec-cubuk",b).style.width=yuzde2+"%";const etiket=(x.
-bitti?\u00E7("{ad} bitti",{ad:x.ad}):\u00E7("{ad}: %{yuzde} tamam, {kalan} kald\u0131",{ad:x.ad,yuzde:yuzde2,kalan:sure(x.kalan/1e3)}))+(l.length>1?" \xB7 "+\u00E7("{n} s\xFCren i\u015F daha",{n:l.length-
-1}):"");b.setAttribute("aria-label",etiket),b.title=etiket,b.dataset.ilerleme=String(yuzde2)}}for(const d of $$("#altsekmeler-yer .altsekme[data-rota]")){const x=l.find(y=>y.rota===d.dataset.rota);d.classList.
-toggle("surecli",!!x),x?d.style.setProperty("--ilerleme",Math.round(x.oran*100)+"%"):d.style.removeProperty("--ilerleme")}}const surecListesi=l=>`<ul class="surec-liste">${l.map(x=>`<li data-surec="${esc(
-x.kind)}">
+"Misafir"):""].filter(Boolean).join(" \xB7 "))}</span></span>`,surecYaz();const yer=$(".yer-ust .yer-degerler");yer&&(yer.innerHTML=yerDegerleriHtml()),typeof SayfaUst=="object"&&SayfaUst.degerYaz(),UstSigdir.
+uygula($(".ust-ic")),kazanc&&Kazanc.goster(kazanc)}const SUREC=()=>({work:{ad:\u00E7("\u0130\u015F"),ik:"briefcase-business",rota:"sehir/is"},training:{ad:\u00E7("E\u011Fitim"),ik:"graduation-cap",rota:"\
+hayat/egitim"},travel:{ad:\u00E7("Yolculuk"),ik:"route",rota:"sehir/yol"},gym:{ad:\u00E7("Antrenman"),ik:"dumbbell",rota:"sehir/spor"},hobby:{ad:\u00E7("Hobi"),ik:"chef-hat",rota:"hayat/hobiler"},police:{
+ad:\u00E7("Vardiya"),ik:"shield",rota:"sehir/golge"},line:{ad:\u00E7("Hat vardiyas\u0131"),ik:"train-front",rota:"ulke/isbirligi"}}),SUREC_YAZILARI=new Set(["system_job_start","job_accept","job_comple\
+te","training_start","training_cancel","travel_start","travel_cancel","travel_arrive","gym_start","gym_cancel","hobby_start","hobby_cancel","tailor_start","police_start","line_work","minigame_start"]);
+let surecTazeleZaman=null,surecAnahtar="",yazildiDinleniyor=!1;const surecTazelenen=new Set;function surecTazele(){clearTimeout(surecTazeleZaman),surecTazeleZaman=setTimeout(kurulumla(()=>Durum.ozet().
+catch(()=>{})),300)}function surecler(){const l=Array.isArray(Durum.v.ozet?.activity)?Durum.v.ozet.activity:[],tanim=SUREC(),simdi=Date.now();return l.map(x=>({x,t:tanim[x?.kind],bas:Date.parse(x?.starts_at),
+son:Date.parse(x?.ends_at)})).filter(({t,bas,son})=>t&&Number.isFinite(bas)&&Number.isFinite(son)&&son>bas).map(({x,t,bas,son})=>({...t,kind:x.kind,bas,son,bitis:x.ends_at,baslangic:x.starts_at,oran:Math.
+min(1,Math.max(0,(simdi-bas)/(son-bas))),kalan:son-simdi,bitti:simdi>=son})).sort((a,b)=>a.son-b.son)}const surecKisa=ms=>{const dk=Math.max(1,Math.ceil(ms/6e4));return dk>=120?\u00E7("{s} sa",{s:Math.
+floor(dk/60)}):\u00E7("{d} dk",{d:dk})};function surecYaz(){if(!kurulu)return;const l=surecler();for(const x of l)if(x.bitti){const a=x.kind+"|"+x.bitis;surecTazelenen.has(a)||(surecTazelenen.add(a),clearTimeout(
+surecTazeleZaman),surecTazeleZaman=setTimeout(kurulumla(()=>Durum.ozet().catch(()=>{})),4e3))}const b=$("#ust-surec");if(b){const x=l[0],anahtar=x?[x.kind,x.bitti,l.length].join("|"):"";if(anahtar!==surecAnahtar&&
+(surecAnahtar=anahtar,b.hidden=!x,b.classList.toggle("bitti",!!x?.bitti),b.dataset.surec=x?.kind??"",b.innerHTML=x?`${ikon(x.bitti?"check":x.ik)}<span class="surec-yazi"></span>${l.length>1?`<span cla\
+ss="surec-sayi">+${l.length-1}</span>`:""}<i class="surec-cubuk"></i>`:"",UstSigdir.uygula($(".ust-ic"))),x&&$(".surec-yazi",b)){const yuzde2=Math.round(x.oran*100);$(".surec-yazi",b).textContent=x.bitti?
+\u00E7("Bitti"):surecKisa(x.kalan),$(".surec-cubuk",b).style.width=yuzde2+"%";const etiket=(x.bitti?\u00E7("{ad} bitti",{ad:x.ad}):\u00E7("{ad}: %{yuzde} tamam, {kalan} kald\u0131",{ad:x.ad,yuzde:yuzde2,
+kalan:sure(x.kalan/1e3)}))+(l.length>1?" \xB7 "+\u00E7("{n} s\xFCren i\u015F daha",{n:l.length-1}):"");b.setAttribute("aria-label",etiket),b.title=etiket,b.dataset.ilerleme=String(yuzde2)}}for(const d of $$(
+"#altsekmeler-yer .altsekme[data-rota]")){const x=l.find(y=>y.rota===d.dataset.rota);d.classList.toggle("surecli",!!x),x?d.style.setProperty("--ilerleme",Math.round(x.oran*100)+"%"):d.style.removeProperty(
+"--ilerleme")}}const surecListesi=l=>`<ul class="surec-liste">${l.map(x=>`<li data-surec="${esc(x.kind)}">
       <span class="ik-kutu">${ikon(x.ik)}</span>
       <div class="surec-bilgi"><b>${esc(x.ad)}</b>
         <span class="kucuk">${\u00E7("Kalan:")} <b data-bitis="${esc(x.bitis)}"></b> \xB7 ${esc(new Date(x.son).toLocaleTimeString(DIL.yerel,{hour:"2-digit",minute:"2-digit"}))}</span>
@@ -1471,54 +1471,57 @@ k,{...y}])),odak:odak?{...odak}:null}),birak}return{bagla,kimlik}})(),UstSigdir=
 querySelector(".ust-surec:not([hidden])")?ADIMLAR_SUREC:ADIMLAR;function tasiyor(kap){for(const e of kap.querySelectorAll(".deger"))if(e.offsetWidth>0&&e.scrollWidth>e.clientWidth+1)return!0;return kap.
 scrollWidth>kap.clientWidth+1}function uygula(kap){if(!kap?.isConnected)return null;const l=adimlar(kap);for(const a of l)if(a?kap.dataset.sigma=a:delete kap.dataset.sigma,!tasiyor(kap))return a;return l.
 at(-1)}function izle(kap){if(!kap||typeof ResizeObserver!="function")return()=>{};let istek=0;const sirala=()=>{istek||=requestAnimationFrame(()=>{istek=0,uygula(kap)})},goz=new ResizeObserver(sirala);
-for(const e of[kap,...kap.children])goz.observe(e);return document.fonts?.addEventListener?.("loadingdone",sirala),()=>{goz.disconnect(),cancelAnimationFrame(istek),istek=0,document.fonts?.removeEventListener?.(
-"loadingdone",sirala)}}return{ADIMLAR,ADIMLAR_SUREC,adimlar,tasiyor,uygula,izle}})(),Kazanc=(()=>{let kimlik=null,sonKredi=null,sonXp=null,sonEnerji=null,sonKeyif=null,basilan=null,basmaAn=-1e9,dokunus=null,
-yazmaAn=-1e9,sonTost=null;const ISLEM_MS=5e3,UCUS_MS=1050,tazeBasilan=()=>basilan?.isConnected&&performance.now()-basmaAn<4e3?basilan:null,islemde=()=>performance.now()-yazmaAn<ISLEM_MS;document.addEventListener(
-"click",e=>{const b=e.target instanceof Element?e.target.closest("button, [role=button], a.dugme"):null;b&&!b.closest("#ust-degerler, .altsekmeler")&&(basilan=b,basmaAn=performance.now())},!0),document.
-addEventListener("pointerdown",e=>{e.target instanceof Element&&e.target.closest("[data-kazanc-kredi], [data-kazanc-xp], [data-kazanc-enerji], #ust-degerler")||(dokunus={x:e.clientX,y:e.clientY,an:performance.
-now()})},!0);function isaret(el,sinif,ms){el&&(el.classList.remove(sinif),el.offsetWidth,el.classList.add(sinif),setTimeout(()=>el.classList.remove(sinif),ms))}const SONUCSUZ=/(_move|_emote|_seen|_refresh|_sync|_hide)$|^(square_ride|square_enter|square_leave|push_|report|feedback_send|weapon_preference|medal_show|life_journal)/;
-addEventListener("civora:yazildi",e=>{e?.detail?.fn!=="war_hit"&&(SONUCSUZ.test(String(e?.detail?.fn??""))||(yazmaAn=performance.now()),isaret(tazeBasilan(),"dugme-basarili",750))});const hata=()=>isaret(
-tazeBasilan(),"dugme-hata",450);function tostGeldi(el,ik){el&&ik!=="circle-alert"&&(sonTost={el,an:performance.now()})}function olc(kredi,xp,kim,enerji=null,keyif=null){if(kim!==kimlik)return kimlik=kim,
-sonKredi=kredi,sonXp=xp,sonEnerji=enerji,sonKeyif=keyif,null;const d={};return sonKredi!=null&&kredi!==sonKredi&&(d.kredi=[sonKredi,kredi]),sonXp!=null&&xp!=null&&xp>sonXp&&(d.xp=[sonXp,xp]),sonEnerji!=
-null&&enerji!=null&&enerji!==sonEnerji&&(d.enerji=[sonEnerji,enerji]),sonKeyif!=null&&keyif!=null&&keyif!==sonKeyif&&(d.keyif=[sonKeyif,keyif]),sonKredi=kredi,xp!=null&&(sonXp=xp),enerji!=null&&(sonEnerji=
-enerji),keyif!=null&&(sonKeyif=keyif),d.kredi||d.xp||d.enerji||d.keyif?d:null}function sifirla(){kimlik=null,sonKredi=null,sonXp=null,sonEnerji=null,sonKeyif=null}function yazi(hedef2,metin,sinif){const r=hedef2.
-getBoundingClientRect(),y=document.createElement("span");y.className="kazanc-yazi "+sinif,y.setAttribute("aria-hidden","true"),y.textContent=metin,y.style.left=`${Math.round(r.left+r.width/2)}px`,y.style.
-top=`${Math.round(r.bottom+2)}px`,document.body.appendChild(y),setTimeout(()=>y.remove(),1800)}function hedefBul(tur){for(const el of document.querySelectorAll(`[data-kazanc-${tur}]`))if(el.getClientRects().
-length)return el;return null}const krediYeri=()=>hedefBul("kredi")??document.querySelector("#ust-degerler .d-kredi"),saymalar={};function say(eski,yeni,{tur="kredi",gecikme=0,sure:sure2=900}={}){const n=saymalar[tur]=
-(saymalar[tur]??0)+1,bas=performance.now()+gecikme,yaz=v=>{const h=tur==="kredi"?krediYeri():hedefBul(tur),el=h?.querySelector(".deger-sayi");if(!el)return!1;const b=h.dataset.kazancBicim;return el.innerHTML=
-b==="kisa"?esc(krKisa(v)):b==="sayi"?esc(sayi(v)):Kabuk.krediSayi(v),!0},adim=t=>{if(n!==saymalar[tur])return;const k=Math.max(0,Math.min(1,(t-bas)/sure2)),e=1-(1-k)**3;yaz(k>=1?yeni:Math.round(eski+(yeni-
-eski)*e))&&k<1&&requestAnimationFrame(adim)};requestAnimationFrame(adim)}function sikkeler(bas,hedef2,gecikme=0){const h=hedef2.getBoundingClientRect(),x1=h.left+14,y1=h.top+h.height/2;let x0,y0;if(Array.
-isArray(bas))[x0,y0]=bas;else if(bas){const r=bas.getBoundingClientRect();x0=r.left+r.width/2,y0=r.top+r.height/2}else x0=innerWidth/2,y0=innerHeight*.78;const adet=7;for(let i=0;i<adet;i++){const s=document.
-createElement("span");s.className="ucan-sikke",s.setAttribute("aria-hidden","true"),document.body.appendChild(s);const sapma=(i-(adet-1)/2)*14,ax=(x0+x1)/2+sapma*2.2,ay=Math.min(y0,y1)-40-Math.abs(sapma),
-a=s.animate([{transform:`translate(${x0+sapma*.6}px, ${y0}px) scale(0.6)`,opacity:0},{transform:`translate(${ax}px, ${ay}px) scale(1.15)`,opacity:1,offset:.45},{transform:`translate(${x1}px, ${y1}px) \
-scale(0.7)`,opacity:.9}],{duration:720+i*45,delay:gecikme+i*55,easing:"cubic-bezier(.3,.7,.3,1)",fill:"both"});a.onfinish=()=>s.remove(),a.oncancel=()=>s.remove()}setTimeout(()=>isaret(hedef2,"kazandi",
-700),gecikme+720)}const gorunen=el=>el&&el.getClientRects().length?el:null,hedef=tur=>hedefBul(tur)??(tur==="kredi"?gorunen(document.querySelector("#ust-degerler .d-kredi")):tur==="xp"?gorunen(document.
-getElementById("oyuncu-cip")):null);function kaynak(){const b=tazeBasilan();if(b){const r=b.getBoundingClientRect();if(r.width)return[r.left+r.width/2,r.top+r.height/2]}return dokunus&&performance.now()-
-dokunus.an<4e3?[dokunus.x,dokunus.y]:[innerWidth/2,innerHeight*.6]}let sonUcus=null;const cipYap=(metin,sinif)=>{const c=document.createElement("span");return c.className="kazanc-cip "+sinif,c.setAttribute(
-"aria-hidden","true"),c.textContent=metin,document.body.appendChild(c),c};function ucur(tur,metin,sinif,[x0,y0],hedef2,gecikme,vardi){const h=hedef2.getBoundingClientRect(),x1=h.left+h.width/2,y1=h.top+
-h.height/2,ay0=y0-24,cx=x0+(x1-x0)*.25,cy=Math.min(ay0,y1)-Math.max(46,Math.abs(x1-x0)*.16),t=(x,y,s)=>`translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) scale(${s.toFixed(3)})`,kareler=[
-{transform:t(x0,y0,.5),opacity:0,offset:0,easing:"ease-out"},{transform:t(x0,ay0,1.18),opacity:1,offset:.16},{transform:t(x0,ay0,1),opacity:1,offset:.3}],N=8;for(let i=1;i<=N;i++){const u=(i/N)**1.5,a=1-
-u;kareler.push({transform:t(a*a*x0+2*a*u*cx+u*u*x1,a*a*ay0+2*a*u*cy+u*u*y1,1-.55*u),opacity:i<N?1:.5,offset:.3+.7*i/N})}const c=cipYap(metin,sinif),an=c.animate(kareler,{duration:UCUS_MS,delay:gecikme,
-fill:"both"});an.onfinish=()=>{c.remove(),vardi?.()},an.oncancel=()=>c.remove(),sonUcus={tur,metin,bas:[Math.round(x0),Math.round(y0)],hedef:[Math.round(x1),Math.round(y1)],an:Math.round(performance.now())},
-window.__civoraSinama&&(window.__civoraSinama.kazanc={sonUcus})}function dus(metin,sinif,hedef2){const r=hedef2.getBoundingClientRect(),x=r.left+r.width/2,y=r.bottom+4,t=(dy,s)=>`translate(${x.toFixed(
-1)}px, ${(y+dy).toFixed(1)}px) translate(-50%, 0) scale(${s})`,c=cipYap(metin,sinif),an=c.animate([{transform:t(0,.7),opacity:0},{transform:t(6,1.1),opacity:1,offset:.14},{transform:t(10,1),opacity:1,
-offset:.7},{transform:t(36,.9),opacity:0}],{duration:1600,easing:"ease-in",fill:"both"});an.onfinish=()=>c.remove(),an.oncancel=()=>c.remove()}function yuksel(metin,sinif,[x,y]){const t=(dy,s)=>`trans\
-late(${x.toFixed(1)}px, ${(y+dy).toFixed(1)}px) translate(-50%, -50%) scale(${s})`,c=cipYap(metin,sinif),an=c.animate([{transform:t(0,.6),opacity:0},{transform:t(-26,1.15),opacity:1,offset:.18},{transform:t(
--44,1),opacity:1,offset:.7},{transform:t(-70,.95),opacity:0}],{duration:1700,easing:"ease-out",fill:"both"});an.onfinish=()=>c.remove(),an.oncancel=()=>c.remove()}function sonucYaz(sonuc){const t=sonTost?.
-el;let el=t?.isConnected&&!t.classList.contains("cikis")&&sonTost.an>=yazmaAn-400?t:null;if(el||(el=tost(\u00E7("\u0130\u015Flem tamamland\u0131."),"check",null,{sessiz:!0})),!el)return;let k=el.querySelector(
-".tost-etkiler");k||(k=document.createElement("span"),k.className="tost-etkiler",el.append(k)),k.insertAdjacentHTML("beforeend",sonuc.map(([m,s])=>`<span class="tost-etki ${s}">${esc(m)}</span>`).join(
-"")),typeof tostZamanla=="function"&&tostZamanla(el,3e3)}function gosterYeni(d){const islem=islemde(),bas=kaynak(),sonuc=[];let gec=0;const ucan=(tur,metin,sinif,eski,yeni,sayilir)=>{const h=hedef(tur),
-arti=yeni>eski;if(!h){arti&&!hareketAzalt&&yuksel(metin,sinif,bas);return}if(hareketAzalt){yazi(h,metin,"kazanc-sade "+sinif);return}if(!arti){sayilir&&say(eski,yeni,{tur,sure:600}),dus(metin,sinif,h);
-return}const g=gec;gec+=170,sayilir&&say(eski,yeni,{tur,gecikme:g+UCUS_MS-60,sure:650}),tur==="kredi"&&sikkeler(bas,h,g+120),ucur(tur,metin,sinif,bas,h,g,()=>{isaret(hedef(tur)??h,"kazandi",700),typeof Ses==
-"object"&&Ses.efekt(tur==="kredi"?"para_gel":"dokunus",{guc:.6})})};if(d.kredi){const[e,y]=d.kredi,f=y-e,m=(f>0?"+":"\u2212")+\u00E7("{kr} kr",{kr:kr(Math.abs(f))});sonuc.push([m,f>0?"arti":"eksi"]),ucan(
-"kredi",m,f>0?"arti":"eksi",e,y,!0)}if(d.xp){const m=\u00E7("+{n} deneyim",{n:d.xp[1]-d.xp[0]});sonuc.push([m,"xp"]),ucan("xp",m,"xp",d.xp[0],d.xp[1],!1)}if(d.enerji&&islem){const[e,y]=d.enerji,f=y-e,
-m=(f>0?"+":"\u2212")+\u00E7("{n} enerji",{n:sayi(Math.abs(f))});sonuc.push([m,f>0?"enerji":"enerji eksi"]),ucan("enerji",m,f>0?"enerji":"enerji eksi",e,y,!0)}if(d.keyif&&islem){const[e,y]=d.keyif,f=y-
-e;sonuc.push([(f>0?"+":"\u2212")+\u00E7("{n} keyif",{n:sayi(Math.abs(f))}),f>0?"keyif":"keyif eksi"])}islem&&sonuc.length&&sonucYaz(sonuc)}function goster(d){!d||document.hidden||gosterYeni(d)}return{
-olc,goster,sifirla,hata,tostGeldi,islemSayilir:fn=>!SONUCSUZ.test(String(fn??"")),get sonUcus(){return sonUcus}}})(),OyunDili=(()=>{const CEVRE=2*Math.PI*42;function esya(ad,{ik="package",etiket="",sinif=""}={}){
-const yol=typeof KOD_IKONLARI=="object"&&KOD_IKONLARI?.[ad]||typeof MODEL_IKONLARI=="object"&&MODEL_IKONLARI?.[ad]||null;return yol?`<img class="op-esya ${sinif}" src="${esc(yol)}" alt="${esc(etiket)}\
-" decoding="async">`:`<span class="op-esya op-esya-ik ${sinif}"${etiket?` role="img" aria-label="${esc(etiket)}"`:' aria-hidden="true"'}>${ikon(ik)}</span>`}function halka(oran,{ic="",alt="",bas=null,
-son=null,duruslar="",etiket="",sinif=""}={}){const k=Math.max(0,Math.min(1,Number(oran)||0)),zaman=bas&&son?` data-halka="${esc(bas)}|${esc(son)}"${duruslar?` data-duruslar="${esc(duruslar)}"`:""}`:"";
-return`<div class="op-halka ${sinif}" role="img" aria-label="${esc(etiket)}"><svg viewBox="0 0 100 100" aria-hidden="true">
+for(const e of[kap,...kap.children])goz.observe(e);const degerler=kap.querySelector(".ust-degerler"),icerik=degerler&&typeof MutationObserver=="function"?new MutationObserver(sirala):null;return icerik?.
+observe(degerler,{childList:!0,characterData:!0,subtree:!0}),document.fonts?.addEventListener?.("loadingdone",sirala),()=>{goz.disconnect(),icerik?.disconnect(),cancelAnimationFrame(istek),istek=0,document.
+fonts?.removeEventListener?.("loadingdone",sirala)}}return{ADIMLAR,ADIMLAR_SUREC,adimlar,tasiyor,uygula,izle}})(),Kazanc=(()=>{let kimlik=null,sonKredi=null,sonXp=null,sonEnerji=null,sonKeyif=null,basilan=null,
+basmaAn=-1e9,dokunus=null,yazmaAn=-1e9,sonTost=null;const ISLEM_MS=5e3,UCUS_MS=1050,tazeBasilan=()=>basilan?.isConnected&&performance.now()-basmaAn<4e3?basilan:null,islemde=()=>performance.now()-yazmaAn<
+ISLEM_MS;let odulAn=-1e9;const odulBildirildi=()=>{odulAn=performance.now()};typeof Durum=="object"&&Durum.dinle("olay",({olay})=>{(olay==="mission.claimed"||olay==="onboarding.completed")&&odulBildirildi()}),
+document.addEventListener("click",e=>{const b=e.target instanceof Element?e.target.closest("button, [role=button], a.dugme"):null;b&&!b.closest("#ust-degerler, .altsekmeler")&&(basilan=b,basmaAn=performance.
+now())},!0),document.addEventListener("pointerdown",e=>{e.target instanceof Element&&e.target.closest("[data-kazanc-kredi], [data-kazanc-xp], [data-kazanc-enerji], #ust-degerler")||(dokunus={x:e.clientX,
+y:e.clientY,an:performance.now()})},!0);function isaret(el,sinif,ms){el&&(el.classList.remove(sinif),el.offsetWidth,el.classList.add(sinif),setTimeout(()=>el.classList.remove(sinif),ms))}const SONUCSUZ=/(_move|_emote|_seen|_refresh|_sync|_hide)$|^(square_ride|square_enter|square_leave|push_|report|feedback_send|weapon_preference|medal_show|life_journal)/;
+addEventListener("civora:yazildi",e=>{e?.detail?.fn!=="war_hit"&&(e?.detail?.fn==="mission_claim"&&odulBildirildi(),SONUCSUZ.test(String(e?.detail?.fn??""))||(yazmaAn=performance.now()),isaret(tazeBasilan(),
+"dugme-basarili",750))});const hata=()=>isaret(tazeBasilan(),"dugme-hata",450);function tostGeldi(el,ik){el&&ik!=="circle-alert"&&(sonTost={el,an:performance.now()})}function olc(kredi,xp,kim,enerji=null,keyif=null){
+if(kim!==kimlik)return kimlik=kim,sonKredi=kredi,sonXp=xp,sonEnerji=enerji,sonKeyif=keyif,null;const d={};return sonKredi!=null&&kredi!==sonKredi&&(d.kredi=[sonKredi,kredi]),sonXp!=null&&xp!=null&&xp>
+sonXp&&(d.xp=[sonXp,xp]),sonEnerji!=null&&enerji!=null&&enerji!==sonEnerji&&(d.enerji=[sonEnerji,enerji]),sonKeyif!=null&&keyif!=null&&keyif!==sonKeyif&&(d.keyif=[sonKeyif,keyif]),sonKredi=kredi,xp!=null&&
+(sonXp=xp),enerji!=null&&(sonEnerji=enerji),keyif!=null&&(sonKeyif=keyif),d.kredi||d.xp||d.enerji||d.keyif?d:null}function sifirla(){kimlik=null,sonKredi=null,sonXp=null,sonEnerji=null,sonKeyif=null,odulAn=
+-1e9}function yazi(hedef2,metin,sinif){const r=hedef2.getBoundingClientRect(),y=document.createElement("span");y.className="kazanc-yazi "+sinif,y.setAttribute("aria-hidden","true"),y.textContent=metin,
+y.style.left=`${Math.round(r.left+r.width/2)}px`,y.style.top=`${Math.round(r.bottom+2)}px`,document.body.appendChild(y),setTimeout(()=>y.remove(),1800)}function hedefBul(tur){for(const el of document.
+querySelectorAll(`[data-kazanc-${tur}]`))if(el.getClientRects().length)return el;return null}const krediYeri=()=>hedefBul("kredi")??document.querySelector("#ust-degerler .d-kredi"),saymalar={};function say(eski,yeni,{
+tur="kredi",gecikme=0,sure:sure2=900}={}){const n=saymalar[tur]=(saymalar[tur]??0)+1,bas=performance.now()+gecikme,yaz=v=>{const h=tur==="kredi"?krediYeri():hedefBul(tur),el=h?.querySelector(".deger-s\
+ayi");if(!el)return!1;const b=h.dataset.kazancBicim;return el.innerHTML=b==="kisa"?esc(krKisa(v)):b==="sayi"?esc(sayi(v)):Kabuk.krediSayi(v),!0},adim=t=>{if(n!==saymalar[tur])return;const k=Math.max(0,
+Math.min(1,(t-bas)/sure2)),e=1-(1-k)**3;yaz(k>=1?yeni:Math.round(eski+(yeni-eski)*e))&&k<1&&requestAnimationFrame(adim)};requestAnimationFrame(adim)}function sikkeler(bas,hedef2,gecikme=0){const h=hedef2.
+getBoundingClientRect(),x1=h.left+14,y1=h.top+h.height/2;let x0,y0;if(Array.isArray(bas))[x0,y0]=bas;else if(bas){const r=bas.getBoundingClientRect();x0=r.left+r.width/2,y0=r.top+r.height/2}else x0=innerWidth/
+2,y0=innerHeight*.78;const adet=7;for(let i=0;i<adet;i++){const s=document.createElement("span");s.className="ucan-sikke",s.setAttribute("aria-hidden","true"),document.body.appendChild(s);const sapma=(i-
+(adet-1)/2)*14,ax=(x0+x1)/2+sapma*2.2,ay=Math.min(y0,y1)-40-Math.abs(sapma),a=s.animate([{transform:`translate(${x0+sapma*.6}px, ${y0}px) scale(0.6)`,opacity:0},{transform:`translate(${ax}px, ${ay}px)\
+ scale(1.15)`,opacity:1,offset:.45},{transform:`translate(${x1}px, ${y1}px) scale(0.7)`,opacity:.9}],{duration:720+i*45,delay:gecikme+i*55,easing:"cubic-bezier(.3,.7,.3,1)",fill:"both"});a.onfinish=()=>s.
+remove(),a.oncancel=()=>s.remove()}setTimeout(()=>isaret(hedef2,"kazandi",700),gecikme+720)}const gorunen=el=>el&&el.getClientRects().length?el:null,hedef=tur=>hedefBul(tur)??(tur==="kredi"?gorunen(document.
+querySelector("#ust-degerler .d-kredi")):tur==="xp"?gorunen(document.getElementById("oyuncu-cip")):null);function kaynak(){const b=tazeBasilan();if(b){const r=b.getBoundingClientRect();if(r.width)return[
+r.left+r.width/2,r.top+r.height/2]}return dokunus&&performance.now()-dokunus.an<4e3?[dokunus.x,dokunus.y]:[innerWidth/2,innerHeight*.6]}let sonUcus=null;const cipYap=(metin,sinif)=>{const c=document.createElement(
+"span");return c.className="kazanc-cip "+sinif,c.setAttribute("aria-hidden","true"),c.textContent=metin,document.body.appendChild(c),c};function ucur(tur,metin,sinif,[x0,y0],hedef2,gecikme,vardi){const h=hedef2.
+getBoundingClientRect(),x1=h.left+h.width/2,y1=h.top+h.height/2,ay0=y0-24,cx=x0+(x1-x0)*.25,cy=Math.min(ay0,y1)-Math.max(46,Math.abs(x1-x0)*.16),t=(x,y,s)=>`translate(${x.toFixed(1)}px, ${y.toFixed(1)}\
+px) translate(-50%, -50%) scale(${s.toFixed(3)})`,kareler=[{transform:t(x0,y0,.5),opacity:0,offset:0,easing:"ease-out"},{transform:t(x0,ay0,1.18),opacity:1,offset:.16},{transform:t(x0,ay0,1),opacity:1,
+offset:.3}],N=8;for(let i=1;i<=N;i++){const u=(i/N)**1.5,a=1-u;kareler.push({transform:t(a*a*x0+2*a*u*cx+u*u*x1,a*a*ay0+2*a*u*cy+u*u*y1,1-.55*u),opacity:i<N?1:.5,offset:.3+.7*i/N})}const c=cipYap(metin,
+sinif),an=c.animate(kareler,{duration:UCUS_MS,delay:gecikme,fill:"both"});an.onfinish=()=>{c.remove(),vardi?.()},an.oncancel=()=>c.remove(),sonUcus={tur,metin,bas:[Math.round(x0),Math.round(y0)],hedef:[
+Math.round(x1),Math.round(y1)],an:Math.round(performance.now())},window.__civoraSinama&&(window.__civoraSinama.kazanc={sonUcus})}function dus(metin,sinif,hedef2){const r=hedef2.getBoundingClientRect(),
+x=r.left+r.width/2,y=r.bottom+4,t=(dy,s)=>`translate(${x.toFixed(1)}px, ${(y+dy).toFixed(1)}px) translate(-50%, 0) scale(${s})`,c=cipYap(metin,sinif),an=c.animate([{transform:t(0,.7),opacity:0},{transform:t(
+6,1.1),opacity:1,offset:.14},{transform:t(10,1),opacity:1,offset:.7},{transform:t(36,.9),opacity:0}],{duration:1600,easing:"ease-in",fill:"both"});an.onfinish=()=>c.remove(),an.oncancel=()=>c.remove()}
+function yuksel(metin,sinif,[x,y]){const t=(dy,s)=>`translate(${x.toFixed(1)}px, ${(y+dy).toFixed(1)}px) translate(-50%, -50%) scale(${s})`,c=cipYap(metin,sinif),an=c.animate([{transform:t(0,.6),opacity:0},
+{transform:t(-26,1.15),opacity:1,offset:.18},{transform:t(-44,1),opacity:1,offset:.7},{transform:t(-70,.95),opacity:0}],{duration:1700,easing:"ease-out",fill:"both"});an.onfinish=()=>c.remove(),an.oncancel=
+()=>c.remove()}function sonucYaz(sonuc){const t=sonTost?.el;let el=t?.isConnected&&!t.classList.contains("cikis")&&sonTost.an>=yazmaAn-400?t:null;if(el||(el=tost(\u00E7("\u0130\u015Flem tamamland\u0131."),
+"check",null,{sessiz:!0})),!el)return;let k=el.querySelector(".tost-etkiler");k||(k=document.createElement("span"),k.className="tost-etkiler",el.append(k)),k.insertAdjacentHTML("beforeend",sonuc.map(([
+m,s])=>`<span class="tost-etki ${s}">${esc(m)}</span>`).join("")),typeof tostZamanla=="function"&&tostZamanla(el,3e3)}function gosterYeni(d){const islem=islemde(),bas=kaynak(),sonuc=[];let gec=0;const ucan=(tur,metin,sinif,eski,yeni,sayilir)=>{
+const h=hedef(tur),arti=yeni>eski;if(!h){arti&&!hareketAzalt&&yuksel(metin,sinif,bas);return}if(hareketAzalt){yazi(h,metin,"kazanc-sade "+sinif);return}if(!arti){sayilir&&say(eski,yeni,{tur,sure:600}),
+dus(metin,sinif,h);return}const g=gec;gec+=170,sayilir&&say(eski,yeni,{tur,gecikme:g+UCUS_MS-60,sure:650}),tur==="kredi"&&sikkeler(bas,h,g+120),ucur(tur,metin,sinif,bas,h,g,()=>{isaret(hedef(tur)??h,"\
+kazandi",700),typeof Ses=="object"&&Ses.efekt(tur==="kredi"?"para_gel":"dokunus",{guc:.6})})};if(d.kredi){const[e,y]=d.kredi,f=y-e,m=(f>0?"+":"\u2212")+\u00E7("{kr} kr",{kr:kr(Math.abs(f))});sonuc.push(
+[m,f>0?"arti":"eksi"]),ucan("kredi",m,f>0?"arti":"eksi",e,y,!0)}if(d.xp&&performance.now()-odulAn>=ISLEM_MS){const m=\u00E7("+{n} deneyim",{n:d.xp[1]-d.xp[0]});sonuc.push([m,"xp"]),ucan("xp",m,"xp",d.
+xp[0],d.xp[1],!1)}if(d.enerji&&islem){const[e,y]=d.enerji,f=y-e,m=(f>0?"+":"\u2212")+\u00E7("{n} enerji",{n:sayi(Math.abs(f))});sonuc.push([m,f>0?"enerji":"enerji eksi"]),ucan("enerji",m,f>0?"enerji":
+"enerji eksi",e,y,!0)}if(d.keyif&&islem){const[e,y]=d.keyif,f=y-e;sonuc.push([(f>0?"+":"\u2212")+\u00E7("{n} keyif",{n:sayi(Math.abs(f))}),f>0?"keyif":"keyif eksi"])}islem&&sonuc.length&&sonucYaz(sonuc)}
+function goster(d){!d||document.hidden||gosterYeni(d)}return{olc,goster,sifirla,hata,tostGeldi,odulBildirildi,keyifBildirildi(puan2){sonKeyif=puan2},islemSayilir:fn=>!SONUCSUZ.test(String(fn??"")),get sonUcus(){
+return sonUcus}}})(),OyunDili=(()=>{const CEVRE=2*Math.PI*42;function esya(ad,{ik="package",etiket="",sinif=""}={}){const yol=typeof KOD_IKONLARI=="object"&&KOD_IKONLARI?.[ad]||typeof MODEL_IKONLARI==
+"object"&&MODEL_IKONLARI?.[ad]||null;return yol?`<img class="op-esya ${sinif}" src="${esc(yol)}" alt="${esc(etiket)}" decoding="async">`:`<span class="op-esya op-esya-ik ${sinif}"${etiket?` role="img"\
+ aria-label="${esc(etiket)}"`:' aria-hidden="true"'}>${ikon(ik)}</span>`}function halka(oran,{ic="",alt="",bas=null,son=null,duruslar="",etiket="",sinif=""}={}){const k=Math.max(0,Math.min(1,Number(oran)||
+0)),zaman=bas&&son?` data-halka="${esc(bas)}|${esc(son)}"${duruslar?` data-duruslar="${esc(duruslar)}"`:""}`:"";return`<div class="op-halka ${sinif}" role="img" aria-label="${esc(etiket)}"><svg viewBo\
+x="0 0 100 100" aria-hidden="true">
         <circle class="op-halka-iz" cx="50" cy="50" r="42"/>
         <circle class="op-halka-dolu" cx="50" cy="50" r="42" stroke-dasharray="${CEVRE.toFixed(2)}" style="stroke-dashoffset:${(CEVRE*(1-k)).toFixed(2)}" data-oran="${k.toFixed(4)}"${zaman}/>
       </svg><span class="op-halka-ic" aria-hidden="true"><b>${ic}</b>${alt?`<small>${alt}</small>`:""}</span></div>`}function halkaYaz(el,oran){const k=Math.max(0,Math.min(1,Number(oran)||0));el.style.
@@ -1542,8 +1545,8 @@ ad)}">
     </div>`}function yerDegerleriHtml(){const o=Durum.v.ozet,sol=Durum.v.askerlik?.soldier,kredi=o?.balances?.find(b=>b.asset==="CR")?.spendable??0;return`
         ${sol?`<span class="yer-deger yer-seviye" data-kazanc-xp title="${esc(\u00E7("Seviye {n}",{n:Number(sol.level)}))}">${ikon("star")}<b>${sayi(Number(sol.level))}</b><span class="gizli-metin">${esc(
 \u00E7("Seviye {n}",{n:Number(sol.level)}))}</span></span>`:""}
-        <span class="yer-deger" data-kazanc-kredi title="${esc(\u00E7("Kredi"))}">${OyunDili.esya("sikke",{ik:"coins"})}<b class="deger-sayi">${Kabuk.krediSayi(kredi)}</b><span class="gizli-metin">${esc(
-\u00E7("{kr} kredi",{kr:kr(kredi)}))}</span></span>
+        <span class="yer-deger" data-kazanc-kredi title="${esc(\u00E7("Kredi"))}">${OyunDili.esya("sikke",{ik:"coins"})}<b class="deger-sayi" aria-hidden="true">${Kabuk.krediSayi(kredi)}</b><span clas\
+s="gizli-metin">${esc(\u00E7("{kr} kredi",{kr:kr(kredi)}))}</span></span>
         <span class="yer-deger" data-kazanc-enerji data-kazanc-bicim="sayi" title="${esc(\u00E7("Enerji"))}">${ikon("zap")}<b class="deger-sayi">${sol?sayi(sol.energy):"\u2014"}</b><small>${sol?"/"+sayi(
 sol.energy_max):""}</small></span>
       `}function yerUstBagla(kok){$("#yer-don",kok)?.addEventListener("click",()=>{typeof OyunModu=="object"?OyunModu.don():Kabuk.git("meydan/meydan")}),siyasetYerleriBagla(kok)}const SIYASET_YERLERI=[
@@ -1552,16 +1555,15 @@ hir/belediye"},{id:"parti",ad:\u00E7("Parti"),is:\u00E7("\xDCyeler, kasa, miting
 ulke/secim"}];function siyasetYerleriHtml(secili=null){let seviye=0;const dugmeler=SIYASET_YERLERI.map(x=>{const d=typeof rotaKapisi=="function"?rotaKapisi(x.rota):{acik:!0,seviye:1};return d.acik||(seviye=
 Math.max(seviye,Number(d.seviye)||1)),`<button type="button" class="ev-is is-yer siyaset-yer${d.acik?"":" kilitli"}" data-siyaset-yer="${x.id}" aria-pressed="${secili===x.id}">${ikon(x.ik)}<span><b>${esc(
 x.ad)}</b>
-      <small>${esc(x.is)}</small></span></button>`}).join(""),kilit=seviye?typeof kapiKilitYazi=="function"?kapiKilitYazi(seviye):\u00E7("Seviye {n} olunca a\xE7\u0131l\u0131r",{n:seviye}):"";return`<\
-nav class="ev-isler is-yerler siyaset-yerler" aria-label="${esc(\u00E7("Siyaset binas\u0131ndaki yerler"))}">${dugmeler}${kilit?`<p class="siyaset-kilit">${ikon("lock")}<span>${esc(kilit)}</span></p>`:
-""}</nav>`}function siyasetYerleriBagla(kok){for(const b of $$("[data-siyaset-yer]",kok))b.onclick=()=>{const x=SIYASET_YERLERI.find(y=>y.id===b.dataset.siyasetYer);if(x){if(b.getAttribute("aria-press\
-ed")==="true"){b.closest(".yer-paneller")?.scrollTo({top:0,behavior:hareketAzalt?"auto":"smooth"});return}typeof Titresim=="object"&&Titresim.titret("dokun"),Kabuk.git(x.rota)}}}const yerTanisAnahtari=()=>"\
-civora.yer.tanis."+(typeof Durum=="object"?Durum.v?.ozet?.character?.id??"":"");function yerTanisti(yer){try{return(localStorage.getItem(yerTanisAnahtari())??"").split(",").includes(yer)}catch{return!1}}
-function yerTanis(yer){try{const l=(localStorage.getItem(yerTanisAnahtari())??"").split(",").filter(Boolean);l.includes(yer)||localStorage.setItem(yerTanisAnahtari(),[...l,yer].join(","))}catch{}}const YerRehberi=(()=>{
-const yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches,durum=()=>({kapali:!1,zaman:null,zamanlandi:!1,gosterildi:!1,soz:null});function html(k,{
-soz,eylem=null},st){const R=typeof REHBER=="object"?REHBER[k]:null;if(!R)return"";const giris=!st.gosterildi&&!hareketAzalt,yeni=st.soz!=null&&st.soz!==soz;return yeni&&(st.kapali=!1,st.zamanlandi=!1,
-clearTimeout(st.zaman),st.zaman=null),st.gosterildi=!0,st.soz=soz,`<aside class="op yer-rehber${st.kapali?" kapali":""}${giris?" giris":""}${yeni&&!hareketAzalt?" yeni":""}" id="yer-rehber" data-rehbe\
-r="${esc(k)}"
+      <small>${esc(x.is)}</small></span></button>`}).join(""),kilit=seviye?typeof kapiKilitYazi=="function"?kapiKilitYazi(seviye):\u00E7("\xD6nerilen seviye {n}",{n:seviye}):"";return`<nav class="ev-i\
+sler is-yerler siyaset-yerler" aria-label="${esc(\u00E7("Siyaset binas\u0131ndaki yerler"))}">${dugmeler}${kilit?`<p class="siyaset-kilit">${ikon("lock")}<span>${esc(kilit)}</span></p>`:""}</nav>`}function siyasetYerleriBagla(kok){
+for(const b of $$("[data-siyaset-yer]",kok))b.onclick=()=>{const x=SIYASET_YERLERI.find(y=>y.id===b.dataset.siyasetYer);if(x){if(b.getAttribute("aria-pressed")==="true"){b.closest(".yer-paneller")?.scrollTo(
+{top:0,behavior:hareketAzalt?"auto":"smooth"});return}typeof Titresim=="object"&&Titresim.titret("dokun"),Kabuk.git(x.rota)}}}const yerTanisAnahtari=()=>"civora.yer.tanis."+(typeof Durum=="object"?Durum.
+v?.ozet?.character?.id??"":"");function yerTanisti(yer){try{return(localStorage.getItem(yerTanisAnahtari())??"").split(",").includes(yer)}catch{return!1}}function yerTanis(yer){try{const l=(localStorage.
+getItem(yerTanisAnahtari())??"").split(",").filter(Boolean);l.includes(yer)||localStorage.setItem(yerTanisAnahtari(),[...l,yer].join(","))}catch{}}const YerRehberi=(()=>{const yerModu=()=>document.body.
+classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches,durum=()=>({kapali:!1,zaman:null,zamanlandi:!1,gosterildi:!1,soz:null});function html(k,{soz,eylem=null},st){const R=typeof REHBER==
+"object"?REHBER[k]:null;if(!R)return"";const giris=!st.gosterildi&&!hareketAzalt,yeni=st.soz!=null&&st.soz!==soz;return yeni&&(st.kapali=!1,st.zamanlandi=!1,clearTimeout(st.zaman),st.zaman=null),st.gosterildi=
+!0,st.soz=soz,`<aside class="op yer-rehber${st.kapali?" kapali":""}${giris?" giris":""}${yeni&&!hareketAzalt?" yeni":""}" id="yer-rehber" data-rehber="${esc(k)}"
         aria-label="${esc(\u00E7("{ad} diyor ki",{ad:R.ad}))}">
       <button type="button" class="yer-rehber-yuz" aria-expanded="${!st.kapali}" aria-controls="yer-rehber-balon" aria-label="${esc(R.ad)}"><span class="avatar" aria-hidden="true">${avatarSvg(R.ad,R.look)}\
 </span></button>
@@ -1878,9 +1880,9 @@ spendable??0,xpOran=s&&s.next_level_xp?(s.xp-s.level_xp)/(s.next_level_xp-s.leve
 ik:"target",ad:\u00E7("Temel asker\xEE e\u011Fitimi bitir"),aciklama:\u00E7("Tatbikatta botla dokunarak vurmay\u0131 \xF6\u011Fren; bir \u015Fey kaybetmezsin."),git:"ulke/cephe"},{bitti:!!ch.civic_tutorial_done,
 ik:"vote",ad:\u00E7("Vatanda\u015Fl\u0131k \xF6\u011Freticisini bitir"),aciklama:donmaOnce?\u00E7("Se\xE7imde oy vermek i\xE7in \u015Fart. Se\xE7men listesinin donma zaman\u0131: {zaman}.",{zaman:saatYaz(
 secim.freeze_at)}):\u00E7("Se\xE7imlerde oy vermek i\xE7in \u015Fart; birka\xE7 dakika s\xFCrer."),is:()=>vatandaslikOgreticisi()},{bitti:!!(is&&(is.units_today>0||is.active||is.recent?.length)),ik:"b\
-riefcase-business",ad:\u00E7("\u0130lk i\u015Fini yap"),aciklama:\u00E7("Sistem i\u015Finde \xE7al\u0131\u015F: \xFCcret ve g\xFCnl\xFCk erzak tay\u0131n\u0131 kazan."),git:"sehir/is"},...ch.terms_accepted?
-[]:[{bitti:!1,ik:"scroll-text",ad:\u00E7("Topluluk kurallar\u0131n\u0131 kabul et"),aciklama:\u00E7("Sohbet, parti ve payla\u015F\u0131m i\xE7in gerekli."),is:()=>kurallariKabul()}],{bitti:!1,ik:"stor\
-e",ad:\u00E7("Pazara bak"),aciklama:\u00E7("Erzak, m\xFChimmat ve silah fiyatlar\u0131n\u0131 g\xF6r; \xE7antandakini sat."),git:"sehir/pazar",ikincil:!0}];kap.innerHTML=`
+riefcase-business",ad:\u00E7("\u0130lk i\u015Fini yap"),aciklama:\u00E7("Sistem i\u015Finde \xFCcret kazan. G\xFCnl\xFCk tay\u0131n, i\u015Fte harcad\u0131\u011F\u0131n erza\u011F\u0131 kar\u015F\u0131lar."),
+git:"sehir/is"},...ch.terms_accepted?[]:[{bitti:!1,ik:"scroll-text",ad:\u00E7("Topluluk kurallar\u0131n\u0131 kabul et"),aciklama:\u00E7("Sohbet, parti ve payla\u015F\u0131m i\xE7in gerekli."),is:()=>kurallariKabul()}],
+{bitti:!1,ik:"store",ad:\u00E7("Pazara bak"),aciklama:\u00E7("Erzak, m\xFChimmat ve silah fiyatlar\u0131n\u0131 g\xF6r; \xE7antandakini sat."),git:"sehir/pazar",ikincil:!0}];kap.innerHTML=`
         <div class="sayfa sayfa-dar">
           ${rehber?.serit??""}
           <div class="sayfa-bas"><div>
@@ -1931,26 +1933,27 @@ en bir sava\u015F\u0131 yok.")}</p>
         </div>`,$("#hayat-yer",kap)?.replaceWith(hayat.el),hayat.yaz({ozet:o,asker:a,sahne:hs,madalya,gorunus,hayvanlar:evcil?.pets??[]}),madalya&&($("#vitrin-yer",kap)?.replaceWith(vitrin.el),vitrin.
 yaz({madalya,asker:s??null}));for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);if(rehber)rehber.bagla(kap);else for(const b of $$("[data-adim]",kap))b.onclick=()=>adimlar[Number(
 b.dataset.adim)].is()};ciz();const tazeSahne=tazeleyici(async()=>{await sahneAl(),ciz()}),rehberTaze=tazeleyici(async()=>{await rehberAl(),ciz()}),imza=()=>{const x=Durum.v.ozet?.onboarding;return x?JSON.
-stringify([x.steps,x.completed,x.reward_at,x.guided_active,x.role]):""};rehberImza=imza(),hayat.el.addEventListener("hayat-bitti",()=>{Durum.ozet().catch(()=>{}),Durum.askerlik().catch(()=>{}),tazeSahne()});
-const b1=Durum.dinle("ozet",()=>{ciz(),tazeSahne(),imza()!==rehberImza&&(rehberImza=imza(),rehberTaze())}),b2=Durum.dinle("askerlik",ciz),b3=Durum.dinle("olay",({olay})=>{/^(party\.|house\.|concert\.|clinic\.|lesson\.)/.
+stringify([x.steps,x.chain_steps,x.chain_next,x.completed,x.reward_at,x.guided_active,x.role]):""};rehberImza=imza(),hayat.el.addEventListener("hayat-bitti",()=>{Durum.ozet().catch(()=>{}),Durum.askerlik().
+catch(()=>{}),tazeSahne()});const b1=Durum.dinle("ozet",()=>{ciz(),tazeSahne(),imza()!==rehberImza&&(rehberImza=imza(),rehberTaze())}),b2=Durum.dinle("askerlik",ciz),b3=Durum.dinle("olay",({olay})=>{/^(party\.|house\.|concert\.|clinic\.|lesson\.)/.
 test(olay)&&tazeSahne(),/^pet\./.test(olay)&&evcilAl().then(()=>{kap.isConnected&&ciz()}),/^(onboarding\.|mission\.|job\.|market\.|training\.|war\.)/.test(olay)&&rehberTaze()}),b4=Durum.dinle("ulke-ol\
 ay",({olay})=>{/^(office\.|election\.installed)/.test(olay)&&tazeSahne()});return typeof Rehber=="object"&&setTimeout(()=>{kap.isConnected&&Rehber.rolSorusu()},400),()=>{b1(),b2(),b3(),b4(),hayat.kapat(),
 vitrin.kapat()}}});function kurallariKabul(){toplulukKurallari({kabul:!0})}const puan=milli=>(Number(milli)/1e5).toLocaleString(DIL.yerel,{maximumFractionDigits:1}),ulkeAdi=id=>DUNYA.ulkeler?.[id]?.ad??
 id,bolgeAdi=id=>DUNYA.bolgeler?.[id]?.ad??id,KESIM={left:{ad:\u00E7("Sol kanat"),agirlik:3},center:{ad:\u00E7("Merkez"),agirlik:4},right:{ad:\u00E7("Sa\u011F kanat"),agirlik:3}},DURUS={assault:{ad:\u00E7(
-"Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan manevra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>\u00E7("%{n}",
-{n:Math.round(Number(ppm)/1e4)}),CEPHE_IZLE="izle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7("Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},
-SURUM="2026-12-23-2e181e09-572ef55a";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
-ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7(
-"\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7(
-"\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),is:\u00E7("\xDCret, i\u015F\xE7i \xE7al\u0131\u015Ft\u0131r"),model:"cal\
-isma_masasi",ik:"factory",panel:"#is-isletme",odak:"#is-isletme-git"},{id:"insaat",ad:\u00E7("\u0130n\u015Faat"),is:\u00E7("\u015Eantiye ve ihale"),model:"baret",ik:"hard-hat",panel:"#is-insaat",odak:"\
-#is-insaat-git"},{id:"depo",ad:\u00E7("Depo"),is:\u00E7("Erzak al"),model:"koli",ik:"croissant",panel:"#depo-kart",odak:"#depo-al"}],isYeri=id=>IS_YERLERI.find(x=>x.id===id)??null,isKapisi=rota=>typeof rotaKapisi==
-"function"?rotaKapisi(rota):{acik:!0,seviye:1};function isYerleriHtml(kapali={}){const resim=x=>typeof OyunDili=="object"?OyunDili.esya(x.model,{ik:x.ik,sinif:"kucuk"}):ikon(x.ik);return`<nav class="e\
-v-isler is-yerler" aria-label="${esc(\u00E7("At\xF6lyedeki yerler"))}">${IS_YERLERI.map(x=>{const k=kapali[x.id]??null;return`<button type="button" class="ev-is is-yer${k?" kilitli":""}" data-is-yer="${x.
-id}">${resim(x)}<span><b>${esc(x.ad)}</b>
-      <small>${esc(k?kapiKilitYaziIs(k):x.is)}</small></span></button>`}).join("")}</nav>`}const kapiKilitYaziIs=n=>typeof kapiKilitYazi=="function"?kapiKilitYazi(n):\u00E7("Seviye {n} olunca a\xE7\u0131l\u0131r",
-{n});function isletmePanelHtml(sirketler,kapi,kurallar){const l=Array.isArray(sirketler)?sirketler:[],kapali=!kapi?.acik&&!l.length,resim=typeof OyunDili=="object"?OyunDili.esya("calisma_masasi",{ik:"\
-factory"}):ikon("factory"),satir=c=>`<div class="op-liste-satir" data-is-sirket="${esc(c.company_id)}"><div><b>${esc(c.name)}</b>
+"Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan manevra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>{const pay=Number(
+ppm)/1e4;return \u00E7("%{n}",{n:pay.toLocaleString(DIL.yerel,{maximumFractionDigits:Math.abs(pay-50)<.01?7:2})})},CEPHE_IZLE="izle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7(
+"Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},SURUM="2026-12-23-900d65ab-4b542b4";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim",
+"ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),
+ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7("\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.
+ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7("\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),
+is:\u00E7("\xDCret, i\u015F\xE7i \xE7al\u0131\u015Ft\u0131r"),model:"calisma_masasi",ik:"factory",panel:"#is-isletme",odak:"#is-isletme-git"},{id:"insaat",ad:\u00E7("\u0130n\u015Faat"),is:\u00E7("\u015Eant\
+iye ve ihale"),model:"baret",ik:"hard-hat",panel:"#is-insaat",odak:"#is-insaat-git"},{id:"depo",ad:\u00E7("Depo"),is:\u00E7("Erzak al"),model:"koli",ik:"croissant",panel:"#depo-kart",odak:"#depo-al"}],
+isYeri=id=>IS_YERLERI.find(x=>x.id===id)??null,isKapisi=rota=>typeof rotaKapisi=="function"?rotaKapisi(rota):{acik:!0,seviye:1};function isYerleriHtml(kapali={}){const resim=x=>typeof OyunDili=="objec\
+t"?OyunDili.esya(x.model,{ik:x.ik,sinif:"kucuk"}):ikon(x.ik);return`<nav class="ev-isler is-yerler" aria-label="${esc(\u00E7("At\xF6lyedeki yerler"))}">${IS_YERLERI.map(x=>{const k=kapali[x.id]??null;
+return`<button type="button" class="ev-is is-yer${k?" kilitli":""}" data-is-yer="${x.id}">${resim(x)}<span><b>${esc(x.ad)}</b>
+      <small>${esc(k?kapiKilitYaziIs(k):x.is)}</small></span></button>`}).join("")}</nav>`}const VARDIYA_UST=4,vardiyaSiniri=is=>Math.max(0,Math.min(VARDIYA_UST,Number(is.daily_cap)-Number(is.units_today))),
+vardiyaDk=(n,dk,ppm)=>Math.floor(n*dk*6e4*(1e6-ppm)/1e6)/6e4,vardiyaDkYaz=dk=>dk.toLocaleString(DIL.yerel,{maximumFractionDigits:2}),kapiKilitYaziIs=n=>typeof kapiKilitYazi=="function"?kapiKilitYazi(n):
+\u00E7("\xD6nerilen seviye {n}",{n});function isletmePanelHtml(sirketler,kapi,kurallar){const l=Array.isArray(sirketler)?sirketler:[],kapali=!kapi?.acik&&!l.length,resim=typeof OyunDili=="object"?OyunDili.
+esya("calisma_masasi",{ik:"factory"}):ikon("factory"),satir=c=>`<div class="op-liste-satir" data-is-sirket="${esc(c.company_id)}"><div><b>${esc(c.name)}</b>
       <small>${esc([tarifAdi(kurallar,c.recipe_id),bolgeAdi(c.region_id)].filter(Boolean).join(" \xB7 "))}</small></div>
       ${c.capacity_units_per_day!=null?`<span class="op-fiyat">${sayi(Number(c.units_today??0))}<small>/${sayi(Number(c.capacity_units_per_day))}</small></span>`:""}</div>`;return`<section class="op o\
 p-is-isletme${kapali?" soluk":""}" id="is-isletme" style="--bolum:#D9A548">
@@ -2036,8 +2039,8 @@ yazi.classList.add("goster")}function aletGorunusYaz(id){if(V||GO)return;aletGor
 $(".cekic2b-sap",s)?.setAttribute("stroke",g.sap),$(".cekic2b-bas",s)?.setAttribute("fill",g.bas),kok.dataset.gorunus=aletGor}function gorunusSeciciTazele(){V||GO||(gorunusYer.innerHTML=Gorunusler.seciciHtml(
 "cekic"),Gorunusler.bagla(gorunusYer,"cekic",aletGorunusYaz),kaydir())}function secimCiz(){if(durumAyarla("secim"),bolgeleriCiz(),isaretYaz(k.bar/2),GO)return gucolcerSecim();const primEn=kolay?Math.min(
 k.easy.bonusMaxPpm,kural.maxBonusPpm):kural.maxBonusPpm;panel.innerHTML=`<p class="cekic-is">${ikon(V?"hard-hat":"briefcase-business")}<span>${esc(V?\u00E7("{n} birim \xB7 {dk} dakika \xB7 {kr} kredi (\u015Firke\
-tin kasas\u0131ndan)",{n:Number(o.birim),dk:Number(o.dakika),kr:kr(o.ucretNet)}):\u00E7("{n} birim \xB7 {dk} dakika \xB7 {kr} kredi (vergiden sonra)",{n:Number(o.birim),dk:Number(o.dakika),kr:kr(o.ucretNet)}))}\
-</span></p>
+tin kasas\u0131ndan)",{n:Number(o.birim),dk:Number(o.dakika).toLocaleString(DIL.yerel,{maximumFractionDigits:2}),kr:kr(o.ucretNet)}):\u00E7("{n} birim \xB7 {dk} dakika \xB7 {kr} kredi (vergiden sonra)",
+{n:Number(o.birim),dk:Number(o.dakika).toLocaleString(DIL.yerel,{maximumFractionDigits:2}),kr:kr(o.ucretNet)}))}</span></p>
         <p class="aciklama">${esc(V?\u00E7("Vincin kancas\u0131nda y\xFCk var. \u0130\u015Faret \xE7ubukta gidip gelir; do\u011Fru anda dokun, y\xFCk yerine insin. Ortadaki ye\u015Fil iyi, tam ortas\u0131 kusursuz. 20 saniye."):
 \u00E7("Tezg\xE2hta k\u0131zg\u0131n demir var. \u0130\u015Faret \xE7ubukta gidip gelir; do\u011Fru anda dokun, \xE7eki\xE7 vursun. Ortadaki ye\u015Fil iyi, tam ortas\u0131 kusursuz. 20 saniye."))}</p\
 >
@@ -2066,7 +2069,7 @@ il geni\u015F, h\u0131z sabit."))}</span></span></label>`,$("#cekic-kolay",panel
 "Haz\u0131rlan\u0131yor\u2026"),"kucuk");let r;try{r=V?await Sunucu.yap("minigame_start",{p_kind:"vinc",p_context:{job:V.is,units:Number(o.birim),wage:Number(V.ucret),easy:kolay&&!oto,auto:oto}}):GO?await Sunucu.
 yap("minigame_start",{p_kind:"gucolcer",p_context:{easy:kolay}}):await Sunucu.yap("minigame_start",{p_kind:"cekic",p_context:{units:Number(o.birim),easy:kolay&&!oto,auto:oto}})}catch(e){if(kapali)return;
 yazi.textContent="",hataCiz(hataMetni(e));return}if(kapali){isBasladi=!0,o.sonra?.();return}isBasladi=!0,jeton=r.token,tohum=Number(r.seed);const c=V?r.site?.shift:GO?null:r.contract;if(c?.starts_at&&
-c?.ends_at&&(o.dakika=Math.max(1,Math.round((Date.parse(c.ends_at)-Date.parse(c.starts_at))/6e4))),GO&&r.fair&&(GO.kalan=Number(r.fair.plays_left??GO.kalan)),oto)return otoBaslat();geriSay2()}function geriSay2(){
+c?.ends_at&&(o.dakika=Math.max(1,(Date.parse(c.ends_at)-Date.parse(c.starts_at))/6e4)),GO&&r.fair&&(GO.kalan=Number(r.fair.plays_left??GO.kalan)),oto)return otoBaslat();geriSay2()}function geriSay2(){
 durumAyarla("geri"),panel.innerHTML="",oyunu=CekicHesap.oyun(k,tohum,kolay),isaretYaz(oyunu.isaret(0)),puanEl.textContent="0";const adimlar=["3","2","1",V?\u00E7("B\u0131rak!"):\u00E7("Vur!")];let tg=null,
 gosterilen=-1;const adim=an=>{if(kapali)return;tg??=an;const i=Math.min(3,Math.floor((an-tg)/600));if(i!==gosterilen&&(gosterilen=i,yaziGoster(adimlar[i],i===3?"vur":"sayi"),i===3)){oyunBaslat(an);return}
 kare=requestAnimationFrame(adim)};kare=requestAnimationFrame(adim)}function oyunBaslat(an){durumAyarla("oyun"),t0=an,kare=requestAnimationFrame(oyunKaresi)}function dokun(an){if(durum!=="oyun"||!oyunu)
@@ -2094,9 +2097,10 @@ lass="cekic-sonuc-puan">${esc(String(p))}</b><span>${esc(\u00E7("puan"))}</span>
         <p class="cekic-prim ${prim>0?"var":""}">${ikon(prim>0?"hand-coins":"info")}<span>${esc(primYazi)}</span></p>
         <p class="kucuk cekic-sayim">${esc(\u00E7("Kusursuz {a} \xB7 \u0130yi {b} \xB7 \u0130dare eder {c} \xB7 Iska {d} \xB7 En uzun seri {e}",{a:Number(r.perfect??0),b:Number(r.green??0),c:Number(r.
 yellow??0),d:Number(r.miss??0),e:Number(r.best_streak??0)}))}</p>
-        <p class="aciklama">${esc(V?prim>0?\u00E7("Vardiyan {dk} dakika s\xFCrer; \xFCcretin ve primin hesab\u0131na ge\xE7ti.",{dk:Number(o.dakika)}):\u00E7("Vardiyan {dk} dakika s\xFCrer; \xFCcretin hesab\
-\u0131na ge\xE7ti.",{dk:Number(o.dakika)}):prim>0?\u00E7("\u0130\u015Fin ba\u015Flad\u0131: {dk} dakika sonra \xFCcretin ve primin hesab\u0131na ge\xE7er.",{dk:Number(o.dakika)}):\u00E7("\u0130\u015Fin ba\u015Flad\u0131:\
- {dk} dakika sonra \xFCcretin hesab\u0131na ge\xE7er.",{dk:Number(o.dakika)}))}</p>
+        <p class="aciklama">${esc(V?prim>0?\u00E7("Vardiyan {dk} dakika s\xFCrer; \xFCcretin ve primin hesab\u0131na ge\xE7ti.",{dk:Number(o.dakika).toLocaleString(DIL.yerel,{maximumFractionDigits:2})}):
+\u00E7("Vardiyan {dk} dakika s\xFCrer; \xFCcretin hesab\u0131na ge\xE7ti.",{dk:Number(o.dakika).toLocaleString(DIL.yerel,{maximumFractionDigits:2})}):prim>0?\u00E7("\u0130\u015Fin ba\u015Flad\u0131: {dk} dakika sonra \xFCcr\
+etin ve primin hesab\u0131na ge\xE7er.",{dk:Number(o.dakika).toLocaleString(DIL.yerel,{maximumFractionDigits:2})}):\u00E7("\u0130\u015Fin ba\u015Flad\u0131: {dk} dakika sonra \xFCcretin hesab\u0131na ge\xE7er.",
+{dk:Number(o.dakika).toLocaleString(DIL.yerel,{maximumFractionDigits:2})}))}</p>
         <div class="pencere-dugmeler"><button type="button" class="dugme altin" id="cekic-tamam">${ikon("check")}${esc(\u00E7("Tamam"))}</button></div>`,$("#cekic-tamam",panel).onclick=kapat,$("#cekic\
 -tamam",panel).focus({preventScroll:!0}),prim>0&&typeof Ses=="object"&&setTimeout(()=>Ses.efekt("odul",{ozel:!0}),250)}function gucolcerSonuc(p,r){const f=sonuc.fair??{},kalan=Number(f.plays_left??0),
 zil=!!f.this_bell;GO.kalan=kalan,GO.enIyi=Math.max(GO.enIyi??0,Number(f.game_best??0)),GO.zil=!!f.bell;const enIyi={kusursuz:\u00E7("Kusursuz vuru\u015F: zil \xE7ald\u0131!"),yesil:\u00E7("En iyi vuru\
@@ -2117,7 +2121,7 @@ a gelince y\xFCk\xFC indiriyor."):\u00E7("Karakterin \xE7al\u0131\u015F\u0131yor
         <div class="pencere-dugmeler"><button type="button" class="dugme ikincil" id="cekic-gec">${ikon("skip-forward")}${esc(\u00E7("Ge\xE7"))}</button></div>`,$("#cekic-gec",panel).onclick=otoBitti,
 t0=performance.now(),kare=requestAnimationFrame(oyunKaresi)}function otoAdim(t){for(;otoSira<otoDokunus.length&&otoDokunus[otoSira]<=t;){const v=oyunu.vur(otoDokunus[otoSira++]);v&&vurusGoster(v)}}function otoBitti(){
 durum==="oto"&&(cancelAnimationFrame(kare),durumAyarla("sonuc"),yaziGoster(\u00E7("\u0130\u015Fe ba\u015Flad\u0131n"),"yesil"),panel.innerHTML=`<p class="aciklama">${esc(\u00E7("Karakterin {dk} dakika\
- \xE7al\u0131\u015Facak; \xFCcretin tam, prim yok. Bir dahakine kendin oynay\u0131p iyi i\u015F primi kazanabilirsin.",{dk:Number(o.dakika)}))}</p>
+ \xE7al\u0131\u015Facak; \xFCcretin tam, prim yok. Bir dahakine kendin oynay\u0131p iyi i\u015F primi kazanabilirsin.",{dk:Number(o.dakika).toLocaleString(DIL.yerel,{maximumFractionDigits:2})}))}</p>
         <div class="pencere-dugmeler"><button type="button" class="dugme altin" id="cekic-tamam">${ikon("check")}${esc(\u00E7("Tamam"))}</button></div>`,$("#cekic-tamam",panel).onclick=kapat,$("#cekic\
 -tamam",panel).focus({preventScroll:!0}))}function hataCiz(metin){cancelAnimationFrame(kare),durumAyarla("hata"),yazi.textContent="",panel.innerHTML=`<p class="cekic-hata">${ikon("circle-alert")}<span\
 >${esc(metin)}</span></p>
@@ -2215,8 +2219,7 @@ kapandi:()=>{yapildi&&o.sonra?.()}}),cipYaz=()=>{c.cip.textContent=jeton?\u00E7(
 c.durum==="sut"||c.kapat()}window.__civoraSinama&&(window.__civoraSinama.penalti={get durum(){return c.durum},get atis(){return atis},get gol(){return gol},get jeton(){return jeton},get uc(){return!!c.
 a3b},get sahne(){return c.a3b?.durum??null},get nisan(){return c.nisan},get gorunus(){return c.topGor},kale:()=>c.kaleEkran(),tur:"antrenman"});function giris(){c.durumYaz("hazir"),c.ipucu.textContent=
 "",c.panelYaz(`<p class="penalti-ece">${ikon("whistle")}<span><b>${esc(REHBER.ece.ad)}</b> \xB7 ${esc(REHBER.ece.rol)}</span></p>
-        <p class="aciklama">${esc(\u00E7("Ak\u015Fam mahalle ma\xE7\u0131 var; ma\xE7ta penalt\u0131 olursa \u015Futu sen \xE7ekeceksin! \xDC\xE7 at\u0131\u015Fla \u0131s\u0131nal\u0131m: kaleye dokun, ni\u015Fan al, b\u0131rak\u0131nca \u015Fut."))}\
-</p>
+        <p class="aciklama">${esc(\u00E7("\xDC\xE7 penalt\u0131yla antrenman yapal\u0131m. Kaleye dokun, ni\u015Fan al ve \u015Fut \xE7ekmek i\xE7in b\u0131rak."))}</p>
         <p class="kucuk">${esc(\u00E7("Antrenman para, puan ya da beceri vermez; ma\xE7tan \xF6nce ni\u015Fan almay\u0131 \xF6\u011Fretir."))}</p>
         <div class="pencere-dugmeler"><button type="button" class="dugme altin" id="penalti-basla">${ikon("goal")}${esc(\u00E7("Ba\u015Fla"))}</button>
           <button type="button" class="dugme ikincil" id="penalti-atla">${ikon("skip-forward")}${esc(\u00E7("Atla"))}</button></div>`),gorunusTazele(),$("#penalti-basla",c.panel).onclick=()=>basla(!1),
@@ -2602,11 +2605,11 @@ f.asset)}`,govde:`<table class="fis-tablo"><tbody>
 an\u0131n \xFClkesine gider: pay\u0131n bir k\u0131sm\u0131 ba\u015Fkentin belediyesine. Hizmet bedeli yak\u0131l\u0131r.")}</p>`})}const CARSI_YERLERI=[{id:"pazar",ad:\u00E7("Tezg\xE2hlar"),is:\u00E7(
 "Al, sat"),model:"tezgah",ik:"store",rota:"sehir/pazar"},{id:"butik",ad:\u00E7("Butik"),is:\u00E7("Giysi ve aksesuar"),model:"gardirop",ik:"shirt",rota:"sehir/butik"},{id:"magaza",ad:\u00E7("Ma\u011Faza"),
 is:\u00E7("G\xF6r\xFCn\xFCm s\xFCsleri"),model:"vitrin",ik:"gift",rota:"hayat/magaza"},{id:"depo",ad:\u00E7("Depo"),is:\u00E7("Depo ve kargo"),model:"koli",ik:"warehouse",rota:"sehir/depo"}],carsiKapisi=rota=>typeof rotaKapisi==
-"function"?rotaKapisi(rota):{acik:!0,seviye:1},carsiKilitYazi=n=>typeof kapiKilitYazi=="function"?kapiKilitYazi(n):\u00E7("Seviye {n} olunca a\xE7\u0131l\u0131r",{n});function carsiKapalilari({depoVar=!1}={}){
-const k={};for(const x of CARSI_YERLERI){if(x.id==="magaza")continue;const d=carsiKapisi(x.rota);!d.acik&&!(x.id==="depo"&&depoVar)&&(k[x.id]=d.seviye)}return k}function carsiYerleriHtml({secili=null,
-kapali={}}={}){const resim=x=>typeof OyunDili=="object"?OyunDili.esya(x.model,{ik:x.ik,sinif:"kucuk"}):ikon(x.ik);return`<nav class="ev-isler is-yerler carsi-yerler" aria-label="${esc(\u00E7("\xC7ar\u015F\u0131dak\
-i yerler"))}">${CARSI_YERLERI.map(x=>{const k=kapali[x.id]??null;return`<button type="button" class="ev-is is-yer carsi-yer${k?" kilitli":""}" data-carsi-yer="${x.id}" aria-pressed="${secili===x.id}">${resim(
-x)}<span><b>${esc(x.ad)}</b>
+"function"?rotaKapisi(rota):{acik:!0,seviye:1},carsiKilitYazi=n=>typeof kapiKilitYazi=="function"?kapiKilitYazi(n):\u00E7("\xD6nerilen seviye {n}",{n});function carsiKapalilari({depoVar=!1}={}){const k={};
+for(const x of CARSI_YERLERI){if(x.id==="magaza")continue;const d=carsiKapisi(x.rota);!d.acik&&!(x.id==="depo"&&depoVar)&&(k[x.id]=d.seviye)}return k}function carsiYerleriHtml({secili=null,kapali={}}={}){
+const resim=x=>typeof OyunDili=="object"?OyunDili.esya(x.model,{ik:x.ik,sinif:"kucuk"}):ikon(x.ik);return`<nav class="ev-isler is-yerler carsi-yerler" aria-label="${esc(\u00E7("\xC7ar\u015F\u0131daki yerler"))}\
+">${CARSI_YERLERI.map(x=>{const k=kapali[x.id]??null;return`<button type="button" class="ev-is is-yer carsi-yer${k?" kilitli":""}" data-carsi-yer="${x.id}" aria-pressed="${secili===x.id}">${resim(x)}<\
+span><b>${esc(x.ad)}</b>
       <small>${esc(k?carsiKilitYazi(k):x.is)}</small></span></button>`}).join("")}</nav>`}function carsiYerleriBagla(kok,burada){for(const b of $$("[data-carsi-yer]",kok))b.onclick=()=>{const x=CARSI_YERLERI.
 find(y=>y.id===b.dataset.carsiYer);x&&x.id!==burada&&Kabuk.git(x.rota)}}const carsidanMi=()=>OyunModu.sonKapi==="carsi";function carsiUstBagla(kok){$("#yer-don",kok)?.addEventListener("click",()=>carsidanMi()?
 Kabuk.git("sehir/pazar"):OyunModu.don())}Kabuk.gecikmeli("sehir/pazar","ek_26_pazar");const ulkeRenk=id=>DUNYA.ulkeler?.[id]?.renk??"#87938C",ppmYuzde=ppm=>\u00E7("%{n}",{n:(Number(ppm)/1e4).toLocaleString(
@@ -2857,7 +2860,7 @@ f.seats):""}">
     <div class="op-bas">${OyunDili.esya("koltuk",{ik:"landmark"})}<div class="op-bas-yazi"><p class="op-ust">${esc(ust)}</p>
       <h2>${\u00E7("{n} sandalyelik meclis",{n:sayi1})}</h2></div></div>
     <div class="op-govde">
-      <div class="op-sayi"><small>${\u00E7("Sandalye")}</small><b><span data-say="${sayi1}">${sayi(sayi1)}</span></b></div>
+      <div class="op-sayi"><small>${\u00E7("Sandalye say\u0131s\u0131")}</small><b><span data-say="${sayi1}">${sayi(sayi1)}</span></b></div>
       ${d.dolu!=null?`<div class="op-sayi"><small>${\u00E7("Dolu")}</small><b><span data-say="${Number(d.dolu)}">${sayi(d.dolu)}</span></b></div>`:""}
       ${d.active!=null&&(!d.election||d.frozen)?`<div class="op-sayi"><small>${\u00E7("Etkin se\xE7men")}</small><b><span data-say="${Number(d.active)}">${sayi(d.active)}</span></b></div>`:f?`<div cla\
 ss="op-sayi"><small>${\u00E7("Etkin se\xE7men")}</small><b><span data-say="${Number(f.active)}">${sayi(f.active)}</span></b></div>`:""}
@@ -3647,11 +3650,21 @@ fk&&profilFiguru(fk,kimlik,p,mad,spor).then(b=>{perde.isConnected?figurBirak=b:b
 send",govde:`<p class="aciklama">${\u00E7("\u0130lk mesaj\u0131n istek olarak gider; {ad} kabul edince konu\u015Fma a\xE7\u0131l\u0131r. Arkada\u015Fsan\u0131z istek beklemez.",{ad:esc(ad)})}</p>
       <label class="alan"><span>${\u00E7("Mesaj\u0131n")}</span><textarea name="metin" maxlength="500" required></textarea></label>`,is:async d=>{const metin=String(d.get("metin")??"").trim();if(!metin)
 throw new Error(\u00E7("Mesaj bo\u015F olamaz."));const r=await Sunucu.yap("dm_request",{p_to:kimlik,p_body:metin});tost(\u00E7("Mesaj\u0131n g\xF6nderildi."),"send"),r?.thread_id&&Konusma.konusmaAc(r.
-thread_id)}})}Kabuk.gecikmeli("meydan/akis","ek_30_meydan"),Kabuk.gecikmeli("meydan/arkadas","ek_30_meydan");const MAHALLE={merkez:\u00E7("\xC7ar\u015F\u0131 Mahallesi"),ic:\u00E7("Kavakl\u0131 Mahallesi"),
-ara:\u00E7("Ba\u011Flar Mahallesi"),kenar:\u00E7("Yeni Mahalle")},MAHALLE_TUR={merkez:\u00E7("Merkez"),ic:\u00E7("\u0130\xE7 mahalle"),ara:\u00E7("Ara mahalle"),kenar:\u00E7("\u015Eehrin kenar\u0131")},
-daireMi=h=>h?.kind==="flat"&&h.building_no!=null,evAdres=h=>daireMi(h)?\u00E7("{mahalle}, {b}. Apartman, Daire {d}",{mahalle:MAHALLE[h.zone]??h.zone,b:Number(h.building_no),d:Number(h.flat_no)}):\u00E7(
-"{mahalle}, No. {no}",{mahalle:MAHALLE[h.zone]??h.zone,no:Number(h.no)}),evOzellik=h=>daireMi(h)?\u00E7("daire, {k}. kat",{k:Number(h.floor)}):`${\u00E7("{n} katl\u0131",{n:Number(h.floors)})}${h.garden?
-", "+\u00E7("bah\xE7eli"):""}`,krediVar=()=>Durum.v.ozet?.balances?.find(b=>b.asset==="CR")?.spendable??0;function mekanBant(resim,ust,baslik,aciklama,sag=""){return`<section class="mekan-bant">
+thread_id)}})}function hesapYasiDolmadi(gun){return Date.parse(Durum.v.ozet?.character?.created_at)+Number(gun)*864e5>Date.now()}function akisTepkiNotu(){const k=Durum.v.kurallar?.data?.social,gun=Number(
+k?.chat?.newAccountDays??3);return!k?.square?.newAccountReactions&&hesapYasiDolmadi(gun)?\u00E7("Payla\u015F\u0131m ve yan\u0131t yazabilirsin. Alk\u0131\u015F ve yank\u0131, hesab\u0131n {n} g\xFCnl\xFCk oldu\u011Funda a\xE7\u0131l\u0131r.",
+{n:gun}):""}function akisTepkiKilitli(){const not=akisTepkiNotu();return not&&tost(not,"lock"),!!not}function akisKilitHtml(){const not=akisTepkiNotu();return not?`<p class="kucuk" data-akis-kilit>${ikon(
+"lock")} ${esc(not)}</p>`:""}function akisTepkiIkon(ad){const not=akisTepkiNotu();return ikon(ad)+(not?ikon("lock")+`<i class="gizli-ad">${esc(not)}</i>`:"")}const AkisBekleme=(()=>{let zaman=null,bitis=0,
+kimlik=null;const ben=()=>Durum.v.ozet?.character?.id;function kalan(){if(kimlik!==ben()){kimlik=ben(),bitis=0;try{bitis=Number(sessionStorage.getItem("civora.akis.bitis."+kimlik))||0}catch{}}return Math.
+max(0,Math.ceil((bitis-Date.now())/1e3))}function yaz(){clearTimeout(zaman);const sn=kalan(),yerler=$$("[data-akis-bekleme]");for(const el of yerler){const b=el.closest("form")?.querySelector("button[\
+type=submit]");b&&(sn||!el.hidden)&&(b.disabled=!!sn),el.hidden=!sn,el.textContent=sn?\u00E7("Yeni payla\u015F\u0131m veya yan\u0131t i\xE7in {sn} saniye kald\u0131.",{sn}):""}sn&&yerler.length&&(zaman=
+setTimeout(yaz,1e3))}function baslat(ms){kimlik=ben(),bitis=Date.now()+ms;try{sessionStorage.setItem("civora.akis.bitis."+kimlik,String(bitis))}catch{}yaz()}async function gonder(islem){const id=ben();
+try{if(await islem(),id!==ben())return;const k=Durum.v.kurallar?.data?.social,tur=hesapYasiDolmadi(k?.chat?.newAccountDays??3)?"newAccount":"normal";baslat(Number(k?.square?.minIntervalMs?.[tur]??0))}catch(e){
+const ms=e?.kod==="RATE_LIMITED"&&/^kalan (\d+) ms$/.exec(e.ayrinti)?.[1];throw ms&&id===ben()&&(baslat(Number(ms)),setTimeout(yaz)),e}}return{yaz,gonder}})();Kabuk.gecikmeli("meydan/akis","ek_30_meyd\
+an"),Kabuk.gecikmeli("meydan/arkadas","ek_30_meydan");const MAHALLE={merkez:\u00E7("\xC7ar\u015F\u0131 Mahallesi"),ic:\u00E7("Kavakl\u0131 Mahallesi"),ara:\u00E7("Ba\u011Flar Mahallesi"),kenar:\u00E7(
+"Yeni Mahalle")},MAHALLE_TUR={merkez:\u00E7("Merkez"),ic:\u00E7("\u0130\xE7 mahalle"),ara:\u00E7("Ara mahalle"),kenar:\u00E7("\u015Eehrin kenar\u0131")},daireMi=h=>h?.kind==="flat"&&h.building_no!=null,
+evAdres=h=>daireMi(h)?\u00E7("{mahalle}, {b}. Apartman, Daire {d}",{mahalle:MAHALLE[h.zone]??h.zone,b:Number(h.building_no),d:Number(h.flat_no)}):\u00E7("{mahalle}, No. {no}",{mahalle:MAHALLE[h.zone]??
+h.zone,no:Number(h.no)}),evOzellik=h=>daireMi(h)?\u00E7("daire, {k}. kat",{k:Number(h.floor)}):`${\u00E7("{n} katl\u0131",{n:Number(h.floors)})}${h.garden?", "+\u00E7("bah\xE7eli"):""}`,krediVar=()=>Durum.
+v.ozet?.balances?.find(b=>b.asset==="CR")?.spendable??0;function mekanBant(resim,ust,baslik,aciklama,sag=""){return`<section class="mekan-bant">
     <img src="img/${resim}.webp" srcset="img/${resim}_k.webp 768w, img/${resim}.webp 1536w" sizes="(max-width: 860px) 100vw, 1300px" alt="">
     <div class="mekan-bant-ic"><div><p class="ust-yazi">${esc(ust)}</p><h2 class="b1">${esc(baslik)}</h2>${aciklama?`<p class="aciklama">${esc(aciklama)}</p>`:""}</div>${sag}</div>
   </section>`}function evSatinAlSor(x,ev,kurallar,{once,sonra}={}){if(!x)return;if(ev.house){pencere({ust:daireMi(x)?\u00E7("Daire sat\u0131n al"):\u00E7("Ev sat\u0131n al"),baslik:evAdres(x),govde:`<\
@@ -3681,57 +3694,60 @@ t.feeMaxCr)}),AVANTAJ_AD={tahil:\u00E7("Tah\u0131l"),cevher:\u00E7("Cevher"),lif
 if(!kod||!ZENGINLIK_AD[kod])return null;const k=kademeler?.[kod]??{};return{kod,ad:ZENGINLIK_AD[kod],gelir:Number(k.incomeCr??0),avantaj:Number(k.advantagePct??0)}},YOL_ARAC_NOT={front:\u00E7("S\xFCren b\
 ir sava\u015F\u0131n cephesine giden yolculukta ara\xE7 kullan\u0131lmaz."),off:\u00E7("Ara\xE7lar\u0131n yolculukta kullan\u0131lm\u0131yor; Ara\xE7lar\u0131m'dan a\xE7abilirsin."),none:\u00E7("Ara\xE7l\
 ar\u0131n bu yolda s\xFCreyi k\u0131saltm\u0131yor."),rented:\u00E7("Arac\u0131n kirada; bu yolculuk ara\xE7s\u0131z."),busy:\u00E7("Arac\u0131n kargoda; bu yolculuk ara\xE7s\u0131z."),rental_ends:\u00E7(
-"Kiralad\u0131\u011F\u0131n arac\u0131n s\xFCresi bu yol bitmeden doluyor; bu yolculuk ara\xE7s\u0131z.")};async function seyahatSor(hedef,sonra){let q;try{q=await Sunucu.cagir("travel_quote",{p_to:hedef})}catch(e){
-tost(hataMetni(e),"circle-alert");return}const kredi=krediVar(),c=q.coop??{},hatKenar=new Map((c.lines??[]).map(x=>[[x.from,x.to].sort().join("|"),x])),rotaHtml=q.route.map((r,i)=>{if(!i)return`<span \
-class="cip">${esc(bolgeAdi(r))}</span>`;const x=hatKenar.get([q.route[i-1],r].sort().join("|"));return`${x?`<span class="rota-hat" title="${esc(hatTurAd(x.kind??"rail"))}">${ikon(HAT_TUR[x.kind]?.ik??
-"train-front")}</span>`:ikon("arrow-right")}<span class="cip">${esc(bolgeAdi(r))}</span>`}).join(""),kazanc=[],coopDk=Number(q.minutes_before_project??q.minutes_before_vehicle??q.minutes);Number(q.base_minutes)>
-coopDk&&kazanc.push(\u00E7("{n} dakika k\u0131sa",{n:sayi(Number(q.base_minutes)-coopDk)})),Number(q.base_fee_cr)>Number(q.fee_cr)&&kazanc.push(\u00E7("{kr} kredi ucuz",{kr:kr(Number(q.base_fee_cr)-Number(
-q.fee_cr))}));const isbirligi=c.military?`<p class="kucuk">${ikon("swords")} ${\u00E7("S\xFCren bir sava\u015F\u0131n cephesine giden yolculukta ortak hat ve serbest dola\u015F\u0131m kullan\u0131lmaz.")}\
-</p>`:kazanc.length?`<div class="bilgi-kutusu">${ikon("heart-handshake")}<span>${[(c.lines??[]).length?\u00E7("Ortak hat"):null,c.free_movement?\u00E7("serbest dola\u015F\u0131m"):null].filter(Boolean).
-join(", ")}: ${kazanc.join(", ")}.</span></div>`:"",proje=Number(q.project_ppm??0)>0?`<div class="bilgi-kutusu" data-yol-proje="${esc(String(q.project_ppm))}">${ikon("route")}<span>${\u00E7("Belediyen\
-in yol ve lojistik projesi: s\xFCre {oran} k\u0131sa ({a} yerine {b} dakika).",{oran:ppmYuzde(q.project_ppm),a:sayi(q.minutes_before_project),b:sayi(q.minutes)})}</span></div>`:"",ar=q.vehicle,AR_NOT=YOL_ARAC_NOT,
-arSatir=x=>x?`<li data-yol-arac-tur="${esc(x.kind)}"${x.plate?` data-yol-plaka="${esc(x.plate)}"`:""}>${ikon(ARAC_IK[x.kind]??"car")}<span>${\u00E7("{arac}: {n} kenar \xB7 a\u015F\u0131nma {a} \u2192 {b} / {c}",
-{arac:esc(aracRenkliAd(x.kind,x.color)),n:Number(x.edges),a:Number(x.wear),b:Number(x.wear_after),c:Number(x.durability)})}${x.plate?` <span class="plaka kucuk-plaka">${esc(x.plate)}</span>`:""}${x.name?
-` <b>${esc(x.name)}</b>`:""}${x.rented?` \xB7 ${\u00E7("kiralad\u0131\u011F\u0131n ara\xE7")}`:""}${x.scrapped?` <b class="arac-son">${\u00E7("Son yolculu\u011Fu: \xF6mr\xFC doluyor ve hurdaya ayr\u0131lacak.")}\
-</b>`:""}</span></li>`:"",kazaSatiri=ar?[ar.land,ar.sea].filter(x=>x&&Number(x.accident_ppm??0)>0).map(x=>\u00E7("{arac}: kaza olas\u0131l\u0131\u011F\u0131 {oran}, {sigorta}",{arac:aracAdi(x.kind),oran:ppmYuzde(
-x.accident_ppm),sigorta:x.insured?\u00E7("sigortal\u0131"):\u00E7("sigortas\u0131z")})).join(" \xB7 "):"",arac=ar?`<div class="bilgi-kutusu arac-yol" data-yol-arac="${esc(String(ar.ppm))}">${ikon(ARAC_IK[(ar.
-land??ar.sea)?.kind]??"car")}<div>
+"Kiralad\u0131\u011F\u0131n arac\u0131n s\xFCresi bu yol bitmeden doluyor; bu yolculuk ara\xE7s\u0131z.")};function yolEngeli(c){if(!c)return"";const saat=saatYaz(c.ends_at);return c.kind==="work"?\u00E7(
+"Vardiyan {saat} bitiyor. Yolculu\u011Fa vardiyadan sonra \xE7\u0131kabilirsin.",{saat}):\u00E7("Bu yolculuk ba\u015Fka bir g\xF6revle \xE7ak\u0131\u015F\u0131yor. G\xF6revin {saat} bitiyor.",{saat})}
+async function seyahatSor(hedef,sonra){let q;try{q=await Sunucu.cagir("travel_quote",{p_to:hedef})}catch(e){tost(hataMetni(e),"circle-alert");return}const kredi=krediVar(),engel=yolEngeli(q.conflict),
+c=q.coop??{},hatKenar=new Map((c.lines??[]).map(x=>[[x.from,x.to].sort().join("|"),x])),rotaHtml=q.route.map((r,i)=>{if(!i)return`<span class="cip">${esc(bolgeAdi(r))}</span>`;const x=hatKenar.get([q.
+route[i-1],r].sort().join("|"));return`${x?`<span class="rota-hat" title="${esc(hatTurAd(x.kind??"rail"))}">${ikon(HAT_TUR[x.kind]?.ik??"train-front")}</span>`:ikon("arrow-right")}<span class="cip">${esc(
+bolgeAdi(r))}</span>`}).join(""),kazanc=[],coopDk=Number(q.minutes_before_project??q.minutes_before_vehicle??q.minutes);Number(q.base_minutes)>coopDk&&kazanc.push(\u00E7("{n} dakika k\u0131sa",{n:sayi(
+Number(q.base_minutes)-coopDk)})),Number(q.base_fee_cr)>Number(q.fee_cr)&&kazanc.push(\u00E7("{kr} kredi ucuz",{kr:kr(Number(q.base_fee_cr)-Number(q.fee_cr))}));const isbirligi=c.military?`<p class="k\
+ucuk">${ikon("swords")} ${\u00E7("S\xFCren bir sava\u015F\u0131n cephesine giden yolculukta ortak hat ve serbest dola\u015F\u0131m kullan\u0131lmaz.")}</p>`:kazanc.length?`<div class="bilgi-kutusu">${ikon(
+"heart-handshake")}<span>${[(c.lines??[]).length?\u00E7("Ortak hat"):null,c.free_movement?\u00E7("serbest dola\u015F\u0131m"):null].filter(Boolean).join(", ")}: ${kazanc.join(", ")}.</span></div>`:"",
+proje=Number(q.project_ppm??0)>0?`<div class="bilgi-kutusu" data-yol-proje="${esc(String(q.project_ppm))}">${ikon("route")}<span>${\u00E7("Belediyenin yol ve lojistik projesi: s\xFCre {oran} k\u0131sa ({a} ye\
+rine {b} dakika).",{oran:ppmYuzde(q.project_ppm),a:sayi(q.minutes_before_project),b:sayi(q.minutes)})}</span></div>`:"",ar=q.vehicle,AR_NOT=YOL_ARAC_NOT,arSatir=x=>x?`<li data-yol-arac-tur="${esc(x.kind)}\
+"${x.plate?` data-yol-plaka="${esc(x.plate)}"`:""}>${ikon(ARAC_IK[x.kind]??"car")}<span>${\u00E7("{arac}: {n} kenar \xB7 a\u015F\u0131nma {a} \u2192 {b} / {c}",{arac:esc(aracRenkliAd(x.kind,x.color)),
+n:Number(x.edges),a:Number(x.wear),b:Number(x.wear_after),c:Number(x.durability)})}${x.plate?` <span class="plaka kucuk-plaka">${esc(x.plate)}</span>`:""}${x.name?` <b>${esc(x.name)}</b>`:""}${x.rented?
+` \xB7 ${\u00E7("kiralad\u0131\u011F\u0131n ara\xE7")}`:""}${x.scrapped?` <b class="arac-son">${\u00E7("Son yolculu\u011Fu: \xF6mr\xFC doluyor ve hurdaya ayr\u0131lacak.")}</b>`:""}</span></li>`:"",kazaSatiri=ar?
+[ar.land,ar.sea].filter(x=>x&&Number(x.accident_ppm??0)>0).map(x=>\u00E7("{arac}: kaza olas\u0131l\u0131\u011F\u0131 {oran}, {sigorta}",{arac:aracAdi(x.kind),oran:ppmYuzde(x.accident_ppm),sigorta:x.insured?
+\u00E7("sigortal\u0131"):\u00E7("sigortas\u0131z")})).join(" \xB7 "):"",arac=ar?`<div class="bilgi-kutusu arac-yol" data-yol-arac="${esc(String(ar.ppm))}">${ikon(ARAC_IK[(ar.land??ar.sea)?.kind]??"car")}\
+<div>
         <span>${\u00E7("Ara\xE7la s\xFCre k\u0131sal\u0131r: {a} yerine {b} dakika.",{a:sayi(q.minutes_before_vehicle),b:sayi(q.minutes)})}</span>
         <ul class="arac-kural">${arSatir(ar.land)}${arSatir(ar.sea)}</ul>
         ${kazaSatiri?`<p class="kucuk arac-kaza-olasilik" data-yol-kaza>${ikon("triangle-alert")} ${esc(kazaSatiri)}</p>`:""}</div></div>`:q.vehicle_note&&AR_NOT[q.vehicle_note]?`<p class="kucuk" data\
 -yol-arac-not="${esc(q.vehicle_note)}">${ikon("car")} ${AR_NOT[q.vehicle_note]}</p>`:"";pencere({ust:\u00E7("Yolculuk"),baslik:bolgeAdi(hedef),govde:`
+      ${engel?`<p class="hata-kutusu">${ikon("clock")}<span>${esc(engel)}</span></p>`:""}
       <div class="rota">${rotaHtml}</div>
       ${isbirligi}${proje}${arac}
       <div class="bilgi-izgara">
         <div><small>${\u00E7("Yol")}</small><b>${\u00E7("{n} kenar",{n:Number(q.edges)})}</b></div>
         <div><small>${\u00E7("S\xFCre")}</small><b>${\u00E7("{n} dakika",{n:Number(q.minutes)})}</b></div>
         <div><small>${\u00E7("Bilet")}</small><b>${\u00E7("{kr} kredi",{kr:kr(q.fee_cr)})}</b></div>
-        <div><small>${\u00E7("Var\u0131\u015F (yakla\u015F\u0131k)")}</small><b>${esc(saatYaz(new Date(Date.now()+q.minutes*6e4).toISOString()))}</b></div>
+        ${engel?"":`<div><small>${\u00E7("Var\u0131\u015F (yakla\u015F\u0131k)")}</small><b>${esc(saatYaz(new Date(Date.now()+q.minutes*6e4).toISOString()))}</b></div>`}
       </div>
       <p class="kucuk">${\u00E7("Bilet bedeli sisteme gider. Yoldayken \xE7al\u0131\u015Famaz, cephede vuramazs\u0131n; var\u0131nca haber gelir.")}</p>
-      ${kredi<q.fee_cr?`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("Kasanda {kr} kredi var; bilete yetmiyor.",{kr:kr(kredi)})}</span></div>`:""}`,dugmeler:[{ad:\u00E7("Vazge\xE7")},
-{ad:\u00E7("Yola \xE7\u0131k"),sinif:"altin",ikon:"route",is:async()=>{let r=null;try{r=await Sunucu.yap("travel_start",{p_to:hedef,p_expected_fee:q.fee_cr}),tost(\u00E7("Yola \xE7\u0131kt\u0131n: {bolge}. Var\u0131\u015F {\
-zaman}.",{bolge:bolgeAdi(hedef),zaman:saatYaz(r.arrives_at)}),"route"),Durum.ozet().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert")}await sonra?.(r)}}]})}Kabuk.gecikmeli("sehir/yol","ek_31_se\
-hir");const EV_ESYA_IS={gardirop:"dolap",ayna:"dolap",buzdolabi:"kiler",yatak_tek:"uyku",yatak_cift:"uyku",yemek_masasi:"masa",calisma_masasi:"masa"},EV_IS_ESYA={dolap:["gardirop","ayna"],kiler:["buzd\
-olabi"],uyku:["yatak_cift","yatak_tek"],masa:["yemek_masasi","calisma_masasi"]},EV_IS_SES={dolap:"kiyafet",kiler:"kapi_ac",uyku:"dokunus",masa:"dokunus"};function evEsyaIsi(tip,items=[]){return tip===
-"calisma_masasi"&&(items??[]).some(p=>p.i==="yemek_masasi")?null:EV_ESYA_IS[tip]??null}function evIsEsyasi(is,items=[]){for(const t of EV_IS_ESYA[is]??[]){const i=(items??[]).findIndex(p=>p.i===t);if(i>=
-0)return i}return-1}const evIsleri=()=>[{id:"dolap",model:"gardirop",ik:"shirt",ad:\u00E7("Dolap"),is:\u00E7("G\xF6r\xFCn\xFC\u015F\xFCn")},{id:"kiler",model:"buzdolabi",ik:"soup",ad:\u00E7("Buzdolab\u0131"),
-is:\u00E7("Kiler")},{id:"uyku",model:"yatak_tek",ik:"bed",ad:\u00E7("Yatak"),is:\u00E7("Uyku")},{id:"masa",model:"yemek_masasi",ik:"party-popper",ad:\u00E7("Masa"),is:\u00E7("Ev partisi")}],evIsAdi=is=>evIsleri().
-find(x=>x.id===is)?.ad??"";function uykuSuresi(dk){const n=Math.max(0,Math.floor(Number(dk)||0)),sa=Math.floor(n/60),d=n%60;return sa?d?\u00E7("{sa} sa {dk} dk",{sa,dk:d}):\u00E7("{sa} saat",{sa}):\u00E7(
-"{dk} dk",{dk:d})}function evUcanYazi(el,metin){if(!el||hareketAzalt||!el.isConnected)return;const r=el.getBoundingClientRect(),s=document.createElement("span");s.className="ev-ucan",s.textContent=metin,
-s.style.left=`${Math.round(r.left+r.width/2)}px`,s.style.top=`${Math.round(r.top)}px`,document.body.append(s),setTimeout(()=>s.remove(),1500)}const Uyku=(()=>{let s=null,kalkiyor=null;const dinleyici=new Set,
-yay=()=>{for(const f of dinleyici)try{f(s)}catch(e){console.error(e)}};function yaz(x){const yeni=x?.started_at?x:null,degisti=(yeni?.started_at??null)!==(s?.started_at??null);s=yeni,degisti&&yay()}Durum.
-dinle("ozet",o=>yaz((o??Durum.v.ozet)?.sleep??null)),yaz(Durum.v.ozet?.sleep??null);const dakika=()=>s?Math.max(0,Math.floor((Date.now()-Date.parse(s.started_at))/6e4)):0,enAz=()=>Number(s?.min_minutes??
-Durum.v.kurallar?.data?.mood?.sleep?.minMinutes??240);async function yat(){const r=await Sunucu.yap("sleep_start");return yaz(r?.sleep??null),Durum.v.ozet&&(Durum.v.ozet.sleep=s),r}function kalk(){return kalkiyor||
-(kalkiyor=Sunucu.yap("sleep_end").then(r=>(yaz(null),Durum.v.ozet&&(Durum.v.ozet.sleep=null),Durum.askerlik().catch(()=>{}),r),e=>{throw e?.kod==="SLEEP_NOT_ASLEEP"&&(yaz(null),Durum.v.ozet&&(Durum.v.
-ozet.sleep=null)),e}).finally(()=>{kalkiyor=null}),kalkiyor)}function sonucYaz(r,el=null){const sure2=uykuSuresi(r?.minutes);Number(r?.gain)>0?(tost(\u00E7("G\xFCnayd\u0131n! {sure} uyudun; iyi uyku keyfini {\
-n} art\u0131rd\u0131.",{sure:sure2,n:Number(r.gain)}),"sun"),typeof Ses=="object"&&Ses.efekt("odul",{guc:.7}),evUcanYazi(el,\u00E7("+{n} keyif",{n:Number(r.gain)}))):r?.well?tost(\u00E7("G\xFCnayd\u0131n! {su\
-re} uyudun. Bug\xFCn\xFCn uyku keyfini alm\u0131\u015Ft\u0131n; yar\u0131n yine.",{sure:sure2}),"sun"):r&&!r.at_home?tost(\u00E7("Kalkt\u0131n. Evinin \u015Fehrinde kalkmad\u0131\u011F\u0131n i\xE7in uyku say\u0131lmad\u0131."),
-"moon"):tost(\u00E7("Kalkt\u0131n; {sure} uyudun. Keyif i\xE7in en az {n} saat uyumal\u0131s\u0131n.",{sure:sure2,n:Math.round(Number(r?.min_minutes??240)/60)}),"moon")}function rota(r){!s||r==="sehir\
-/ev"||kalk().then(x=>sonucYaz(x)).catch(e=>{e?.kod!=="SLEEP_NOT_ASLEEP"&&console.warn("Uyku bitirilemedi:",e)})}return{get durum(){return s},dakika,enAz,yaz,yat,kalk,sonucYaz,rota,dinle(f){return dinleyici.
-add(f),()=>dinleyici.delete(f)}}})();function evIslerHtml(secili,items){const resim=x=>typeof OyunDili=="object"?OyunDili.esya(x.model,{ik:x.ik,sinif:"kucuk"}):ikon(x.ik);return`<nav class="ev-isler" \
-aria-label="${esc(\u00E7("Evindeki e\u015Fyalar"))}">${evIsleri().map(x=>{const var_=evIsEsyasi(x.id,items)>=0;return`<button type="button" class="ev-is${var_?"":" yok"}" data-ev-is="${x.id}" aria-pre\
-ssed="${secili===x.id}">
+      ${kredi<q.fee_cr?`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("Kasanda {kr} kredi var; bilete yetmiyor.",{kr:kr(kredi)})}</span></div>`:""}`,dugmeler:engel||kredi<q.fee_cr?[{ad:\u00E7(
+"Kapat")}]:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Yola \xE7\u0131k"),sinif:"altin",ikon:"route",is:async()=>{let r=null;try{r=await Sunucu.yap("travel_start",{p_to:hedef,p_expected_fee:q.fee_cr}),tost(
+\u00E7("Yola \xE7\u0131kt\u0131n: {bolge}. Var\u0131\u015F {zaman}.",{bolge:bolgeAdi(hedef),zaman:saatYaz(r.arrives_at)}),"route"),Durum.ozet().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert")}
+await sonra?.(r)}}]})}Kabuk.gecikmeli("sehir/yol","ek_31_sehir");const EV_ESYA_IS={gardirop:"dolap",ayna:"dolap",buzdolabi:"kiler",yatak_tek:"uyku",yatak_cift:"uyku",yemek_masasi:"masa",calisma_masasi:"\
+masa"},EV_IS_ESYA={dolap:["gardirop","ayna"],kiler:["buzdolabi"],uyku:["yatak_cift","yatak_tek"],masa:["yemek_masasi","calisma_masasi"]},EV_IS_SES={dolap:"kiyafet",kiler:"kapi_ac",uyku:"dokunus",masa:"\
+dokunus"};function evEsyaIsi(tip,items=[]){return tip==="calisma_masasi"&&(items??[]).some(p=>p.i==="yemek_masasi")?null:EV_ESYA_IS[tip]??null}function evIsEsyasi(is,items=[]){for(const t of EV_IS_ESYA[is]??
+[]){const i=(items??[]).findIndex(p=>p.i===t);if(i>=0)return i}return-1}const evIsleri=()=>[{id:"dolap",model:"gardirop",ik:"shirt",ad:\u00E7("Dolap"),is:\u00E7("G\xF6r\xFCn\xFC\u015F\xFCn")},{id:"kil\
+er",model:"buzdolabi",ik:"soup",ad:\u00E7("Buzdolab\u0131"),is:\u00E7("Kiler")},{id:"uyku",model:"yatak_tek",ik:"bed",ad:\u00E7("Yatak"),is:\u00E7("Uyku")},{id:"masa",model:"yemek_masasi",ik:"party-po\
+pper",ad:\u00E7("Masa"),is:\u00E7("Ev partisi")}],evIsAdi=is=>evIsleri().find(x=>x.id===is)?.ad??"";function uykuSuresi(dk){const n=Math.max(0,Math.floor(Number(dk)||0)),sa=Math.floor(n/60),d=n%60;return sa?
+d?\u00E7("{sa} sa {dk} dk",{sa,dk:d}):\u00E7("{sa} saat",{sa}):\u00E7("{dk} dk",{dk:d})}function evUcanYazi(el,metin){if(!el||hareketAzalt||!el.isConnected)return;const r=el.getBoundingClientRect(),s=document.
+createElement("span");s.className="ev-ucan",s.textContent=metin,s.style.left=`${Math.round(r.left+r.width/2)}px`,s.style.top=`${Math.round(r.top)}px`,document.body.append(s),setTimeout(()=>s.remove(),
+1500)}const Uyku=(()=>{let s=null,kalkiyor=null;const dinleyici=new Set,yay=()=>{for(const f of dinleyici)try{f(s)}catch(e){console.error(e)}};function yaz(x){const yeni=x?.started_at?x:null,degisti=(yeni?.
+started_at??null)!==(s?.started_at??null);s=yeni,degisti&&yay()}Durum.dinle("ozet",o=>yaz((o??Durum.v.ozet)?.sleep??null)),yaz(Durum.v.ozet?.sleep??null);const dakika=()=>s?Math.max(0,Math.floor((Date.
+now()-Date.parse(s.started_at))/6e4)):0,enAz=()=>Number(s?.min_minutes??Durum.v.kurallar?.data?.mood?.sleep?.minMinutes??240);async function yat(){const r=await Sunucu.yap("sleep_start");return yaz(r?.
+sleep??null),Durum.v.ozet&&(Durum.v.ozet.sleep=s),r}function kalk(){return kalkiyor||(kalkiyor=Sunucu.yap("sleep_end").then(r=>(yaz(null),Durum.v.ozet&&(Durum.v.ozet.sleep=null),Durum.askerlik().catch(
+()=>{}),r),e=>{throw e?.kod==="SLEEP_NOT_ASLEEP"&&(yaz(null),Durum.v.ozet&&(Durum.v.ozet.sleep=null)),e}).finally(()=>{kalkiyor=null}),kalkiyor)}function sonucYaz(r,el=null){const sure2=uykuSuresi(r?.
+minutes);Number(r?.gain)>0?(tost(\u00E7("G\xFCnayd\u0131n! {sure} uyudun; iyi uyku keyfini {n} art\u0131rd\u0131.",{sure:sure2,n:Number(r.gain)}),"sun"),typeof Ses=="object"&&Ses.efekt("odul",{guc:.7}),
+evUcanYazi(el,\u00E7("+{n} keyif",{n:Number(r.gain)}))):r?.well?tost(\u00E7("G\xFCnayd\u0131n! {sure} uyudun. Bug\xFCn\xFCn uyku keyfini alm\u0131\u015Ft\u0131n; yar\u0131n yine.",{sure:sure2}),"sun"):
+r&&!r.at_home?tost(\u00E7("Kalkt\u0131n. Evinin \u015Fehrinde kalkmad\u0131\u011F\u0131n i\xE7in uyku say\u0131lmad\u0131."),"moon"):tost(\u00E7("Kalkt\u0131n; {sure} uyudun. Keyif i\xE7in en az {n} saat uyum\
+al\u0131s\u0131n.",{sure:sure2,n:Math.round(Number(r?.min_minutes??240)/60)}),"moon")}function rota(r){!s||r==="sehir/ev"||kalk().then(x=>sonucYaz(x)).catch(e=>{e?.kod!=="SLEEP_NOT_ASLEEP"&&console.warn(
+"Uyku bitirilemedi:",e)})}return{get durum(){return s},dakika,enAz,yaz,yat,kalk,sonucYaz,rota,dinle(f){return dinleyici.add(f),()=>dinleyici.delete(f)}}})();function evIslerHtml(secili,items){const resim=x=>typeof OyunDili==
+"object"?OyunDili.esya(x.model,{ik:x.ik,sinif:"kucuk"}):ikon(x.ik);return`<nav class="ev-isler" aria-label="${esc(\u00E7("Evindeki e\u015Fyalar"))}">${evIsleri().map(x=>{const var_=evIsEsyasi(x.id,items)>=
+0;return`<button type="button" class="ev-is${var_?"":" yok"}" data-ev-is="${x.id}" aria-pressed="${secili===x.id}">
       ${resim(x)}<span><b>${esc(x.ad)}</b><small>${esc(var_?x.is:\u00E7("evinde yok"))}</small></span></button>`}).join("")}</nav>`}function evPanelBas(esya,ik,ust,baslik){return`<div class="op-bas">${typeof OyunDili==
 "object"?OyunDili.esya(esya,{ik}):ikon(ik)}<div class="op-bas-yazi"><p class="op-ust">${esc(ust)}</p><h2>${esc(baslik)}</h2></div>
     <button type="button" class="op-kucuk-dugme" data-ev-kapat aria-label="${esc(\u00E7("Kapat"))}">${ikon("x")}</button></div>`}function evDolapHtml(items){const yok=evIsEsyasi("dolap",items)<0;return`\
@@ -3750,8 +3766,8 @@ iv class="op-liste-satir" data-ev-yemek="${esc(anahtar)}"><div><b>${esc(typeof y
     <div class="op-govde">${halka}<div class="op-sayi"><small>${esc(\u00E7("\xC7antanda"))}</small><b data-ev-erzak="${Number(k.erzak??0)}">${sayi(k.erzak??0)}</b><small>${esc(\u00E7("koli erzak"))}</\
 small></div></div>
     <button type="button" class="dugme op-cta" id="ev-erzak-ye" ${k.yiyen||!(k.erzak>0)||dolu?"disabled":""}>${ikon("croissant")}${esc(\u00E7("Erzak ye (+{n} enerji)",{n:doy}))}</button>
-    ${k.erzak>0?dolu?`<p class="op-not" data-ev-enerji-dolu>${ikon("zap")}<span>${esc(\u00E7("Enerjin zaten dolu."))}</span></p>`:"":`<p class="op-not">${ikon("info")}<span>${esc(\u00E7("Erzak \xE7ar\u015F\u0131da\
-n ve i\u015F yerinin tay\u0131n\u0131ndan gelir."))}</span></p>`}
+    ${k.erzak>0?dolu?`<p class="op-not" data-ev-enerji-dolu>${ikon("zap")}<span>${esc(\u00E7("Enerjin zaten dolu."))}</span></p>`:"":`<p class="op-not">${ikon("info")}<span>${esc(\u00E7("\xC7antana erzak\
+ eklemek i\xE7in \xE7ar\u015F\u0131dan sat\u0131n al. \u0130\u015F tay\u0131n\u0131 yaln\u0131zca \xE7al\u0131\u015F\u0131rken kullan\u0131l\u0131r."))}</span></p>`}
     <p class="op-ust">${esc(\u00E7("Ev yemekleri"))}</p>
     ${yemekler==null?`<p class="op-not">${ikon("hourglass")}<span>${esc(\u00E7("Y\xFCkleniyor\u2026"))}</span></p>`:yemekler.length?`<div class="op-liste">${yemekler.map(satir).join("")}</div>`:`<p cl\
 ass="op-not">${ikon("soup")}<span>${esc(\u00E7("Buzdolab\u0131nda ev yeme\u011Fi yok. Evinde yemek pi\u015Firince porsiyonlar buraya gelir."))}</span></p>`}
@@ -5800,11 +5816,13 @@ eserveAspectRatio="xMidYMid slice" role="img" aria-label="${\u00E7("T\xF6ren (2B
     ${konfeti}
   </svg>`}const Toren=(()=>{const sira=[];let gosteriliyor=!1;const acik=()=>{try{return localStorage.getItem("civora.toren")!=="kapali"}catch{return!0}},ayarla=x=>{try{localStorage.setItem("civora.to\
 ren",x?"acik":"kapali")}catch{}},gosterildi=k=>{try{return localStorage.getItem("civora.toren."+k)==="1"}catch{return!1}},isaretle=k=>{try{localStorage.setItem("civora.toren."+k,"1")}catch{}};function ac(t){
-!acik()||t.anahtar&&gosterildi(t.anahtar)||(t.anahtar&&isaretle(t.anahtar),sira.push(t),gosteriliyor||sonraki())}async function sonraki(){const t=sira.shift();if(!t){gosteriliyor=!1;return}if(gosteriliyor=
-!0,t.tip==="seviye"){seviyeToreni(t);return}const zaferMi=t.tip==="zafer"||t.tip==="anma",anma=t.tip==="anma";typeof Ses=="object"&&(anma?Ses.anma():Ses.kutla());const ch=Durum.v.ozet?.character??{},d=zaferMi?
-{tur:t.tip,ulke:ch.citizenship??null,dusman:null,hedef:null,vuran:0,...t.zafer??{}}:{tur:t.tip,anahtar:ch.id??"",ad:ch.name??"",gorunus:t.gorunus??null,ulke:ch.citizenship??null,rutbe:t.rutbe??{sira:0,
-sayi:12},onceki:t.onceki??null,seviye:t.seviye??null,makam:t.makam??null},perde=document.createElement("div");perde.className="perde toren-perde",perde.innerHTML=`<div class="pencere toren-pencere" ro\
-le="dialog" aria-modal="true" aria-labelledby="toren-baslik">
+!acik()||t.anahtar&&gosterildi(t.anahtar)||(t.anahtar&&isaretle(t.anahtar),sira.push(t),gosteriliyor||sonraki())}function oyunKapaninca(){const engel=()=>document.querySelector(".cekic-perde, .penalti\
+-perde, .sahne-perde, .masa-perde");return engel()?new Promise(bitti=>{const gozlem=new MutationObserver(()=>{engel()||(gozlem.disconnect(),bitti())});gozlem.observe(document.body,{childList:!0})}):null}
+async function sonraki(){const t=sira.shift();if(!t){gosteriliyor=!1;return}gosteriliyor=!0;const bekle=oyunKapaninca();if(bekle){const k=Sunucu.Giris.kusak;if(await bekle,k!==Sunucu.Giris.kusak){sira.
+length=0,gosteriliyor=!1;return}}if(t.tip==="seviye"){seviyeToreni(t);return}const zaferMi=t.tip==="zafer"||t.tip==="anma",anma=t.tip==="anma";typeof Ses=="object"&&(anma?Ses.anma():Ses.kutla());const ch=Durum.
+v.ozet?.character??{},d=zaferMi?{tur:t.tip,ulke:ch.citizenship??null,dusman:null,hedef:null,vuran:0,...t.zafer??{}}:{tur:t.tip,anahtar:ch.id??"",ad:ch.name??"",gorunus:t.gorunus??null,ulke:ch.citizenship??
+null,rutbe:t.rutbe??{sira:0,sayi:12},onceki:t.onceki??null,seviye:t.seviye??null,makam:t.makam??null},perde=document.createElement("div");perde.className="perde toren-perde",perde.innerHTML=`<div clas\
+s="pencere toren-pencere" role="dialog" aria-modal="true" aria-labelledby="toren-baslik">
         <p class="ust-yazi">${anma?\u00E7("Anma"):\u00E7("T\xF6ren")}</p><h2 class="b2" id="toren-baslik">${esc(t.baslik)}</h2>
         <div class="toren-sahne sahne3b" id="toren-sahne" data-tur="${esc(t.tip)}"${zaferMi?` data-vuran="${Number(d.vuran)||0}"`:""}>
           <div class="toren-2b" id="toren-2b">${zaferMi?zafer2b(d):toren2b(d)}</div></div>
@@ -5825,12 +5843,12 @@ onboarding?.gates??[]).filter(g=>typeof TEL_KAPI_AD=="object"&&TEL_KAPI_AD[g.key
 await Gorunusler.yukle(!0),gorunusler=["cekic","top"].flatMap(a=>Gorunusler.liste(a)).filter(x=>x.how==="level"&&ALET_GORUNUS[x.id])}catch{gorunusler=[]}l.acilan=gorunusler.filter(x=>Number(x.need)===
 n).map(x=>x.id);const ileri=[...kapilar.filter(g=>Number(g.level)>n).map(g=>Number(g.level)),...gorunusler.filter(x=>Number(x.need)>n).map(x=>Number(x.need))];if(ileri.length){const m=Math.min(...ileri);
 l.sonraki={seviye:m,adlar:[...kapilar.filter(g=>Number(g.level)===m).map(g=>TEL_KAPI_AD[g.key]),...gorunusler.filter(x=>Number(x.need)===m).map(x=>ALET_GORUNUS[x.id].ad)]}}return l}function karsilamaSonra(n,acilanlar){
-return Promise.resolve(acilanlar).then(l=>l?.yerler?.length&&typeof rehberKarsila=="function"?rehberKarsila(n,l.yerler):!1).catch(()=>!1)}async function seviyeToreni(t){typeof Ses=="object"&&Ses.kutla();
-const ch=Durum.v.ozet?.character??{},n=Number(t.seviye)||1,once=Math.max(1,n-1),d={tur:"seviye",anahtar:ch.id??"",ad:ch.name??"",gorunus:t.gorunus??null,ulke:ch.citizenship??null,rutbe:t.rutbe??{sira:0,
-sayi:12},onceki:null,seviye:n,makam:null},r=rastgele(n*31+7),konfeti=hareketAzalt?"":Array.from({length:56},(_,i)=>`<i style="left:${(r()*100).toFixed(1)}%;--renk:${["#F5C553","#E8743B","#FBF3E4","#57\
-C08A","#9C7BD4","#57B7F2"][i%6]};--gec:${(r()*1.4).toFixed(2)}s;--sure:${(2.6+r()*1.8).toFixed(2)}s;--don:${Math.round(r()*720-360)}deg;--x:${Math.round(r()*120-60)}px"></i>`).join(""),perde=document.
-createElement("div");perde.className="perde toren-perde seviye-toren",perde.innerHTML=`<div class="seviye-isin" aria-hidden="true"></div><div class="seviye-konfeti" aria-hidden="true">${konfeti}</div>\
-
+const k=Sunucu.Giris.kusak;return Promise.resolve(acilanlar).then(async l=>{const bekle=oyunKapaninca();return bekle&&await bekle,k!==Sunucu.Giris.kusak?!1:l?.yerler?.length&&typeof rehberKarsila=="fu\
+nction"?rehberKarsila(n,l.yerler):!1}).catch(()=>!1)}async function seviyeToreni(t){typeof Ses=="object"&&Ses.kutla();const ch=Durum.v.ozet?.character??{},n=Number(t.seviye)||1,once=Math.max(1,n-1),d={
+tur:"seviye",anahtar:ch.id??"",ad:ch.name??"",gorunus:t.gorunus??null,ulke:ch.citizenship??null,rutbe:t.rutbe??{sira:0,sayi:12},onceki:null,seviye:n,makam:null},r=rastgele(n*31+7),konfeti=hareketAzalt?
+"":Array.from({length:56},(_,i)=>`<i style="left:${(r()*100).toFixed(1)}%;--renk:${["#F5C553","#E8743B","#FBF3E4","#57C08A","#9C7BD4","#57B7F2"][i%6]};--gec:${(r()*1.4).toFixed(2)}s;--sure:${(2.6+r()*
+1.8).toFixed(2)}s;--don:${Math.round(r()*720-360)}deg;--x:${Math.round(r()*120-60)}px"></i>`).join(""),perde=document.createElement("div");perde.className="perde toren-perde seviye-toren",perde.innerHTML=
+`<div class="seviye-isin" aria-hidden="true"></div><div class="seviye-konfeti" aria-hidden="true">${konfeti}</div>
       <div class="seviye-icerik" role="dialog" aria-modal="true" aria-labelledby="seviye-baslik" aria-describedby="seviye-acilan">
         <p class="seviye-ust">${esc(\u00E7("Seviye atlad\u0131n!"))}</p>
         <div class="seviye-sayi" id="seviye-baslik" aria-label="${esc(\u00E7("Seviye {n}",{n:sayi(n)}))}"><small aria-hidden="true">${esc(\u00E7("Seviye"))}</small>
@@ -6920,43 +6938,45 @@ t.authors??0)})),one:(one.posts??[])[0]??null},kus:yankili&&yankili.echoes>=3?{y
 newspaper??""}))}}function meydanPaylasimAc(p,sonra){if(!p)return;const sayac=(n,ad)=>`${sayi(n)} ${ad}`;pencere({ust:p.podium?\u00E7("K\xFCrs\xFCden"):\u00E7("Ak\u0131\u015F"),baslik:p.author_name??"",
 govde:`<div class="meydan-paylasim-pencere" data-post="${p.post_id}"><p class="kucuk">${esc(ulkeAdi(p.country_id))} \xB7 ${esc(YAZ_KAPSAM[p.scope]??p.scope)} \xB7 ${esc(zamanOnce(p.at))}</p>
       <p class="paylasim-metin">${bahsetmeli(p.body)}</p>
+      ${akisKilitHtml()}
       <p class="kucuk">${esc(sayac(p.applause,\u00E7("alk\u0131\u015F")))} \xB7 ${esc(sayac(p.echoes,\u00E7("yank\u0131")))} \xB7 ${esc(sayac(p.replies,\u00E7("yan\u0131t")))}</p></div>`,dugmeler:[...p.
-mine?[]:[{ad:p.applauded_by_me?\u00E7("Alk\u0131\u015F\u0131 geri al"):\u00E7("Alk\u0131\u015Fla"),ikon:"hand",sinif:"altin",is:()=>meydanTepki(p,"applause",sonra)},{ad:p.echoed_by_me?\u00E7("Yank\u0131y\u0131 \
-geri al"):\u00E7("Yank\u0131la"),ikon:"repeat-2",is:()=>meydanTepki(p,"echo",sonra)}],{ad:\u00E7("Yan\u0131tla"),ikon:"message-circle",is:()=>meydanYanitla(p,sonra)},...p.mine?[]:[{ad:\u00E7("Profil"),
-ikon:"user-round",is:()=>profilAc(p.author_id,sonra)}],{ad:\u00E7("Kapat")}]})}async function meydanTepki(p,tur,sonra){const acik=tur==="applause"?!p.applauded_by_me:!p.echoed_by_me;try{const r=await Sunucu.
-cagir("square_react",{p_post:p.post_id,p_kind:tur,p_on:acik});tur==="applause"?(p.applause=r.applause,p.applauded_by_me=acik):(p.echoes=r.echoes,p.echoed_by_me=acik),tost(tur==="applause"?acik?\u00E7(
-"Alk\u0131\u015Flad\u0131n."):\u00E7("Alk\u0131\u015F\u0131n geri al\u0131nd\u0131."):acik?\u00E7("Yank\u0131lad\u0131n."):\u00E7("Yank\u0131n geri al\u0131nd\u0131."),tur==="applause"?"hand":"repeat-\
-2"),sonra?.()}catch(e){tost(hataMetni(e),"circle-alert")}}function meydanYanitla(p,sonra){const{form}=pencereForm({ust:\u00E7("Yan\u0131t"),baslik:p.author_name??"",onayAd:\u00E7("Yan\u0131tla"),onayIkon:"\
-send",govde:`<p class="aciklama">${bahsetmeli(p.body)}</p><label class="alan"><span>${\u00E7("Yan\u0131t\u0131n")}</span><textarea name="metin" maxlength="200" required></textarea></label>`,is:async f=>{
-const metin=String(f.get("metin")??"").trim();if(!metin)throw new Error(\u00E7("Yan\u0131t bo\u015F olamaz."));await Sunucu.yap("square_reply",{p_post:p.post_id,p_body:metin}),tost(\u00E7("Yan\u0131t\u0131n g\xF6n\
-derildi."),"message-circle"),sonra?.()}});bahsetmeOner($("textarea",form))}function meydanBufeAc(liste){const matbaa={ad:\u00E7("Matbaaya gir"),ikon:"newspaper",sinif:"altin",is:()=>{Kabuk.git("sehir/\
-matbaa")}};if(!liste?.length){pencere({ust:\u00E7("Gazete b\xFCfesi"),baslik:\u00E7("Bug\xFCn man\u015Fet yok"),govde:`<p class="aciklama">${esc(\u00E7("Matbaada \xFClkenin gazeteleri, yazarlar\u0131n masalar\
-\u0131 ve sabah b\xFClteni var."))}</p>`,dugmeler:[matbaa,{ad:\u00E7("Kapat")}]});return}pencere({ust:\u00E7("Gazete b\xFCfesi"),baslik:\u00E7("Son man\u015Fetler"),govde:`<div class="yigin" style="ma\
-rgin-top:8px">${liste.map(m=>`<button class="meydan-manset" type="button" data-makale="${esc(m.id)}"><span class="kucuk">${esc(m.gazete)}</span><b>${esc(m.baslik)}</b></button>`).join("")}</div>`,dugmeler:[
-matbaa,{ad:\u00E7("Kapat")}]});for(const b of $$(".perde [data-makale]"))b.addEventListener("click",async()=>{try{const a=await Sunucu.cagir("article_get",{p_article:b.dataset.makale});await Ceviri.hazirla(
-[a]).catch(()=>{}),$(".perde")?.remove();const metin=Ceviri.govde({tur:"article",ref:a.article_id,lang:a.lang,yazar:a.author_id,parcalar:[a.title,a.body],cizici:([t,g],ceviri)=>`${ceviri?`<h3 class="b\
-3 ceviri-baslik">${esc(t)}</h3>`:""}<div class="makale-metin">${esc(g??"").replace(/\n/g,"<br>")}</div>`});pencere({ust:a.newspaper??\u00E7("Gazete"),baslik:a.title,govde:`<p class="kucuk">${esc(a.author??
-"")} \xB7 ${esc(zamanOnce(a.created_at))}</p>${metin}`,dugmeler:[{ad:\u00E7("Kapat")}]}),Ceviri.uygula($(".perde:last-child"))}catch(e){tost(hataMetni(e),"circle-alert")}})}function pencereKapaninca(fn){
-const perde=[...document.body.children].reverse().find(x=>x.classList?.contains("perde"));if(!perde){fn();return}const g=new MutationObserver(()=>{perde.isConnected||(g.disconnect(),fn())});g.observe(
-document.body,{childList:!0})}const meydanSokakSet=st=>st?.set&&st.set.status==="live"?st.set:null,meydanSokakParca=s=>s?.title||(s?.tune?sahneEzgiAdi(s.tune):"")||\u00E7("Sokak m\xFCzi\u011Fi"),meydanSokakMuzik=s=>s?
-{id:s.set_id,status:s.status,songs:s.songs??[],started_at:s.started_at,gap_ms:s.gap_ms}:null;function meydanSokakEngel(kod,st){switch(kod??null){case null:return"";case"STREET_ALREADY":return \u00E7("\
-Zaten sokakta \xE7al\u0131yorsun.");case"STREET_BUSY":return \u00E7("K\xF6\u015Fede \u015Fu an ba\u015Fka biri \xE7al\u0131yor; bitince sen \xE7alabilirsin.");case"STREET_LIMIT":return \u00E7("Bug\xFCn {\
-n} kez sokakta \xE7ald\u0131n; yar\u0131n yeniden.",{n:Number(st?.rule?.setsPerDay??3)});default:return \u00E7("\u015Eu an k\xF6\u015Feyi a\xE7amazs\u0131n.")}}function meydanSokakBahsisEngel(s,st){const T=st?.
-tips??null;return T?.maxCr?Number(s?.tip_room??0)>=Number(T.minCr??100)?"":Number(s?.my_tips_cr??0)>=Number(T.perSetCr??2e3)?\u00E7("Bu sete verebilece\u011Fin bah\u015Fi\u015Fin hepsini verdin ({kr} kredi).",
-{kr:kr(T.perSetCr??2e3)}):\u00E7("Bug\xFCnk\xFC bah\u015Fi\u015F s\u0131n\u0131r\u0131n doldu ya da m\xFCzisyen bug\xFCn alabilece\u011Finin hepsini ald\u0131."):\u00E7("Sokakta bah\u015Fi\u015F verilmiyor.")}
-function meydanSokakMetni(st,icerde){const s=meydanSokakSet(st),dk=Number(st?.rule?.minutes??10);return icerde?st?.rule?s?.mine?\u00E7("Sokakta \xE7al\u0131yorsun: {sarki}.",{sarki:meydanSokakParca(s)}):
-s?s.hidden?\u00E7("K\xF6\u015Fede biri \xE7al\u0131yor."):\u00E7("{ad} sokakta \xE7al\u0131yor: {sarki}.",{ad:s.name??\u00E7("Biri"),sarki:meydanSokakParca(s)}):\u00E7("K\xF6\u015Fe bo\u015F. {n} dakika k\xF6\u015Fe senin\
- olur: meydandakiler dinler ve bah\u015Fi\u015F verir.",{n:dk}):\u00E7("Bu meydanda sokak k\xF6\u015Fesi a\xE7\u0131k de\u011Fil."):\u00E7("Meydana girince sokak k\xF6\u015Fesinde {n} dakika \xE7alabilirsin; din\
-leyenler bah\u015Fi\u015F verir.",{n:dk})}function meydanSokakSonMetni(s){return Number(s?.tips_count??0)>0?\u00E7("Sokak setin bitti: kalabal\u0131ktan {a} kredi, dinleyicilerden {n} bah\u015Fi\u015F ({b} kredi).",
-{a:kr(s.crowd_cr??0),n:sayi(s.tips_count),b:kr(s.tips_cr??0)}):\u00E7("Sokak setin bitti: kalabal\u0131ktan {a} kredi.",{a:kr(s?.crowd_cr??0)})}function meydanSokakHtml(st,x={}){const R=st?.rule??{},Cr=R.
-crowd??{},T=st?.tips??{},s=meydanSokakSet(st),dk=Number(R.minutes??10),kutu=(durum,ic)=>`<div class="meydan-sokak" data-sokak-durum="${durum}">${ic}</div>`;if(!x.icerde||!st?.rule)return kutu(x.icerde?
-"yok":"disarida",`<p>${esc(meydanSokakMetni(st,x.icerde))}</p>`);const sureYazi=iso=>{const sn=Math.max(0,Math.ceil((Date.parse(iso??"")-Number(x.simdi??Date.now()))/1e3));return Number.isFinite(sn)?`${Math.
-floor(sn/60)}:${String(sn%60).padStart(2,"0")}`:""},sure2=iso=>`<span class="meydan-sokak-sure" data-bitis="${esc(iso??"")}">${sureYazi(iso)}</span>`,basamak=(Cr.tiers??[]).map(b=>\u00E7("{a}+ puan {k\
-r} kredi",{a:Number(b.min),kr:kr(b.cr)})).join(" \xB7 "),kalabalik=`<p class="kucuk">${esc(\u00E7("Ritimle \xE7alarsan kalabal\u0131k da bah\u015Fi\u015F b\u0131rak\u0131r: {liste}. G\xFCnde en \xE7ok {n} \xE7al\u0131\u015F ve {kr} kredi.",
-{liste:basamak,n:Number(Cr.playsPerDay??3),kr:kr(Cr.dailyCr??900)}))}</p>`,dinle=sinif=>x.dinliyor?`<button class="dugme ikincil kucuk-d" type="button" data-sokak-dinle="0" aria-pressed="true">${ikon(
-"volume-x")}${\u00E7("M\xFCzi\u011Fi durdur")}</button>`:`<button class="dugme ${sinif} kucuk-d" type="button" data-sokak-dinle="1" aria-pressed="false">${ikon("volume-2")}${\u00E7("M\xFCzi\u011Fi dinle")}\
-</button>`;if(s?.mine){const n=Number(s.attempts??0),hak=Math.max(0,n-Number(s.plays??0));return kutu("benim",`<div class="meydan-sokak-calan"><p class="ust-yazi">${\u00E7("Sokakta \xE7al\u0131yorsun")}\
-</p><p><b>${esc(meydanSokakParca(s))}</b> \xB7 ${sure2(s.ends_at)}</p>
+mine||akisTepkiNotu()?[]:[{ad:p.applauded_by_me?\u00E7("Alk\u0131\u015F\u0131 geri al"):\u00E7("Alk\u0131\u015Fla"),ikon:"hand",sinif:"altin",is:()=>meydanTepki(p,"applause",sonra)},{ad:p.echoed_by_me?
+\u00E7("Yank\u0131y\u0131 geri al"):\u00E7("Yank\u0131la"),ikon:"repeat-2",is:()=>meydanTepki(p,"echo",sonra)}],{ad:\u00E7("Yan\u0131tla"),ikon:"message-circle",is:()=>meydanYanitla(p,sonra)},...p.mine?
+[]:[{ad:\u00E7("Profil"),ikon:"user-round",is:()=>profilAc(p.author_id,sonra)}],{ad:\u00E7("Kapat")}]})}async function meydanTepki(p,tur,sonra){const acik=tur==="applause"?!p.applauded_by_me:!p.echoed_by_me;
+if(!(acik&&akisTepkiKilitli()))try{const r=await Sunucu.cagir("square_react",{p_post:p.post_id,p_kind:tur,p_on:acik});tur==="applause"?(p.applause=r.applause,p.applauded_by_me=acik):(p.echoes=r.echoes,
+p.echoed_by_me=acik),tost(tur==="applause"?acik?\u00E7("Alk\u0131\u015Flad\u0131n."):\u00E7("Alk\u0131\u015F\u0131n geri al\u0131nd\u0131."):acik?\u00E7("Yank\u0131lad\u0131n."):\u00E7("Yank\u0131n geri al\
+\u0131nd\u0131."),tur==="applause"?"hand":"repeat-2"),sonra?.()}catch(e){tost(hataMetni(e),"circle-alert")}}function meydanYanitla(p,sonra){const{form}=pencereForm({ust:\u00E7("Yan\u0131t"),baslik:p.author_name??
+"",onayAd:\u00E7("Yan\u0131tla"),onayIkon:"send",govde:`<p class="aciklama">${bahsetmeli(p.body)}</p><label class="alan"><span>${\u00E7("Yan\u0131t\u0131n")}</span><textarea name="metin" maxlength="20\
+0" required></textarea></label><small data-akis-bekleme hidden></small>`,is:async f=>{const metin=String(f.get("metin")??"").trim();if(!metin)throw new Error(\u00E7("Yan\u0131t bo\u015F olamaz."));await AkisBekleme.
+gonder(()=>Sunucu.yap("square_reply",{p_post:p.post_id,p_body:metin})),tost(\u00E7("Yan\u0131t\u0131n g\xF6nderildi."),"message-circle"),sonra?.()}});AkisBekleme.yaz(),bahsetmeOner($("textarea",form))}
+function meydanBufeAc(liste){const matbaa={ad:\u00E7("Matbaaya gir"),ikon:"newspaper",sinif:"altin",is:()=>{Kabuk.git("sehir/matbaa")}};if(!liste?.length){pencere({ust:\u00E7("Gazete b\xFCfesi"),baslik:\u00E7(
+"Bug\xFCn man\u015Fet yok"),govde:`<p class="aciklama">${esc(\u00E7("Matbaada \xFClkenin gazeteleri, yazarlar\u0131n masalar\u0131 ve sabah b\xFClteni var."))}</p>`,dugmeler:[matbaa,{ad:\u00E7("Kapat")}]});
+return}pencere({ust:\u00E7("Gazete b\xFCfesi"),baslik:\u00E7("Son man\u015Fetler"),govde:`<div class="yigin" style="margin-top:8px">${liste.map(m=>`<button class="meydan-manset" type="button" data-mak\
+ale="${esc(m.id)}"><span class="kucuk">${esc(m.gazete)}</span><b>${esc(m.baslik)}</b></button>`).join("")}</div>`,dugmeler:[matbaa,{ad:\u00E7("Kapat")}]});for(const b of $$(".perde [data-makale]"))b.addEventListener(
+"click",async()=>{try{const a=await Sunucu.cagir("article_get",{p_article:b.dataset.makale});await Ceviri.hazirla([a]).catch(()=>{}),$(".perde")?.remove();const metin=Ceviri.govde({tur:"article",ref:a.
+article_id,lang:a.lang,yazar:a.author_id,parcalar:[a.title,a.body],cizici:([t,g],ceviri)=>`${ceviri?`<h3 class="b3 ceviri-baslik">${esc(t)}</h3>`:""}<div class="makale-metin">${esc(g??"").replace(/\n/g,
+"<br>")}</div>`});pencere({ust:a.newspaper??\u00E7("Gazete"),baslik:a.title,govde:`<p class="kucuk">${esc(a.author??"")} \xB7 ${esc(zamanOnce(a.created_at))}</p>${metin}`,dugmeler:[{ad:\u00E7("Kapat")}]}),
+Ceviri.uygula($(".perde:last-child"))}catch(e){tost(hataMetni(e),"circle-alert")}})}function pencereKapaninca(fn){const perde=[...document.body.children].reverse().find(x=>x.classList?.contains("perde"));
+if(!perde){fn();return}const g=new MutationObserver(()=>{perde.isConnected||(g.disconnect(),fn())});g.observe(document.body,{childList:!0})}const meydanSokakSet=st=>st?.set&&st.set.status==="live"?st.
+set:null,meydanSokakParca=s=>s?.title||(s?.tune?sahneEzgiAdi(s.tune):"")||\u00E7("Sokak m\xFCzi\u011Fi"),meydanSokakMuzik=s=>s?{id:s.set_id,status:s.status,songs:s.songs??[],started_at:s.started_at,gap_ms:s.
+gap_ms}:null;function meydanSokakEngel(kod,st){switch(kod??null){case null:return"";case"STREET_ALREADY":return \u00E7("Zaten sokakta \xE7al\u0131yorsun.");case"STREET_BUSY":return \u00E7("K\xF6\u015Fede \u015Fu a\
+n ba\u015Fka biri \xE7al\u0131yor; bitince sen \xE7alabilirsin.");case"STREET_LIMIT":return \u00E7("Bug\xFCn {n} kez sokakta \xE7ald\u0131n; yar\u0131n yeniden.",{n:Number(st?.rule?.setsPerDay??3)});default:
+return \u00E7("\u015Eu an k\xF6\u015Feyi a\xE7amazs\u0131n.")}}function meydanSokakBahsisEngel(s,st){const T=st?.tips??null;return T?.maxCr?Number(s?.tip_room??0)>=Number(T.minCr??100)?"":Number(s?.my_tips_cr??
+0)>=Number(T.perSetCr??2e3)?\u00E7("Bu sete verebilece\u011Fin bah\u015Fi\u015Fin hepsini verdin ({kr} kredi).",{kr:kr(T.perSetCr??2e3)}):\u00E7("Bug\xFCnk\xFC bah\u015Fi\u015F s\u0131n\u0131r\u0131n doldu ya da m\xFCzisyen bug\xFCn alab\
+ilece\u011Finin hepsini ald\u0131."):\u00E7("Sokakta bah\u015Fi\u015F verilmiyor.")}function meydanSokakMetni(st,icerde){const s=meydanSokakSet(st),dk=Number(st?.rule?.minutes??10);return icerde?st?.rule?
+s?.mine?\u00E7("Sokakta \xE7al\u0131yorsun: {sarki}.",{sarki:meydanSokakParca(s)}):s?s.hidden?\u00E7("K\xF6\u015Fede biri \xE7al\u0131yor."):\u00E7("{ad} sokakta \xE7al\u0131yor: {sarki}.",{ad:s.name??
+\u00E7("Biri"),sarki:meydanSokakParca(s)}):\u00E7("K\xF6\u015Fe bo\u015F. {n} dakika k\xF6\u015Fe senin olur: meydandakiler dinler ve bah\u015Fi\u015F verir.",{n:dk}):\u00E7("Bu meydanda sokak k\xF6\u015Fesi \
+a\xE7\u0131k de\u011Fil."):\u00E7("Meydana girince sokak k\xF6\u015Fesinde {n} dakika \xE7alabilirsin; dinleyenler bah\u015Fi\u015F verir.",{n:dk})}function meydanSokakSonMetni(s){return Number(s?.tips_count??
+0)>0?\u00E7("Sokak setin bitti: kalabal\u0131ktan {a} kredi, dinleyicilerden {n} bah\u015Fi\u015F ({b} kredi).",{a:kr(s.crowd_cr??0),n:sayi(s.tips_count),b:kr(s.tips_cr??0)}):\u00E7("Sokak setin bitti\
+: kalabal\u0131ktan {a} kredi.",{a:kr(s?.crowd_cr??0)})}function meydanSokakHtml(st,x={}){const R=st?.rule??{},Cr=R.crowd??{},T=st?.tips??{},s=meydanSokakSet(st),dk=Number(R.minutes??10),kutu=(durum,ic)=>`\
+<div class="meydan-sokak" data-sokak-durum="${durum}">${ic}</div>`;if(!x.icerde||!st?.rule)return kutu(x.icerde?"yok":"disarida",`<p>${esc(meydanSokakMetni(st,x.icerde))}</p>`);const sureYazi=iso=>{const sn=Math.
+max(0,Math.ceil((Date.parse(iso??"")-Number(x.simdi??Date.now()))/1e3));return Number.isFinite(sn)?`${Math.floor(sn/60)}:${String(sn%60).padStart(2,"0")}`:""},sure2=iso=>`<span class="meydan-sokak-sur\
+e" data-bitis="${esc(iso??"")}">${sureYazi(iso)}</span>`,basamak=(Cr.tiers??[]).map(b=>\u00E7("{a}+ puan {kr} kredi",{a:Number(b.min),kr:kr(b.cr)})).join(" \xB7 "),kalabalik=`<p class="kucuk">${esc(\u00E7(
+"Ritimle \xE7alarsan kalabal\u0131k da bah\u015Fi\u015F b\u0131rak\u0131r: {liste}. G\xFCnde en \xE7ok {n} \xE7al\u0131\u015F ve {kr} kredi.",{liste:basamak,n:Number(Cr.playsPerDay??3),kr:kr(Cr.dailyCr??
+900)}))}</p>`,dinle=sinif=>x.dinliyor?`<button class="dugme ikincil kucuk-d" type="button" data-sokak-dinle="0" aria-pressed="true">${ikon("volume-x")}${\u00E7("M\xFCzi\u011Fi durdur")}</button>`:`<bu\
+tton class="dugme ${sinif} kucuk-d" type="button" data-sokak-dinle="1" aria-pressed="false">${ikon("volume-2")}${\u00E7("M\xFCzi\u011Fi dinle")}</button>`;if(s?.mine){const n=Number(s.attempts??0),hak=Math.
+max(0,n-Number(s.plays??0));return kutu("benim",`<div class="meydan-sokak-calan"><p class="ust-yazi">${\u00E7("Sokakta \xE7al\u0131yorsun")}</p><p><b>${esc(meydanSokakParca(s))}</b> \xB7 ${sure2(s.ends_at)}\
+</p>
         <p class="kucuk" data-sokak-kazanc="${Number(s.crowd_cr??0)+Number(s.tips_cr??0)}">${esc(\u00E7("Kalabal\u0131ktan {a} kredi \xB7 dinleyicilerden {n} bah\u015Fi\u015F ({b} kredi)",{a:kr(s.crowd_cr??
 0),n:sayi(s.tips_count??0),b:kr(s.tips_cr??0)}))}</p>
         <p class="kucuk" data-sokak-hak="${hak}">${esc(s.best_score!=null?\u00E7("En iyi \xE7al\u0131\u015F\u0131n: {b} puan \xB7 kalan hak {a}/{n}",{b:Number(s.best_score),a:hak,n}):\u00E7("Kalan \xE7al\
@@ -7105,27 +7125,29 @@ oyuncuIkram?.(p,treat??null)}function fotoAni(p,f,poz){etkin3b()&&meydan3bOrnek.
 function hayvanNumara(p,ad){etkin3b()&&meydan3bOrnek.hayvanNumara?.(p,ad)}return{el,yaz,cal,macGol,macSonu,kapat,oyuncular,yuru,eylem,surus,surusDugme,havaDugme,hayvanDugme,hayvanGetir,hayvanNumara,fotoAni,
 ikram,cik,senlikDugme,senlikVur,balon,megafon,kursu,sokak,sokakBahsis,kalanYol,sandalyede,kapiYuruyor,sayfaAc,sayfaKapat,sayfaAcik,secili,hayvanSevin,hayvanOyna,yakin,sehirEvleri,evKapisi,evBak,sehirIsletmeleri,
 isletmeKapisi,isletmeBak,oyunKamerasi,kolYonu,kendiYer,kameraDondur,kolda,hedefOk,hedefeDon,rehberGorev,get yan(){return $("#meydan-yan",el)},dinle(ad,fn){dinleyici[ad]=fn}}}return{ac}})();Kabuk.gecikmeli(
-"meydan/meydan","ek_95_meydan");const OyunModu=(()=>{let sonKapi=null,dikEl=null;function kapidanCikti(kapi){sonKapi=kapi??null}function don(){const K=sonKapi&&typeof MEYDAN_KAPI=="object"?MEYDAN_KAPI[sonKapi]:
-null;K&&typeof MeydanYolu=="object"&&(Kabuk.etkin===K.rota||K.bina?.includes(Kabuk.etkin))?MeydanYolu.don(sonKapi):Kabuk.git("meydan/meydan")}function dikKur(){dikEl||typeof document!="object"||(dikEl=
-document.createElement("div"),dikEl.className="oyun-dik",dikEl.id="oyun-dik",dikEl.setAttribute("role","dialog"),dikEl.setAttribute("aria-modal","true"),dikEl.setAttribute("aria-labelledby","oyun-dik-\
-baslik"),dikEl.innerHTML=`<div class="oyun-dik-ic">${ikon("rotate-cw")}<h2 id="oyun-dik-baslik" class="b2">${esc(\u00E7("Telefonu yan \xE7evir"))}</h2>
+"meydan/meydan","ek_95_meydan");const OyunModu=(()=>{let sonKapi=null,dikEl=null,dikMedya=null,rotaAcik=!1;function kapidanCikti(kapi){sonKapi=kapi??null}function don(){const K=sonKapi&&typeof MEYDAN_KAPI==
+"object"?MEYDAN_KAPI[sonKapi]:null;K&&typeof MeydanYolu=="object"&&(Kabuk.etkin===K.rota||K.bina?.includes(Kabuk.etkin))?MeydanYolu.don(sonKapi):Kabuk.git("meydan/meydan")}function dikKur(){dikEl||typeof document!=
+"object"||(dikEl=document.createElement("dialog"),dikEl.className="oyun-dik",dikEl.id="oyun-dik",dikEl.setAttribute("role","dialog"),dikEl.setAttribute("aria-modal","true"),dikEl.setAttribute("aria-la\
+belledby","oyun-dik-baslik"),dikEl.innerHTML=`<div class="oyun-dik-ic">${ikon("rotate-cw")}<h2 id="oyun-dik-baslik" class="b2">${esc(\u00E7("Telefonu yan \xE7evir"))}</h2>
         <p class="aciklama">${esc(\u00E7("Oyun yatay oynan\u0131r: sol ba\u015Fparma\u011F\u0131n y\xFCr\xFCr, sa\u011F ba\u015Fparma\u011F\u0131n i\u015F yapar."))}</p>
         <button class="dugme altin" type="button" id="oyun-tam">${esc(\u00E7("Tam ekran ve yatay"))}</button>
       </div>`,dikEl.querySelector("#oyun-tam").addEventListener("click",async()=>{try{await document.documentElement.requestFullscreen?.({navigationUI:"hide"})}catch{}try{await screen.orientation?.lock?.(
-"landscape")}catch{tost(\u00E7("Telefonunu yan \xE7evir; oyun yatay oynan\u0131r."),"rotate-cw")}}),document.body.append(dikEl))}function rota(r){const oyunda=r==="meydan/meydan",yerde=!!r&&typeof YER_ROTALARI==
-"object"&&YER_ROTALARI.has(r);document.body.classList.add("yeni-oyun"),document.body.classList.toggle("oyun-modu",oyunda),document.body.classList.toggle("yer-modu",yerde),document.body.classList.toggle(
-"sayfa-modu",!!r&&!oyunda&&!yerde),typeof SayfaUst=="object"&&SayfaUst.yaz(r&&!oyunda&&!yerde?r:null),oyunda&&(sonKapi=null),r&&dikKur()}return{rota,kapidanCikti,don,get sonKapi(){return sonKapi}}})(),
-SayfaUst=(()=>{let el=null,menu=null,rota=null;function bilgi(r){for(const b of Kabuk.bolumListesi()){const a=b.alt.find(x=>x.rota===r);if(a)return{bolum:b,ekran:a}}return null}const kilitli=r=>!!(typeof Rehber==
-"object"&&Rehber.rotaKilidi?.(r));function menuKapat({odak=!1}={}){if(!menu||menu.hidden)return;menu.hidden=!0;const b=el?.querySelector("#sayfa-ad");b?.setAttribute("aria-expanded","false"),odak&&b?.
-focus({preventScroll:!0})}function menuAc(){menu&&(menu.hidden=!1,el.querySelector("#sayfa-ad")?.setAttribute("aria-expanded","true"),(menu.querySelector("[aria-current='page']")??menu.querySelector("\
-button"))?.focus({preventScroll:!0}))}const disari=e=>{menu&&!menu.hidden&&!menu.contains(e.target)&&!el?.querySelector("#sayfa-ad")?.contains(e.target)&&menuKapat()},tus=e=>{e.key==="Escape"&&menu&&!menu.
-hidden&&(e.stopPropagation(),menuKapat({odak:!0}))};function telefonYaz(){const b=el?.querySelector("#sayfa-tel");if(!b)return;const n=typeof Telefon=="object"?Number(Telefon.okunmamis?.()??0):0;if(b.
-querySelector(".oyun-rozet")?.remove(),n>0){const r=document.createElement("b");r.className="oyun-rozet",r.setAttribute("aria-hidden","true"),r.textContent=n>9?"9+":String(n),b.append(r)}b.setAttribute(
-"aria-label",n?\u00E7("Telefon, {n} yeni",{n}):\u00E7("Telefon"))}function yaz(r){if(rota=r,!r){if(!el)return;el.remove(),menu?.remove(),el=menu=null,document.removeEventListener("pointerdown",disari,
-!0),document.removeEventListener("keydown",tus,!0);return}if(typeof Kabuk!="object"||typeof Kabuk.bolumListesi!="function")return;el||(el=document.createElement("div"),el.className="sayfa-ust",el.id="\
-sayfa-ust",menu=document.createElement("nav"),menu.className="sayfa-menu",menu.id="sayfa-menu",menu.hidden=!0,document.body.append(el,menu),document.addEventListener("pointerdown",disari,!0),document.
-addEventListener("keydown",tus,!0));const b=bilgi(r),ad=b?.ekran.ad??"",ust=b?.bolum.ad??"";el.setAttribute("role","group"),el.setAttribute("aria-label",ad),el.innerHTML=`<button type="button" class="\
-yer-don" id="sayfa-don" aria-label="${esc(\u00E7("Meydana d\xF6n"))}">${ikon("arrow-left")}</button>
+"landscape")}catch{tost(\u00E7("Telefonunu yan \xE7evir; oyun yatay oynan\u0131r."),"rotate-cw")}}),document.body.append(dikEl),!(typeof matchMedia!="function"||typeof dikEl.showModal!="function")&&(dikMedya=
+matchMedia("(orientation: portrait) and (max-width: 860px)"),dikEl.addEventListener("cancel",e=>e.preventDefault()),dikEl.addEventListener("keydown",e=>{e.stopPropagation(),e.key==="Tab"&&(e.preventDefault(),
+dikEl.querySelector("#oyun-tam").focus())}),dikMedya.addEventListener("change",dikYaz)))}function dikYaz(){dikMedya&&(rotaAcik&&dikMedya.matches?dikEl.open||dikEl.showModal():dikEl.open&&dikEl.close())}
+function rota(r){const oyunda=r==="meydan/meydan",yerde=!!r&&typeof YER_ROTALARI=="object"&&YER_ROTALARI.has(r);document.body.classList.add("yeni-oyun"),document.body.classList.toggle("oyun-modu",oyunda),
+document.body.classList.toggle("yer-modu",yerde),document.body.classList.toggle("sayfa-modu",!!r&&!oyunda&&!yerde),typeof SayfaUst=="object"&&SayfaUst.yaz(r&&!oyunda&&!yerde?r:null),oyunda&&(sonKapi=null),
+rotaAcik=!!r,r&&dikKur(),dikYaz()}return{rota,kapidanCikti,don,get sonKapi(){return sonKapi}}})(),SayfaUst=(()=>{let el=null,menu=null,rota=null;function bilgi(r){for(const b of Kabuk.bolumListesi()){
+const a=b.alt.find(x=>x.rota===r);if(a)return{bolum:b,ekran:a}}return null}const kilitli=r=>!!(typeof Rehber=="object"&&Rehber.rotaKilidi?.(r));function menuKapat({odak=!1}={}){if(!menu||menu.hidden)return;
+menu.hidden=!0;const b=el?.querySelector("#sayfa-ad");b?.setAttribute("aria-expanded","false"),odak&&b?.focus({preventScroll:!0})}function menuAc(){menu&&(menu.hidden=!1,el.querySelector("#sayfa-ad")?.
+setAttribute("aria-expanded","true"),(menu.querySelector("[aria-current='page']")??menu.querySelector("button"))?.focus({preventScroll:!0}))}const disari=e=>{menu&&!menu.hidden&&!menu.contains(e.target)&&
+!el?.querySelector("#sayfa-ad")?.contains(e.target)&&menuKapat()},tus=e=>{e.key==="Escape"&&menu&&!menu.hidden&&(e.stopPropagation(),menuKapat({odak:!0}))};function telefonYaz(){const b=el?.querySelector(
+"#sayfa-tel");if(!b)return;const n=typeof Telefon=="object"?Number(Telefon.okunmamis?.()??0):0;if(b.querySelector(".oyun-rozet")?.remove(),n>0){const r=document.createElement("b");r.className="oyun-ro\
+zet",r.setAttribute("aria-hidden","true"),r.textContent=n>9?"9+":String(n),b.append(r)}b.setAttribute("aria-label",n?\u00E7("Telefon, {n} yeni",{n}):\u00E7("Telefon"))}function yaz(r){if(rota=r,!r){if(!el)
+return;el.remove(),menu?.remove(),el=menu=null,document.removeEventListener("pointerdown",disari,!0),document.removeEventListener("keydown",tus,!0);return}if(typeof Kabuk!="object"||typeof Kabuk.bolumListesi!=
+"function")return;el||(el=document.createElement("div"),el.className="sayfa-ust",el.id="sayfa-ust",menu=document.createElement("nav"),menu.className="sayfa-menu",menu.id="sayfa-menu",menu.hidden=!0,document.
+body.append(el,menu),document.addEventListener("pointerdown",disari,!0),document.addEventListener("keydown",tus,!0));const b=bilgi(r),ad=b?.ekran.ad??"",ust=b?.bolum.ad??"";el.setAttribute("role","gro\
+up"),el.setAttribute("aria-label",ad),el.innerHTML=`<button type="button" class="yer-don" id="sayfa-don" aria-label="${esc(\u00E7("Meydana d\xF6n"))}">${ikon("arrow-left")}</button>
       <button type="button" class="sayfa-ad" id="sayfa-ad" aria-haspopup="true" aria-expanded="false" aria-controls="sayfa-menu"${b&&b.bolum.alt.length>1?"":" disabled"}>
         <span><small>${esc(ust)}</small><b>${esc(ad)}</b></span>${b&&b.bolum.alt.length>1?ikon("chevron-down"):""}</button>
       <div class="yer-degerler" id="sayfa-degerler">${yerDegerleriHtml()}</div>
@@ -7150,20 +7172,21 @@ get soz(){return r.soz(yerelKisi(rehberUlke,k),yerelBilgi(rehberUlke))}}])),rehb
 try{return(localStorage.getItem(rehberTanisAnahtari())??"").split(",").includes(k)}catch{return!1}}function rehberTanis(k){try{const l=(localStorage.getItem(rehberTanisAnahtari())??"").split(",").filter(
 Boolean);l.includes(k)||localStorage.setItem(rehberTanisAnahtari(),[...l,k].join(","))}catch{}}const KAPI_KARSILAMA={halisaha:{rehber:"ece",ik:"goal",git:"sehir/futbol",soz:()=>\u00E7("Hal\u0131 saha a\xE7\u0131ld\
 \u0131! Gel, penalt\u0131 atal\u0131m."),dugme:()=>\u00E7("Hal\u0131 sahaya git")},mekanlar:{rehber:"cemal",ik:"coffee",kapi:"kahvehane",mekan:"kahvehane",git:"sehir/mekanlar",soz:()=>\u00E7("Kahvehan\
-e ve kul\xFCp a\xE7\u0131ld\u0131! Gel, ilk i\xE7ecek benden; arkada\u015Flar\u0131nla orada bulu\u015Fursun."),dugme:()=>\u00E7("Kahvehaneye git")},muzik:{rehber:"defne",ik:"eighth-notes",git:"hayat/\
-muzik",soz:()=>\u00E7("M\xFCzik a\xE7\u0131ld\u0131! Grubunu kur, sahneye \xE7\u0131k; ilk konserini ka\xE7\u0131rmam."),dugme:()=>\u00E7("M\xFCzi\u011Fe git")},pazar:{rehber:"cemal",ik:"store",kapi:"\
-carsi",git:"sehir/pazar",soz:()=>\u00E7("Pazar a\xE7\u0131ld\u0131! Mal\u0131n\u0131 \xE7ar\u015F\u0131da satabilir, al\u0131rken benimle pazarl\u0131k edebilirsin."),dugme:()=>\u00E7("\xC7ar\u015F\u0131ya git")},
-isletme:{rehber:"cemal",ik:"factory",git:"sehir/uretim",soz:()=>\u00E7("Art\u0131k kendi i\u015Fletmeni kurabilirsin! Gel, tarifini birlikte se\xE7elim."),dugme:()=>\u00E7("\u0130\u015Fletme kur")},gazete:{
-rehber:"defne",ik:"newspaper",git:"sehir/matbaa",soz:()=>\u00E7("Gazete a\xE7\u0131ld\u0131! Kendi gazeteni kur, ilk haberini yaz. Gel, sana matbaay\u0131 g\xF6stereyim."),dugme:()=>\u00E7("Matbaaya g\
-it")},siyaset:{rehber:"riza",ik:"landmark",kapi:"meclis",git:"ulke/meclis",soz:b=>b.set==="tr"?\u00E7("Siyaset a\xE7\u0131ld\u0131 evlad\u0131m! Parti kurabilir, se\xE7ime girebilirsin; Siyaset binas\u0131n\u0131n kap\u0131s\u0131 sana da a\xE7\
-\u0131k."):\u00E7("Siyaset a\xE7\u0131ld\u0131! Parti kurabilir, se\xE7ime girebilirsin; Siyaset binas\u0131n\u0131n kap\u0131s\u0131 sana da a\xE7\u0131k."),dugme:()=>\u00E7("Siyaset binas\u0131na git")},
-ordu:{rehber:"riza",ik:"shield",git:"ulke/cephe",soz:()=>\u00E7("Ordu a\xE7\u0131ld\u0131! \xDClkenin cephesinde sen de vars\u0131n; \xF6nce bir tatbikatla ba\u015Fla."),dugme:()=>\u00E7("Cepheye git")},
-dunya:{rehber:"defne",ik:"globe",git:"dunya/harita",soz:()=>\u00E7("D\xFCnya a\xE7\u0131ld\u0131! \xD6teki \xFClkeler, yolculuk ve diplomasi seni bekliyor; haberleri benden duyars\u0131n."),dugme:()=>\u00E7(
-"Haritay\u0131 a\xE7")}};function karsilamaGit(k){const K=KAPI_KARSILAMA[k];if(K&&!(K.kapi&&Kabuk.etkin==="meydan/meydan"&&typeof Telefon=="object"&&Telefon.kapiyaGit?.(K.kapi))){if(K.mekan&&typeof MekanYolu==
-"object"){MekanYolu.kapidan(K.mekan,null);return}Kabuk.git(K.git)}}function rehberKarsila(n,yerler){const l=(yerler??[]).filter(k=>KAPI_KARSILAMA[k]&&REHBER[KAPI_KARSILAMA[k].rehber]);if(!l.length)return Promise.
-resolve(!1);const gruplar=[];for(const k of l){const r=KAPI_KARSILAMA[k].rehber;let g=gruplar.find(x=>x.r===r);g||gruplar.push(g={r,yerler:[]}),g.yerler.push(k)}const b=yerelBilgi(rehberUlke),tek=gruplar.
-length===1?REHBER[gruplar[0].r]:null;return new Promise(bitti=>{pencere({ust:tek?tek.rol:\u00E7("Seviye {n}",{n:sayi(n)}),baslik:tek?tek.ad:\u00E7("Yeni yerler a\xE7\u0131ld\u0131"),ses:"rehber_balon",
-govde:`<div class="karsilama" data-seviye="${Number(n)}">${gruplar.map(g=>{const R=REHBER[g.r];return`<div class="rehber-konusma" data-rehber="${esc(g.r)}"><span class="avatar" aria-hidden="true">${avatarSvg(
+e ve kul\xFCp a\xE7\u0131ld\u0131! \u015Eehrin kahvehanesinde kendine {kr} krediye \xE7ay s\xF6yleyebilirsin.",{kr:kr(Durum.v.kurallar?.data?.venue?.system?.prices?.cay??100)}),dugme:()=>\u00E7("Kahve\
+haneye git")},muzik:{rehber:"defne",ik:"eighth-notes",git:"hayat/muzik",soz:()=>\u00E7("M\xFCzik a\xE7\u0131ld\u0131! Grubunu kur, sahneye \xE7\u0131k; ilk konserini ka\xE7\u0131rmam."),dugme:()=>\u00E7(
+"M\xFCzi\u011Fe git")},pazar:{rehber:"cemal",ik:"store",kapi:"carsi",git:"sehir/pazar",soz:()=>\u00E7("Pazar a\xE7\u0131ld\u0131! Mal\u0131n\u0131 \xE7ar\u015F\u0131da satabilir, al\u0131rken benimle pazarl\u0131k edebilirsin."),
+dugme:()=>\u00E7("\xC7ar\u015F\u0131ya git")},isletme:{rehber:"cemal",ik:"factory",git:"sehir/uretim",soz:()=>\u00E7("Art\u0131k kendi i\u015Fletmeni kurabilirsin! Gel, tarifini birlikte se\xE7elim."),
+dugme:()=>\u00E7("\u0130\u015Fletme kur")},gazete:{rehber:"defne",ik:"newspaper",git:"sehir/matbaa",soz:()=>\u00E7("Gazete a\xE7\u0131ld\u0131! Kendi gazeteni kur, ilk haberini yaz. Gel, sana matbaay\u0131 g\xF6stereyim."),
+dugme:()=>\u00E7("Matbaaya git")},siyaset:{rehber:"riza",ik:"landmark",kapi:"meclis",git:"ulke/meclis",soz:b=>b.set==="tr"?\u00E7("Siyaset a\xE7\u0131ld\u0131 evlad\u0131m! Parti kurabilir, se\xE7ime girebilirsin; Siyaset\
+ binas\u0131n\u0131n kap\u0131s\u0131 sana da a\xE7\u0131k."):\u00E7("Siyaset a\xE7\u0131ld\u0131! Parti kurabilir, se\xE7ime girebilirsin; Siyaset binas\u0131n\u0131n kap\u0131s\u0131 sana da a\xE7\u0131k."),
+dugme:()=>\u00E7("Siyaset binas\u0131na git")},ordu:{rehber:"riza",ik:"shield",git:"ulke/cephe",soz:()=>\u00E7("Ordu a\xE7\u0131ld\u0131! \xDClkenin cephesinde sen de vars\u0131n; \xF6nce bir tatbikatla ba\u015Fla."),
+dugme:()=>\u00E7("Cepheye git")},dunya:{rehber:"defne",ik:"globe",git:"dunya/harita",soz:()=>\u00E7("D\xFCnya a\xE7\u0131ld\u0131! \xD6teki \xFClkeler, yolculuk ve diplomasi seni bekliyor; haberleri benden duyars\u0131n."),
+dugme:()=>\u00E7("Haritay\u0131 a\xE7")}};function karsilamaGit(k){const K=KAPI_KARSILAMA[k];if(K&&!(K.kapi&&Kabuk.etkin==="meydan/meydan"&&typeof Telefon=="object"&&Telefon.kapiyaGit?.(K.kapi))){if(K.
+mekan&&typeof MekanYolu=="object"){MekanYolu.kapidan(K.mekan,null);return}Kabuk.git(K.git)}}function rehberKarsila(n,yerler){const l=(yerler??[]).filter(k=>{const y=KAPI_KARSILAMA[k];return!y||!REHBER[y.
+rehber]?!1:y.mekan?!(typeof document=="object"&&document.querySelector?.(`#mekan-yer [data-mekan][data-tur="${y.mekan}"]`)):typeof Kabuk!="object"||Kabuk.etkin!==y.git});if(!l.length)return Promise.resolve(
+!1);const gruplar=[];for(const k of l){const r=KAPI_KARSILAMA[k].rehber;let g=gruplar.find(x=>x.r===r);g||gruplar.push(g={r,yerler:[]}),g.yerler.push(k)}const b=yerelBilgi(rehberUlke),tek=gruplar.length===
+1?REHBER[gruplar[0].r]:null;return new Promise(bitti=>{pencere({ust:tek?tek.rol:\u00E7("Seviye {n}",{n:sayi(n)}),baslik:tek?tek.ad:\u00E7("Yeni yerler a\xE7\u0131ld\u0131"),ses:"rehber_balon",govde:`<\
+div class="karsilama" data-seviye="${Number(n)}">${gruplar.map(g=>{const R=REHBER[g.r];return`<div class="rehber-konusma" data-rehber="${esc(g.r)}"><span class="avatar" aria-hidden="true">${avatarSvg(
 R.ad,R.look)}</span>
           <p>${tek?"":`<b>${esc(R.ad)}:</b> `}${esc(g.yerler.map(k=>KAPI_KARSILAMA[k].soz(b)).join(" "))}</p></div>`}).join("")}</div>`,dugmeler:[...l.map((k,i)=>({ad:KAPI_KARSILAMA[k].dugme(),ikon:KAPI_KARSILAMA[k].
 ik,sinif:i?"ikincil":"altin",is:()=>{karsilamaGit(k)}})),{ad:\u00E7("Sonra")}]}),pencereKapaninca(()=>bitti(!0))})}function hediyeMadalyaYazisi(seri,en){const m=typeof Durum=="object"?Durum.v?.kurallar?.
@@ -7215,8 +7238,8 @@ abel",\u00E7("Profilim: {ad}",{ad}));const kimAnahtar=`${o.character?.id??""}|${
 a-hidden="true">${avatarSvg(ad,...avatarSecim(o.character?.id))}</span>
           <span class="oyun-kim-yazi"><b>${esc(ad)}</b><small></small><i class="oyun-xp" aria-hidden="true"><i></i></i></span>`),kim.querySelector(".oyun-kim-yazi small").textContent=sv?\u00E7("Seviye\
  {n}",{n:sv}):"",kim.querySelector(".oyun-xp > i").style.width=`${Math.round(seviyeOrani(sol)*100)}%`;const kredi=o.balances?.find(b=>b.asset==="CR")?.spendable??0;deg.querySelector("[data-kazanc-kred\
-i]")||(deg.innerHTML=`<span class="oyun-deger" data-kazanc-kredi data-kazanc-bicim="kisa" title="${esc(\u00E7("Kredi"))}">${ikon("coins")}<b class="deger-sayi"></b><span class="gizli-metin"></span></s\
-pan>
+i]")||(deg.innerHTML=`<span class="oyun-deger" data-kazanc-kredi data-kazanc-bicim="kisa" title="${esc(\u00E7("Kredi"))}">${ikon("coins")}<b class="deger-sayi" aria-hidden="true"></b><span class="gizl\
+i-metin"></span></span>
           <span class="oyun-deger" data-kazanc-enerji data-kazanc-bicim="sayi" title="${esc(\u00E7("Enerji"))}">${ikon("zap")}<b class="deger-sayi"></b><small></small></span>`);const[krEl,enEl]=deg.querySelectorAll(
 ".oyun-deger");krEl.querySelector(".deger-sayi").textContent=krKisa(kredi),krEl.querySelector(".gizli-metin").textContent=\u00E7("{kr} kredi",{kr:kr(kredi)}),enEl.querySelector(".deger-sayi").textContent=
 sol?sayi(sol.energy):"\u2014",enEl.querySelector("small").textContent=sol?"/"+sayi(sol.energy_max):""}function telefonYaz({rozet=0,titre=!1}={}){const b=$("#oyun-telefon",el);if(!b)return;let r=b.querySelector(
@@ -7274,42 +7297,42 @@ a"},MEYDAN_KAPI_KAPI={atolye:"atolye",carsi:"pazar",meclis:"siyaset",ev:"ev",sah
 seviye:1};const s=(typeof Hamle=="object"?Hamle.veri:null)??Durum.v.ozet?.onboarding??null,g=s?.gates?.[k];if(g)return{acik:!!g.open,seviye:Number(g.level)||1};const kural=Durum.v.kurallar?.data?.onboarding?.
 gates?.find(x=>x.key===k);if(!kural)return{acik:!0,seviye:1};const rehberli=s?.guided_active??!0,sv=Number(s?.level??Durum.v.askerlik?.soldier?.level??1);return{acik:!rehberli||sv>=Number(kural.level),
 seviye:Number(kural.level)}}const rotaKapisi=rota=>kapiDurumu(ROTA_KAPI[rota]);function meydanKapiSeviyesi(kapi){const d=kapiDurumu(MEYDAN_KAPI_KAPI[kapi]);return d.acik?null:d.seviye}const kapiKilitYazi=n=>\u00E7(
-"Seviye {n} olunca a\xE7\u0131l\u0131r",{n}),TEL_KAPTAN={get ad(){return yerelKisi(rehberUlke,"kaptan").ad},rol:\u00E7("Mahalle tak\u0131m\u0131n\u0131n kaptan\u0131"),get look(){return yerelKisi(rehberUlke,
-"kaptan").look},get ilk(){return[\u00E7("Selam! Ben {ad}, mahalle tak\u0131m\u0131n\u0131n kaptan\u0131y\u0131m. {rehber} senden bahsetti: penalt\u0131da fena de\u011Filmi\u015Fsin.",{ad:yerelKisi(rehberUlke,
-"kaptan").kisa,rehber:REHBER.ece.ad}),\u00E7("Ak\u015Fam hal\u0131 sahada ma\xE7 var. Tak\u0131ma kat\u0131l\u0131r m\u0131s\u0131n?")]},yanit:\u00E7("Kat\u0131l\u0131r\u0131m!"),son:[\u00E7("S\xFCper! M\
-a\xE7a hal\u0131 sahadan yaz\u0131l\u0131yoruz; saatini sen se\xE7, kadroda yerin haz\u0131r."),\u00E7("Bu arada telefonunu bir kurcala: C\xFCzdan'da paran, Harita'da \u015Fehrin her k\xF6\u015Fesi, G\xFCndem'de \xFClkenin\
- haberleri var. G\xF6r\xFC\u015F\xFCr\xFCz!")]},TEL_UYGULAMALAR=[{id:"mesajlar",ad:\u00E7("Mesajlar"),ik:"message-circle",renk:"#2E9D6A"},{id:"harita",ad:\u00E7("Harita"),ik:"compass",renk:"#2F78BF"},
-{id:"cuzdan",ad:\u00E7("C\xFCzdan"),ik:"wallet",renk:"#C9962B"},{id:"gundem",ad:\u00E7("G\xFCndem"),ik:"newspaper",renk:"#6D5BA3"},{id:"ayarlar",ad:\u00E7("Ayarlar"),ik:"settings",renk:"#5A6470",rota:"\
-hayat/ayarlar"}],TEL_HEPSI={id:"hepsi",ad:\u00E7("B\xFCt\xFCn ekranlar"),ik:"layout-grid",renk:"#3D4A44"},telUyg=id=>TEL_UYGULAMALAR.find(u=>u.id===id)??(id==="hepsi"?TEL_HEPSI:null),TEL_KISAYOL_EN_COK=12,
-TEL_KISAYOL_DISI=new Set(["meydan/meydan","dunya/harita","hayat/ayarlar","hayat/gelen","hayat/gorunum"]);function telKisayolEkle(liste,rota,simdi,enCok=TEL_KISAYOL_EN_COK){const l=(Array.isArray(liste)?
-liste:[]).filter(k=>k&&typeof k.r=="string"&&Number.isFinite(Number(k.t))).map(k=>({r:k.r,t:Number(k.t)})),i=l.findIndex(k=>k.r===rota);if(i>=0)return l[i].t=simdi,l;for(;l.length>=enCok;)l.splice(l.reduce(
-(m,k,j)=>k.t<l[m].t?j:m,0),1);return l.push({r:rota,t:simdi}),l}const TEL_DEFTER={mint:[\u00E7("\xD6deme"),"coins"],burn:[\u00E7("Bedel"),"receipt"],transfer:[\u00E7("Aktar\u0131m"),"arrow-right-left"],
-market:[\u00E7("Pazar"),"store"],production:[\u00E7("\xDCcret ve \xFCretim"),"briefcase-business"],produce:[\u00E7("\xDCretim"),"factory"],consume:[\u00E7("T\xFCketim"),"package"],correction:[\u00E7("\
-D\xFCzeltme"),"pencil"],refund:[\u00E7("\u0130ade"),"rotate-ccw"],depot:[\u00E7("Devlet deposu"),"warehouse"],housing:[\u00E7("Konut"),"house"],shadow:[\u00E7("G\xF6lge"),"moon-star"],customs:[\u00E7(
-"G\xFCmr\xFCk"),"package"],black_market:[\u00E7("Kara borsa"),"moon-star"],police:[\u00E7("Kolluk"),"shield"],heist:[\u00E7("Vurgun"),"moon-star"],court:[\u00E7("Mahkeme"),"gavel"],coop:[\u00E7("\u0130\u015Fbir\
-li\u011Fi"),"heart-handshake"],aid:[\u00E7("Yard\u0131m"),"hand-coins"],seizure:[\u00E7("El koyma"),"megaphone"],autonomy:[\u00E7("\xD6zerklik"),"map-pin-house"],independence:[\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k"),
-"flag"],unit:[\u00E7("Birlik"),"shield"],occupation:[\u00E7("\u0130\u015Fgal"),"map-pin"],band:[\u00E7("M\xFCzik grubu"),"eighth-notes"],concert:[\u00E7("Konser"),"mic-vocal"],music_shop:[\u00E7("M\xFCzi\
-k d\xFCkk\xE2n\u0131"),"eighth-notes"],region_income:[\u00E7("B\xF6lge geliri"),"map-pin"],sponsorship:[\u00E7("Sponsorluk"),"handshake"],donation:[\u00E7("Ba\u011F\u0131\u015F"),"heart"],tour:[\u00E7(
-"Turne"),"route"],studio:[\u00E7("St\xFCdyo"),"sliders-horizontal"],ep:[\u00E7("EP"),"eighth-notes"],festival:[\u00E7("Festival"),"party-popper"],municipal:[\u00E7("Belediye"),"landmark"],shipment:[\u00E7(
-"Sevkiyat"),"package"],procurement:[\u00E7("\u0130hale"),"gavel"],contract:[\u00E7("S\xF6zle\u015Fme"),"receipt-text"],venue:[\u00E7("Mek\xE2n"),"sofa"],profession:[\u00E7("Meslek odas\u0131"),"networ\
-k"],vehicle:[\u00E7("Ara\xE7"),"car"],boutique:[\u00E7("Butik"),"shopping-bag"],pet:[\u00E7("Evcil hayvan"),"cat"],cityevent:[\u00E7("\u015Eehir etkinli\u011Fi"),"party-popper"],gym:[\u00E7("Spor salo\
-nu"),"dumbbell"],football:[\u00E7("Hal\u0131 saha"),"goal"],club:[\u00E7("Kul\xFCp"),"land-plot"],skin:[\u00E7("Alet g\xF6r\xFCn\xFC\u015F\xFC"),"sparkles"],boutique_house:[\u00E7("Buti\u011Fin raf\u0131"),
-"shopping-bag"]},TEL_DEFTER_TUR_ONCE=new Set(["boutique_house","skin","venue","depot","gym","football","vehicle","studio","music_shop","cityevent","pet","housing","boutique"]),TEL_HESAP_TURU={company:\u00E7(
-"\u0130\u015Fletme"),party:\u00E7("Parti"),band:\u00E7("M\xFCzik grubu"),venue:\u00E7("Mek\xE2n"),club:\u00E7("Kul\xFCp"),unit:\u00E7("Birlik"),coop_line:\u00E7("\u0130\u015Fbirli\u011Fi hatt\u0131"),
-seizure:\u00E7("El koyma"),seizure_spent:\u00E7("El koyma"),independence_chest:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k kasas\u0131"),resistance_chest:\u00E7("Direni\u015F kasas\u0131"),warehouse:\u00E7(
-"Depo"),state_stock:\u00E7("Devlet sto\u011Fu"),football_fund:\u00E7("Futbol fonu"),personal:\u00E7("Silinmi\u015F hesap")},buyukBas=s=>{const t=String(s??"");return t&&t.charAt(0).toLocaleUpperCase(DIL.
-yerel)+t.slice(1)};function telDefterSatiri(e){const[turAd,ik]=TEL_DEFTER[e.kind]??[\u00E7("\u0130\u015Flem"),"receipt"],o=e.other??null;let karsi=null;o?.kind==="system"?karsi=typeof EKONOMI_KOD=="ob\
-ject"&&EKONOMI_KOD[o.code]?buyukBas(EKONOMI_KOD[o.code]):null:o?.kind==="treasury"?karsi=\u00E7("{ulke} hazinesi",{ulke:ulkeAdi(o.country)}):o?.kind==="municipality"?karsi=\u00E7("{sehir} belediyesi",
-{sehir:bolgeAdi(o.region)}):o?.name?karsi=o.name:o?.kind&&(karsi=TEL_HESAP_TURU[o.kind]??null);const turOnce=TEL_DEFTER_TUR_ONCE.has(e.kind)||!karsi||o?.kind!=="system";return{baslik:turOnce?turAd:karsi,
-alt:turOnce&&karsi&&karsi!==turAd?karsi:null,ik}}const Telefon=(()=>{let perde=null,govde=null,uyg=null,odakDon=null,yonBirak=null,saatZaman=null,meydan=null,acilisNesli=0;const dugmeler=new Set;let titredi=!1,
-bildirimEl=null;const KAPTAN_SAKLA="civora.tel.kaptan",ben=()=>Durum.v.ozet?.character??{},veri2=()=>(typeof Hamle=="object"?Hamle.veri:null)??Durum.v.ozet?.onboarding??null;function kaptanDurumu(s=veri2()){
-if(!Array.isArray(s?.chain)||!s.chain.includes("phone"))return null;const okundu=!!s.phone_at||!!s.chain_steps?.phone;return okundu||!!s.chain_steps?.penalty||s.chain_next==="phone"?{okundu}:null}function kaptanYanitladi(){
-try{return localStorage.getItem(`${KAPTAN_SAKLA}.${ben().id??""}`)==="1"}catch{return!1}}function kaptanYanitYaz(){try{localStorage.setItem(`${KAPTAN_SAKLA}.${ben().id??""}`,"1")}catch{}}const ilkGun=()=>typeof Hamle==
-"object"&&!!Hamle.ilkGun,okunmamis=()=>{const k=kaptanDurumu();return(k&&!k.okundu?1:0)+(ilkGun()?0:Number(typeof Gelen=="object"?Gelen.okunmamis:0))};function dugmeBagla(d){return dinle(),dugmeler.add(
-d),dugmeYaz(),()=>dugmeler.delete(d)}function dugmeYaz(){const k=kaptanDurumu(),yeni=!!k&&!k.okundu,n=okunmamis();for(const d of dugmeler)try{d.telefonYaz?.({rozet:n,titre:yeni})}catch(e){console.error(
-e)}yeni&&!titredi&&dugmeler.size&&!perde&&(titredi=!0,hareketAzalt||Titresim.titret("mesaj"),typeof Ses=="object"&&Ses.efekt("telefon_titresim",{ozel:!0}),bildirimGoster())}function bildirimGoster(){bildirimEl?.
-remove();const el=document.createElement("button");el.type="button",el.className="tel-bildirim",el.setAttribute("aria-label",\u00E7("Yeni mesaj, {ad}: {metin}",{ad:TEL_KAPTAN.ad,metin:TEL_KAPTAN.ilk[1]})),
-el.innerHTML=`<span class="avatar" aria-hidden="true">${avatarSvg(TEL_KAPTAN.ad,TEL_KAPTAN.look)}</span>
+"\xD6nerilen seviye {n}",{n}),TEL_KAPTAN={get ad(){return yerelKisi(rehberUlke,"kaptan").ad},rol:\u00E7("Mahalle tak\u0131m\u0131n\u0131n kaptan\u0131"),get look(){return yerelKisi(rehberUlke,"kaptan").
+look},get ilk(){return[\u00E7("Selam! Ben {ad}, mahalle tak\u0131m\u0131n\u0131n kaptan\u0131y\u0131m. {rehber} senden bahsetti: penalt\u0131da fena de\u011Filmi\u015Fsin.",{ad:yerelKisi(rehberUlke,"k\
+aptan").kisa,rehber:REHBER.ece.ad}),\u00E7("Bir sonraki ma\xE7ta tak\u0131m\u0131m\u0131za kat\u0131lmak ister misin?")]},yanit:\u00E7("Kat\u0131l\u0131r\u0131m!"),son:[\u00E7("Hal\u0131 sahada a\xE7\u0131k ma\xE7lar\
+a g\xF6z at. Uygun ma\xE7 yoksa sen de kurabilirsin."),\u00E7("Bu arada telefonunu bir kurcala: C\xFCzdan'da paran, Harita'da \u015Fehrin her k\xF6\u015Fesi, G\xFCndem'de \xFClkenin haberleri var. G\xF6r\xFC\u015F\xFCr\xFCz!")]},
+TEL_UYGULAMALAR=[{id:"mesajlar",ad:\u00E7("Mesajlar"),ik:"message-circle",renk:"#2E9D6A"},{id:"harita",ad:\u00E7("Harita"),ik:"compass",renk:"#2F78BF"},{id:"cuzdan",ad:\u00E7("C\xFCzdan"),ik:"wallet",
+renk:"#C9962B"},{id:"gundem",ad:\u00E7("G\xFCndem"),ik:"newspaper",renk:"#6D5BA3"},{id:"ayarlar",ad:\u00E7("Ayarlar"),ik:"settings",renk:"#5A6470",rota:"hayat/ayarlar"}],TEL_HEPSI={id:"hepsi",ad:\u00E7(
+"B\xFCt\xFCn ekranlar"),ik:"layout-grid",renk:"#3D4A44"},telUyg=id=>TEL_UYGULAMALAR.find(u=>u.id===id)??(id==="hepsi"?TEL_HEPSI:null),TEL_KISAYOL_EN_COK=12,TEL_KISAYOL_DISI=new Set(["meydan/meydan","d\
+unya/harita","hayat/ayarlar","hayat/gelen","hayat/gorunum"]);function telKisayolEkle(liste,rota,simdi,enCok=TEL_KISAYOL_EN_COK){const l=(Array.isArray(liste)?liste:[]).filter(k=>k&&typeof k.r=="string"&&
+Number.isFinite(Number(k.t))).map(k=>({r:k.r,t:Number(k.t)})),i=l.findIndex(k=>k.r===rota);if(i>=0)return l[i].t=simdi,l;for(;l.length>=enCok;)l.splice(l.reduce((m,k,j)=>k.t<l[m].t?j:m,0),1);return l.
+push({r:rota,t:simdi}),l}const TEL_DEFTER={mint:[\u00E7("\xD6deme"),"coins"],burn:[\u00E7("Bedel"),"receipt"],transfer:[\u00E7("Aktar\u0131m"),"arrow-right-left"],market:[\u00E7("Pazar"),"store"],production:[
+\u00E7("\xDCcret ve \xFCretim"),"briefcase-business"],produce:[\u00E7("\xDCretim"),"factory"],consume:[\u00E7("T\xFCketim"),"package"],correction:[\u00E7("D\xFCzeltme"),"pencil"],refund:[\u00E7("\u0130ade"),
+"rotate-ccw"],depot:[\u00E7("Devlet deposu"),"warehouse"],housing:[\u00E7("Konut"),"house"],shadow:[\u00E7("G\xF6lge"),"moon-star"],customs:[\u00E7("G\xFCmr\xFCk"),"package"],black_market:[\u00E7("Kar\
+a borsa"),"moon-star"],police:[\u00E7("Kolluk"),"shield"],heist:[\u00E7("Vurgun"),"moon-star"],court:[\u00E7("Mahkeme"),"gavel"],coop:[\u00E7("\u0130\u015Fbirli\u011Fi"),"heart-handshake"],aid:[\u00E7(
+"Yard\u0131m"),"hand-coins"],seizure:[\u00E7("El koyma"),"megaphone"],autonomy:[\u00E7("\xD6zerklik"),"map-pin-house"],independence:[\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k"),"flag"],unit:[\u00E7("Bir\
+lik"),"shield"],occupation:[\u00E7("\u0130\u015Fgal"),"map-pin"],band:[\u00E7("M\xFCzik grubu"),"eighth-notes"],concert:[\u00E7("Konser"),"mic-vocal"],music_shop:[\u00E7("M\xFCzik d\xFCkk\xE2n\u0131"),
+"eighth-notes"],region_income:[\u00E7("B\xF6lge geliri"),"map-pin"],sponsorship:[\u00E7("Sponsorluk"),"handshake"],donation:[\u00E7("Ba\u011F\u0131\u015F"),"heart"],tour:[\u00E7("Turne"),"route"],studio:[
+\u00E7("St\xFCdyo"),"sliders-horizontal"],ep:[\u00E7("EP"),"eighth-notes"],festival:[\u00E7("Festival"),"party-popper"],municipal:[\u00E7("Belediye"),"landmark"],shipment:[\u00E7("Sevkiyat"),"package"],
+procurement:[\u00E7("\u0130hale"),"gavel"],contract:[\u00E7("S\xF6zle\u015Fme"),"receipt-text"],venue:[\u00E7("Mek\xE2n"),"sofa"],profession:[\u00E7("Meslek odas\u0131"),"network"],vehicle:[\u00E7("Ar\
+a\xE7"),"car"],boutique:[\u00E7("Butik"),"shopping-bag"],pet:[\u00E7("Evcil hayvan"),"cat"],cityevent:[\u00E7("\u015Eehir etkinli\u011Fi"),"party-popper"],gym:[\u00E7("Spor salonu"),"dumbbell"],football:[
+\u00E7("Hal\u0131 saha"),"goal"],club:[\u00E7("Kul\xFCp"),"land-plot"],skin:[\u00E7("Alet g\xF6r\xFCn\xFC\u015F\xFC"),"sparkles"],boutique_house:[\u00E7("Buti\u011Fin raf\u0131"),"shopping-bag"]},TEL_DEFTER_TUR_ONCE=new Set(
+["boutique_house","skin","venue","depot","gym","football","vehicle","studio","music_shop","cityevent","pet","housing","boutique"]),TEL_HESAP_TURU={company:\u00E7("\u0130\u015Fletme"),party:\u00E7("Par\
+ti"),band:\u00E7("M\xFCzik grubu"),venue:\u00E7("Mek\xE2n"),club:\u00E7("Kul\xFCp"),unit:\u00E7("Birlik"),coop_line:\u00E7("\u0130\u015Fbirli\u011Fi hatt\u0131"),seizure:\u00E7("El koyma"),seizure_spent:\u00E7(
+"El koyma"),independence_chest:\u00E7("Ba\u011F\u0131ms\u0131zl\u0131k kasas\u0131"),resistance_chest:\u00E7("Direni\u015F kasas\u0131"),warehouse:\u00E7("Depo"),state_stock:\u00E7("Devlet sto\u011Fu"),
+football_fund:\u00E7("Futbol fonu"),personal:\u00E7("Silinmi\u015F hesap")},buyukBas=s=>{const t=String(s??"");return t&&t.charAt(0).toLocaleUpperCase(DIL.yerel)+t.slice(1)};function telDefterSatiri(e){
+const[turAd,ik]=TEL_DEFTER[e.kind]??[\u00E7("\u0130\u015Flem"),"receipt"],o=e.other??null;let karsi=null;o?.kind==="system"?karsi=typeof EKONOMI_KOD=="object"&&EKONOMI_KOD[o.code]?buyukBas(EKONOMI_KOD[o.
+code]):null:o?.kind==="treasury"?karsi=\u00E7("{ulke} hazinesi",{ulke:ulkeAdi(o.country)}):o?.kind==="municipality"?karsi=\u00E7("{sehir} belediyesi",{sehir:bolgeAdi(o.region)}):o?.name?karsi=o.name:o?.
+kind&&(karsi=TEL_HESAP_TURU[o.kind]??null);const turOnce=TEL_DEFTER_TUR_ONCE.has(e.kind)||!karsi||o?.kind!=="system";return{baslik:turOnce?turAd:karsi,alt:turOnce&&karsi&&karsi!==turAd?karsi:null,ik}}
+const Telefon=(()=>{let perde=null,govde=null,uyg=null,odakDon=null,yonBirak=null,saatZaman=null,meydan=null,acilisNesli=0;const dugmeler=new Set;let titredi=!1,bildirimEl=null;const KAPTAN_SAKLA="civ\
+ora.tel.kaptan",ben=()=>Durum.v.ozet?.character??{},veri2=()=>(typeof Hamle=="object"?Hamle.veri:null)??Durum.v.ozet?.onboarding??null;function kaptanDurumu(s=veri2()){if(!Array.isArray(s?.chain)||!s.
+chain.includes("phone"))return null;const okundu=!!s.phone_at||!!s.chain_steps?.phone;return okundu||!!s.chain_steps?.penalty||s.chain_next==="phone"?{okundu}:null}function kaptanYanitladi(){try{return localStorage.
+getItem(`${KAPTAN_SAKLA}.${ben().id??""}`)==="1"}catch{return!1}}function kaptanYanitYaz(){try{localStorage.setItem(`${KAPTAN_SAKLA}.${ben().id??""}`,"1")}catch{}}const ilkGun=()=>typeof Hamle=="objec\
+t"&&!!Hamle.ilkGun,okunmamis=()=>{const k=kaptanDurumu();return(k&&!k.okundu?1:0)+(ilkGun()?0:Number(typeof Gelen=="object"?Gelen.okunmamis:0))};function dugmeBagla(d){return dinle(),dugmeler.add(d),dugmeYaz(),
+()=>dugmeler.delete(d)}function dugmeYaz(){const k=kaptanDurumu(),yeni=!!k&&!k.okundu,n=okunmamis();for(const d of dugmeler)try{d.telefonYaz?.({rozet:n,titre:yeni})}catch(e){console.error(e)}yeni&&!titredi&&
+dugmeler.size&&!perde&&(titredi=!0,hareketAzalt||Titresim.titret("mesaj"),typeof Ses=="object"&&Ses.efekt("telefon_titresim",{ozel:!0}),bildirimGoster())}function bildirimGoster(){bildirimEl?.remove();
+const el=document.createElement("button");el.type="button",el.className="tel-bildirim",el.setAttribute("aria-label",\u00E7("Yeni mesaj, {ad}: {metin}",{ad:TEL_KAPTAN.ad,metin:TEL_KAPTAN.ilk[1]})),el.innerHTML=
+`<span class="avatar" aria-hidden="true">${avatarSvg(TEL_KAPTAN.ad,TEL_KAPTAN.look)}</span>
       <span class="tel-bildirim-yazi" aria-hidden="true"><b>${esc(TEL_KAPTAN.ad)}</b><span>${esc(TEL_KAPTAN.ilk[1])}</span></span>`,el.addEventListener("click",()=>{el.remove(),ac({uygulama:"mesajlar",
 konu:"kaptan"})}),document.body.append(el),bildirimEl=el,setTimeout(()=>{bildirimEl===el&&(el.classList.add("gidiyor"),setTimeout(()=>el.remove(),400))},7e3)}let dinliyor=!1;function dinle(){dinliyor||
 (dinliyor=!0,typeof Hamle=="object"&&Hamle.dinle(()=>{dugmeYaz(),perde&&!uyg&&anaCiz()}),Durum.dinle("ozet",()=>{durumCubuguYaz(),perde&&!uyg&&anaCiz(),dugmeYaz()}),Durum.dinle("askerlik",()=>durumCubuguYaz()),
@@ -7426,10 +7449,9 @@ utbol",{ad:\u00E7("Hal\u0131 saha"),renk:"#2E8C4A"}));for(const b of $$("[data-a
 "auto":"smooth"})};(async()=>await sirayla(TEL_KAPTAN.ilk,ilkKez)&&(kaptanYanitladi()?(balon(TEL_KAPTAN.yanit,!0),await sirayla(TEL_KAPTAN.son,!1),yollar()):(alt.innerHTML=`<button type="button" class\
 ="tel-yanit">${ikon("send")}${esc(TEL_KAPTAN.yanit)}</button>`,kap.scrollTop=kap.scrollHeight,$(".tel-yanit",alt).addEventListener("click",async()=>{alt.innerHTML="",kaptanYanitYaz(),balon(TEL_KAPTAN.
 yanit,!0),typeof Ses=="object"&&Ses.efekt("dokunus"),await sirayla(TEL_KAPTAN.son,!0)&&yollar()}))))(),ilkKez&&Sunucu.cagir("tutorial_complete",{p_kind:"phone"}).then(()=>typeof Hamle=="object"?Hamle.
-oku(!0).then(()=>Hamle.oku(!0)):null).then(()=>dugmeYaz()).catch(e=>tost(hataMetni(e),"circle-alert"))}async function cuzdan(){const u=telUyg("cuzdan"),{kap,gecerli}=uygulamaKabi({id:"cuzdan",ad:u.ad,
-renk:u.renk});kap.innerHTML=`<div class="tel-yuk">${ikon("hourglass")}${esc(\u00E7("Y\xFCkleniyor\u2026"))}</div>`;let v;try{v=await Sunucu.cagir("bank_statement")}catch(e){if(!gecerli())return;kap.innerHTML=
-`<div class="tel-hata">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div>`;return}if(!gecerli())return;let liste=v.entries??[],daha=!!v.more;const ciz=ilk=>{kap.innerHTML=`<div class="tel-\
-banka">
+islemSonrasi():null).then(()=>dugmeYaz()).catch(e=>tost(hataMetni(e),"circle-alert"))}async function cuzdan(){const u=telUyg("cuzdan"),{kap,gecerli}=uygulamaKabi({id:"cuzdan",ad:u.ad,renk:u.renk});kap.
+innerHTML=`<div class="tel-yuk">${ikon("hourglass")}${esc(\u00E7("Y\xFCkleniyor\u2026"))}</div>`;let v;try{v=await Sunucu.cagir("bank_statement")}catch(e){if(!gecerli())return;kap.innerHTML=`<div clas\
+s="tel-hata">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div>`;return}if(!gecerli())return;let liste=v.entries??[],daha=!!v.more;const ciz=ilk=>{kap.innerHTML=`<div class="tel-banka">
           <section class="op tel-banka-bas">
             <div class="tel-banka-bakiye">${OyunDili.esya("sikke",{ik:"coins"})}
               <div><small>${esc(\u00E7("Harcanabilir"))}</small><b data-say="${Number(v.balance?.spendable??0)}" data-bicim="kr">${esc(kr(Number(v.balance?.spendable??0)))}</b><span>${esc(\u00E7("kred\
@@ -8483,7 +8505,7 @@ isbirligiEtiketi(sp.tag))}</b></p>`:""}
       ${kareHayvanlariHtml(p)}
       <div class="paylasim-alt">
         ${p.shared===!1?`<span class="cip" data-kare-ozel>${ikon("lock")}${\u00E7("\xD6zel \xB7 yaln\u0131z bende")}</span>`:`<button data-kare-alkis="${esc(p.photo_id)}" aria-pressed="${!!p.applauded_by_me}\
-">${ikon("hand")}<span>${sayi(p.applause??0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button><span class="kucuk">${ikon("eye")} ${sayi(p.views??0)}</span>`}
+">${akisTepkiIkon("hand")}<span>${sayi(p.applause??0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button><span class="kucuk">${ikon("eye")} ${sayi(p.views??0)}</span>`}
         ${p.mine&&p.shared===!1?`<button data-kare-paylas="${esc(p.photo_id)}">${ikon("send")}${\u00E7("Payla\u015F")}</button>`:""}
         ${kareKartpostalGonderebilir(p)?`<button data-kare-kartpostal="${esc(p.photo_id)}">${ikon("mail-open")}${\u00E7("Kartpostal g\xF6nder")}</button>`:""}
         ${p.article_id?`<button data-makale-ac="${esc(p.article_id)}">${ikon("newspaper")}<span class="gizli-ad">${\u00E7("Haberi oku")}</span></button>`:""}
@@ -8493,13 +8515,13 @@ p&&!el.dataset.kareCizim&&Kare.goster(el,p,480,360)}for(const b of $$("[data-kar
 lkis]",kok))b.onclick=()=>kareAlkisla(b,kareler.get(b.dataset.kareAlkis));for(const b of $$("[data-kare-menu]",kok))b.onclick=()=>kareMenu(kareler.get(b.dataset.kareMenu),tazele);for(const b of $$("[d\
 ata-kare-paylas]",kok))b.onclick=()=>karePaylas(kareler.get(b.dataset.karePaylas),tazele);for(const b of $$("[data-kare-kartpostal]",kok))b.onclick=()=>kartpostalGonder(kareler.get(b.dataset.kareKartpostal),
 tazele);for(const b of $$("[data-makale-ac]",kok))b.onclick=()=>makaleAc(b.dataset.makaleAc,tazele);for(const b of $$("[data-profil]",kok))b.onclick||(b.onclick=()=>profilAc(b.dataset.profil,tazele))}
-async function kareAlkisla(b,p){const acik=b.getAttribute("aria-pressed")!=="true";try{const r=await Sunucu.cagir("photo_applaud",{p_photo:p?.photo_id??b.dataset.kareAlkis,p_on:acik});b.setAttribute("\
-aria-pressed",String(acik)),$("span",b).textContent=sayi(r.applause),p&&(p.applause=r.applause,p.applauded_by_me=acik)}catch(e){tost(hataMetni(e),"circle-alert")}}function kareMenu(p,tazele){if(!p)return;
-const ortak=[...kareKartpostalGonderebilir(p)?[{ad:\u00E7("Kartpostal g\xF6nder"),ikon:"mail-open",is:()=>kartpostalGonder(p,tazele)}]:[],...p.mine&&p.shared===!1?[{ad:\u00E7("Payla\u015F"),ikon:"send",
-is:()=>karePaylas(p,tazele)}]:[]];pencere({ust:\u00E7("Kare"),baslik:p.author,govde:`<p class="aciklama">${p.caption?etiketli(p.caption):esc(Kare.sahneAdi(p.scene))}</p>`,dugmeler:p.mine?[{ad:\u00E7("\
-Kapat")},...ortak,...p.sponsorship?[]:[{ad:\u00E7("Sil"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("photo_delete",{p_photo:p.photo_id}),tost(\u00E7("Kare silindi."),"x")}catch(e){tost(hataMetni(
-e),"circle-alert")}await tazele?.()}}]]:[{ad:\u00E7("Kapat")},...ortak,{ad:\u00E7("Profil"),is:()=>profilAc(p.author_id,tazele)},{ad:\u00E7("Raporla"),sinif:"mercan",is:()=>raporla({kare:p.photo_id,ad:p.
-author})}]})}function kareKartpostalGonderebilir(p){const ben=Durum.v.ozet?.character?.id;return!!p&&(p.mine||p.shared!==!1&&!!ben&&(p.figures??[]).some(k=>k.character_id===ben))}function karePaylas(p,sonra){
+async function kareAlkisla(b,p){if(akisTepkiKilitli())return;const acik=b.getAttribute("aria-pressed")!=="true";try{const r=await Sunucu.cagir("photo_applaud",{p_photo:p?.photo_id??b.dataset.kareAlkis,
+p_on:acik});b.setAttribute("aria-pressed",String(acik)),$("span",b).textContent=sayi(r.applause),p&&(p.applause=r.applause,p.applauded_by_me=acik)}catch(e){tost(hataMetni(e),"circle-alert")}}function kareMenu(p,tazele){
+if(!p)return;const ortak=[...kareKartpostalGonderebilir(p)?[{ad:\u00E7("Kartpostal g\xF6nder"),ikon:"mail-open",is:()=>kartpostalGonder(p,tazele)}]:[],...p.mine&&p.shared===!1?[{ad:\u00E7("Payla\u015F"),
+ikon:"send",is:()=>karePaylas(p,tazele)}]:[]];pencere({ust:\u00E7("Kare"),baslik:p.author,govde:`<p class="aciklama">${p.caption?etiketli(p.caption):esc(Kare.sahneAdi(p.scene))}</p>`,dugmeler:p.mine?[
+{ad:\u00E7("Kapat")},...ortak,...p.sponsorship?[]:[{ad:\u00E7("Sil"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("photo_delete",{p_photo:p.photo_id}),tost(\u00E7("Kare silindi."),"x")}catch(e){tost(
+hataMetni(e),"circle-alert")}await tazele?.()}}]]:[{ad:\u00E7("Kapat")},...ortak,{ad:\u00E7("Profil"),is:()=>profilAc(p.author_id,tazele)},{ad:\u00E7("Raporla"),sinif:"mercan",is:()=>raporla({kare:p.photo_id,
+ad:p.author})}]})}function kareKartpostalGonderebilir(p){const ben=Durum.v.ozet?.character?.id;return!!p&&(p.mine||p.shared!==!1&&!!ben&&(p.figures??[]).some(k=>k.character_id===ben))}function karePaylas(p,sonra){
 if(!p?.mine||p.shared!==!1)return;const kusak=Sunucu.Giris.kusak;pencereForm({ust:\u00E7("Alb\xFCm\xFCm"),baslik:\u00E7("Kare'yi payla\u015F"),onayAd:\u00E7("Payla\u015F"),onayIkon:"send",govde:`<p cl\
 ass="aciklama">${\u00E7("Bu Kare Ak\u0131\u015F'ta ve profilinde g\xF6r\xFCn\xFCr olacak.")}</p>`,is:async()=>{const r=await Sunucu.yap("photo_share",{p_photo:p.photo_id});kusak===Sunucu.Giris.kusak&&
 (Object.assign(p,r),tost(\u00E7("Kare payla\u015F\u0131ld\u0131."),"send"),await sonra?.())}})}function kareHayvanlariHtml(p){const l=p?.pets??[];return l.length?`<p class="kucuk kare-hayvanlar" data-\
@@ -8513,9 +8535,10 @@ p.author_figure,...p.figures??[]].filter(Boolean);pencere({ust:\u00E7("Kare \xB7
     ${kareHayvanlariHtml(p)}
     ${sp?`<p class="kucuk kare-sponsor">${ikon("megaphone")}${\u00E7("{isletme} sponsorlu\u011Funda: {urun} \xB7 {etiket}",{isletme:esc(sp.company??""),urun:esc(varlikAdi(sp.asset)),etiket:esc(isbirligiEtiketi(
 sp.tag))})}</p>`:""}
+    ${p.shared===!1?"":akisKilitHtml()}
     <div class="paylasim-alt" style="margin-top:8px">${p.shared===!1?`<span class="cip" data-kare-ozel>${ikon("lock")}${\u00E7("\xD6zel \xB7 yaln\u0131z bende")}</span>`:`<button data-kare-alkis="${esc(
-p.photo_id)}" aria-pressed="${!!p.applauded_by_me}">${ikon("hand")}<span>${sayi(p.applause??0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button><span class="kucuk">${ikon("eye")}\
- ${sayi(p.views??0)}</span>`}</div>`,dugmeler:[{ad:\u00E7("Kapat")},...p.article_id?[{ad:\u00E7("Haberi oku"),ikon:"newspaper",is:()=>makaleAc(p.article_id,tazele)}]:[],...p.scene==="film"&&filmRefCoz(
+p.photo_id)}" aria-pressed="${!!p.applauded_by_me}">${akisTepkiIkon("hand")}<span>${sayi(p.applause??0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button><span class="kucuk">${ikon(
+"eye")} ${sayi(p.views??0)}</span>`}</div>`,dugmeler:[{ad:\u00E7("Kapat")},...p.article_id?[{ad:\u00E7("Haberi oku"),ikon:"newspaper",is:()=>makaleAc(p.article_id,tazele)}]:[],...p.scene==="film"&&filmRefCoz(
 p.place_ref)?[{ad:\u00E7("Filmi izle"),ikon:"clapperboard",is:()=>{const r=filmRefCoz(p.place_ref);HaritaFilm.izle(r.no,r.t,r.anlar)}}]:[],...p.mine&&p.shared===!1?[{ad:\u00E7("Payla\u015F"),ikon:"sen\
 d",is:()=>karePaylas(p,tazele)}]:[],...kareKartpostalGonderebilir(p)?[{ad:\u00E7("Kartpostal g\xF6nder"),ikon:"mail-open",is:()=>kartpostalGonder(p,tazele)}]:[],...p.mine?[]:[{ad:\u00E7("Profil"),is:()=>profilAc(
 p.author_id,tazele)}]]});const kutu=$("#kare-buyuk");kareYerAdlariniBagla($(".perde:last-child"),[p]),kutu&&Kare.goster(kutu,p,960,720);const b=$(".perde:last-child [data-kare-alkis]");b&&(b.onclick=()=>kareAlkisla(
@@ -9008,24 +9031,24 @@ music_ref:null;return`<article class="video-kart${kucuk?" kucuk":""}" data-video
 isbirligiEtiketi(sp.tag))}</b></p>`:""}
       ${sp?`<p class="kucuk kare-sponsor">${ikon("megaphone")}${\u00E7("{isletme} sponsorlu\u011Funda: {urun}",{isletme:esc(sp.company??""),urun:esc(varlikAdi(sp.asset))})}</p>`:""}
       <div class="paylasim-alt">
-        <button data-video-alkis="${esc(v.video_id)}" aria-pressed="${!!v.applauded_by_me}">${ikon("hand")}<span>${sayi(v.applause??0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span>\
-</button>
+        <button data-video-alkis="${esc(v.video_id)}" aria-pressed="${!!v.applauded_by_me}">${akisTepkiIkon("hand")}<span>${sayi(v.applause??0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}\
+</span></button>
         <span class="kucuk">${ikon("eye")} ${sayi(v.views??0)}</span>
         ${muzik?`<span class="kucuk">${ikon("eighth-notes")} ${esc(muzik)}</span>`:""}
       </div>
     </div></article>`}function videoKartlariBagla(kok,videolar,tazele){for(const el of $$("[data-video-kapak]",kok)){const v=videolar.get(el.dataset.videoKapak);v&&!el.dataset.kareCizim&&Kare.goster(el,
 v.cover??videoKaresi(v,(v.shots??["wide"])[0],0),480,270)}for(const b of $$("[data-video-ac]",kok))b.onclick=()=>videoAc(videolar.get(b.dataset.videoAc)??b.dataset.videoAc,tazele);for(const b of $$("[\
 data-video-alkis]",kok))b.onclick=()=>videoAlkisla(b,videolar.get(b.dataset.videoAlkis));for(const b of $$("[data-video-menu]",kok))b.onclick=()=>videoMenu(videolar.get(b.dataset.videoMenu),tazele);for(const b of $$(
-"[data-profil]",kok))b.onclick||(b.onclick=()=>profilAc(b.dataset.profil,tazele))}async function videoAlkisla(b,v){const acik=b.getAttribute("aria-pressed")!=="true";try{const r=await Sunucu.cagir("vi\
-deo_applaud",{p_video:v?.video_id??b.dataset.videoAlkis,p_on:acik});b.setAttribute("aria-pressed",String(acik)),$("span",b).textContent=sayi(r.applause),v&&(v.applause=r.applause,v.applauded_by_me=acik)}catch(e){
-tost(hataMetni(e),"circle-alert")}}function videoMenu(v,tazele){v&&pencere({ust:\u00E7("Video"),baslik:v.author,govde:`<p class="aciklama">${v.caption?etiketli(v.caption):esc(Kare.sahneAdi(v.scene))}<\
-/p>`,dugmeler:v.mine?[{ad:\u00E7("Kapat")},...v.sponsorship?[]:[{ad:\u00E7("Sil"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("video_delete",{p_video:v.video_id}),tost(\u00E7("Video silindi."),"x")}catch(e){
-tost(hataMetni(e),"circle-alert")}await tazele?.()}}]]:[{ad:\u00E7("Kapat")},{ad:\u00E7("Profil"),is:()=>profilAc(v.author_id,tazele)},{ad:\u00E7("Raporla"),sinif:"mercan",is:()=>raporla({video:v.video_id,
-ad:v.author})},...v.channel?[{ad:\u00E7("Kanal ad\u0131n\u0131 raporla"),sinif:"sade",is:()=>raporla({tur:"channel",ref:v.author_id,ad:v.channel})}]:[]]})}async function videoAc(v,tazele){if(typeof v==
-"string")try{v=await Sunucu.cagir("video_get",{p_video:v})}catch(e){tost(hataMetni(e),"circle-alert");return}else v.mine||Sunucu.cagir("video_get",{p_video:v.video_id}).then(g=>{v.views=g.views;const el=$(
-"[data-video-izlenme]",$(".perde:last-child"));el&&(el.textContent=sayi(g.views))}).catch(()=>{});const sp=v.sponsorship,planlar=(v.shots??[]).length?v.shots:["wide"],altyazilar=v.captions??[],sure2=Math.
-max(5,Number(v.duration)||30),kisiler=[v.author_figure,...v.figures??[]].filter(Boolean),muzikAdi=v.music_kind==="song"&&v.music?`${v.music.title}${v.music.band?" \xB7 "+v.music.band:""}`:v.music_kind===
-"stock"?VIDEO_MUZIK[v.music_ref]??v.music_ref:null;pencere({ust:\u00E7("Kanal \xB7 {sahne}",{sahne:Kare.sahneAdi(v.scene)}),baslik:v.caption||v.author,govde:`
+"[data-profil]",kok))b.onclick||(b.onclick=()=>profilAc(b.dataset.profil,tazele))}async function videoAlkisla(b,v){if(akisTepkiKilitli())return;const acik=b.getAttribute("aria-pressed")!=="true";try{const r=await Sunucu.
+cagir("video_applaud",{p_video:v?.video_id??b.dataset.videoAlkis,p_on:acik});b.setAttribute("aria-pressed",String(acik)),$("span",b).textContent=sayi(r.applause),v&&(v.applause=r.applause,v.applauded_by_me=
+acik)}catch(e){tost(hataMetni(e),"circle-alert")}}function videoMenu(v,tazele){v&&pencere({ust:\u00E7("Video"),baslik:v.author,govde:`<p class="aciklama">${v.caption?etiketli(v.caption):esc(Kare.sahneAdi(
+v.scene))}</p>`,dugmeler:v.mine?[{ad:\u00E7("Kapat")},...v.sponsorship?[]:[{ad:\u00E7("Sil"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("video_delete",{p_video:v.video_id}),tost(\u00E7("Video si\
+lindi."),"x")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele?.()}}]]:[{ad:\u00E7("Kapat")},{ad:\u00E7("Profil"),is:()=>profilAc(v.author_id,tazele)},{ad:\u00E7("Raporla"),sinif:"mercan",is:()=>raporla(
+{video:v.video_id,ad:v.author})},...v.channel?[{ad:\u00E7("Kanal ad\u0131n\u0131 raporla"),sinif:"sade",is:()=>raporla({tur:"channel",ref:v.author_id,ad:v.channel})}]:[]]})}async function videoAc(v,tazele){
+if(typeof v=="string")try{v=await Sunucu.cagir("video_get",{p_video:v})}catch(e){tost(hataMetni(e),"circle-alert");return}else v.mine||Sunucu.cagir("video_get",{p_video:v.video_id}).then(g=>{v.views=g.
+views;const el=$("[data-video-izlenme]",$(".perde:last-child"));el&&(el.textContent=sayi(g.views))}).catch(()=>{});const sp=v.sponsorship,planlar=(v.shots??[]).length?v.shots:["wide"],altyazilar=v.captions??
+[],sure2=Math.max(5,Number(v.duration)||30),kisiler=[v.author_figure,...v.figures??[]].filter(Boolean),muzikAdi=v.music_kind==="song"&&v.music?`${v.music.title}${v.music.band?" \xB7 "+v.music.band:""}`:
+v.music_kind==="stock"?VIDEO_MUZIK[v.music_ref]??v.music_ref:null;pencere({ust:\u00E7("Kanal \xB7 {sahne}",{sahne:Kare.sahneAdi(v.scene)}),baslik:v.caption||v.author,govde:`
     <div class="video-oynatici" id="video-oynatici">
       <div class="video-ekran" id="video-ekran"><div class="video-kare kare-resim" id="video-kare"></div>
         <div class="video-altyazi" id="video-altyazi" hidden></div>
@@ -9043,8 +9066,9 @@ max(5,Number(v.duration)||30),kisiler=[v.author_figure,...v.figures??[]].filter(
     ${v.product?`<p class="kucuk">${ikon("package")} ${\u00E7("\u0130ncelenen \xFCr\xFCn: {urun}",{urun:esc(varlikAdi(v.product.asset))})}</p>`:""}
     ${sp?`<p class="kucuk kare-sponsor">${ikon("megaphone")}${\u00E7("{isletme} sponsorlu\u011Funda: {urun} \xB7 {etiket}",{isletme:esc(sp.company??""),urun:esc(varlikAdi(sp.asset)),etiket:esc(isbirligiEtiketi(
 sp.tag))})}</p>`:""}
-    <div class="paylasim-alt" style="margin-top:8px"><button data-video-alkis="${esc(v.video_id)}" aria-pressed="${!!v.applauded_by_me}" ${v.mine?"disabled":""}>${ikon("hand")}<span>${sayi(v.applause??
-0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button>
+    ${akisKilitHtml()}
+    <div class="paylasim-alt" style="margin-top:8px"><button data-video-alkis="${esc(v.video_id)}" aria-pressed="${!!v.applauded_by_me}" ${v.mine?"disabled":""}>${akisTepkiIkon("hand")}<span>${sayi(v.
+applause??0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button>
       <span class="kucuk">${ikon("eye")} <span data-video-izlenme>${sayi(v.views??0)}</span></span></div>`,dugmeler:[{ad:\u00E7("Kapat")},...v.mine?[]:[{ad:\u00E7("Profil"),is:()=>profilAc(v.author_id,
 tazele)}]]});const perde=$(".perde:last-child"),kareEl=$("#video-kare",perde),altyaziEl=$("#video-altyazi",perde),cubuk=$("#video-cubuk",perde),zamanEl=$("#video-zaman",perde),baslat=$("#video-baslat",
 perde),oynatDur=$("#video-oynat-dur",perde),sesDugme=$("#video-ses",perde),alkis=$("[data-video-alkis]",perde);alkis&&!v.mine&&(alkis.onclick=()=>videoAlkisla(alkis,v)),kareEl.innerHTML=Kare.poster2b(
@@ -9167,8 +9191,8 @@ Number(d.minCr)&&x<=Number(d.maxCr));pencere({ust:\u00E7("Canl\u0131 yay\u0131n 
       <p class="kucuk" id="yayin-bilgi">${esc(s.streamer)}${s.channel?` \xB7 ${ikon("tv")} ${esc(s.channel)}`:""} \xB7 ${esc(bolgeAdi(s.region_id))} \xB7 ${\u00E7("ba\u015Flad\u0131 {zaman}",{zaman:saatYaz(
 s.started_at)})}${s.status==="live"?` \xB7 ${\u00E7("en ge\xE7 {zaman} biter",{zaman:saatYaz(s.ends_by)})}`:""}</p>
       <p class="kucuk" id="yayin-ders"${s.lesson?"":" hidden"}></p>
-      ${benim?"":`<div class="paylasim-alt"><button id="yayin-alkisla" aria-pressed="${!!s.applauded_by_me}" ${s.status==="live"?"":"disabled"}>${ikon("hand")}<span>${sayi(s.applause??0)}</span><span \
-class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button></div>
+      ${benim?"":`${akisKilitHtml()}<div class="paylasim-alt"><button id="yayin-alkisla" aria-pressed="${!!s.applauded_by_me}" ${s.status==="live"?"":"disabled"}>${akisTepkiIkon("hand")}<span>${sayi(s.
+applause??0)}</span><span class="gizli-ad">${\u00E7("Alk\u0131\u015F")}</span></button></div>
         <form class="form yayin-bagis-form" id="yayin-bagis-form" novalidate ${s.status==="live"?"":"hidden"}>
           <p class="ust-yazi">${\u00E7("Ba\u011F\u0131\u015F (hediye; vergi yok, %{p} platform pay\u0131)",{p:Number(d.feePpm??3e4)/1e4})}</p>
           <div class="cip-satir">${bagisSecenek.map((x,i)=>`<label class="cip-dugme"><input type="radio" name="tutar" value="${x}" ${i===0?"checked":""}>${ikon("coins")}${kr(x)}</label>`).join("")}</d\
@@ -9196,12 +9220,12 @@ en}",{neden:YAYIN_BITIS[st.end_reason]??st.end_reason??""})} \xB7 ${\u00E7("{n} 
 kr:kr(st.donations_cr??0)})}`}sahneCiz(st)};durumYaz(s);const aralik=Math.max(15,Number(s.heartbeat_sec??45));let canli=s.status==="live";const yokla=async()=>{if(!perde.isConnected){clearInterval(saat),
 benim||Sunucu.cagir("stream_leave",{p_stream:s.stream_id}).catch(()=>{});return}if(canli)try{const st=await Sunucu.cagir(benim?"stream_ping":"stream_watch",{p_stream:s.stream_id});durumYaz(st),st.status!==
 "live"&&(canli=!1,benim&&Kanal.yayinBirak())}catch(e){tost(hataMetni(e),"circle-alert")}},saat=setInterval(yokla,aralik*1e3);benim&&canli&&Kanal.yayinSur(s.stream_id,aralik);const alkisla=$("#yayin-al\
-kisla",perde);alkisla&&(alkisla.onclick=async()=>{try{const r=await Sunucu.cagir("stream_applaud",{p_stream:s.stream_id});alkisla.setAttribute("aria-pressed","true"),$("span",alkisla).textContent=sayi(
-r.applause),$("#yayin-alkis",perde).textContent=sayi(r.applause)}catch(e){tost(hataMetni(e),"circle-alert")}});const bf=$("#yayin-bagis-form",perde);bf&&bf.addEventListener("submit",async e=>{e.preventDefault();
-const fd=new FormData(bf),tutar=Number(fd.get("tutar")),not=String(fd.get("not")??"").trim()||null,yer=$(".form-mesaj",bf),b=$("button[type=submit]",bf);b.disabled=!0,yer.innerHTML="";try{const r=await Sunucu.
-yap("stream_donate",{p_stream:s.stream_id,p_amount:tutar,p_note:not});tost(\u00E7("Ba\u011F\u0131\u015F\u0131n gitti: {kr} kredi ({y} yay\u0131nc\u0131ya).",{kr:kr(r.amount_cr),y:kr(r.streamer_cr)}),"\
-gift"),$("#yayin-bagis-bugun",perde).textContent=\u00E7("Bug\xFCn ba\u011F\u0131\u015Flad\u0131\u011F\u0131n: {a} / {b} kredi",{a:kr(r.my_donations_today_cr??0),b:kr(d.donorDailyCr??0)}),$("input[name\
-=not]",bf).value="",await yokla()}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}finally{b.disabled=!1}})}function canliCipleriHtml(streams,{
+kisla",perde);alkisla&&(alkisla.onclick=async()=>{if(!akisTepkiKilitli())try{const r=await Sunucu.cagir("stream_applaud",{p_stream:s.stream_id});alkisla.setAttribute("aria-pressed","true"),$("span",alkisla).
+textContent=sayi(r.applause),$("#yayin-alkis",perde).textContent=sayi(r.applause)}catch(e){tost(hataMetni(e),"circle-alert")}});const bf=$("#yayin-bagis-form",perde);bf&&bf.addEventListener("submit",async e=>{
+e.preventDefault();const fd=new FormData(bf),tutar=Number(fd.get("tutar")),not=String(fd.get("not")??"").trim()||null,yer=$(".form-mesaj",bf),b=$("button[type=submit]",bf);b.disabled=!0,yer.innerHTML=
+"";try{const r=await Sunucu.yap("stream_donate",{p_stream:s.stream_id,p_amount:tutar,p_note:not});tost(\u00E7("Ba\u011F\u0131\u015F\u0131n gitti: {kr} kredi ({y} yay\u0131nc\u0131ya).",{kr:kr(r.amount_cr),
+y:kr(r.streamer_cr)}),"gift"),$("#yayin-bagis-bugun",perde).textContent=\u00E7("Bug\xFCn ba\u011F\u0131\u015Flad\u0131\u011F\u0131n: {a} / {b} kredi",{a:kr(r.my_donations_today_cr??0),b:kr(d.donorDailyCr??
+0)}),$("input[name=not]",bf).value="",await yokla()}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}finally{b.disabled=!1}})}function canliCipleriHtml(streams,{
 baslik=!0}={}){return(streams??[]).length?`<div class="canli-serit">${baslik?`<span class="ust-yazi">${ikon("radio")} ${\u00E7("Canl\u0131")}</span>`:""}${streams.map(s=>`<button type="button" class="\
 cip canli-cip" data-yayin-ac="${esc(s.stream_id)}" title="${esc(s.title??"")}">${avatarKutu(s.streamer,s.streamer_id)}<span><b>${esc(s.channel||s.streamer)}</b> \xB7 ${esc(YAYIN_SAHNE[s.scene]?.ad??s.
 scene)} \xB7 ${ikon("users-round")} ${sayi(s.viewers??0)}</span></button>`).join("")}</div>`:""}function canliCipleriBagla(kok,sonra){for(const b of $$("[data-yayin-ac]",kok))b.onclick=()=>yayinOdasi(
@@ -10264,49 +10288,23 @@ const gozcu=typeof IntersectionObserver<"u"?new IntersectionObserver(g=>{for(con
 .4,.55,.7,.85,1]}):null;function sec(){let en=null;for(const k of kartlar.values())k.kart.el.isConnected&&k.kart.uc&&(!en||k.oran>en.oran+.05)&&(en=k);const yeni=en?.kart??null;for(const k of kartlar.
 values())k.kart!==yeni&&k.kart.canli(!1);yeni!==secili&&(secili=yeni),yeni?.canli(!0)}const b1=Gorunum.dinle(()=>setTimeout(sec,0));return{ekle(kart){kartlar.has(kart.el)||(kartlar.set(kart.el,{kart,oran:0}),
 gozcu?.observe(kart.el)),sec()},cikar(kart){kartlar.has(kart.el)&&(gozcu?.unobserve(kart.el),kartlar.delete(kart.el),secili===kart&&(secili=null),kart.canli(!0),sec())},kapat(){gozcu?.disconnect(),kartlar.
-clear(),b1()}}}const yaptirimSuresi=saat=>saat%24===0?\u00E7("{n} g\xFCn",{n:saat/24}):\u00E7("sure::{n} saat",{n:saat}),YAPTIRIM_TUR={warning:\u00E7("Uyar\u0131"),mute:\u00E7("Susturma"),suspension:\u00E7(
-"Ask\u0131")},YAPTIRIM_DURUM={pending_approval:\u00E7("Onay bekliyor"),active:\u00E7("Y\xFCr\xFCrl\xFCkte"),rejected:\u00E7("Onaylanmad\u0131"),lifted:\u00E7("Kald\u0131r\u0131ld\u0131")},ITIRAZ_DURUM={
-pending:\u00E7("\u0130tiraz\u0131n inceleniyor"),upheld:\u00E7("\u0130tiraz\u0131n reddedildi"),lifted:\u00E7("\u0130tiraz\u0131n kabul edildi")},RAPOR_TUR={message:\u00E7("Mesaj"),post:\u00E7("Payla\u015F\
-\u0131m"),article:\u00E7("Makale"),petition:\u00E7("\u0130mza kampanyas\u0131"),photo:\u00E7("Kare"),postcard:\u00E7("Kartpostal"),video:\u00E7("Video"),comment:\u00E7("Yorum"),character:\u00E7("Oyunc\
-u"),party:\u00E7("Parti"),unit:\u00E7("Birlik"),band:\u00E7("M\xFCzik grubu"),newspaper:\u00E7("Gazete"),group:\u00E7("Sohbet grubu"),song:\u00E7("\u015Eark\u0131"),ep:\u00E7("EP"),company:\u00E7("\u0130\u015Fl\
-etme"),tour:\u00E7("Turne"),venue:\u00E7("Mek\xE2n"),pet:\u00E7("Evcil hayvan"),club:\u00E7("Futbol kul\xFCb\xFC"),announcement:\u00E7("H\xFCk\xFCmetin duyurusu"),chamber_post:\u00E7("Oda ba\u015Fkan\u0131n\u0131n d\
-uyurusu"),channel:\u00E7("Kanal ad\u0131"),vehicle:\u00E7("Ara\xE7 ad\u0131"),football_team:\u00E7("Mahalle tak\u0131m\u0131"),alliance:\u00E7("\u0130ttifak protokol\xFC"),speech:\u00E7("Mecliste konu\
-\u015Fma")};function yaptirimAdi(s){return s.kind==="warning"?\u00E7("Uyar\u0131"):s.kind==="mute"?\u00E7("{sure} susturma",{sure:yaptirimSuresi(Number(s.hours??0))}):s.days==null?\u00E7("Kal\u0131c\u0131 ask\u0131"):
-\u00E7("{sure} ask\u0131",{sure:yaptirimSuresi(Number(s.days)*24)})}function toplulukMaddeleri(){const S=Durum.v.kurallar?.data?.moderation?.sanctions??{},sus=S.muteHours?.length?S.muteHours:[1,24,72,
-168],aski=S.suspensionDays?.length?S.suspensionDays:[1,3,7,30],aralik=(a,b)=>\u00E7("{a}\u2013{b}",{a,b});return[["heart-handshake",\u00E7("Sayg\u0131"),\u00E7("Hakaret, k\xFCf\xFCr, taciz, tehdit ve zorbal\
-\u0131k yasak. Bir ki\u015Fiyi ya da toplulu\u011Fu k\xF6keni, dini, cinsiyeti, cinsel y\xF6nelimi ya da engeli y\xFCz\xFCnden a\u015Fa\u011F\u0131lamak nefret s\xF6ylemidir ve yasakt\u0131r.")],["sca\
-le",\u00E7("Yasa d\u0131\u015F\u0131 i\xE7erik"),\u00E7("Ter\xF6r \xF6rg\xFCtlerini, simgelerini ve \u015Fiddeti \xF6vmek, su\xE7a \xE7a\u011F\u0131rmak ve T\xFCrk hukukunda su\xE7 say\u0131lan ifadeler (\xF6r. Atat\xFCrk'\xFCn hat\u0131ras\u0131na hakaret, devle\
-ti ve milleti a\u015Fa\u011F\u0131lama) yasak.")],["landmark",\u00E7("Ger\xE7ek siyaset"),\u00E7("Oyun ger\xE7ek d\xFCnya haritas\u0131nda ge\xE7er ama \xFClkeleri oyuncular y\xF6netir. Ger\xE7ek siyaset\xE7ilerin adlar\u0131n\u0131 kar\
-akter, parti, gazete, birlik ya da grup ad\u0131 olarak kullanma; ger\xE7ek ki\u015Fileri taklit etme.")],["lock",\u00E7("Ki\u015Fisel bilgi"),\u00E7("Kendinin ya da ba\u015Fkas\u0131n\u0131n telefonunu, adresini, k\
-imlik numaras\u0131n\u0131, okulunu ya da i\u015F yerini payla\u015Fma. Ba\u015Fkas\u0131n\u0131n foto\u011Fraf\u0131n\u0131 izinsiz payla\u015Fma.")],["eye-off",\u00E7("Cinsel i\xE7erik"),\u00E7("Cin\
-sel i\xE7erik yasak. \xC7ocuklar\u0131 i\xE7eren uygunsuz her i\xE7erik hesab\u0131n kal\u0131c\u0131 kapanmas\u0131yla sonu\xE7lan\u0131r.")],["key-round",\u00E7("Doland\u0131r\u0131c\u0131l\u0131k ve taklit"),
-\u00E7("Moderat\xF6r, y\xF6netici ya da destek ekibi gibi davranmak, parola ya da kredi istemek ve sahte s\xF6zle oyuncular\u0131 kand\u0131rmak yasak. Oyunun yetkilileri parolan\u0131 asla sormaz.")],
-["shield-half",\u00E7("Hile ve \xE7oklu hesap"),\u00E7("Ki\u015Fi ba\u015F\u0131na tek hesap. Hile, a\xE7\u0131k kullanma, bot ve otomatik dokunma programlar\u0131 yasak. Bir hata bulursan kullanma; Ayarlar \u2192 Geri bildirim'den b\
-ildir.")],["megaphone",\u00E7("Reklam ve spam"),\u00E7("Ayn\u0131 mesaj\u0131 tekrar tekrar yazmak, ba\u015Fka oyunlar\u0131n ya da sitelerin reklam\u0131n\u0131 yapmak yasak.")],["id-card",\u00E7("Ad\
-lar"),\u00E7("Karakter, parti, gazete, birlik, m\xFCzik grubu, \u015Fark\u0131, i\u015Fletme ve sohbet grubu adlar\u0131 da bu kurallara uyar. Uygunsuz ad\u0131 moderat\xF6r kald\u0131r\u0131r; sahibi yeni bir ad se\xE7er.")],
-["gavel",\u00E7("Yapt\u0131r\u0131mlar"),\u00E7("Kurallara uymayan i\xE7erik gizlenebilir. Uyar\u0131, sohbetten susturma ({sus}) ya da hesab\u0131 ask\u0131ya alma ({aski} ya da kal\u0131c\u0131) uygulanabilir. {gun} g\xFCn ve dah\
-a uzun ask\u0131y\u0131 ikinci bir yetkili onaylar.",{sus:aralik(yaptirimSuresi(sus[0]),yaptirimSuresi(sus[sus.length-1])),aski:aralik(yaptirimSuresi(aski[0]*24),yaptirimSuresi(aski[aski.length-1]*24)),
-gun:Number(S.severeDays??7)})],["scale",\u00E7("\u0130tiraz"),\u00E7("Her yapt\u0131r\u0131m\u0131n nedenini g\xF6r\xFCrs\xFCn ve {gun} g\xFCn i\xE7inde bir kez itiraz edebilirsin. \u0130tiraz\u0131na yapt\u0131r\u0131m\u0131 verenden ba\u015Fka bir yetkili ba\
-kar.",{gun:Number(S.appealDays??14)})],["circle-alert",\u00E7("Raporla"),\u00E7('Kurala uymayan bir mesaj, payla\u015F\u0131m, yorum, ad ya da ki\u015Fi g\xF6r\xFCrsen "Raporla"ya dokun. Raporun gizlidir; raporlanan ki\u015Fi \
-kimin raporlad\u0131\u011F\u0131n\u0131 g\xF6rmez.')]]}const toplulukKurallariHtml=()=>`<div class="kural-maddeleri">${toplulukMaddeleri().map(([ik,b,m])=>`<div class="kural-madde">
-    <span class="ik-kutu">${ikon(ik)}</span><div><b>${esc(b)}</b><p>${esc(m)}</p></div></div>`).join("")}</div>`;async function toplulukKurallari({kabul=!1}={}){await Durum.kurallar().catch(()=>null);
-const surum=Number(Durum.v.kurallar?.data?.social?.community?.rulesVersion??1),ch=Durum.v.ozet?.character??{},kabulEdilen=ch.community_rules_accepted!=null?Number(ch.community_rules_accepted):null,ust=ch.
-terms_accepted===!1&&(kabulEdilen!=null||ch.chat_terms_accepted===!0)?`<div class="bilgi-kutusu">${ikon("scroll-text")}<span>${\u00E7("Topluluk kurallar\u0131 g\xFCncellendi. Sohbet, payla\u015F\u0131m ve yorum i\xE7in ye\
-ni s\xFCr\xFCm\xFC okuyup kabul et.")}</span></div>`:"";pencere({ust:\u00E7("Topluluk"),baslik:\u00E7("Topluluk kurallar\u0131"),govde:`${ust}<p class="kucuk" id="kural-surum">${\u00E7("S\xFCr\xFCm {n}",
-{n:surum})}${kabulEdilen?" \xB7 "+\u00E7("{n}. s\xFCr\xFCm\xFC kabul ettin.",{n:kabulEdilen}):""}</p>
-      ${toplulukKurallariHtml()}
-      <p class="kucuk"><a href="gizlilik.html" target="_blank" rel="noopener">${\u00E7("Gizlilik ve oyun kurallar\u0131n\u0131n tamam\u0131")}</a></p>`,dugmeler:kabul?[{ad:\u00E7("Sonra")},{ad:\u00E7(
-"Kabul ediyorum"),sinif:"altin",ikon:"badge-check",is:async()=>{try{await Sunucu.cagir("chat_accept_terms"),await Durum.ozet(),tost(\u00E7("Topluluk kurallar\u0131n\u0131 kabul ettin."),"badge-check")}catch(e){
-tost(hataMetni(e),"circle-alert")}}}]:[{ad:\u00E7("Kapat")}]})}document.addEventListener("click",e=>{e.target instanceof Element&&e.target.closest("[data-topluluk-kural]")&&(e.preventDefault(),toplulukKurallari())});
-function toplulukSurumDenetle(){const ch=Durum.v.ozet?.character;if(!(!ch||ch.terms_accepted!==!1)){try{if(sessionStorage.getItem("civora.kural-soruldu")==="1")return;sessionStorage.setItem("civora.ku\
-ral-soruldu","1")}catch{}setTimeout(()=>{document.querySelector(".perde")||toplulukKurallari({kabul:!0})},1200)}}function bahsetmeli(metin,{etiket=!0}={}){const s=String(metin??""),duz=x=>etiket?etiketli(
-x):esc(x),kalip=Durum.v.kurallar?.data?.social?.mentions?.pattern;if(!kalip||!s.includes("@"))return duz(s);let re;try{re=new RegExp(kalip,"gu")}catch{return duz(s)}const anahtar=x=>x.replace(/[İIı]/g,
-"i").toLowerCase(),ben=anahtar(Durum.v.ozet?.character?.name??"");let cikti="",son=0,m;for(;m=re.exec(s);){const ham=m[1].replace(/['.-]+$/u,""),ad=ham.replace(/_+/g," ").replace(/ +/g," ").trim();if([
-...ad].length<3)continue;const bas=m.index,bit=m.index+1+ham.length;cikti+=duz(s.slice(son,bas))+`<b class="bahsetme${ben&&anahtar(ad)===ben?" bana":""}">@${esc(ham)}</b>`,son=bit}return cikti+duz(s.slice(
-son))}function bahsetmeOner(girdi){if(!girdi||girdi._bahsetme)return;girdi._bahsetme=!0;const kap=girdi.parentElement;kap.classList.add("bahsetme-kap");const liste=document.createElement("div");liste.
-className="bahsetme-liste",liste.hidden=!0,liste.setAttribute("role","listbox"),kap.appendChild(liste);let zaman=null,secim=-1,adaylar=[],sorgu="";const kapat=()=>{liste.hidden=!0,adaylar=[],secim=-1},
-parca=()=>{const m=girdi.value.slice(0,girdi.selectionStart??girdi.value.length).match(/(^|[\s(«"])@([^\s@]{2,24})$/u);return m?m[2]:null},ciz=()=>{if(!adaylar.length){kapat();return}liste.innerHTML=
-adaylar.map((x,i)=>`<button type="button" role="option" class="bahsetme-aday" data-i="${i}" aria-selected="${i===secim}">
+clear(),b1()}}}const YAPTIRIM_TUR={warning:\u00E7("Uyar\u0131"),mute:\u00E7("Susturma"),suspension:\u00E7("Ask\u0131")},YAPTIRIM_DURUM={pending_approval:\u00E7("Onay bekliyor"),active:\u00E7("Y\xFCr\xFCrl\xFCk\
+te"),rejected:\u00E7("Onaylanmad\u0131"),lifted:\u00E7("Kald\u0131r\u0131ld\u0131")},ITIRAZ_DURUM={pending:\u00E7("\u0130tiraz\u0131n inceleniyor"),upheld:\u00E7("\u0130tiraz\u0131n reddedildi"),lifted:\u00E7(
+"\u0130tiraz\u0131n kabul edildi")},RAPOR_TUR={message:\u00E7("Mesaj"),post:\u00E7("Payla\u015F\u0131m"),article:\u00E7("Makale"),petition:\u00E7("\u0130mza kampanyas\u0131"),photo:\u00E7("Kare"),postcard:\u00E7(
+"Kartpostal"),video:\u00E7("Video"),comment:\u00E7("Yorum"),character:\u00E7("Oyuncu"),party:\u00E7("Parti"),unit:\u00E7("Birlik"),band:\u00E7("M\xFCzik grubu"),newspaper:\u00E7("Gazete"),group:\u00E7(
+"Sohbet grubu"),song:\u00E7("\u015Eark\u0131"),ep:\u00E7("EP"),company:\u00E7("\u0130\u015Fletme"),tour:\u00E7("Turne"),venue:\u00E7("Mek\xE2n"),pet:\u00E7("Evcil hayvan"),club:\u00E7("Futbol kul\xFCb\xFC"),
+announcement:\u00E7("H\xFCk\xFCmetin duyurusu"),chamber_post:\u00E7("Oda ba\u015Fkan\u0131n\u0131n duyurusu"),channel:\u00E7("Kanal ad\u0131"),vehicle:\u00E7("Ara\xE7 ad\u0131"),football_team:\u00E7("\
+Mahalle tak\u0131m\u0131"),alliance:\u00E7("\u0130ttifak protokol\xFC"),speech:\u00E7("Mecliste konu\u015Fma")};function yaptirimAdi(s){return s.kind==="warning"?\u00E7("Uyar\u0131"):s.kind==="mute"?\u00E7(
+"{sure} susturma",{sure:yaptirimSuresi(Number(s.hours??0))}):s.days==null?\u00E7("Kal\u0131c\u0131 ask\u0131"):\u00E7("{sure} ask\u0131",{sure:yaptirimSuresi(Number(s.days)*24)})}function toplulukSurumDenetle(){
+const ch=Durum.v.ozet?.character;if(!(!ch||ch.terms_accepted!==!1)){try{if(sessionStorage.getItem("civora.kural-soruldu")==="1")return;sessionStorage.setItem("civora.kural-soruldu","1")}catch{}setTimeout(
+()=>{document.querySelector(".perde")||toplulukKurallari({kabul:!0})},1200)}}function bahsetmeli(metin,{etiket=!0}={}){const s=String(metin??""),duz=x=>etiket?etiketli(x):esc(x),kalip=Durum.v.kurallar?.
+data?.social?.mentions?.pattern;if(!kalip||!s.includes("@"))return duz(s);let re;try{re=new RegExp(kalip,"gu")}catch{return duz(s)}const anahtar=x=>x.replace(/[İIı]/g,"i").toLowerCase(),ben=anahtar(
+Durum.v.ozet?.character?.name??"");let cikti="",son=0,m;for(;m=re.exec(s);){const ham=m[1].replace(/['.-]+$/u,""),ad=ham.replace(/_+/g," ").replace(/ +/g," ").trim();if([...ad].length<3)continue;const bas=m.
+index,bit=m.index+1+ham.length;cikti+=duz(s.slice(son,bas))+`<b class="bahsetme${ben&&anahtar(ad)===ben?" bana":""}">@${esc(ham)}</b>`,son=bit}return cikti+duz(s.slice(son))}function bahsetmeOner(girdi){
+if(!girdi||girdi._bahsetme)return;girdi._bahsetme=!0;const kap=girdi.parentElement;kap.classList.add("bahsetme-kap");const liste=document.createElement("div");liste.className="bahsetme-liste",liste.hidden=
+!0,liste.setAttribute("role","listbox"),kap.appendChild(liste);let zaman=null,secim=-1,adaylar=[],sorgu="";const kapat=()=>{liste.hidden=!0,adaylar=[],secim=-1},parca=()=>{const m=girdi.value.slice(0,
+girdi.selectionStart??girdi.value.length).match(/(^|[\s(«"])@([^\s@]{2,24})$/u);return m?m[2]:null},ciz=()=>{if(!adaylar.length){kapat();return}liste.innerHTML=adaylar.map((x,i)=>`<button type="butto\
+n" role="option" class="bahsetme-aday" data-i="${i}" aria-selected="${i===secim}">
       ${avatarKutu(x.name,x.character_id)}<span><b>${esc(x.name)}</b>${x.country_id?`<small>${esc(ulkeAdi(x.country_id))}</small>`:""}</span></button>`).join(""),liste.hidden=!1},yaz=x=>{const bas=girdi.
 selectionStart??girdi.value.length,once=girdi.value.slice(0,bas).replace(/@([^\s@]{2,24})$/u,"@"+x.name.replace(/ /g,"_")+" ");girdi.value=once+girdi.value.slice(bas),girdi.setSelectionRange(once.length,
 once.length),girdi.focus(),kapat(),girdi.dispatchEvent(new Event("input",{bubbles:!0}))};girdi.addEventListener("input",()=>{const p=parca();if(clearTimeout(zaman),!p){kapat();return}zaman=setTimeout(
@@ -10666,44 +10664,44 @@ ad:\u00E7("Parti"),ik:"users-round",ne:\u00E7("Parti kurmak ya da kat\u0131lmak,
 kurmak, i\u015F ilan\u0131 vermek, \xFCretim, depo ve sevkiyat. Sistem i\u015Fi \u015Fimdi de a\xE7\u0131k.")},shadow:{ad:\u00E7("G\xF6lge"),ik:"eye-off",ne:\u00E7("Ka\xE7ak\xE7\u0131l\u0131k, kara borsa, vurgun ve s\
 icil: riskli kazan\xE7.")},club:{ad:\u00E7("Futbol kul\xFCb\xFC"),ik:"trophy",ne:\u00E7("Kul\xFCp kurmak ya da kat\u0131lmak, lig ve kupalar, stadyum. Hal\u0131 saha \u015Fimdi de a\xE7\u0131k.")},band:{
 ad:\u00E7("M\xFCzik grubu"),ik:"eighth-notes",ne:\u00E7("Grup kurmak, beste ve prova, konser, turne ve EP.")}},ADIM={terms:{ad:\u00E7("Topluluk kurallar\u0131n\u0131 kabul et"),ne:\u00E7("Sohbet, part\
-i ve payla\u015F\u0131m i\xE7in gerekli; bir dakika s\xFCrer."),ik:"scroll-text",is:()=>kurallariKabul()},job:{ad:\u00E7("\u0130lk i\u015Fini al"),ne:\u00E7("\u015Eehrim \u2192 \xC7al\u0131\u015F: sistem i\u015Finde \xE7al\u0131\u015F; \xFCcret\
-ini ve g\xFCnl\xFCk erzak tay\u0131n\u0131n\u0131 kazan."),ik:"briefcase-business",git:"sehir/is"},market:{ad:\u00E7("Pazardan bir \u015Fey al"),ne:\u00E7("\u015Eehrim \u2192 Pazar: bir ilandan al; ilan yoksa \xC7\
-al\u0131\u015F b\xF6l\xFCm\xFCndeki devlet erzak deposunu kullan."),ik:"store",git:"sehir/pazar"},country:{ad:\u00E7("\xDClkeni tan\u0131"),ne:\u00E7("Vatanda\u015Fl\u0131k \xF6\u011Freticisi: ba\u015Fkan, meclis, partiler;\
- birka\xE7 dakika s\xFCrer, oy i\xE7in \u015Fart."),ik:"vote",is:()=>vatandaslikOgreticisi()},drill:{ad:\u00E7("Tatbikatta ilk vuru\u015Funu yap"),ne:\u00E7("\xDClkem \u2192 Cephe: bota kar\u015F\u0131 k\u0131sa tatbikat; b\
-ir \u015Fey kaybetmezsin, sava\u015F\u0131 a\xE7ar."),ik:"target",git:"ulke/cephe"}},HEDEF={friend:{ad:\u00E7("Bir arkada\u015F edin"),ne:\u00E7("Meydan \u2192 Arkada\u015Flar: istek g\xF6nder ya da gelen iste\u011Fi k\
-abul et."),ik:"user-round-plus",git:"meydan/arkadas"},post:{ad:\u00E7("Ak\u0131\u015F'a bir payla\u015F\u0131m yaz"),ne:\u00E7("Meydan \u2192 Ak\u0131\u015F: \xFClkene ya da d\xFCnyaya bir \u015Fey s\xF6yle."),
-ik:"megaphone",git:"meydan/akis"},board:{ad:\u00E7("Kahvehanede bir oyun bitir"),ne:\u00E7("\u015Eehrim \u2192 Oyunlar: tavla, satran\xE7 ya da okey; m\xFCdavime kar\u015F\u0131 da oynan\u0131r."),ik:"\
-dices",git:"sehir/oyunlar"},sell:{ad:\u00E7("Pazarda bir ilan a\xE7"),ne:\u00E7("\u015Eehrim \u2192 Pazar: \xE7antandan bir \u015Fey sat."),ik:"store",git:"sehir/pazar"},party:{ad:\u00E7("Bir partiye \
-kat\u0131l ya da parti kur"),ne:\u00E7("\xDClkem \u2192 Parti: programlar\u0131 oku; aday olmak i\xE7in parti gerekir."),ik:"users-round",git:"ulke/parti"},unit:{ad:\u00E7("Bir asker\xEE birli\u011Fe ba\u015Fvur y\
-a da birlik kur"),ne:\u00E7("\xDClkem \u2192 Birlik: birlik cepheyi besler; katk\u0131lar\u0131n madalya sayar."),ik:"shield",git:"ulke/birlik"},concert:{ad:\u00E7("Bir konsere bilet al"),ne:\u00E7("\u015E\
-ehrim \u2192 Sahne: yakla\u015Fan bir konser se\xE7."),ik:"ticket",git:"sehir/sahne"},company:{ad:\u00E7("\u0130\u015Fletme kur"),ne:\u00E7("\u015Eehrim \u2192 \xDCretim: bir tarif se\xE7, i\u015F ilan\u0131 ver; \xE7al\u0131\u015Fanlar \xFCr\
-etir."),ik:"factory",git:"sehir/uretim"},band:{ad:\u00E7("M\xFCzik grubunu kur"),ne:\u00E7("Hayat\u0131m \u2192 M\xFCzik: grup kur, beste yap, provaya ba\u015Fla."),ik:"eighth-notes",git:"hayat/muzik"},
-shadow:{ad:\u00E7("Kara borsada bir ilan a\xE7"),ne:\u00E7("\u015Eehrim \u2192 G\xF6lge \u2192 Kara borsa: ilan ver; yakalanma riski var."),ik:"eye-off",git:"sehir/golge"},travel:{ad:\u00E7("Ba\u015Fka bir\
- \u015Fehre yolculuk yap"),ne:\u00E7("\u015Eehrim \u2192 Seyahat: kom\u015Fu \u015Fehre git; var\u0131nca say\u0131l\u0131r."),ik:"route",git:"sehir/yol"}},ROL={soldier:{ad:\u00E7("Asker"),ik:"shield",
-ne:\u00E7("Cephe, birlik, r\xFCtbe: \xFClkeni savun.")},business:{ad:\u00E7("\u0130\u015F insan\u0131"),ik:"factory",ne:\u00E7("\u0130\u015Fletme, pazar, sevkiyat: para kazan.")},politician:{ad:\u00E7(
-"Siyaset\xE7i"),ik:"landmark",ne:\u00E7("Parti, meclis, se\xE7im: \xFClkeyi y\xF6net.")},artist:{ad:\u00E7("Sanat\xE7\u0131"),ik:"eighth-notes",ne:\u00E7("M\xFCzik, konser, medya: sahneye \xE7\u0131k.")},
+i ve payla\u015F\u0131m i\xE7in gerekli; bir dakika s\xFCrer."),ik:"scroll-text",is:()=>kurallariKabul()},job:{ad:\u00E7("\u0130lk i\u015Fini al"),ne:\u00E7("Sistem i\u015Finde \xFCcret kazan. G\xFCnl\xFCk tay\u0131n, i\
+\u015Fte harcad\u0131\u011F\u0131n erza\u011F\u0131 kar\u015F\u0131lar."),ik:"briefcase-business",git:"sehir/is"},market:{ad:\u00E7("Pazardan bir \u015Fey al"),ne:\u00E7("\u015Eehrim \u2192 Pazar: bir ilandan a\
+l; ilan yoksa \xC7al\u0131\u015F b\xF6l\xFCm\xFCndeki devlet erzak deposunu kullan."),ik:"store",git:"sehir/pazar"},country:{ad:\u00E7("\xDClkeni tan\u0131"),ne:\u00E7("Vatanda\u015Fl\u0131k \xF6\u011Freticisi: ba\u015Fkan,\
+ meclis, partiler; birka\xE7 dakika s\xFCrer, oy i\xE7in \u015Fart."),ik:"vote",is:()=>vatandaslikOgreticisi()},drill:{ad:\u00E7("\u0130lk tatbikat\u0131 bitir"),ne:\u00E7("\xDClkem \u2192 Cephe b\xF6l\xFCm\xFCnde be\u015F\
+ ad\u0131m\u0131 tamamla. Kaybetsen de sava\u015F a\xE7\u0131l\u0131r."),ik:"target",git:"ulke/cephe"}},HEDEF={friend:{ad:\u00E7("Bir arkada\u015F edin"),ne:\u00E7("Meydan \u2192 Arkada\u015Flar: istek g\xF6nder y\
+a da gelen iste\u011Fi kabul et."),ik:"user-round-plus",git:"meydan/arkadas"},post:{ad:\u00E7("Ak\u0131\u015F'a bir payla\u015F\u0131m yaz"),ne:\u00E7("Meydan \u2192 Ak\u0131\u015F: \xFClkene ya da d\xFCnyaya bir \u015Fey s\xF6yl\
+e."),ik:"megaphone",git:"meydan/akis"},board:{ad:\u00E7("Kahvehanede bir oyun bitir"),ne:\u00E7("\u015Eehrim \u2192 Oyunlar: tavla, satran\xE7 ya da okey; m\xFCdavime kar\u015F\u0131 da oynan\u0131r."),
+ik:"dices",git:"sehir/oyunlar"},sell:{ad:\u00E7("Pazarda bir ilan a\xE7"),ne:\u00E7("\u015Eehrim \u2192 Pazar: \xE7antandan bir \u015Fey sat."),ik:"store",git:"sehir/pazar"},party:{ad:\u00E7("Bir part\
+iye kat\u0131l ya da parti kur"),ne:\u00E7("\xDClkem \u2192 Parti: programlar\u0131 oku; aday olmak i\xE7in parti gerekir."),ik:"users-round",git:"ulke/parti"},unit:{ad:\u00E7("Bir asker\xEE birli\u011Fe ba\u015Fv\
+ur ya da birlik kur"),ne:\u00E7("\xDClkem \u2192 Birlik: birlik cepheyi besler; katk\u0131lar\u0131n madalya sayar."),ik:"shield",git:"ulke/birlik"},concert:{ad:\u00E7("Bir konsere bilet al"),ne:\u00E7(
+"\u015Eehrim \u2192 Sahne: yakla\u015Fan bir konser se\xE7."),ik:"ticket",git:"sehir/sahne"},company:{ad:\u00E7("\u0130\u015Fletme kur"),ne:\u00E7("\u015Eehrim \u2192 \xDCretim: bir tarif se\xE7, i\u015F ilan\u0131 ver; \xE7al\u0131\u015Fa\
+nlar \xFCretir."),ik:"factory",git:"sehir/uretim"},band:{ad:\u00E7("M\xFCzik grubunu kur"),ne:\u00E7("Hayat\u0131m \u2192 M\xFCzik: grup kur, beste yap, provaya ba\u015Fla."),ik:"eighth-notes",git:"ha\
+yat/muzik"},shadow:{ad:\u00E7("Kara borsada bir ilan a\xE7"),ne:\u00E7("\u015Eehrim \u2192 G\xF6lge \u2192 Kara borsa: ilan ver; yakalanma riski var."),ik:"eye-off",git:"sehir/golge"},travel:{ad:\u00E7(
+"Ba\u015Fka bir \u015Fehre yolculuk yap"),ne:\u00E7("\u015Eehrim \u2192 Seyahat: kom\u015Fu \u015Fehre git; var\u0131nca say\u0131l\u0131r."),ik:"route",git:"sehir/yol"}},ROL={soldier:{ad:\u00E7("Aske\
+r"),ik:"shield",ne:\u00E7("Cephe, birlik, r\xFCtbe: \xFClkeni savun.")},business:{ad:\u00E7("\u0130\u015F insan\u0131"),ik:"factory",ne:\u00E7("\u0130\u015Fletme, pazar, sevkiyat: para kazan.")},politician:{
+ad:\u00E7("Siyaset\xE7i"),ik:"landmark",ne:\u00E7("Parti, meclis, se\xE7im: \xFClkeyi y\xF6net.")},artist:{ad:\u00E7("Sanat\xE7\u0131"),ik:"eighth-notes",ne:\u00E7("M\xFCzik, konser, medya: sahneye \xE7\u0131k.")},
 shadow:{ad:\u00E7("G\xF6lge"),ik:"eye-off",ne:\u00E7("Ka\xE7ak\xE7\u0131l\u0131k, kara borsa, vurgun: risk al.")}},ONERI={first_day:x=>({ad:\u00E7("\u0130lk g\xFCn yolu: {adim}",{adim:ADIM[x.step]?.ad??
 ""}),ik:"route",git:"hayat/profil",is:()=>adimaGit(x.step)}),war:()=>({ad:\u00E7("Enerjin dolu ve \xFClkenin sava\u015F\u0131 var: cepheye git"),ik:"swords",git:"ulke/cephe"}),vote:()=>({ad:\u00E7("\xDCl\
 kende oylama a\xE7\u0131k: oyunu ver"),ik:"vote",git:"ulke/secim"}),job:()=>({ad:\u00E7("S\xFCren i\u015Fin yok: bir i\u015F al"),ik:"briefcase-business",git:"sehir/is"}),mission:x=>x.ready?{ad:\u00E7(
 "G\xF6rev bitti, \xF6d\xFCl\xFCn\xFC al: {ad}",{ad:\u00E7v(x.title??"")}),ik:"gift",git:"hayat/gorevler"}:{ad:\u00E7("G\xFCn\xFCn g\xF6revi: {ad}",{ad:\u00E7v(x.title??"")}),ik:"list-checks",git:"haya\
 t/gorevler"},train:()=>({ad:\u00E7("S\xFCren e\u011Fitimin yok: bir beceri \xE7al\u0131\u015F"),ik:"graduation-cap",git:"hayat/egitim"})},IPUCU={"hayat/profil":[\u00E7("Buras\u0131 senin sayfan: kasan, \xE7an\
-tan, asker kart\u0131n ve g\xFCn\xFCn \xF6nerileri. En \xFCstteki \u015Ferit s\u0131radaki ad\u0131m\u0131n\u0131 g\xF6sterir."),\u00E7("Her sekmenin \xFCst\xFCndeki soru i\u015Fareti o ekran\u0131n k\u0131sa yard\u0131m\u0131n\u0131 a\xE7\
-ar. G\xFCnl\xFCk g\xF6revler Hayat\u0131m \u2192 G\xF6revler'de; ayarlar ve geri bildirim Hayat\u0131m \u2192 Ayarlar'da.")],"hayat/gorevler":[\u00E7('Her g\xFCn d\xF6rt k\u0131sa g\xF6rev; biten g\xF6revin \xF6d\xFCl\xFCn\xFC "A\
-l" ile toplars\u0131n. Ka\xE7\u0131rman\u0131n cezas\u0131 yok.'),\u00E7("G\xF6revler seni oyunun bir k\xF6\u015Fesine g\xF6t\xFCr\xFCr; se\xE7ti\u011Fin yolun g\xF6revleri \xF6nce gelir. Al\u0131nan her g\xF6rev deneyim verir ve G\xF6rev Madaly\
-as\u0131'n\u0131 sayar.")],"hayat/egitim":[\u00E7("E\u011Fitim becerini y\xFCkseltir: bir beceri se\xE7, s\xFCre dolunca kendili\u011Finden biter."),\u00E7("Askerlik vuru\u015F g\xFCc\xFCn\xFC, \xFCretim i\u015Fteki verimi\
-, lojistik sevkiyat\u0131, y\xF6netim i\u015Fletmeyi, m\xFCzik besteyi etkiler. Yorgunluk s\xFCreyi uzat\u0131r; sa\u011Fl\u0131k oca\u011F\u0131 dinlendirir.")],"hayat/gunluk":[\u00E7("Ya\u015Fam g\xFCnl\xFC\u011F\xFCn\
-: yapt\u0131klar\u0131n burada birikir; ba\u015Fkalar\u0131 profilinde g\xF6r\xFCr."),\u00E7("\u0130stemedi\u011Fin sat\u0131r\u0131 gizleyebilirsin.")],"hayat/gorunum":[\u00E7("Fig\xFCr\xFCn\xFC burada giydir\
-irsin: sa\xE7, y\xFCz, beden ve k\u0131yafet; 3B \xF6nizleme."),\u00E7("K\u0131yafetler terziden, butikten ve ma\u011Fazadan gelir; \xFCniforma r\xFCtbeyle.")],"hayat/ayarlar":[\u00E7("Dil, g\xF6r\xFCn\xFCm (3\
-B ya da hafif), ses, t\xF6renler ve ba\u015Flang\u0131\xE7 rehberi burada."),\u00E7("Rehberli ba\u015Flang\u0131c\u0131 kapat\u0131rsan kilitli sistemler hemen a\xE7\u0131l\u0131r. Hesab\u0131n\u0131 kal\u0131c\u0131 yapmak ve silmek de burada.")],
-"sehir/sehir":[\u00E7("\u015Eehrin canl\u0131 maketi: i\u015Fletmeler, belediye, meydan. Binaya dokununca gidersin."),\u00E7("Gece ve g\xFCnd\xFCz ger\xE7ek saate g\xF6re. Yeni i\u015Fletmeler ve projeler \u015Fehirde g\xF6r\xFC\
-n\xFCr.")],"sehir/is":[\u00E7("Sistem i\u015Fi her zaman var: bir birim \xE7al\u0131\u015F, \xFCcret ve g\xFCnl\xFCk erzak tay\u0131n\u0131 al."),\u00E7("\u0130\u015Fletmelerin ilanlar\u0131 daha iyi \xF6der ama rekabe\
-tlidir. G\xFCnde en \xE7ok birka\xE7 birim; enerji ve yorgunlu\u011Fa bak.")],"sehir/pazar":[\u00E7("Pazar b\xFCt\xFCn d\xFCnyada ortak: ilandan al, \xE7antandakini ilanla sat."),\u00E7("Sat\u0131\u015F vergisi\
- \xFClkenin yasas\u0131na g\xF6re; ortak \xFClkelerde indirimli. Erzak enerjini, m\xFChimmat ve silah vuru\u015Funu etkiler.")],"sehir/uretim":[\u00E7("\u0130\u015Fletme kur, ilan ver, \xE7al\u0131\u015Fan \xFCretsin; mal\u0131 paz\
-arda sat ya da depola."),\u00E7("Kasaya kredi koy; re\xE7ete ve kalite \xFCretimi belirler. Sevkiyat ve depo \u015Eehrim \u2192 Depo'da.")],"sehir/golge":[\u00E7("G\xF6lge ekonomisi: ka\xE7ak\xE7\u0131l\u0131k, kara bor\
-sa, vurgun. Kazan\xE7 y\xFCksek, yakalanma riski var."),\u00E7("Yakalan\u0131rsan g\xF6zalt\u0131 ve sicil; kolluk ve mahkeme de oyuncular. Hesap ya\u015F\u0131 ve i\u015F birimi \u015Fartlar\u0131 sunucuda.")],
-"sehir/ev":[\u00E7("Evin: konfor keyfini y\xFCkseltir, e\u015Fya al\u0131p yerle\u015Ftirirsin, arkada\u015F davet edersin."),\u00E7("Ev partisi ve ziyaret i\xE7in arkada\u015Fl\u0131k gerekir. Mobilya pazardan ve\
- ma\u011Fazadan.")],"sehir/mekanlar":[\u00E7("Kahvehane, kul\xFCp, otel: i\xE7eri gir, sohbet et, \u0131smarla, oyun oyna."),\u00E7("Mek\xE2nlar oyuncular\u0131n; sahibi fiyat ve etkinlik belirler. Yak\u0131nl\u0131k b\
-asamaklar\u0131 burada ilerler.")],"sehir/yol":[\u00E7("Kom\u015Fu \u015Fehre yolculuk 15 dakika; var\u0131nca orada \xE7al\u0131\u015F\u0131r, sava\u015F\u0131r, al\u0131\u015Fveri\u015F yapars\u0131n."),
+tan, asker kart\u0131n ve g\xFCn\xFCn \xF6nerileri. En \xFCstteki \u015Ferit s\u0131radaki ad\u0131m\u0131n\u0131 g\xF6sterir."),\u00E7("G\xFCnl\xFCk hedeflerini G\xF6revler\u2019de g\xF6rebilirsin. Yard\u0131m i\xE7in telefo\
+ndan Ayarlar \u2192 Geri bildirim yolunu izle.")],"hayat/gorevler":[\u00E7('Her g\xFCn d\xF6rt k\u0131sa g\xF6rev; biten g\xF6revin \xF6d\xFCl\xFCn\xFC "Al" ile toplars\u0131n. Ka\xE7\u0131rman\u0131n cezas\u0131 yok.'),
+\u00E7("G\xF6revler seni oyunun bir k\xF6\u015Fesine g\xF6t\xFCr\xFCr; se\xE7ti\u011Fin yolun g\xF6revleri \xF6nce gelir. Al\u0131nan her g\xF6rev deneyim verir ve G\xF6rev Madalyas\u0131'n\u0131 sayar.")],
+"hayat/egitim":[\u00E7("E\u011Fitim becerini y\xFCkseltir: bir beceri se\xE7, s\xFCre dolunca kendili\u011Finden biter."),\u00E7("Askerlik vuru\u015F g\xFCc\xFCn\xFC, \xFCretim i\u015Fteki verimi, lojistik sevkiyat\u0131, y\xF6net\
+im i\u015Fletmeyi, m\xFCzik besteyi etkiler. Yorgunluk s\xFCreyi uzat\u0131r; sa\u011Fl\u0131k oca\u011F\u0131 dinlendirir.")],"hayat/gunluk":[\u00E7("Ya\u015Fam g\xFCnl\xFC\u011F\xFCn: yapt\u0131klar\u0131n burada birikir; ba\u015Fka\
+lar\u0131 profilinde g\xF6r\xFCr."),\u00E7("\u0130stemedi\u011Fin sat\u0131r\u0131 gizleyebilirsin.")],"hayat/gorunum":[\u00E7("Fig\xFCr\xFCn\xFC burada giydirirsin: sa\xE7, y\xFCz, beden ve k\u0131yafet; 3B \xF6nizleme."),
+\u00E7("K\u0131yafetler terziden, butikten ve ma\u011Fazadan gelir; \xFCniforma r\xFCtbeyle.")],"hayat/ayarlar":[\u00E7("Dil, g\xF6r\xFCn\xFCm (3B ya da hafif), ses, t\xF6renler ve ba\u015Flang\u0131\xE7 rehberi burada."),
+\u00E7("Rehberli ba\u015Flang\u0131c\u0131 kapat\u0131rsan kilitli sistemler hemen a\xE7\u0131l\u0131r. Hesab\u0131n\u0131 kal\u0131c\u0131 yapmak ve silmek de burada.")],"sehir/sehir":[\u00E7("\u015Eehrin\
+ canl\u0131 maketi: i\u015Fletmeler, belediye, meydan. Binaya dokununca gidersin."),\u00E7("Gece ve g\xFCnd\xFCz ger\xE7ek saate g\xF6re. Yeni i\u015Fletmeler ve projeler \u015Fehirde g\xF6r\xFCn\xFCr.")],
+"sehir/is":[\u00E7("Sistem i\u015Finde \xFCcret kazan. G\xFCnl\xFCk tay\u0131n, i\u015Fte harcad\u0131\u011F\u0131n erza\u011F\u0131 kar\u015F\u0131lar."),\u00E7("\u0130\u015Fletmelerin ilanlar\u0131 daha iyi \xF6der a\
+ma rekabetlidir. G\xFCnde en \xE7ok birka\xE7 birim; enerji ve yorgunlu\u011Fa bak.")],"sehir/pazar":[\u00E7("Pazar b\xFCt\xFCn d\xFCnyada ortak: ilandan al, \xE7antandakini ilanla sat."),\u00E7("Sat\u0131\
+\u015F vergisi \xFClkenin yasas\u0131na g\xF6re; ortak \xFClkelerde indirimli. Erzak enerjini, m\xFChimmat ve silah vuru\u015Funu etkiler.")],"sehir/uretim":[\u00E7("\u0130\u015Fletme kur, ilan ver, \xE7al\u0131\u015Fan \xFCre\
+tsin; mal\u0131 pazarda sat ya da depola."),\u00E7("Kasaya kredi koy; re\xE7ete ve kalite \xFCretimi belirler. Sevkiyat ve depo \u015Eehrim \u2192 Depo'da.")],"sehir/golge":[\u00E7("G\xF6lge ekonomisi: k\
+a\xE7ak\xE7\u0131l\u0131k, kara borsa, vurgun. Kazan\xE7 y\xFCksek, yakalanma riski var."),\u00E7("Yakalan\u0131rsan g\xF6zalt\u0131 ve sicil; kolluk ve mahkeme de oyuncular. Hesap ya\u015F\u0131 ve i\u015F birimi \u015Fartlar\u0131 sunuc\
+uda.")],"sehir/ev":[\u00E7("Evin: konfor keyfini y\xFCkseltir, e\u015Fya al\u0131p yerle\u015Ftirirsin, arkada\u015F davet edersin."),\u00E7("Ev partisi ve ziyaret i\xE7in arkada\u015Fl\u0131k gerekir. Mobilya paz\
+ardan ve ma\u011Fazadan.")],"sehir/mekanlar":[\u00E7("Kahvehane, kul\xFCp, otel: i\xE7eri gir, sohbet et, \u0131smarla, oyun oyna."),\u00E7("Mek\xE2nlar oyuncular\u0131n; sahibi fiyat ve etkinlik belirler. Ya\
+k\u0131nl\u0131k basamaklar\u0131 burada ilerler.")],"sehir/yol":[\u00E7("Kom\u015Fu \u015Fehre yolculuk 15 dakika; var\u0131nca orada \xE7al\u0131\u015F\u0131r, sava\u015F\u0131r, al\u0131\u015Fveri\u015F yapars\u0131n."),
 \u00E7("Ara\xE7lar yolculu\u011Fu k\u0131salt\u0131r. S\u0131n\u0131r kap\u0131s\u0131nda g\xFCmr\xFCk var; ka\xE7ak malla ge\xE7mek risklidir."),\u00E7("Yeni oyunda telefonun Harita's\u0131nda D\xFCnya: \u015Fehr\
 e dokun, bileti g\xF6r, yola \xE7\u0131k; yolculu\u011Fu istasyondan izlersin.")],"sehir/belediye":[\u00E7("Belediye: ba\u015Fkan, b\xFCt\xE7e ve \u015Fehir projeleri; seviye y\xFCkseldik\xE7e konut ve imk\xE2n artar."),
 \u00E7("Belediye ba\u015Fkan\u0131 se\xE7imle gelir; projeler b\xFCt\xE7eden \xF6denir.")],"sehir/insaat":[\u00E7("\u0130n\u015Faat: belediye projelerinin ihaleleri ve \u015Fantiyeler; in\u015Faat \u015Firketin teklif verir, \
@@ -10723,7 +10721,7 @@ amu sto\u011Fu."),\u00E7("Maliye Bakan\u0131 bir \u015Fehre ya da bir \xFCr\xFCn
 "Parti: kat\u0131l ya da kur; aday listeleri, ittifak, miting, parti i\xE7i se\xE7im, parti sohbeti."),\u00E7("Partisiz de oy verirsin; aday olmak i\xE7in parti gerekir."),\u00E7("Partinin rengini ba\u015F\
 kan\u0131 se\xE7er; se\xE7imde, mecliste ve \u015Fehirde o renk g\xF6r\xFCn\xFCr.")],"ulke/miting":[\u00E7("Miting: se\xE7im kampanyas\u0131nda partiler meydanda halka seslenir; kat\u0131l, keyfin arts\u0131n."),
 \u00E7("Kimin kat\u0131ld\u0131\u011F\u0131 gizlidir, yaln\u0131z say\u0131 g\xF6r\xFCn\xFCr; mitingi parti ba\u015Fkan\u0131 ya da ba\u015Fkan aday\u0131 a\xE7ar.")],"ulke/cephe":[\u00E7("Cephe: s\xFCre\
-n sava\u015Fta sahaya dokunarak vur; enerji, m\xFChimmat ve lojistik gerekir."),\u00E7("Tatbikat \xFCcretsiz ve risksiz; ilk tatbikat sava\u015F\u0131 a\xE7ar. Vuru\u015F g\xFCc\xFC askerlik, silah ve r\xFCtbeden."),
+n sava\u015Fta sahaya dokunarak vur; enerji, m\xFChimmat ve lojistik gerekir."),\u00E7("Tatbikat \xFCcretsiz ve risksiz. \u0130lk be\u015F ad\u0131m\u0131 tamamlad\u0131\u011F\u0131nda kazanmasan da sava\u015F a\xE7\u0131l\u0131r."),
 \u00E7('Yeni oyunda Cephe k\u0131\u015Flad\u0131r: panoda \xFClkenin seferleri; "Cepheye gir" ile her dakika birli\u011Fini bir kanada yerle\u015Ftir, sald\u0131r\u0131 emrini dakika bitmeden ver.')],
 "ulke/birlik":[\u00E7("Asker\xEE birlik: kur ya da kat\u0131l; birlik deposu ve kasas\u0131 cepheyi besler."),\u00E7("Birlik komutan\u0131 ikmal ve plan yapar; katk\u0131lar madalya sayar.")],"ulke/di\
 plomasi":[\u00E7("Diplomasi: sald\u0131rmazl\u0131k, bar\u0131\u015F, i\u015Fbirli\u011Fi; ba\u015Fkan ya da D\u0131\u015Fi\u015Fleri Bakan\u0131 teklif eder, meclis onaylar."),\u00E7("El\xE7ilik kanal\u0131 \
@@ -10752,34 +10750,35 @@ a\u015Flang\u0131\xE7")}</p><h2 class="b2">${ikon("lock")} ${esc(s.ad)} ${\u00E7
 y \u015Fimdi a\xE7\u0131ls\u0131n m\u0131?"),govde:`<p class="aciklama">${\u00E7("Kilitli sistemlerin hepsi hemen a\xE7\u0131l\u0131r: sava\u015F, parti, i\u015Fletme, g\xF6lge, kul\xFCp, m\xFCzik grubu. \u0130lk g\xFCn yolu ve g\xFCnl\xFCk g\xF6rev\
 ler kal\u0131r. Ayarlar'dan yeniden a\xE7abilirsin.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Hepsini a\xE7"),sinif:"altin",ikon:"lock-open",is:async()=>{try{await ayarla({p_guided:!1}),tost(
 \u00E7("Rehberli ba\u015Flang\u0131\xE7 kapand\u0131; b\xFCt\xFCn sistemler a\xE7\u0131k."),"lock-open"),Kabuk.git(Kabuk.etkin,{gecmis:!1})}catch(e){tost(hataMetni(e),"circle-alert")}}}]})}async function ayarla(args){
-const s=await Sunucu.cagir("onboarding_set",args);return Durum.v.ozet&&(Durum.v.ozet.onboarding=s,Durum.yay("ozet",Durum.v.ozet)),await Durum.ozet().catch(()=>{}),typeof Konusma=="object"&&Konusma.ozetYukle().
-catch(()=>{}),s}function adimaGit(step){const a=ADIM[step];a&&(a.is?a.is():eylemeGit(a.git,step,{parmak:!0}))}const EYLEM={job:["#sistem-is"],market:["#pazar-ilanlar [data-al]","#pazar-ilanlar [data-d\
-evlet-deposu]"],drill:["#tb-basla"],friend:["[data-kabul]","#ara-form"],post:["#paylas-form"],board:["#oyunlar-kahvehane"],sell:["#sat-form","#pazar-satis"],party:["#parti-kur"],unit:["#birlik-kur-kar\
-t"],company:["#isletme-kur"],band:["#muzik-kur-kart"],train:["[data-beceri]"],vote:["[data-oy-ver]"],war:["#cephe-kampanyalar"]};let parmakBirak=null;function parmakGoster(el,yeniden=null){parmakBirak?.();
-const p=document.createElement("span");p.className="eylem-parmak",p.setAttribute("aria-hidden","true"),p.innerHTML=ikon("mouse-pointer-click"),document.body.appendChild(p);const yerlestir=()=>{if(!el.
-isConnected&&yeniden){const y=yeniden();y&&y!==el&&(el.removeEventListener("click",birak),el=y,el.classList.add("eylem-isaret","eylem-isaret-uzun"),el.addEventListener("click",birak))}if(!el.isConnected||
-!el.getClientRects().length){birak();return}const r=el.getBoundingClientRect();p.style.left=`${Math.round(Math.min(innerWidth-40,r.left+Math.min(r.width*.72,r.width-10)))}px`,p.style.top=`${Math.round(
-r.top+r.height*.55)}px`},izle=setInterval(yerlestir,200),sure2=setTimeout(()=>birak(),9e3);function birak(){clearInterval(izle),clearTimeout(sure2),p.remove(),el.classList.remove("eylem-isaret","eylem\
--isaret-uzun"),el.removeEventListener("click",birak),parmakBirak===birak&&(parmakBirak=null)}el.addEventListener("click",birak),yerlestir(),parmakBirak=birak}function isaretle(seciciler,{parmak=!1}={}){
-const kap=$("#icerik");for(const s of seciciler??[]){const el=kap?$(s,kap):null;if(!el||!el.getClientRects().length)continue;el.classList.add("eylem-isaret");const uzun=el.getBoundingClientRect().height>
-innerHeight*.6;return el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:uzun?"start":"center"}),el.matches("button:not([disabled]), a[href]")&&el.focus({preventScroll:!0}),parmak&&!uzun?(el.
-classList.add("eylem-isaret-uzun"),parmakGoster(el,()=>$(s,$("#icerik")??document))):setTimeout(()=>el.classList.remove("eylem-isaret"),2600),el}return null}async function eylemeGit(rota,anahtar,secenek={}){
+const s=await Sunucu.cagir("onboarding_set",args);return Durum.v.ozet&&(Durum.v.ozet.onboarding=s,Durum.yay("ozet",Durum.v.ozet)),typeof Hamle=="object"&&await Hamle.islemSonrasi(),await Durum.ozet().
+catch(()=>{}),typeof Konusma=="object"&&Konusma.ozetYukle().catch(()=>{}),s}function adimaGit(step){const a=ADIM[step];a&&(a.is?a.is():eylemeGit(a.git,step,{parmak:!0}))}const EYLEM={job:["#sistem-is"],
+market:["#pazar-ilanlar [data-al]","#pazar-ilanlar [data-devlet-deposu]"],drill:["#tb-basla"],friend:["[data-kabul]","#ara-form"],post:["#paylas-form"],board:["#oyunlar-kahvehane"],sell:["#sat-form","\
+#pazar-satis"],party:["#parti-kur"],unit:["#birlik-kur-kart"],company:["#isletme-kur"],band:["#muzik-kur-kart"],train:["[data-beceri]"],vote:["[data-oy-ver]"],war:["#cephe-kampanyalar"]};let parmakBirak=null;
+function parmakGoster(el,yeniden=null){parmakBirak?.();const p=document.createElement("span");p.className="eylem-parmak",p.setAttribute("aria-hidden","true"),p.innerHTML=ikon("mouse-pointer-click"),document.
+body.appendChild(p);const yerlestir=()=>{if(!el.isConnected&&yeniden){const y=yeniden();y&&y!==el&&(el.removeEventListener("click",birak),el=y,el.classList.add("eylem-isaret","eylem-isaret-uzun"),el.addEventListener(
+"click",birak))}if(!el.isConnected||!el.getClientRects().length){birak();return}const r=el.getBoundingClientRect();p.style.left=`${Math.round(Math.min(innerWidth-40,r.left+Math.min(r.width*.72,r.width-
+10)))}px`,p.style.top=`${Math.round(r.top+r.height*.55)}px`},izle=setInterval(yerlestir,200),sure2=setTimeout(()=>birak(),9e3);function birak(){clearInterval(izle),clearTimeout(sure2),p.remove(),el.classList.
+remove("eylem-isaret","eylem-isaret-uzun"),el.removeEventListener("click",birak),parmakBirak===birak&&(parmakBirak=null)}el.addEventListener("click",birak),yerlestir(),parmakBirak=birak}function isaretle(seciciler,{
+parmak=!1}={}){const kap=$("#icerik");for(const s of seciciler??[]){const el=kap?$(s,kap):null;if(!el||!el.getClientRects().length)continue;el.classList.add("eylem-isaret");const uzun=el.getBoundingClientRect().
+height>innerHeight*.6;return el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:uzun?"start":"center"}),el.matches("button:not([disabled]), a[href]")&&el.focus({preventScroll:!0}),parmak&&
+!uzun?(el.classList.add("eylem-isaret-uzun"),parmakGoster(el,()=>$(s,$("#icerik")??document))):setTimeout(()=>el.classList.remove("eylem-isaret"),2600),el}return null}async function eylemeGit(rota,anahtar,secenek={}){
 return await Kabuk.git(rota),Kabuk.etkin!==rota?null:isaretle(EYLEM[anahtar],secenek)}const GOREV_YER={work_unit:["sehir/is","job"],train_session:["hayat/egitim","train"],square_post:["meydan/akis","p\
 ost"],square_applaud:["meydan/akis"],chat_country:["sohbet:ulke"],friend_add:["meydan/arkadas","friend"],travel:["sehir/yol"],venue_order:["sehir/mekanlar"],venue_treat:["sehir/mekanlar"],board_game:[
 "sehir/oyunlar","board"],hobby_session:["hayat/hobiler"],city_event:["sehir/etkinlikler"],lesson:["hayat/dersler"],clinic:["sehir/saglik"],home_party:["sehir/ev"],video_watch:["meydan/akis"],comment:[
 "meydan/akis"],gym_session:["sehir/spor"],supply_buy:["sehir/pazar","market"],war_hits:["ulke/cephe","war"],unit_pledge:["ulke/birlik"],football_match:["sehir/futbol"],market_buy:["sehir/pazar","marke\
 t"],market_sell:["sehir/pazar","sell"],company_work:["sehir/uretim"],shipment:["sehir/depo"],petition_sign:["ulke/hareket"],party_chat:["sohbet:parti"],concert_ticket:["sehir/sahne"],band_rehearsal:["\
-hayat/muzik"],stream_watch:["meydan/akis"],black_market:["sehir/golge"]};function goreveGit(key){const y=GOREV_YER[key];return y?y[0].startsWith("sohbet:")?(typeof Konusma=="object"&&Konusma.ac(y[0].slice(
-7)),null):eylemeGit(y[0],y[1]):null}async function profilKartlari(){let s=null;try{s=await(typeof Hamle=="object"?Hamle.oku(!0):Sunucu.cagir("onboarding"))}catch(e){return e.kod!=="API_MISSING"&&console.
-error(e),{html:"",bagla(){}}}Durum.v.ozet&&(Durum.v.ozet.onboarding={...Durum.v.ozet.onboarding??{},...s,today:void 0,next_goals:void 0});const sira=s.step_order??[],yapilan=s.steps??{},sonraki=s.next_step,
-hedefler=s.completed?(s.next_goals??[]).filter(x=>HEDEF[x.key]).map(x=>({...HEDEF[x.key],key:x.key})):[],biten=sira.filter(k=>yapilan[k]).length,hamle=typeof Hamle=="object"?Hamle.liste(s)[0]??null:null,
-ciplerHtml=h=>h?.odul?.length?`<span class="ilk-serit-odul">${h.odul.map(x=>`<span class="cip altin-cip">${esc(x)}</span>`).join("")}</span>`:"",serit=!s.completed&&ADIM[sonraki]?seritHtml({ust:\u00E7(
-"\u0130lk g\xFCn yolu \xB7 {n}/{toplam}",{n:biten,toplam:sira.length}),a:ADIM[sonraki],veri:`data-adim="${esc(sonraki)}" data-hamle="${esc(hamle?.anahtar??"")}"`,oran:biten/Math.max(1,sira.length),dugme:`\
-<button class="dugme altin" type="button" data-adim-git="${esc(sonraki)}">${\u00E7("Ba\u015Fla")}</button>`,ek:ciplerHtml(hamle)}):hamle?.tur==="hedef"?seritHtml({ust:\u00E7("S\u0131radaki hedef"),a:hamle,
-veri:`data-hedef="${esc(hamle.key)}" data-hamle="${esc(hamle.anahtar)}"`,dugme:`<button class="dugme altin" type="button" data-hedef-git="${esc(hamle.key)}">${\u00E7("Git")}</button>`}):hamle?seritHtml(
-{ust:hamle.ust,a:hamle,veri:`data-hamle="${esc(hamle.anahtar)}" data-tur="${esc(hamle.tur)}"`,dugme:`<button class="dugme altin" type="button" data-hamle-git>${hamle.tur==="hazir"?\u00E7("Al"):\u00E7(
-"Git")}</button>`,ek:ciplerHtml(hamle)}):"",bugun=(s.today??[]).filter(x=>!(serit&&x.key==="first_day")).map(x=>({...ONERI[x.key]?.(x)??{ad:x.key,ik:"sparkles"},x})),yolHtml=s.completed?`<section clas\
-s="kart" id="ilk-gun-karti" data-tamam="1">
+hayat/muzik"],stream_watch:["meydan/akis"],black_market:["sehir/golge"]};function goreveGit(key){const y=GOREV_YER[key];return y?y[0].startsWith("sohbet:")?(typeof Telefon=="object"&&Telefon.acik&&Telefon.
+kapat(),typeof Konusma=="object"&&Konusma.ac(y[0].slice(7)),!0):eylemeGit(y[0],y[1]):null}async function profilKartlari(){let s=null;try{s=await(typeof Hamle=="object"?Hamle.oku(!0):Sunucu.cagir("onbo\
+arding"))}catch(e){return e.kod!=="API_MISSING"&&console.error(e),{html:"",bagla(){}}}Durum.v.ozet&&(Durum.v.ozet.onboarding={...Durum.v.ozet.onboarding??{},...s,today:void 0,next_goals:void 0});const hamle=typeof Hamle==
+"object"?Hamle.liste(s)[0]??null:null,zincir=hamle?.anahtar.startsWith("zincir:"),adimlar=zincir?Hamle.ZINCIR:ADIM,sira=zincir?s.chain:s.step_order??[],yapilan=(zincir?s.chain_steps:s.steps)??{},sonraki=zincir?
+hamle.key:s.next_step,hedefler=s.completed&&!zincir?(s.next_goals??[]).filter(x=>HEDEF[x.key]).map(x=>({...HEDEF[x.key],key:x.key})):[],biten=sira.filter(k=>yapilan[k]).length,ciplerHtml=h=>h?.odul?.length?
+`<span class="ilk-serit-odul">${h.odul.map(x=>`<span class="cip altin-cip">${esc(x)}</span>`).join("")}</span>`:"",serit=zincir||!s.completed&&ADIM[sonraki]?seritHtml({ust:hamle?.ust??\u00E7("\u0130lk g\xFCn \
+yolu \xB7 {n}/{toplam}",{n:biten,toplam:sira.length}),a:hamle??ADIM[sonraki],veri:`data-adim="${esc(sonraki)}" data-hamle="${esc(hamle?.anahtar??"")}"`,oran:hamle?.oran??biten/Math.max(1,sira.length),
+dugme:`<button class="dugme altin" type="button" data-adim-git="${esc(sonraki)}">${\u00E7("Ba\u015Fla")}</button>`,ek:ciplerHtml(hamle)}):hamle?.tur==="hedef"?seritHtml({ust:\u00E7("S\u0131radaki hedef"),
+a:hamle,veri:`data-hedef="${esc(hamle.key)}" data-hamle="${esc(hamle.anahtar)}"`,dugme:`<button class="dugme altin" type="button" data-hedef-git="${esc(hamle.key)}">${\u00E7("Git")}</button>`}):hamle?
+seritHtml({ust:hamle.ust,a:hamle,veri:`data-hamle="${esc(hamle.anahtar)}" data-tur="${esc(hamle.tur)}"`,dugme:`<button class="dugme altin" type="button" data-hamle-git>${hamle.tur==="hazir"?\u00E7("Al"):
+\u00E7("Git")}</button>`,ek:ciplerHtml(hamle)}):"",bugun=(s.today??[]).filter(x=>!(serit&&x.key==="first_day")).map(x=>({...ONERI[x.key]?.(x)??{ad:x.key,ik:"sparkles"},x})),yolHtml=s.completed&&!zincir?
+`<section class="kart" id="ilk-gun-karti" data-tamam="1">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("\u0130lk g\xFCn yolu")}</p><h2 class="b2">${\u00E7("Tamamland\u0131")}</h2></div><span class="ik-kutu">${ikon("badge-check")}</span></d\
 iv>
         <p class="aciklama">${s.reward_at?\u00E7("\xD6d\xFCl\xFCn verildi: {kr} kredi ve {xp} deneyim; vitrinde \u0130lk G\xFCn Ni\u015Fan\u0131.",{kr:kr(s.reward_cr??0),xp:Number(s.reward_xp??0)}):\u00E7(
@@ -10792,23 +10791,23 @@ iv>
             <button class="dugme kucuk-d" type="button" data-hedef-git="${h.key}">${\u00E7("Git")}</button></li>`).join("")}</ol>`:""}
         <div class="oneri-dugmeler"><button class="dugme ikincil kucuk-d" type="button" data-git="hayat/gorevler">${ikon("list-checks")}${\u00E7("G\xFCn\xFCn g\xF6revleri")}</button></div></section>`:
 `<section class="kart" id="ilk-gun-karti">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("\u0130lk g\xFCn yolu")}</p><h2 class="b2">${\u00E7("Be\u015F ad\u0131mda oyuna gir")}</h2></div><span class="ik-kutu">${ikon("route")}<\
-/span></div>
-        <p class="aciklama">${\u00E7("S\u0131rayla, her ad\u0131mda tek d\xFC\u011Fme. Hepsi bitince {kr} kredi, {xp} deneyim ve \u0130lk G\xFCn Ni\u015Fan\u0131.",{kr:kr(s.reward_cr??0),xp:Number(s.reward_xp??
-0)})}</p>
-        <ol class="ilk-adimlar">${sira.map(k=>{const a=ADIM[k],bitti=!!yapilan[k],simdi=k===sonraki;return`<li class="ilk-adim ${bitti?"bitti":simdi?"simdi":"sonra"}" data-adim="${k}">
+        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("\u0130lk g\xFCn yolu")}</p><h2 class="b2">${zincir?esc(hamle.ust):\u00E7("Be\u015F ad\u0131mda oyuna gir")}</h2></div><span class="ik-k\
+utu">${ikon("route")}</span></div>
+        <p class="aciklama">${s.reward_at?\u00E7("\u0130lk g\xFCn \xF6d\xFCl\xFCn\xFC ald\u0131n. Kalan ad\u0131mlar\u0131 oyunu tan\u0131mak i\xE7in yapabilirsin."):\u00E7("S\u0131rayla, her ad\u0131mda tek d\xFC\
+\u011Fme. Hepsi bitince {kr} kredi, {xp} deneyim ve \u0130lk G\xFCn Ni\u015Fan\u0131.",{kr:kr(s.reward_cr??0),xp:Number(s.reward_xp??0)})}</p>
+        <ol class="ilk-adimlar">${sira.map(k=>{const a=adimlar[k],bitti=!!yapilan[k],simdi=k===sonraki;return a?`<li class="ilk-adim ${bitti?"bitti":simdi?"simdi":"sonra"}" data-adim="${k}">
             <span class="ozet-ikon" style="background:var(--orman-acik);color:var(--orman)">${ikon(bitti?"check":a.ik)}</span>
             <span><b>${esc(a.ad)}</b><span class="kucuk">${esc(a.ne)}</span></span>
             ${bitti?`<span class="cip yesil">${\u00E7("Bitti")}</span>`:simdi?`<button class="dugme kucuk-d altin" type="button" data-adim-git="${k}">${\u00E7("Ba\u015Fla")}</button>`:`<span class="ci\
-p">${\u00E7("S\u0131rada")}</span>`}</li>`}).join("")}</ol></section>`;return{html:`<section class="kart" id="bugun-karti">
+p">${\u00E7("S\u0131rada")}</span>`}</li>`:""}).join("")}</ol></section>`;return{html:`<section class="kart" id="bugun-karti">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Bug\xFCn ne yapmal\u0131y\u0131m?")}</p><h2 class="b2">${bugun.length?\u00E7("{n} \xF6neri",{n:bugun.length}):\u00E7("Her \u015Fey yolunda")}\
 </h2></div><span class="ik-kutu">${ikon("lightbulb")}</span></div>
         ${bugun.length?`<div class="yigin">${bugun.map((o,i)=>`<button class="oneri-satir" type="button" data-oneri="${i}">${ikon(o.ik)}<span>${esc(o.ad)}</span>${ikon("chevron-right")}</button>`).join(
-"")}</div>`:`<p class="bos">${\u00E7("\u015Eimdilik \xF6neri yok; keyfine bak, meydana u\u011Fra.")}</p>`}</section>`+yolHtml,serit,s,bagla(kap){for(const b of $$("[data-adim-git]",kap))b.onclick=()=>adimaGit(
-b.dataset.adimGit);for(const b of $$("[data-hedef-git]",kap))b.onclick=()=>{const h=HEDEF[b.dataset.hedefGit];h&&eylemeGit(h.git,b.dataset.hedefGit,{parmak:b.closest("#ilk-serit")!==null})};for(const b of $$(
-"[data-hamle-git]",kap))b.onclick=()=>{hamle&&Hamle.yap(hamle)};for(const b of $$("[data-oneri]",kap))b.onclick=()=>{const o=bugun[Number(b.dataset.oneri)];o.is?o.is():eylemeGit(o.git,o.x?.key)};for(const b of $$(
-"#ilk-gun-karti [data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git)}}}function seritHtml({ust,a,veri:veri2,dugme,oran=null,ek=""}){return`<section class="ilk-serit" id="ilk-serit" ${veri2} aria-la\
-bel="${esc(ust)}">
+"")}</div>`:`<p class="bos">${\u00E7("\u015Eimdilik \xF6neri yok; keyfine bak, meydana u\u011Fra.")}</p>`}</section>`+yolHtml,serit,s,bagla(kap){for(const b of $$("[data-adim-git]",kap))b.onclick=()=>hamle?.
+tur==="adim"?Hamle.yap(hamle):adimaGit(b.dataset.adimGit);for(const b of $$("[data-hedef-git]",kap))b.onclick=()=>{const h=HEDEF[b.dataset.hedefGit];h&&eylemeGit(h.git,b.dataset.hedefGit,{parmak:b.closest(
+"#ilk-serit")!==null})};for(const b of $$("[data-hamle-git]",kap))b.onclick=()=>{hamle&&Hamle.yap(hamle)};for(const b of $$("[data-oneri]",kap))b.onclick=()=>{const o=bugun[Number(b.dataset.oneri)];o.
+is?o.is():eylemeGit(o.git,o.x?.key)};for(const b of $$("#ilk-gun-karti [data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git)}}}function seritHtml({ust,a,veri:veri2,dugme,oran=null,ek=""}){return`<se\
+ction class="ilk-serit" id="ilk-serit" ${veri2} aria-label="${esc(ust)}">
       <span class="ozet-ikon">${ikon(a.ik)}</span>
       <span class="ilk-serit-yazi"><span class="ust-yazi">${esc(ust)}</span><b>${esc(a.ad)}</b><span class="kucuk">${esc(a.ne)}</span>${ek}</span>
       ${dugme}${oran==null?"":`<span class="ilk-serit-cubuk" aria-hidden="true"><i style="width:${Math.round(oran*100)}%"></i></span>`}</section>`}function rolSec({ilk=!1}={}){const secili=durum()?.role??
@@ -10842,81 +10841,87 @@ dim-hamle]",perde):[])b.onclick=()=>{const h=hamleler[Number(b.dataset.yardimHam
 const b=document.createElement("button");b.id="yardim-dugme",b.type="button",b.className="yardim-dugme",b.setAttribute("aria-label",\u00E7("Yard\u0131m ve ipucu")),b.title=\u00E7("Yard\u0131m ve ipucu"),
 b.innerHTML=ikon("circle-question-mark"),b.onclick=yardimAc,$("#uygulama")?.appendChild(b)}return{ROL,ADIM,HEDEF,SISTEM,EYLEM,GOREV_YER,adimaGit,eylemeGit,goreveGit,isaretle,kilitli,rotaKilidi,kilitKarti,
 kilitIcerik,kilitBagla,rehberiKapatSor,ayarla,profilKartlari,rolSec,rolSorusu,ekranAcildi,yardimDugmesi,yardimAc,acilisMetni}})();Kabuk.gecikmeli("hayat/gorevler","ek_98zc_rehber");const Hamle=(()=>{const SAKLA="\
-civora.hamle";let veri2=null,an=0,suren=null,kusak=null,zaman=null,kurulu=!1,sonAnahtar=null;const dinleyiciler=new Set,acik=()=>{try{return localStorage.getItem(SAKLA)!=="kapali"}catch{return!0}};function ayarla(x){
-try{localStorage.setItem(SAKLA,x?"acik":"kapali")}catch{}hapCiz()}function oku(taze=!1){const k=Sunucu.Giris.kusak;if(!taze&&veri2&&kusak===k&&Date.now()-an<6e4)return Promise.resolve(veri2);if(suren&&
-suren.k===k)return suren.p;const p=Sunucu.cagir("onboarding").then(s=>(k!==Sunucu.Giris.kusak||(veri2=s,an=Date.now(),kusak=k,Durum.v.ozet&&(Durum.v.ozet.onboarding={...Durum.v.ozet.onboarding??{},...s,
-today:void 0,next_goals:void 0}),yay()),s)).finally(()=>{suren?.p===p&&(suren=null)});return suren={k,p},p}function birazdanTazele(ms=2500){clearTimeout(zaman),zaman=setTimeout(()=>{zaman=null,kurulu&&
-oku(!0).catch(()=>{})},ms)}function yay(){hapCiz();for(const f of dinleyiciler)try{f(veri2)}catch(e){console.error(e)}}const ONERI={mission:x=>x.ready?{ad:\u00E7("G\xF6revin bitti: \xF6d\xFCl\xFCn\xFC al"),
-ne:\u00E7('Hayat\u0131m \u2192 G\xF6revler: "{ad}" g\xF6revinin \xF6d\xFCl\xFC seni bekliyor.',{ad:\u00E7v(x.title??"")}),ik:"gift",git:"hayat/gorevler",secici:`[data-gorev-al="${CSS.escape(String(x.mission??
-""))}"]`,odul:x.xp?[\u00E7("+{n} deneyim",{n:Number(x.xp)})]:[],hazir:!0}:{ad:\u00E7("G\xFCn\xFCn g\xF6revi: {ad}",{ad:\u00E7v(x.title??"")}),ne:\u00E7("Bitirince Hayat\u0131m \u2192 G\xF6revler'den \xF6d\xFCl\xFCn\xFC al\u0131rs\u0131\
-n."),ik:"list-checks",is:()=>Rehber.goreveGit(x.mission)??Kabuk.git("hayat/gorevler"),git:Rehber.GOREV_YER[x.mission]?.[0]?.startsWith("sohbet:")?null:Rehber.GOREV_YER[x.mission]?.[0]??"hayat/gorevler",
-odul:x.xp?[\u00E7("+{n} deneyim",{n:Number(x.xp)})]:[]},vote:()=>({ad:\u00E7("Oylama a\xE7\u0131k: oyunu ver"),ne:\u00E7("\xDClkem \u2192 Se\xE7im: oyun gizlidir; sonu\xE7lar se\xE7im gecesinde a\xE7\u0131klan\u0131r."),
-ik:"vote",git:"ulke/secim",kod:"vote"}),war:()=>({ad:\u00E7("Enerjin dolu: cepheye git"),ne:\u00E7("\xDClkenin sava\u015F\u0131 s\xFCr\xFCyor; her vuru\u015F \xFClkene g\xFC\xE7 katar, sana deneyim kazand\u0131r\u0131r."),
-ik:"swords",git:"ulke/cephe",kod:"war"}),job:()=>({ad:\u00E7("Bir i\u015Fe ba\u015Fla"),ne:\u00E7("\u015Eehrim \u2192 \xC7al\u0131\u015F: sistem i\u015Finde \xE7al\u0131\u015F; \xFCcret ve g\xFCnl\xFCk erzak tay\u0131n\u0131 kazan."),
-ik:"briefcase-business",git:"sehir/is",kod:"job",odul:[\u00E7("\xFCcret"),\u00E7("erzak")]}),train:()=>({ad:\u00E7("Bir beceri \xE7al\u0131\u015F"),ne:\u00E7("Hayat\u0131m \u2192 E\u011Fitim: s\xFCre dolunca becerin y\xFC\
-kselir; vuru\u015F g\xFCc\xFCn ve verimin artar."),ik:"graduation-cap",git:"hayat/egitim",kod:"train"})},ZINCIR={job:{ad:\u00E7("\u0130lk vardiyan: at\xF6lyede \xE7al\u0131\u015F"),ne:\u00E7("At\xF6lyede\
- sistem i\u015Fine ba\u015Fla: \xC7eki\xE7'i kendin oyna ya da karakterin oynas\u0131n."),ik:"hammer",git:"sehir/is",secici:"#sistem-is"},boutique:{ad:\u00E7("Butikten kendine bir \u015Fey al"),ne:\u00E7(
-"Buti\u011Fin raf\u0131nda haz\u0131r giysiler var: aynada dene, be\u011Fenince al ve giy."),ik:"shopping-bag",git:"sehir/butik",secici:"#butik-raf [data-raf-dene]"},penalty:{ad:\u00E7("Hal\u0131 sahada pe\
-nalt\u0131 antrenman\u0131"),get ne(){return \u00E7("{ad} seni bekliyor: \xFC\xE7 at\u0131\u015F, kaleye dokun ve ni\u015Fan al.",{ad:REHBER.ece.kisa})},ik:"goal",git:"sehir/futbol",secici:"#penalti-a\
-c"},phone:{ad:\u00E7("Telefonuna bak: yeni mesaj\u0131n var"),ne:\u00E7("Mahalle tak\u0131m\u0131n\u0131n kaptan\u0131 yazd\u0131. Telefonu a\xE7, Mesajlar'a bak."),ik:"message-circle",is:()=>typeof Telefon==
-"object"?Telefon.ac({uygulama:"mesajlar",konu:"kaptan"}):null},home:{ad:\u00E7("Evine git, e\u015Fyalar\u0131n\u0131 yerle\u015Ftir"),ne:\u00E7("Evim'de D\xFCzenle'ye dokun; e\u015Fyalar\u0131 yerle\u015Ftir ve kaydet.\
- Rahat ev keyfi art\u0131r\u0131r."),ik:"house",git:"sehir/ev",secici:"#oda-duzenle"},venue:{ad:\u00E7("Kahvehanede birine \xE7ay \u0131smarla"),ne:\u00E7("Meydandaki kahvehaneye gir; birine \xE7ay \u0131smar\
-la ya da kendine s\xF6yle."),ik:"coffee",git:"sehir/mekan",kapi:"kahvehane",secici:'[data-mekan-kalem="cay"]'}},zincirde=s=>Array.isArray(s?.chain)&&s.guided_active!==!1&&!s.chain_completed&&!!ZINCIR[s.
-chain_next],SIRA=["adim","hazir","hedef","vote","war","job","mission","train"];function liste(s){if(!s)return[];const l=[],sira=s.step_order??[],yapilan=s.steps??{};if(zincirde(s)){const zs=s.chain,zy=s.
-chain_steps??{},a=ZINCIR[s.chain_next],biten=zs.filter(k=>zy[k]).length,puan2=s.reward_at?0:Number(s.chain_units?.[s.chain_next]??0)*Number(s.chain_xp_unit??0),son=zs.filter(k=>!zy[k]).length===1&&!s.
-reward_at&&Number(s.reward_cr);l.push({tur:"adim",anahtar:"zincir:"+s.chain_next,key:s.chain_next,ad:a.ad,ne:a.ne,ik:a.ik,git:a.git??null,kod:s.chain_next,secici:a.secici??null,is:a.is??null,kapi:a.kapi??
-null,ust:\u00E7("\u0130lk g\xFCn \xB7 {n}/{toplam}",{n:biten,toplam:zs.length}),oran:biten/Math.max(1,zs.length),odul:[...puan2?[\u00E7("+{n} deneyim",{n:puan2})]:[],...son?[\u00E7("\u0130lk g\xFCn \xF6d\xFCl\xFC: {kr\
-} kredi",{kr:kr(Number(s.reward_cr))})]:[]]})}else if(!s.completed&&Rehber.ADIM[s.next_step]){const biten=sira.filter(k=>yapilan[k]).length,a=Rehber.ADIM[s.next_step];l.push({tur:"adim",anahtar:"adim:"+
-s.next_step,key:s.next_step,ad:a.ad,ne:a.ne,ik:a.ik,git:a.git??null,kod:s.next_step,is:a.is?()=>Rehber.adimaGit(s.next_step):null,ust:\u00E7("\u0130lk g\xFCn yolu \xB7 {n}/{toplam}",{n:biten,toplam:sira.
-length}),oran:biten/Math.max(1,sira.length),odul:s.reward_cr?[\u00E7("Yolun sonunda {kr} kredi",{kr:kr(s.reward_cr)}),\u00E7("+{n} deneyim",{n:Number(s.reward_xp??0)})]:[]})}for(const x of s.today??[]){
-if(x.key==="first_day"||!ONERI[x.key])continue;const o=ONERI[x.key](x),tur=x.key==="mission"&&x.ready?"hazir":x.key;l.push({tur,anahtar:tur+":"+(x.mission??""),key:x.key,x,ust:tur==="hazir"?\u00E7("\xD6d\
-\xFCl\xFCn haz\u0131r"):\u00E7("S\u0131radaki hamle"),odul:[],...o})}if(s.completed&&!zincirde(s))for(const g of s.next_goals??[]){const h=Rehber.HEDEF[g.key];h&&l.push({tur:"hedef",anahtar:"hedef:"+g.
-key,key:g.key,ad:h.ad,ne:h.ne,ik:h.ik,git:h.git,kod:g.key,ust:\u00E7("S\u0131radaki hedef"),odul:[]})}return l.map((h,i)=>({h,i})).sort((a,b)=>SIRA.indexOf(a.h.tur)-SIRA.indexOf(b.h.tur)||a.i-b.i).map(
-x=>x.h)}const ilk=()=>liste(veri2)[0]??null;async function yap(h){if(!h)return null;if(h.is)return h.is();if(h.secici){const mekan=h.kapi&&typeof MEYDAN_KAPI=="object"?MEYDAN_KAPI[h.kapi]?.mekan??null:
-null;return Kabuk.etkin!==h.git&&await(mekan&&typeof MekanYolu=="object"?MekanYolu.kapidan(mekan,null):Kabuk.git(h.git)),Kabuk.etkin===h.git?Rehber.isaretle([h.secici],{parmak:!0}):null}return Rehber.
-eylemeGit(h.git,h.kod,{parmak:!0})}function hapCiz(){const b=document.getElementById("hamle-hap");if(!b)return;const h=acik()?ilk():null,rota=Kabuk.etkin??"";if(!h||rota==="hayat/profil"||!kurulu){b.hidden=
-!0;return}const burada=!!h.git&&rota===h.git;b.hidden=!1,b.dataset.hamle=h.anahtar,b.dataset.tur=h.tur,b.classList.toggle("hazir",h.tur==="hazir");const ust=burada?\u00E7("Burada"):h.tur==="adim"?h.ust:
-h.tur==="hazir"?\u00E7("\xD6d\xFCl\xFCn haz\u0131r"):\u00E7("S\u0131radaki");b.setAttribute("aria-label",`${ust}: ${h.ad}`),b.innerHTML=`<span class="hamle-hap-ik" aria-hidden="true">${ikon(h.tur==="h\
-azir"?"gift":"compass")}</span>
+civora.hamle";let veri2=null,an=0,suren=null,kusak=null,zaman=null,kurulu=!1,sonAnahtar=null;const dinleyiciler=new Set;let degisim=0;const acik=()=>{try{return localStorage.getItem(SAKLA)!=="kapali"}catch{
+return!0}};function ayarla(x){try{localStorage.setItem(SAKLA,x?"acik":"kapali")}catch{}hapCiz()}function oku(taze=!1){const k=Sunucu.Giris.kusak,bas=degisim;if(!taze&&veri2&&kusak===k&&Date.now()-an<6e4)
+return Promise.resolve(veri2);if(suren&&suren.k===k&&suren.bas===bas)return suren.p;const p=Sunucu.cagir("onboarding").then(s=>{if(k!==Sunucu.Giris.kusak)return s;if(bas!==degisim)return suren?.p??veri2??
+s;const once=veri2??Durum.v.ozet?.onboarding,odul=s.reward_at&&!once?.reward_at,yeniPuan=Object.keys(s.chain_xp??{}).some(adim=>!Object.hasOwn(once?.chain_xp??{},adim));return veri2=s,an=Date.now(),kusak=
+k,Durum.v.ozet&&(Durum.v.ozet.onboarding={...Durum.v.ozet.onboarding??{},...s,today:void 0,next_goals:void 0}),yay(),(yeniPuan||odul)&&(odul&&typeof Kazanc=="object"&&Kazanc.odulBildirildi(),Sunucu.okumalariYenile(),
+Durum.askerlik().catch(()=>{}),odul&&Durum.ozet().catch(()=>{})),s}).finally(()=>{suren?.p===p&&(suren=null)});return suren={k,bas,p},p}function islemSonrasi(alindi=null){return clearTimeout(zaman),zaman=
+null,degisim++,an=0,alindi&&veri2?.today?.some(x=>x.mission===alindi)&&(veri2={...veri2,today:veri2.today.filter(x=>x.mission!==alindi)},yay()),oku(!0).catch(()=>{birazdanTazele()})}function birazdanTazele(ms=2500){
+clearTimeout(zaman),zaman=setTimeout(()=>{zaman=null,kurulu&&oku(!0).catch(()=>{})},ms)}function yay(){hapCiz();for(const f of dinleyiciler)try{f(veri2)}catch(e){console.error(e)}}const ONERI={mission:x=>x.
+ready?{ad:\u00E7("G\xF6revin bitti: \xF6d\xFCl\xFCn\xFC al"),ne:\u00E7('Hayat\u0131m \u2192 G\xF6revler: "{ad}" g\xF6revinin \xF6d\xFCl\xFC seni bekliyor.',{ad:\u00E7v(x.title??"")}),ik:"gift",git:"ha\
+yat/gorevler",secici:`[data-gorev-al="${CSS.escape(String(x.mission??""))}"]`,odul:x.xp?[\u00E7("+{n} deneyim",{n:Number(x.xp)})]:[],hazir:!0}:{ad:\u00E7("G\xFCn\xFCn g\xF6revi: {ad}",{ad:\u00E7v(x.title??
+"")}),ne:\u00E7("Bitirince Hayat\u0131m \u2192 G\xF6revler'den \xF6d\xFCl\xFCn\xFC al\u0131rs\u0131n."),ik:"list-checks",is:()=>Rehber.goreveGit(x.mission)??Kabuk.git("hayat/gorevler"),git:Rehber.GOREV_YER[x.
+mission]?.[0]?.startsWith("sohbet:")?null:Rehber.GOREV_YER[x.mission]?.[0]??"hayat/gorevler",odul:x.xp?[\u00E7("+{n} deneyim",{n:Number(x.xp)})]:[]},vote:()=>({ad:\u00E7("Oylama a\xE7\u0131k: oyunu ver"),
+ne:\u00E7("\xDClkem \u2192 Se\xE7im: oyun gizlidir; sonu\xE7lar se\xE7im gecesinde a\xE7\u0131klan\u0131r."),ik:"vote",git:"ulke/secim",kod:"vote"}),war:()=>({ad:\u00E7("Enerjin dolu: cepheye git"),ne:\u00E7(
+"\xDClkenin sava\u015F\u0131 s\xFCr\xFCyor; her vuru\u015F \xFClkene g\xFC\xE7 katar, sana deneyim kazand\u0131r\u0131r."),ik:"swords",git:"ulke/cephe",kod:"war"}),job:()=>({ad:\u00E7("Bir i\u015Fe ba\u015Fla"),
+ne:\u00E7("Sistem i\u015Finde \xFCcret kazan. G\xFCnl\xFCk tay\u0131n, i\u015Fte harcad\u0131\u011F\u0131n erza\u011F\u0131 kar\u015F\u0131lar."),ik:"briefcase-business",git:"sehir/is",kod:"job",odul:[
+\u00E7("\xFCcret"),\u00E7("erzak")]}),train:()=>({ad:\u00E7("Bir beceri \xE7al\u0131\u015F"),ne:\u00E7("Hayat\u0131m \u2192 E\u011Fitim: s\xFCre dolunca becerin y\xFCkselir; vuru\u015F g\xFCc\xFCn ve verimin artar."),
+ik:"graduation-cap",git:"hayat/egitim",kod:"train"})},ZINCIR={job:{ad:\u00E7("\u0130lk vardiyan: at\xF6lyede \xE7al\u0131\u015F"),ne:\u00E7("At\xF6lyede sistem i\u015Fine ba\u015Fla: \xC7eki\xE7'i kendin oyna ya da kara\
+kterin oynas\u0131n."),ik:"hammer",git:"sehir/is",secici:"#sistem-is"},boutique:{ad:\u00E7("Butikten kendine bir \u015Fey al"),ne:\u00E7("Buti\u011Fin raf\u0131nda haz\u0131r giysiler var: aynada dene, be\u011Fenince al \
+ve giy."),ik:"shopping-bag",git:"sehir/butik",secici:"#butik-raf [data-raf-dene]"},penalty:{ad:\u00E7("Hal\u0131 sahada penalt\u0131 antrenman\u0131"),get ne(){return \u00E7("{ad} seni bekliyor: \xFC\xE7 at\
+\u0131\u015F, kaleye dokun ve ni\u015Fan al.",{ad:REHBER.ece.kisa})},ik:"goal",git:"sehir/futbol",secici:"#penalti-ac"},phone:{ad:\u00E7("Telefonuna bak: yeni mesaj\u0131n var"),ne:\u00E7("Mahalle tak\
+\u0131m\u0131n\u0131n kaptan\u0131 yazd\u0131. Telefonu a\xE7, Mesajlar'a bak."),ik:"message-circle",is:()=>typeof Telefon=="object"?Telefon.ac({uygulama:"mesajlar",konu:"kaptan"}):null},home:{ad:\u00E7(
+"Evine git, e\u015Fyalar\u0131n\u0131 yerle\u015Ftir"),ne:\u00E7("Evim'de D\xFCzenle'ye dokun; e\u015Fyalar\u0131 yerle\u015Ftir ve kaydet. Rahat ev keyfi art\u0131r\u0131r."),ik:"house",git:"sehir/ev",
+secici:"#oda-duzenle"},venue:{ad:\u00E7("Kahvehanede kendine \xE7ay al"),get ne(){return \u00E7("\u015Eehrin kahvehanesinde \xE7ay\u0131 se\xE7. \u201CKendime\u201D se\xE7iliyken {kr} krediye sipari\u015F ver.",
+{kr:kr(Durum.v.kurallar?.data?.venue?.system?.prices?.cay??100)})},ik:"coffee",git:"sehir/mekan",kapi:"kahvehane",secici:'[data-mekan-kalem="cay"]'}},zincirde=s=>Array.isArray(s?.chain)&&s.guided_active!==
+!1&&!s.chain_completed&&!!ZINCIR[s.chain_next],SIRA=["adim","hazir","hedef","vote","war","job","mission","train"];function liste(s){if(!s)return[];const l=[],sira=s.step_order??[],yapilan=s.steps??{};
+if(zincirde(s)){const zs=s.chain,zy=s.chain_steps??{},a=ZINCIR[s.chain_next],biten=zs.filter(k=>zy[k]).length,puan2=s.reward_at?0:Number(s.chain_units?.[s.chain_next]??0)*Number(s.chain_xp_unit??0),son=zs.
+filter(k=>!zy[k]).length===1&&!s.reward_at&&Number(s.reward_cr);l.push({tur:"adim",anahtar:"zincir:"+s.chain_next,key:s.chain_next,ad:a.ad,ne:a.ne,ik:a.ik,git:a.git??null,kod:s.chain_next,secici:a.secici??
+null,is:a.is??null,kapi:a.kapi??null,ust:\u00E7("\u0130lk g\xFCn \xB7 {n}/{toplam}",{n:biten,toplam:zs.length}),oran:biten/Math.max(1,zs.length),odul:[...puan2?[\u00E7("+{n} deneyim",{n:puan2})]:[],...son?
+[\u00E7("\u0130lk g\xFCn \xF6d\xFCl\xFC: {kr} kredi",{kr:kr(Number(s.reward_cr))})]:[],...son&&s.reward_xp?[\u00E7("\u0130lk g\xFCn \xF6d\xFCl\xFC: +{n} deneyim",{n:Number(s.reward_xp)})]:[]]})}else if(!s.
+completed&&Rehber.ADIM[s.next_step]){const biten=sira.filter(k=>yapilan[k]).length,a=Rehber.ADIM[s.next_step];l.push({tur:"adim",anahtar:"adim:"+s.next_step,key:s.next_step,ad:a.ad,ne:a.ne,ik:a.ik,git:a.
+git??null,kod:s.next_step,is:a.is?()=>Rehber.adimaGit(s.next_step):null,ust:\u00E7("\u0130lk g\xFCn yolu \xB7 {n}/{toplam}",{n:biten,toplam:sira.length}),oran:biten/Math.max(1,sira.length),odul:s.reward_cr?
+[\u00E7("Yolun sonunda {kr} kredi",{kr:kr(s.reward_cr)}),\u00E7("+{n} deneyim",{n:Number(s.reward_xp??0)})]:[]})}for(const x of s.today??[]){if(x.key==="first_day"||!ONERI[x.key])continue;const o=ONERI[x.
+key](x),tur=x.key==="mission"&&x.ready?"hazir":x.key;l.push({tur,anahtar:tur+":"+(x.mission??""),key:x.key,x,ust:tur==="hazir"?\u00E7("\xD6d\xFCl\xFCn haz\u0131r"):\u00E7("S\u0131radaki hamle"),odul:[],
+...o})}if(s.completed&&!zincirde(s))for(const g of s.next_goals??[]){const h=Rehber.HEDEF[g.key];h&&l.push({tur:"hedef",anahtar:"hedef:"+g.key,key:g.key,ad:h.ad,ne:h.ne,ik:h.ik,git:h.git,kod:g.key,ust:\u00E7(
+"S\u0131radaki hedef"),odul:[]})}return l.map((h,i)=>({h,i})).sort((a,b)=>SIRA.indexOf(a.h.tur)-SIRA.indexOf(b.h.tur)||a.i-b.i).map(x=>x.h)}const ilk=()=>liste(veri2)[0]??null;async function yap(h){if(!h)
+return null;if(h.is)return h.is();if(h.secici){const mekan=h.kapi&&typeof MEYDAN_KAPI=="object"?MEYDAN_KAPI[h.kapi]?.mekan??null:null;return Kabuk.etkin!==h.git&&await(mekan&&typeof MekanYolu=="object"?
+MekanYolu.kapidan(mekan,null):Kabuk.git(h.git)),Kabuk.etkin===h.git?Rehber.isaretle([h.secici],{parmak:!0}):null}return Rehber.eylemeGit(h.git,h.kod,{parmak:!0})}function hapCiz(){const b=document.getElementById(
+"hamle-hap");if(!b)return;const h=acik()?ilk():null,rota=Kabuk.etkin??"";if(!h||rota==="hayat/profil"||!kurulu){b.hidden=!0;return}const burada=!!h.git&&rota===h.git;b.hidden=!1,b.dataset.hamle=h.anahtar,
+b.dataset.tur=h.tur,b.classList.toggle("hazir",h.tur==="hazir");const ust=burada?\u00E7("Burada"):h.tur==="adim"?h.ust:h.tur==="hazir"?\u00E7("\xD6d\xFCl\xFCn haz\u0131r"):\u00E7("S\u0131radaki");b.setAttribute(
+"aria-label",`${ust}: ${h.ad}`),b.innerHTML=`<span class="hamle-hap-ik" aria-hidden="true">${ikon(h.tur==="hazir"?"gift":"compass")}</span>
       <span class="hamle-hap-yazi" aria-hidden="true"><span class="hamle-hap-ust">${esc(ust)}</span><b>${esc(h.ad)}</b></span>${ikon("chevron-right")}`,sonAnahtar&&sonAnahtar!==h.anahtar&&!hareketAzalt&&
 (b.classList.remove("yeni"),b.offsetWidth,b.classList.add("yeni"),setTimeout(()=>b.classList.remove("yeni"),2600)),sonAnahtar=h.anahtar}function hapKur(){if(document.getElementById("hamle-hap"))return;
 const b=document.createElement("button");b.id="hamle-hap",b.type="button",b.className="hamle-hap",b.hidden=!0,b.onclick=()=>{const h=ilk();h&&yap(h)},$("#uygulama")?.appendChild(b)}function kur(){hapKur(),
-!kurulu&&(kurulu=!0,sonAnahtar=null,birazdanTazele(veri2&&kusak===Sunucu.Giris.kusak?2500:1500))}function sifirla(){kurulu=!1,clearTimeout(zaman),zaman=null,veri2=null,an=0,kusak=null,sonAnahtar=null;
-const b=document.getElementById("hamle-hap");b&&(b.hidden=!0)}const ekran=()=>hapCiz();return Durum.dinle("olay",({olay})=>{kurulu&&/^(onboarding\.|mission\.|job\.|training\.|travel\.|war\.|market\.|progress\.)/.
-test(olay)&&birazdanTazele()}),Durum.dinle("ulke-olay",({olay})=>{kurulu&&/^(election\.|country\.war_|office\.installed)/.test(olay)&&birazdanTazele()}),addEventListener("civora:yazildi",e=>{const fn=String(
-e?.detail?.fn??"");kurulu&&!/(_seen|_move|_emote|_enter|_leave|_refresh|_hide|_sync)$|^(push_|report|feedback_send|store_purchase_begin|weapon_preference|medal_show|venue_laugh|venue_joke|look_save|home_layout_save|venue_layout_save)/.
-test(fn)&&birazdanTazele()}),{oku,liste,ilk,yap,kur,sifirla,ekran,acik,ayarla,dinle(f){return dinleyiciler.add(f),()=>dinleyiciler.delete(f)},get veri(){return veri2},ONERI,SIRA,ZINCIR,get ilkGun(){return zincirde(
-veri2??Durum.v.ozet?.onboarding??null)}}})(),ekonomiKamyon=(alt,en)=>Number(alt)>0?Math.min(en,1+Math.floor(Math.log2(Number(alt)/100+1)/2)):0,ekonomiAltin=alt=>Number(alt)>0?Math.min(6,1+Math.floor(Math.
-log10(Math.max(1,Number(alt)/1e3)))):0,SEZON_DAL={genel:\u00E7("Genel"),asker:\u00E7("Asker"),isci:\u00E7("\xDCretici"),tuccar:\u00E7("T\xFCccar"),sporcu:\u00E7("Sporcu"),sanatci:\u00E7("Sanat\xE7\u0131"),
-siyasetci:\u00E7("Siyaset\xE7i")},SEZON_DAL_IK={genel:"trophy",asker:"swords",isci:"factory",tuccar:"store",sporcu:"biceps-flexed",sanatci:"eighth-notes",siyasetci:"vote"},SEZON_DAL_PUAN={genel:\u00E7(
-"B\xFCt\xFCn deneyim puanlar\u0131n (i\u015F, e\u011Fitim, cephe, pazar, spor, g\xF6rev)."),asker:\u00E7("Cephede vuru\u015F puan\u0131."),isci:\u00E7("\u0130\u015F birimlerinden gelen puan."),tuccar:\u00E7(
-"Pazarda al\u0131\u015Fveri\u015F puan\u0131."),sporcu:\u00E7("Spor salonu, hal\u0131 saha ve kul\xFCp ma\xE7lar\u0131."),sanatci:\u00E7("Oynad\u0131\u011F\u0131n her konser 10 puan, her sat\u0131lan bilet 1 puan."),
-siyasetci:\u00E7("Sonu\xE7lanm\u0131\u015F se\xE7imlerde ald\u0131\u011F\u0131n oylar.")},BILDIRIM_KAT={mesaj:\u00E7("Mesajlar ve arkada\u015Fl\u0131k"),savas:\u00E7("Sava\u015F"),siyaset:\u00E7("Se\xE7i\
-m, meclis ve vatanda\u015Fl\u0131k"),is:\u00E7("\u0130\u015F, e\u011Fitim ve yolculuk"),sosyal:\u00E7("Mek\xE2n, ev, evcil hayvan, kul\xFCp"),sistem:\u00E7("Sezon ve sunucu")},Gelen=(()=>{let okunmamis=0;
+!kurulu&&(kurulu=!0,sonAnahtar=null,birazdanTazele(veri2&&kusak===Sunucu.Giris.kusak?2500:1500))}function sifirla(){kurulu=!1,degisim++,suren=null,clearTimeout(zaman),zaman=null,veri2=null,an=0,kusak=
+null,sonAnahtar=null;const b=document.getElementById("hamle-hap");b&&(b.hidden=!0)}const ekran=()=>hapCiz();return Durum.dinle("olay",({olay,yuk})=>{kurulu&&(olay==="mission.claimed"?islemSonrasi(yuk?.
+data?.key):/^(onboarding\.|mission\.|job\.|training\.|travel\.|war\.|market\.|progress\.)/.test(olay)&&birazdanTazele())}),Durum.dinle("baglanti",()=>{kurulu&&birazdanTazele(0)}),Durum.dinle("ulke-ola\
+y",({olay})=>{kurulu&&/^(election\.|country\.war_|office\.installed)/.test(olay)&&birazdanTazele()}),addEventListener("civora:yazildi",e=>{const fn=String(e?.detail?.fn??"");!kurulu||fn==="mission_cla\
+im"||(/^(home_layout_save|boutique_house_buy|boutique_buy|venue_order|system_job_start|job_accept|minigame_start)$/.test(fn)?islemSonrasi():/(_seen|_move|_emote|_enter|_leave|_refresh|_hide|_sync)$|^(push_|report|feedback_send|store_purchase_begin|weapon_preference|medal_show|venue_laugh|venue_joke|look_save|venue_layout_save)/.
+test(fn)||birazdanTazele())}),{oku,liste,ilk,yap,kur,sifirla,ekran,acik,ayarla,islemSonrasi,dinle(f){return dinleyiciler.add(f),()=>dinleyiciler.delete(f)},get veri(){return veri2},ONERI,SIRA,ZINCIR,get ilkGun(){
+return zincirde(veri2??Durum.v.ozet?.onboarding??null)}}})(),ekonomiKamyon=(alt,en)=>Number(alt)>0?Math.min(en,1+Math.floor(Math.log2(Number(alt)/100+1)/2)):0,ekonomiAltin=alt=>Number(alt)>0?Math.min(
+6,1+Math.floor(Math.log10(Math.max(1,Number(alt)/1e3)))):0,SEZON_DAL={genel:\u00E7("Genel"),asker:\u00E7("Asker"),isci:\u00E7("\xDCretici"),tuccar:\u00E7("T\xFCccar"),sporcu:\u00E7("Sporcu"),sanatci:\u00E7(
+"Sanat\xE7\u0131"),siyasetci:\u00E7("Siyaset\xE7i")},SEZON_DAL_IK={genel:"trophy",asker:"swords",isci:"factory",tuccar:"store",sporcu:"biceps-flexed",sanatci:"eighth-notes",siyasetci:"vote"},SEZON_DAL_PUAN={
+genel:\u00E7("B\xFCt\xFCn deneyim puanlar\u0131n (i\u015F, e\u011Fitim, cephe, pazar, spor, g\xF6rev)."),asker:\u00E7("Cephede vuru\u015F puan\u0131."),isci:\u00E7("\u0130\u015F birimlerinden gelen puan."),
+tuccar:\u00E7("Pazarda al\u0131\u015Fveri\u015F puan\u0131."),sporcu:\u00E7("Spor salonu, hal\u0131 saha ve kul\xFCp ma\xE7lar\u0131."),sanatci:\u00E7("Oynad\u0131\u011F\u0131n her konser 10 puan, her sat\u0131lan bilet \
+1 puan."),siyasetci:\u00E7("Sonu\xE7lanm\u0131\u015F se\xE7imlerde ald\u0131\u011F\u0131n oylar.")},BILDIRIM_KAT={mesaj:\u00E7("Mesajlar ve arkada\u015Fl\u0131k"),savas:\u00E7("Sava\u015F"),siyaset:\u00E7(
+"Se\xE7im, meclis ve vatanda\u015Fl\u0131k"),is:\u00E7("\u0130\u015F, e\u011Fitim ve yolculuk"),sosyal:\u00E7("Mek\xE2n, ev, evcil hayvan, kul\xFCp"),sistem:\u00E7("Sezon ve sunucu")},Gelen=(()=>{let okunmamis=0;
 const ETIKET={"season.ended":\u00E7("Sezon bitti."),"vacation.started":\u00E7("Tatilin ba\u015Flad\u0131."),"vacation.ended":\u00E7("Tatilin bitti."),"progress.level_up":\u00E7("Seviye atlad\u0131n."),
-"mission.claimed":\u00E7("G\xF6rev \xF6d\xFCl\xFCn\xFC ald\u0131n.")};function metin(x){let b=null;try{b=BILDIRIM[x.type]?.(x.data??{})}catch{b=null}return b?{yazi:b[0],ik:b[1]}:{yazi:ETIKET[x.type]??
-\u00E7("Oyun olay\u0131: {tur}",{tur:x.type}),ik:"bell"}}const YER={"media.postcard":"hayat/kartpostal","media.postcard_thanks":"hayat/kartpostal","media.stream_started":"meydan/akis","job.completed":"\
-sehir/is","nation.patrol_ended":"ulke/tarih","nation.anthem_band":"ulke/ozet","chat.message":"konusma/ozel","feedback.answered":"hayat/ayarlar","account.deletion_requested":"hayat/ayarlar","occupation\
-.regime_changed":"ulke/bolge","independence.war_record":"sehir/golge","ops.alert":"hayat/moderasyon","homeparty.invited":"meydan/arkadas","cityevent.match":"sehir/oyunlar","board.season_title":"hayat/\
-profil","football.award":"sehir/stadyum","vehicle.accident":"sehir/depo","mood.happy":"hayat/egitim","meal.gift":"hayat/hobiler","venue.treat":"sehir/mekanlar","venue.gift":"sehir/mekanlar","venue.eve\
-nt_started":"sehir/mekanlar","venue.event_cancelled":"sehir/mekanlar","venue.stage_request_answered":"sehir/mekanlar","venue.stay_ended":"sehir/mekanlar","venue.manager_removed":"sehir/mekanlar","venu\
-e.stage_ended":"sehir/sahne","venue.stage_tip":"sehir/sahne","venue.stage_request":"sehir/sahne","football.team_invite":"sehir/lig","football.team_answer":"sehir/lig","football.team_captain":"sehir/li\
-g","football.team_removed":"sehir/lig","football.league_started":"sehir/lig","football.league_cancelled":"sehir/lig","football.league_forfeit":"sehir/lig","football.league_postpone":"sehir/lig","footb\
-all.league_postpone_answer":"sehir/lig","football.league_postponed":"sehir/lig","football.league_finished":"sehir/lig","season.ended":"hayat/sezon","vacation.started":"hayat/ayarlar","vacation.ended":"\
-hayat/ayarlar",media:"hayat/medya",contest:"hayat/yarisma",job:"sehir/uretim",training:"hayat/egitim",travel:"sehir/yol",election:"ulke/secim",market:"sehir/pazar",shipment:"sehir/depo",contract:"sehi\
-r/pazar",war:"ulke/cephe",progress:"hayat/profil",onboarding:"hayat/profil",mission:"hayat/gorevler",dm:"konusma/ozel",group:"konusma/ozel",friend:"meydan/arkadas",bond:"meydan/arkadas",album:"hayat/a\
-lbum",house:"sehir/ev",homeparty:"sehir/ev",square:"meydan/akis",social:"meydan/akis",citizenship:"ulke/ozet",party:"ulke/parti",cabinet:"ulke/kabine",shadow:"sehir/golge",black_market:"sehir/golge",police:"\
-sehir/golge",heist:"sehir/golge",appeal:"sehir/golge",seizure:"ulke/hareket",unit:"ulke/birlik",band:"hayat/muzik",instrument:"hayat/muzik",concert:"sehir/sahne",festival:"sehir/festival",tour:"sehir/\
-yol",occupation:"ulke/topraklar",resistance:"ulke/topraklar",region:"ulke/topraklar",moderation:"hayat/ayarlar",venue:"sehir/mekanim",clinic:"sehir/saglik",lesson:"hayat/dersler",hobby:"hayat/hobiler",
-boutique:"sehir/butik",garment:"hayat/gorunum",pet:"hayat/evcil",cityevent:"sehir/etkinlikler",fashionweek:"sehir/etkinlikler",gym:"sehir/spor",football:"sehir/futbol",club:"sehir/stadyum",construction:"\
-sehir/insaat",cup:"sehir/stadyum",federation:"sehir/stadyum",national:"sehir/stadyum",transfer:"sehir/stadyum",sponsor:"sehir/stadyum",board:"sehir/oyunlar",vehicle:"hayat/araclar",mentor:"hayat/usta",
-chamber:"sehir/odalar",signing:"meydan/meydan",street:"meydan/meydan",senlik:"meydan/meydan"},yeri=tur=>typeof tur=="string"&&(YER[tur]??YER[tur.split(".")[0]])||null;function okunduYap(satir){satir.classList.
-remove("okunmamis"),satir.querySelector("[data-yeni]")?.remove()}const bakiyor=()=>typeof Kabuk=="object"&&Kabuk.etkin==="hayat/gelen"&&!document.hidden;function rozet(){const n=bakiyor()?0:okunmamis;
-for(const el of $$(".altsekme[data-rota='hayat/gelen'], #sekmeler [data-bolum=hayat], #alt-sekmeler [data-bolum=hayat]")){let r=el.querySelector(".sayi-rozet.gelen-rozet");if(!n){r?.remove();continue}
-r||(r=document.createElement("span"),r.className="sayi-rozet gelen-rozet",el.appendChild(r)),r.textContent=n>99?"99+":String(n),r.setAttribute("aria-label",\u00E7("{n} okunmam\u0131\u015F bildirim",{n}))}}
-function ayarla(n){okunmamis=bakiyor()?0:Math.max(0,Number(n)||0),rozet()}return Durum.dinle("ozet",o=>{o&&"inbox_unread"in o&&ayarla(o.inbox_unread)}),Durum.dinle("olay",({olay})=>{/^(chat|dm)\./.test(
-olay)||ayarla(okunmamis+1)}),Kabuk.kaydet("hayat/gelen",{async ac(kap){let veri2=await Sunucu.cagir("inbox"),liste=veri2.items??[];const yeni=new Set(liste.filter(x=>x.unread).map(x=>String(x.id))),yeniMi=x=>x.
-unread||yeni.has(String(x.id)),ciz=()=>{kap.innerHTML=`<div class="sayfa sayfa-dar">
+"mission.claimed":\u00E7("G\xF6rev \xF6d\xFCl\xFCn\xFC ald\u0131n."),"board.ended":\u00E7("Oyun bitti."),"board.invited":\u00E7("Masaya davet edildin."),"venue.treat":\u00E7("Biri sana ikramda bulundu\
+."),"venue.gift":\u00E7("Bir hediye ald\u0131n.")};function metin(x){let b=null;try{b=BILDIRIM[x.type]?.(x.data??{},!0)}catch{b=null}return b?{yazi:b[0],ik:b[1]}:{yazi:ETIKET[x.type]??\u00E7("Yeni bir\
+ bildirimin var."),ik:"bell"}}const YER={"media.postcard":"hayat/kartpostal","media.postcard_thanks":"hayat/kartpostal","media.stream_started":"meydan/akis","job.completed":"sehir/is","nation.patrol_e\
+nded":"ulke/tarih","nation.anthem_band":"ulke/ozet","chat.message":"konusma/ozel","feedback.answered":"hayat/ayarlar","account.deletion_requested":"hayat/ayarlar","occupation.regime_changed":"ulke/bol\
+ge","independence.war_record":"sehir/golge","ops.alert":"hayat/moderasyon","homeparty.invited":"meydan/arkadas","cityevent.match":"sehir/oyunlar","board.season_title":"hayat/profil","football.award":"\
+sehir/stadyum","vehicle.accident":"sehir/depo","mood.happy":"hayat/egitim","meal.gift":"hayat/hobiler","venue.treat":"sehir/mekanlar","venue.gift":"sehir/mekanlar","venue.event_started":"sehir/mekanla\
+r","venue.event_cancelled":"sehir/mekanlar","venue.stage_request_answered":"sehir/mekanlar","venue.stay_ended":"sehir/mekanlar","venue.manager_removed":"sehir/mekanlar","venue.stage_ended":"sehir/sahn\
+e","venue.stage_tip":"sehir/sahne","venue.stage_request":"sehir/sahne","football.team_invite":"sehir/lig","football.team_answer":"sehir/lig","football.team_captain":"sehir/lig","football.team_removed":"\
+sehir/lig","football.league_started":"sehir/lig","football.league_cancelled":"sehir/lig","football.league_forfeit":"sehir/lig","football.league_postpone":"sehir/lig","football.league_postpone_answer":"\
+sehir/lig","football.league_postponed":"sehir/lig","football.league_finished":"sehir/lig","season.ended":"hayat/sezon","vacation.started":"hayat/ayarlar","vacation.ended":"hayat/ayarlar",media:"hayat/\
+medya",contest:"hayat/yarisma",job:"sehir/uretim",training:"hayat/egitim",travel:"sehir/yol",election:"ulke/secim",market:"sehir/pazar",shipment:"sehir/depo",contract:"sehir/pazar",war:"ulke/cephe",progress:"\
+hayat/profil",onboarding:"hayat/profil",mission:"hayat/gorevler",dm:"konusma/ozel",group:"konusma/ozel",friend:"meydan/arkadas",bond:"meydan/arkadas",album:"hayat/album",house:"sehir/ev",homeparty:"se\
+hir/ev",square:"meydan/akis",social:"meydan/akis",citizenship:"ulke/ozet",party:"ulke/parti",cabinet:"ulke/kabine",shadow:"sehir/golge",black_market:"sehir/golge",police:"sehir/golge",heist:"sehir/gol\
+ge",appeal:"sehir/golge",seizure:"ulke/hareket",unit:"ulke/birlik",band:"hayat/muzik",instrument:"hayat/muzik",concert:"sehir/sahne",festival:"sehir/festival",tour:"sehir/yol",occupation:"ulke/toprakl\
+ar",resistance:"ulke/topraklar",region:"ulke/topraklar",moderation:"hayat/ayarlar",venue:"sehir/mekanim",clinic:"sehir/saglik",lesson:"hayat/dersler",hobby:"hayat/hobiler",boutique:"sehir/butik",garment:"\
+hayat/gorunum",pet:"hayat/evcil",cityevent:"sehir/etkinlikler",fashionweek:"sehir/etkinlikler",gym:"sehir/spor",football:"sehir/futbol",club:"sehir/stadyum",construction:"sehir/insaat",cup:"sehir/stad\
+yum",federation:"sehir/stadyum",national:"sehir/stadyum",transfer:"sehir/stadyum",sponsor:"sehir/stadyum",board:"sehir/oyunlar",vehicle:"hayat/araclar",mentor:"hayat/usta",chamber:"sehir/odalar",signing:"\
+meydan/meydan",street:"meydan/meydan",senlik:"meydan/meydan"},yeri=tur=>typeof tur=="string"&&(YER[tur]??YER[tur.split(".")[0]])||null;function okunduYap(satir){satir.classList.remove("okunmamis"),satir.
+querySelector("[data-yeni]")?.remove()}const bakiyor=()=>typeof Kabuk=="object"&&Kabuk.etkin==="hayat/gelen"&&!document.hidden;function rozet(){const n=bakiyor()?0:okunmamis;for(const el of $$(".altse\
+kme[data-rota='hayat/gelen'], #sekmeler [data-bolum=hayat], #alt-sekmeler [data-bolum=hayat]")){let r=el.querySelector(".sayi-rozet.gelen-rozet");if(!n){r?.remove();continue}r||(r=document.createElement(
+"span"),r.className="sayi-rozet gelen-rozet",el.appendChild(r)),r.textContent=n>99?"99+":String(n),r.setAttribute("aria-label",\u00E7("{n} okunmam\u0131\u015F bildirim",{n}))}}function ayarla(n){okunmamis=
+bakiyor()?0:Math.max(0,Number(n)||0),rozet()}return Durum.dinle("ozet",o=>{o&&"inbox_unread"in o&&ayarla(o.inbox_unread)}),Durum.dinle("olay",({olay})=>{/^(chat|dm)\./.test(olay)||ayarla(okunmamis+1)}),
+Kabuk.kaydet("hayat/gelen",{async ac(kap){let veri2=await Sunucu.cagir("inbox"),liste=veri2.items??[];const yeni=new Set(liste.filter(x=>x.unread).map(x=>String(x.id))),yeniMi=x=>x.unread||yeni.has(String(
+x.id)),ciz=()=>{kap.innerHTML=`<div class="sayfa sayfa-dar">
           <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><h1 class="b1">${\u00E7("Gelen kutusu")}</h1>
             <p class="aciklama">${\u00E7("Son {n} g\xFCn\xFCn bildirimleri. Mesajlar Sohbet'te.",{n:veri2.days??30})}</p></div>
             <span class="ik-kutu">${ikon("inbox")}</span></div>
@@ -11253,8 +11258,8 @@ benYerel&&Date.now()-benYerel.t<4e3&&Number(benYerel.veri.x)===Number(v.x)&&Numb
 seat:null}),bildir("yuru",v.p,Number(v.x),Number(v.z),!1)}else if(olay==="venue.emote"){if(k.me)return;Object.assign(k,{emote:v.e,emote_at:v.at,emote_target:v.to??null,seat:v.seat??null}),bildir("eyle\
 m",v.p,v.e,v.to??null,v.seat??null),v.e==="wave"&&v.to&&v.to===s.presence_id&&tost(k.hidden?\u00E7("Biri sana el sallad\u0131."):\u00E7("{ad} sana el sallad\u0131.",{ad:k.name}),"hand")}}}function yuru(x,z){
 if(!s){tost(\u00E7("Mek\xE2na giriliyor\u2026"),"footprints");return}const w=s.rule??{},simdi=Date.now();if(simdi-yuruS.pencere>=6e4&&(yuruS.pencere=simdi,yuruS.n=0),yuruS.n>=Number(w.movesPerMinute??
-40)){tost(\u00E7("Bir dakikada \xE7ok fazla y\xFCr\xFCd\xFCn; biraz bekle."),"footprints");return}const ben=benimki();ben&&Object.assign(ben,{x,z,emote:null,emote_target:null,seat:null}),bildir("yuru",
-s.presence_id,x,z,!0),benYerel={t:simdi,veri:{x,z,emote:null,emote_target:null,seat:null}},yuruS.bekleyen=[x,z],clearTimeout(yuruS.zaman),yuruS.zaman=setTimeout(yuruGonder,Math.max(0,yuruS.son+Number(
+40)){tost(\u00E7("Bir dakikada \xE7ok fazla y\xFCr\xFCd\xFCn; biraz bekle."),"footprints");return}const ben=benimki(),konum={x,z,moved_at:new Date(simdi).toISOString(),emote:null,emote_target:null,seat:null};
+ben&&Object.assign(ben,konum),bildir("yuru",s.presence_id,x,z,!0),benYerel={t:simdi,veri:konum},yuruS.bekleyen=[x,z],clearTimeout(yuruS.zaman),yuruS.zaman=setTimeout(yuruGonder,Math.max(0,yuruS.son+Number(
 w.moveMinMs??600)+60-simdi))}async function yuruGonder(){const h=yuruS.bekleyen;if(yuruS.bekleyen=null,!(!h||!s||kapandi)){yuruS.son=Date.now(),yuruS.n++;try{await MekanYolu.yuru(h[0],h[1],{veritabani:dbEylem}),
 dbEylem=!1}catch(e){e?.kod==="VENUE_NOT_INSIDE"?gir():(tost(hataMetni(e),"footprints"),durumIste())}}}function eylem(e,hedef=null,oturak=null,{sessiz=!1}={}){if(!s)return sessiz||tost(\u00E7("Mek\xE2na g\
 iriliyor\u2026"),"hand"),Promise.resolve(!1);const simdi=Date.now();if(simdi-sonEylem<Number(s.rule?.emoteMinMs??2e3))return sessiz||tost(\u00E7("Biraz yava\u015F: bir sonraki ad\u0131m az sonra."),"h\
@@ -11454,11 +11459,14 @@ minigame?.maxBonusPpm??2e5)/1e4)}))}</p>`:""}
     ${s.can_join?`<p class="kucuk mekan-sahne-engel">${esc(sahneEngelMetni(s.can_join,"canli",st))}</p>`:""}
     ${engel.length?`<p class="kucuk mekan-sahne-engel" data-sahne-bahsis-engel>${engel.map(esc).join("<br>")}</p>`:""}
     ${isteklerim}${istekler}
-    ${kazanc}`}const MekanPaneli=(()=>{function ac(yer,zy,secenek={}){let zs=zy.s,mod=Gorunum.uc()?"3b":"2b",hata3b=!1,kapandi=!1,duzen=!1,items=[],secili=-1,uyari="",gonderiliyor=!1;const balonlar2b=new Map,
-bahsis2b=new Map,V=()=>zs?.venue??{},yonetim=()=>V().manage??null,staff=()=>!!V().role,salon=()=>zs?.space==="main",tur3b=()=>salon()?V().system?"kahvehane":V().kind:"oda",kisiler=()=>zs?.people??[],ben=()=>kisiler().
-find(k=>k.me)??null,katalog=()=>duzen?yonetim()?.catalog??[]:zs?.catalog??[],oturaklar=()=>(zs?.catalog??[]).filter(c=>Number(c.seats)>0).map(c=>c.id),VR=()=>Durum.v.kurallar?.data?.venue??{},canliEtkinlik=()=>V().
-event?.status==="live"?V().event:null;function ciz(){if(!zs)return;const v=V();yer.innerHTML=`<section class="kart oda-kart mekan-kart" data-mekan="${esc(v.venue_id)}" data-tur="${esc(tur3b())}" data-\
-yer="${esc(zs.space)}"${staff()?` data-rol="${esc(v.role)}"`:""}>
+    ${kazanc}`}function mekanKrokiOturagi(k,masalar){if(k.seat!=null)return Number(k.seat);for(const t of masalar??[]){const g=t.game;if(!(!g||!["waiting","playing"].includes(g.status))&&!(Date.parse(
+k.moved_at)>Date.parse(g.started_at??g.created_at))&&g.players?.some(p=>!p.left&&(p.me&&k.me||k.character_id&&p.character_id===k.character_id)))return Number(t.seat)}return null}function mekanIsmarlamaNotu(){
+const gun=Number(Durum.v.kurallar?.data?.venue?.limits?.treatAccountDays??2);return hesapYasiDolmadi(gun)?\u00E7("Kendine sipari\u015F verebilirsin. Ba\u015Fkas\u0131na \u0131smarlamak veya hediye vermek i\xE7in hesab\u0131n en \
+az {n} g\xFCnl\xFCk olmal\u0131.",{n:gun}):""}const MekanPaneli=(()=>{function ac(yer,zy,secenek={}){let zs=zy.s,mod=Gorunum.uc()?"3b":"2b",hata3b=!1,kapandi=!1,duzen=!1,items=[],secili=-1,uyari="",gonderiliyor=!1;
+const balonlar2b=new Map,bahsis2b=new Map,V=()=>zs?.venue??{},yonetim=()=>V().manage??null,staff=()=>!!V().role,salon=()=>zs?.space==="main",tur3b=()=>salon()?V().system?"kahvehane":V().kind:"oda",kisiler=()=>zs?.
+people??[],ben=()=>kisiler().find(k=>k.me)??null,katalog=()=>duzen?yonetim()?.catalog??[]:zs?.catalog??[],oturaklar=()=>(zs?.catalog??[]).filter(c=>Number(c.seats)>0).map(c=>c.id),VR=()=>Durum.v.kurallar?.
+data?.venue??{},canliEtkinlik=()=>V().event?.status==="live"?V().event:null;function ciz(){if(!zs)return;const v=V();yer.innerHTML=`<section class="kart oda-kart mekan-kart" data-mekan="${esc(v.venue_id)}\
+" data-tur="${esc(tur3b())}" data-yer="${esc(zs.space)}"${staff()?` data-rol="${esc(v.role)}"`:""}>
         <div class="kart-bas"><div><p class="ust-yazi" id="mekan-ust">${esc(ustYazi())}</p><h2 class="b2" id="mekan-baslik">${esc(baslik())}</h2></div>
           <div class="kart-bas-dugmeler">${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="mekan-mod" aria-pressed="${mod==="2b"}" title="${mod==="3b"?\u00E7("Hafif g\xF6r\xFCn\
 \xFCme (2B) ge\xE7"):\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${mod==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div></div>
@@ -11520,15 +11528,15 @@ sandalyeye dokununca oturursun.")}</p>`,benGizli=!!ben()?.hides_name,masaIc=masa
           <div class="mekan-menu">${(v.menu??[]).map(m=>`<span class="cip">${ikon(MENU_KALEM[m.item]?.[1]??"receipt-text")}${esc(menuAdi(m.item))} \xB7 ${esc(\u00E7("{kr} kredi",{kr:kr(m.price)}))}</s\
 pan>`).join("")}</div>
           ${yemekler.length?`<div class="mekan-menu" data-kat="meal"><span class="kucuk mekan-menu-tur">${\u00E7("Ev yemekleri")}</span>${yemekler.map(m=>`<span class="cip mekan-yemek-cip">${yemekCipIc(
-m)} \xB7 ${esc(\u00E7("{kr} kredi",{kr:kr(m.price)}))}</span>`).join("")}</div>`:""}</div>`;const gruplar=["drink","food","gift"].map(cat=>[cat,(v.menu??[]).filter(m=>m.cat===cat)]).filter(([,l])=>l.length);
-return`<div class="mekan-blok"><p class="ust-yazi">${\u00E7("Men\xFC")}</p>
+m)} \xB7 ${esc(\u00E7("{kr} kredi",{kr:kr(m.price)}))}</span>`).join("")}</div>`:""}</div>`;const yasNotu=mekanIsmarlamaNotu(),gruplar=["drink","food","gift"].map(cat=>[cat,(v.menu??[]).filter(m=>m.cat===
+cat)]).filter(([,l])=>l.length);return`<div class="mekan-blok"><p class="ust-yazi">${\u00E7("Men\xFC")}</p>
         ${gruplar.map(([cat,l])=>`<div class="mekan-menu" data-kat="${cat}"><span class="kucuk mekan-menu-tur">${esc(MENU_TUR[cat])}</span>${l.map(m=>`<button class="dugme ikincil kucuk-d mekan-kalem"\
- data-mekan-kalem="${esc(m.item)}" ${v.status==="open"?"":"disabled"}>${ikon(MENU_KALEM[m.item]?.[1]??"receipt-text")}${esc(menuAdi(m.item))}<span class="mekan-fiyat">${esc(\u00E7("{kr} kredi",{kr:kr(
-m.price)}))}</span></button>`).join("")}</div>`).join("")}
+ data-mekan-kalem="${esc(m.item)}" ${v.status==="open"&&!(cat==="gift"&&yasNotu)?"":"disabled"}>${ikon(MENU_KALEM[m.item]?.[1]??"receipt-text")}${esc(menuAdi(m.item))}<span class="mekan-fiyat">${esc(\u00E7(
+"{kr} kredi",{kr:kr(m.price)}))}</span></button>`).join("")}</div>`).join("")}
         ${yemekler.length?`<div class="mekan-menu" data-kat="meal"><span class="kucuk mekan-menu-tur">${\u00E7("Ev yemekleri")}</span>${yemekler.map(m=>`<button class="dugme ikincil kucuk-d mekan-kale\
 m mekan-yemek" data-mekan-yemek="${Number(m.meal_id)}" ${v.status==="open"?"":"disabled"}>${yemekCipIc(m)}<span class="mekan-fiyat">${esc(\u00E7("{kr} kredi",{kr:kr(m.price)}))}</span></button>`).join(
 "")}</div>`:""}
-        <p class="kucuk">${benGizli?\u00E7("Ad\u0131n\u0131 gizledi\u011Fin i\xE7in yaln\u0131z kendine sipari\u015F verirsin; \u0131smarlama ve hediye i\xE7in ad\u0131n g\xF6r\xFCnmeli (Arkada\u015Flar \u2192 Gizlilik)."):
+        <p class="kucuk">${yasNotu?esc(yasNotu):benGizli?\u00E7("Ad\u0131n\u0131 gizledi\u011Fin i\xE7in yaln\u0131z kendine sipari\u015F verirsin; \u0131smarlama ve hediye i\xE7in ad\u0131n g\xF6r\xFCnmeli (Arkada\u015Flar \u2192 Gizlilik)."):
 \u00E7("Kendine sipari\u015F verirsin ya da i\xE7erideki birine \u0131smarlars\u0131n; hediye (\xE7i\xE7ek, \xE7ikolata, kitap) birine verilir. \xD6deyen sensin; \u0131smarlanan {n} dakika masada g\xF6r\xFCn\xFCr.",
 {n:Number(zs.rule?.servedMin??VR().servedMin??10)})}</p></div>`}function akisHtml(){const f=[...zs.feed??[]].reverse();return f.length?`<ol class="mekan-akis-liste">${f.map(akisSatir).join("")}</ol>`:
 `<p class="kucuk">${\u00E7("Girdi\u011Finden beri \u0131smarlama, hediye ya da f\u0131kra olmad\u0131. \u0130lk f\u0131kray\u0131 sen anlat!")}</p>`}function akisSatir(x){const a=x.mine?\u00E7("Sen"):
@@ -11616,14 +11624,16 @@ bitsin mi?"),govde:`<p class="aciklama">${esc(s.mine?\u00E7("Set biter; sahnedek
 j),tost(Number(j?.ended?.tips_count??0)>0?\u00E7("Set bitti: {n} dinleyici, {m} alk\u0131\u015F, {b} kredi bah\u015Fi\u015F.",{n:sayi(j?.ended?.listeners??0),m:sayi(j?.ended?.applause??0),b:kr(j.ended.
 tips_cr??0)}):\u00E7("Set bitti: {n} dinleyici, {m} alk\u0131\u015F.",{n:sayi(j?.ended?.listeners??0),m:sayi(j?.ended?.applause??0)}),SAHNE_TUR_IK[s.kind]??"headphones")}catch(e){tost(hataMetni(e),"ci\
 rcle-alert")}kapandi||(setYaz(),guncelle()),zy.durumIste()}}]})}function siparis(kalem,hedefP=null){const v=V(),m=(v.menu??[]).find(x=>x.item===kalem);if(!m||!salon())return;if(staff()){tost(\u00E7("K\
-endi mek\xE2n\u0131ndan sipari\u015F vermezsin."),"circle-alert");return}const hediye=m.cat==="gift",benGizli=!!ben()?.hides_name,adaylar=benGizli?[]:kisiler().filter(k=>!k.me&&!k.hidden),hedef=hedefP?
-kisiler().find(k=>k.p===hedefP):null;if(hediye&&!hedef&&!adaylar.length){tost(benGizli?\u00E7("Ad\u0131n\u0131 gizlerken hediye verilmez."):\u00E7("Hediye i\xE7in i\xE7eride birinin olmas\u0131 gerek."),
-"gift");return}const L=VR().limits??{},secenekler=hedef?`<input type="hidden" name="kime" value="${esc(hedef.p)}"><p class="aciklama">${esc(hediye?\u00E7("{kalem}, {ad} adl\u0131 oyuncuya hediye.",{kalem:menuAdi(
-kalem),ad:hedef.name}):\u00E7("{ad} i\xE7in {kalem}.",{ad:hedef.name,kalem:menuAdi(kalem)}))}</p>`:`<fieldset class="alan"><legend>${\u00E7("Kime")}</legend><div class="radyo-liste">${hediye?"":`<labe\
-l class="radyo"><input type="radio" name="kime" value="" checked><span><b>${\u00E7("Kendime")}</b></span></label>`}
+endi mek\xE2n\u0131ndan sipari\u015F vermezsin."),"circle-alert");return}const hediye=m.cat==="gift",benGizli=!!ben()?.hides_name,yasNotu=mekanIsmarlamaNotu();if(yasNotu&&(hediye||hedefP)){tost(yasNotu,
+"lock");return}const adaylar=benGizli||yasNotu?[]:kisiler().filter(k=>!k.me&&!k.hidden),hedef=hedefP?kisiler().find(k=>k.p===hedefP):null;if(hediye&&!hedef&&!adaylar.length){tost(benGizli?\u00E7("Ad\u0131n\
+\u0131 gizlerken hediye verilmez."):\u00E7("Hediye i\xE7in i\xE7eride birinin olmas\u0131 gerek."),"gift");return}const L=VR().limits??{},secenekler=hedef?`<input type="hidden" name="kime" value="${esc(
+hedef.p)}"><p class="aciklama">${esc(hediye?\u00E7("{kalem}, {ad} adl\u0131 oyuncuya hediye.",{kalem:menuAdi(kalem),ad:hedef.name}):\u00E7("{ad} i\xE7in {kalem}.",{ad:hedef.name,kalem:menuAdi(kalem)}))}\
+</p>`:`<fieldset class="alan"><legend>${\u00E7("Kime")}</legend><div class="radyo-liste">${hediye?"":`<label class="radyo"><input type="radio" name="kime" value="" checked><span><b>${\u00E7("Kendime")}\
+</b></span></label>`}
           ${adaylar.map((k,i)=>`<label class="radyo"><input type="radio" name="kime" value="${esc(k.p)}" ${hediye&&i===0?"checked":""}><span><b>${esc(k.name)}</b>${k.friend?`<span class="kucuk">${\u00E7(
 "arkada\u015F\u0131n")}</span>`:""}</span></label>`).join("")}</div></fieldset>`;pencereForm({ust:mekanAdi(v),baslik:\u00E7("{kalem} \xB7 {kr} kredi",{kalem:menuAdi(kalem),kr:kr(m.price)}),onayAd:hediye?
 \u00E7("Hediye et"):\u00E7("Sipari\u015F ver"),onayIkon:hediye?"gift":"hand-coins",govde:`${secenekler}
+          ${yasNotu?`<p class="kucuk">${ikon("lock")} ${esc(yasNotu)}</p>`:""}
           <p class="kucuk">${Number(m.erzak)?\u00E7("Yiyecek mek\xE2n\u0131n tezg\xE2h\u0131ndan bir erzak t\xFCketir; tezg\xE2h bo\u015Fsa yiyecek yok.")+" ":""}${\u00E7("G\xFCnde en \xE7ok {n} sipari\u015F (bi\
 r mek\xE2nda {m}); ba\u015Fkalar\u0131na \u0131smarlama ve hediyeye g\xFCnde en \xE7ok {kr} kredi, ayn\u0131 ki\u015Fiye g\xFCnde en \xE7ok {k} kez.",{n:Number(L.ordersPerDay??20),m:Number(L.ordersPerVenuePerDay??
 10),kr:kr(Number(L.treatCrPerDay??3e3)),k:Number(L.treatsPerPairPerDay??3)})}</p>
@@ -11660,29 +11670,30 @@ mekanGul);if(!(!f||b.disabled)){b.disabled=!0;try{const r=await MekanYolu.gul(f)
 null,{sessiz:!0})}catch(e){tost(hataMetni(e),"circle-alert"),b.disabled=!1;return}kapandi||akisYaz()}}function kisiKart(p){const k=kisiler().find(x=>x.p===p);if(!k||k.me)return;const v=V(),benGizli=!!ben()?.
 hides_name,cipler=[k.host?`<span class="cip">${ikon(salon()?"crown":"bed")}${esc(salon()?\u00E7("Mek\xE2n\u0131n sahibi"):\u00E7("Odan\u0131n konu\u011Fu"))}</span>`:"",!k.host&&k.staff?`<span class="\
 cip">${ikon("key-round")}${esc(\u00E7("Y\xF6netici"))}</span>`:"",k.country_id?`<span class="cip">${esc(ulkeAdi(k.country_id))}</span>`:"",k.friend?`<span class="cip">${ikon("heart")}${esc(\u00E7("Ark\
-ada\u015F\u0131n"))}</span>`:""].filter(Boolean).join(" "),ismarlar=salon()&&!staff()&&!k.hidden&&!benGizli&&v.status==="open",cikarir=salon()?staff()&&!k.staff:!!zs.room_mine;pencere({ust:salon()?mekanAdi(
-v):\u00E7("Otel odas\u0131"),baslik:k.hidden?\u00E7("Ad\u0131n\u0131 gizleyen biri"):k.name,govde:`<div class="meydan-kisi-kart" data-mekan-kart="${esc(p)}">${cipler?`<p class="satir" style="gap:6px;f\
-lex-wrap:wrap">${cipler}</p>`:""}
+ada\u015F\u0131n"))}</span>`:""].filter(Boolean).join(" "),ismarlar=salon()&&!staff()&&!k.hidden&&!benGizli&&v.status==="open",yasNotu=ismarlar?mekanIsmarlamaNotu():"",cikarir=salon()?staff()&&!k.staff:
+!!zs.room_mine;pencere({ust:salon()?mekanAdi(v):\u00E7("Otel odas\u0131"),baslik:k.hidden?\u00E7("Ad\u0131n\u0131 gizleyen biri"):k.name,govde:`<div class="meydan-kisi-kart" data-mekan-kart="${esc(p)}\
+">${cipler?`<p class="satir" style="gap:6px;flex-wrap:wrap">${cipler}</p>`:""}
           <p class="aciklama">${esc(k.hidden?\u00E7("Ad\u0131n\u0131 gizlemi\u015F; fig\xFCr\xFC ve \xFClkesi g\xF6r\xFCn\xFCr. Ad\u0131n\u0131 gizleyenle \u0131smarlama, hediye ve yak\u0131nl\u0131k olmaz."):
 \u00E7("Seninle ayn\u0131 yerde. El sallad\u0131k\xE7a, \u0131smarlad\u0131k\xE7a ve ayn\u0131 masada oturduk\xE7a yak\u0131nl\u0131\u011F\u0131n\u0131z artar."))}</p>
           <p class="kucuk mekan-bag" id="mekan-kart-bag"></p>
+          ${yasNotu?`<p class="kucuk">${ikon("lock")} ${esc(yasNotu)}</p>`:""}
           ${cikarir?`<p class="kucuk">${esc(salon()?\u00E7("Mek\xE2ndan \xE7\u0131kar\u0131rsan {n} dakika giremez.",{n:Number(VR().kickMinutes??60)}):\u00E7("Odadan \xE7\u0131kar\u0131rsan odana yeniden gelebilir\
-; kap\u0131n yaln\u0131z arkada\u015Flar\u0131na a\xE7\u0131k."))}</p>`:""}</div>`,dugmeler:[{ad:\u00E7("El salla"),ikon:"hand",sinif:"altin",is:()=>zy.eylem("wave",p)},...ismarlar?[{ad:\u00E7("Ismarl\
-a"),ikon:"hand-coins",is:()=>kalemSec(p,!1)},{ad:\u00E7("Hediye ver"),ikon:"gift",is:()=>kalemSec(p,!0)}]:[],...k.hidden?[]:[{ad:\u00E7("Profil"),ikon:"user-round",is:()=>profilAc(k.character_id)},{ad:\u00E7(
-"Mesaj"),ikon:"message-circle",is:()=>mesajBaslat(k.character_id,k.name)}],...cikarir?[{ad:salon()?\u00E7("Mek\xE2ndan \xE7\u0131kar"):\u00E7("Odadan \xE7\u0131kar"),ikon:"door-open",sinif:"mercan",is:()=>cikar(
-p,k)}]:[],{ad:\u00E7("Kapat")}]}),!k.hidden&&k.character_id&&MekanYolu.iliski(k.character_id).then(b=>{const el=$("#mekan-kart-bag");el&&(el.innerHTML=bagYazisi(b))}).catch(()=>{})}async function cikar(p,k){
-try{await zy.cikar(p),tost(k.hidden?\u00E7("Biri d\u0131\u015Far\u0131 \xE7\u0131kar\u0131ld\u0131."):\u00E7("{ad} d\u0131\u015Far\u0131 \xE7\u0131kar\u0131ld\u0131.",{ad:k.name}),"door-open")}catch(e){
-tost(hataMetni(e),"circle-alert"),zy.durumIste()}}let masalar=null,masaPen=null,masaZaman=null,masaKonu=null,masaKonuBirak=null,masaMesgul=!1;const masaDurum=new Map,benimOturak=()=>{const b=ben();return b?.
-seat!=null?Number(b.seat):null},masaOf=i=>(masalar?.tables??[]).find(t=>Number(t.seat)===i)??null,masaSuruyor=g=>!!g&&(g.status==="waiting"||g.status==="playing"),masadaMiyim=g=>(g?.players??[]).some(
-p=>p.me&&!p.left);function masaDurumGor(g){if(!g?.game_id)return;const once=masaDurum.get(g.game_id);masaDurum.set(g.game_id,g.status),once==="waiting"&&g.status==="playing"&&!masaPen&&!kapandi&&zs&&g.
-venue_id===V().venue_id&&masaAc(g.game_id)}async function masalarOku(){if(clearTimeout(masaZaman),kapandi||!zs||!salon())return;const mekan=V().venue_id;try{const r=await Masa.burada();if(kapandi||V().
-venue_id!==mekan||r?.venue_id&&r.venue_id!==mekan)return;masalar=r;for(const t of r.tables??[])masadaMiyim(t.game)&&masaDurumGor(t.game);r.mine&&masaDurumGor(r.mine),masaYaz()}catch{}}const masalarIste=(ms=300)=>{
-clearTimeout(masaZaman),masaZaman=setTimeout(masalarOku,ms)};function masaKonuBagla(){const konu=zs&&salon()?zs.topic??null:null;konu!==masaKonu&&(masaKonuBirak?.(),masaKonuBirak=null,masaKonu=konu,konu&&
-(masaKonuBirak=Sunucu.Canli.dinle(konu,(olay,yuk)=>{olay==="board.update"&&masaGuncelle(yuk?.data)})))}function masaGuncelle(g){if(kapandi||!masalar||!g?.game_id)return;const t=(masalar.tables??[]).find(
-x=>x.item===g.table?.item&&Number(x.x)===Number(g.table?.x)&&Number(x.z)===Number(g.table?.z));if(!t){masalarIste();return}const once=t.game?.game_id===g.game_id?t.game:null;if(once&&Number(g.move_no)<
-Number(once.move_no))return;const benimId=Durum.v.ozet?.character?.id,onceSeat=(once?.players??[]).find(p=>p.me)?.seat,kart={...g,players:(g.players??[]).map(p=>(p.seat===onceSeat||benimId&&p.character_id===
-benimId)&&!p.left?{...p,me:!0}:p)};kart.hamleler=Array.isArray(g.moves)&&g.moves.length?g.moves:null,delete kart.moves,t.game=masaSuruyor(kart)?kart:null,masalar.mine?.game_id===g.game_id?masalar.mine=
-masaSuruyor(kart)?kart:null:!masalar.mine&&masadaMiyim(kart)&&masaSuruyor(kart)&&(masalar.mine=kart),(masadaMiyim(kart)||masaDurum.has(g.game_id))&&masaDurumGor(kart),masaYaz()}const masaOlayBirak=Durum.
+; kap\u0131n yaln\u0131z arkada\u015Flar\u0131na a\xE7\u0131k."))}</p>`:""}</div>`,dugmeler:[{ad:\u00E7("El salla"),ikon:"hand",sinif:"altin",is:()=>zy.eylem("wave",p)},...ismarlar&&!yasNotu?[{ad:\u00E7(
+"Ismarla"),ikon:"hand-coins",is:()=>kalemSec(p,!1)},{ad:\u00E7("Hediye ver"),ikon:"gift",is:()=>kalemSec(p,!0)}]:[],...k.hidden?[]:[{ad:\u00E7("Profil"),ikon:"user-round",is:()=>profilAc(k.character_id)},
+{ad:\u00E7("Mesaj"),ikon:"message-circle",is:()=>mesajBaslat(k.character_id,k.name)}],...cikarir?[{ad:salon()?\u00E7("Mek\xE2ndan \xE7\u0131kar"):\u00E7("Odadan \xE7\u0131kar"),ikon:"door-open",sinif:"\
+mercan",is:()=>cikar(p,k)}]:[],{ad:\u00E7("Kapat")}]}),!k.hidden&&k.character_id&&MekanYolu.iliski(k.character_id).then(b=>{const el=$("#mekan-kart-bag");el&&(el.innerHTML=bagYazisi(b))}).catch(()=>{})}
+async function cikar(p,k){try{await zy.cikar(p),tost(k.hidden?\u00E7("Biri d\u0131\u015Far\u0131 \xE7\u0131kar\u0131ld\u0131."):\u00E7("{ad} d\u0131\u015Far\u0131 \xE7\u0131kar\u0131ld\u0131.",{ad:k.name}),
+"door-open")}catch(e){tost(hataMetni(e),"circle-alert"),zy.durumIste()}}let masalar=null,masaPen=null,masaZaman=null,masaKonu=null,masaKonuBirak=null,masaMesgul=!1;const masaDurum=new Map,benimOturak=()=>{
+const b=ben();return b?.seat!=null?Number(b.seat):null},masaOf=i=>(masalar?.tables??[]).find(t=>Number(t.seat)===i)??null,masaSuruyor=g=>!!g&&(g.status==="waiting"||g.status==="playing"),masadaMiyim=g=>(g?.
+players??[]).some(p=>p.me&&!p.left);function masaDurumGor(g){if(!g?.game_id)return;const once=masaDurum.get(g.game_id);masaDurum.set(g.game_id,g.status),once==="waiting"&&g.status==="playing"&&!masaPen&&
+!kapandi&&zs&&g.venue_id===V().venue_id&&masaAc(g.game_id)}async function masalarOku(){if(clearTimeout(masaZaman),kapandi||!zs||!salon())return;const mekan=V().venue_id;try{const r=await Masa.burada();
+if(kapandi||V().venue_id!==mekan||r?.venue_id&&r.venue_id!==mekan)return;masalar=r;for(const t of r.tables??[])masadaMiyim(t.game)&&masaDurumGor(t.game);r.mine&&masaDurumGor(r.mine),masaYaz()}catch{}}
+const masalarIste=(ms=300)=>{clearTimeout(masaZaman),masaZaman=setTimeout(masalarOku,ms)};function masaKonuBagla(){const konu=zs&&salon()?zs.topic??null:null;konu!==masaKonu&&(masaKonuBirak?.(),masaKonuBirak=
+null,masaKonu=konu,konu&&(masaKonuBirak=Sunucu.Canli.dinle(konu,(olay,yuk)=>{olay==="board.update"&&masaGuncelle(yuk?.data)})))}function masaGuncelle(g){if(kapandi||!masalar||!g?.game_id)return;const t=(masalar.
+tables??[]).find(x=>x.item===g.table?.item&&Number(x.x)===Number(g.table?.x)&&Number(x.z)===Number(g.table?.z));if(!t){masalarIste();return}const once=t.game?.game_id===g.game_id?t.game:null;if(once&&
+Number(g.move_no)<Number(once.move_no))return;const benimId=Durum.v.ozet?.character?.id,onceSeat=(once?.players??[]).find(p=>p.me)?.seat,kart={...g,players:(g.players??[]).map(p=>(p.seat===onceSeat||benimId&&
+p.character_id===benimId)&&!p.left?{...p,me:!0}:p)};kart.hamleler=Array.isArray(g.moves)&&g.moves.length?g.moves:null,delete kart.moves,t.game=masaSuruyor(kart)?kart:null,masalar.mine?.game_id===g.game_id?
+masalar.mine=masaSuruyor(kart)?kart:null:!masalar.mine&&masadaMiyim(kart)&&masaSuruyor(kart)&&(masalar.mine=kart),(masadaMiyim(kart)||masaDurum.has(g.game_id))&&masaDurumGor(kart),masaYaz()}const masaOlayBirak=Durum.
 dinle("olay",({olay,yuk})=>{if(kapandi||!zs||!salon())return;const d=yuk?.data??{};if(olay==="board.update"&&d.game_id){const once=masaDurum.get(d.game_id);masaDurumGor(d),once!==d.status&&masalarIste()}else
 (olay==="board.ended"||olay==="board.invited")&&masalarIste()});function masaListeYaz(){if(kapandi)return;const el=$("#mekan-masalar",yer);if(!el)return;const ic=masaBlokIc();el.innerHTML=ic,el.hidden=
 !ic,masaBagla(el)}function masaYaz(){if(kapandi)return;masaListeYaz();const sahne=$("#mekan-sahne",yer);sahne&&(sahne.dataset.masalar=String(masa3b().length)),duzen||guncelle()}function masaBlokIc(){if(!zs||
@@ -11723,12 +11734,12 @@ const sahnede=()=>mod==="3b"&&oda3bOrnek&&Uc.cizici?.etkin===oda3bOrnek&&!duzen;
 ortamYaz(),setSarki="",masaKonuBagla(),!once||once.space!==s.space||once.venue?.venue_id!==s.venue?.venue_id){duzen=!1,masalar=null,masalarIste(0),ciz();return}if(duzen){if(!s.venue?.manage){duzen=!1,
 ciz();return}guncelle();return}icYaz(),guncelle()},yuru(p,x,z,kendim){sahnede()?oda3bOrnek.kisiYuru(p,x,z,kendim):guncelle(),p===zs?.presence_id&&masaListeYaz()},eylem(p,e,hedef,oturak){sahnede()?oda3bOrnek.
 kisiEylem(p,e,hedef,oturak):guncelle(),p===zs?.presence_id&&masaListeYaz()},cik(p){balonlar2b.delete(p),sahnede()&&oda3bOrnek.kisiCik(p),duzen||icYaz()},balon(kimlik,metin,ceviri=!1){const k=kisiler().
-find(x=>!x.hidden&&x.character_id===kimlik);if(!k)return;const sn=Number(zs?.rule?.balloonSec??7);sahnede()&&oda3bOrnek.balon(kimlik,metin,ceviri),balonlar2b.set(k.p,{metin:String(metin??""),bitis:Date.
-now()+sn*1e3}),mod==="2b"&&(plan2b(),setTimeout(()=>{!kapandi&&mod==="2b"&&plan2b()},sn*1e3+50))},ikram(){guncelle()},fikra(v){const k=kisiler().find(x=>x.p===v.p);k&&!k.me&&!k.hidden&&k.character_id&&
-gorunum.balon(k.character_id,fikraMetni(v.joke))},gul(){duzen||akisYaz()},bahsis(v){if(!(!v?.p||duzen)){if(sahnede()){oda3bOrnek.bahsis?.(v.p);return}bahsis2b.set(v.p,Date.now()+2600),mod==="2b"&&(plan2b(),
-setTimeout(()=>{!kapandi&&mod==="2b"&&plan2b()},2700))}},bitti(neden,e){secenek.bitti?.(neden,e)}},zyBirak=zy.bagla(gorunum);function duzenBasla(){const m=yonetim();!m||!salon()||(items=(m.items??[]).
-map(p=>({...p})),secili=-1,uyari="",duzen=!0,ciz())}const degisti=()=>JSON.stringify(items)!==JSON.stringify(yonetim()?.items??[]),esyaAdi=i=>\u00E7v(katalog().find(c=>c.id===items[i]?.i)?.name);function araclarHtml(){
-const m=yonetim(),s=secili>=0?items[secili]:null,cek=mekanCekicilik(m,items);return`<div class="oda-arac mekan-arac">
+find(x=>!x.hidden&&x.character_id===kimlik);if(!k)return;const sn=Number(zs?.rule?.balloonSec??7);sahnede()&&oda3bOrnek.balon(kimlik,metin,ceviri);const yazi=sohbetDuz(metin);balonlar2b.set(k.p,{metin:cikartmaKimligi(
+yazi)?\u00E7("\xC7\u0131kartma"):yazi,bitis:Date.now()+sn*1e3}),mod==="2b"&&(plan2b(),setTimeout(()=>{!kapandi&&mod==="2b"&&plan2b()},sn*1e3+50))},ikram(){guncelle()},fikra(v){const k=kisiler().find(x=>x.
+p===v.p);k&&!k.me&&!k.hidden&&k.character_id&&gorunum.balon(k.character_id,fikraMetni(v.joke))},gul(){duzen||akisYaz()},bahsis(v){if(!(!v?.p||duzen)){if(sahnede()){oda3bOrnek.bahsis?.(v.p);return}bahsis2b.
+set(v.p,Date.now()+2600),mod==="2b"&&(plan2b(),setTimeout(()=>{!kapandi&&mod==="2b"&&plan2b()},2700))}},bitti(neden,e){secenek.bitti?.(neden,e)}},zyBirak=zy.bagla(gorunum);function duzenBasla(){const m=yonetim();
+!m||!salon()||(items=(m.items??[]).map(p=>({...p})),secili=-1,uyari="",duzen=!0,ciz())}const degisti=()=>JSON.stringify(items)!==JSON.stringify(yonetim()?.items??[]),esyaAdi=i=>\u00E7v(katalog().find(
+c=>c.id===items[i]?.i)?.name);function araclarHtml(){const m=yonetim(),s=secili>=0?items[secili]:null,cek=mekanCekicilik(m,items);return`<div class="oda-arac mekan-arac">
         <div class="oda-secili"><b id="mekan-secili-ad">${s?esc(esyaAdi(secili)):\u00E7("Bir e\u015Fyaya dokun")}</b>
           <span class="kucuk${uyari?" oda-uyari":""}" id="mekan-uyari">${esc(uyari||(s?mod==="3b"?\u00E7("S\xFCr\xFCkle ya da oklarla ta\u015F\u0131."):\u00E7("Oklarla ta\u015F\u0131."):\u00E7("{n} / \
 {m} e\u015Fya",{n:items.length,m:Number(m.max_items)})))}</span></div>
@@ -11794,7 +11805,7 @@ duzen?" secili":""}${c.rug?" hali":""}${Number(c.seats)?" oturak":""}${canliEsya
           ${c.rug?`<text x="${p.x+.16}" y="${p.z+iz.d-.16}" class="oda2b-yazi" style="${odaYaziRengi(ODA_RENK[c.id])}font-size:${boy.toFixed(3)}px">${esc(ad)}</text>`:`<text x="${p.x+iz.w/2}" y="${p.z+
 iz.d/2+boy*.36}" text-anchor="middle" class="oda2b-yazi" style="${odaYaziRengi(ODA_RENK[c.id])}font-size:${boy.toFixed(3)}px">${esc(ad)}</text>`}</g>`}).join("");let kisi2b="";if(!duzen){const dur=odaDuraklari(
 zs.grid,zs.items??[],zs.catalog??[]),sahneYer=odaSahneYerleri(zs.items??[],zs.catalog??[],set2b,dur.bos),sahneRol=new Map((set2b?.kisiler??[]).map(x=>[x.p,x.rol])),kullanilan=new Map,simdi=Date.now(),
-ikramli=new Set((zs.served??[]).map(x=>x.p));kisi2b=kisiler().map(kk=>{let[fx,fz]=[Number(kk.x)+.5,Number(kk.z)+.5];const ot=kk.emote==="sit"&&kk.seat!=null?Number(kk.seat):null;if(ot!=null){const liste=[
+ikramli=new Set((zs.served??[]).map(x=>x.p));kisi2b=kisiler().map(kk=>{let[fx,fz]=[Number(kk.x)+.5,Number(kk.z)+.5];const ot=mekanKrokiOturagi(kk,salon()?masalar?.tables:null);if(ot!=null){const liste=[
 ...dur.oturak,...dur.masa].filter(q=>q.ad.split(":")[1]===String(ot)),n=kullanilan.get(ot)??0;kullanilan.set(ot,n+1);const yq=liste[n%Math.max(1,liste.length)];yq&&([fx,fz]=yq.bas??[yq.x,yq.z])}const sd=sahneYer.
 get(kk.p)??null;sd&&([fx,fz]=[sd.x,sd.z]);const rolu=sahneRol.get(kk.p),sahneRozet=rolu?`<g class="mekan2b-sahnede" data-rol="${esc(rolu)}"><circle cx="-0.3" cy="-0.32" r="0.2"/>
             <g transform="translate(-0.42 -0.44) scale(${(.24/24).toFixed(5)})" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
@@ -11802,7 +11813,7 @@ get(kk.p)??null;sd&&([fx,fz]=[sd.x,sd.z]);const rolu=sahneRol.get(kk.p),sahneRoz
 \u00E7("Sen"):kk.hidden?"":String(kk.name??""),b=balonlar2b.get(kk.p),balon=b&&b.bitis>simdi?(()=>{const m=meydanKisa(b.metin,26),gen=Math.max(1.2,m.length*.17+.4);return`<g class="oda2b-balon" transf\
 orm="translate(0 -0.95)"><rect x="${(-gen/2).toFixed(2)}" y="-0.36" width="${gen.toFixed(2)}" height="0.46" rx="0.14"/>
               <text y="-0.05" text-anchor="middle" class="oda2b-yazi" style="font-size:0.26px">${esc(m)}</text></g>`})():"";return`<g class="oda2b-kisi${kk.me?" ben":""}${kk.host?" ev-sahibi":""}${rolu?
-" sahnede":""}" data-mekan-kisi2b="${esc(kk.p)}" data-kare="${Number(kk.x)},${Number(kk.z)}" data-eylem="${esc(ot!=null?"oturak":kk.emote??"")}"${ot!=null?` data-oturak="${ot}"`:""}
+" sahnede":""}" data-mekan-kisi2b="${esc(kk.p)}" data-kare="${Math.floor(fx)},${Math.floor(fz)}" data-eylem="${esc(ot!=null?"oturak":kk.emote??"")}"${ot!=null?` data-oturak="${ot}"`:""}
             transform="translate(${fx.toFixed(2)} ${fz.toFixed(2)})"${kk.me?"":` role="button" tabindex="0" aria-label="${esc(ad||\u00E7("Ad\u0131n\u0131 gizleyen biri"))}"`}>
             ${kk.me?'<circle r="0.42" class="oda2b-ben"/>':""}<circle r="0.3" fill="${giysi}" class="oda2b-figur-govde"/><circle r="0.17" cy="-0.03" fill="${TEN[g.ten]??TEN[0]}"/>
             ${ikramli.has(kk.p)?'<circle r="0.11" cx="0.3" cy="-0.3" class="mekan2b-ikram"/>':""}${sahneRozet}
@@ -12123,20 +12134,21 @@ eyif-cubuk ${esc(m?.level??"calm")}" role="img" aria-label="${esc(\u00E7("Keyif 
 {};if(m.happy){const son=m.happy_until?" "+\u00E7("{zaman} kadar s\xFCrer; yeni kazan\xE7lar uzat\u0131r.",{zaman:saatYaz(m.happy_until)}):"";return \u00E7("Keyfin yerinde: yeni ba\u015Flayan e\u011Fitimlerin {\
 oran} k\u0131sa s\xFCrer (askerlik hari\xE7).",{oran:ppmYuzde(t.ppm??0)})+son}const kalan=Math.max(0,Number(m.happy_at??70)-Number(m.points??0));return \u00E7("{n} puan daha toplarsan keyfin yerinde o\
 lur: yeni e\u011Fitimlerin {oran} k\u0131sa s\xFCrer (askerlik hari\xE7). D\xFC\u015F\xFCk keyfin hi\xE7bir cezas\u0131 yok.",{n:kalan,oran:ppmYuzde(t.ppm??0)})}function keyifEki(r,kaynak=r?.mood_source){
-const m=r?.mood;if(!m||typeof m!="object")return"";const a=Durum.v.askerlik;a&&(a.mood=m,Durum.yay("askerlik",a));const n=Number(r.mood_gain??0),kova=m.sources?.[kaynak];return n>0?" "+\u00E7("Keyfin \
-+{n}: {p} / {m}.",{n,p:Number(m.points??0),m:Number(m.max??100)}):kova&&Number(m.today?.[kova]??0)>=Number(m.caps?.[kova]??0)?" "+\u00E7("Bug\xFCnk\xFC {kova} keyfi doldu.",{kova:keyifKovaAdi(kova)}):
-""}function keyifSiparisNotu(cat){const r=keyifKurali(),m=Durum.v.askerlik?.mood,kaynak={drink:"drink",food:"food",gift:"gift"}[cat];if(!kaynak||!r.gains?.[kaynak])return"";const kova=r.sources?.[kaynak],
-g=Number(r.gains[kaynak]);return kaynak==="gift"?\u00E7("Hediye alan\u0131n keyfini {n} art\u0131r\u0131r.",{n:g}):\u00E7("Kendine al\u0131rsan keyfin {n} artar (bug\xFCn {kova}: {a} / {b}); \u0131smarlarsan alan\u0131\
-nki.",{n:g,kova:keyifKovaAdi(kova),a:Number(m?.today?.[kova]??0),b:Number(r.caps?.[kova]??0)})}const keyifGunAdi=gun=>new Date(gun+"T12:00:00Z").toLocaleDateString(DIL.yerel,{day:"numeric",month:"shor\
-t",timeZone:"UTC"});function keyifGecmisHtml(g,m){if(!g?.today)return"";const n=Math.max(2,Number(g.show??14)),en=Math.max(1,Number(g.max??100)),esik=Number(g.happy_at??70),bugun={...g.today,points:m?.
-points!=null?Number(m.points):Number(g.today.points??0)},gunler=[...g.items??[],bugun],bugunMs=Date.parse(String(g.today.day)+"T00:00:00Z"),sira=gun=>n-1-Math.round((bugunMs-Date.parse(String(gun)+"T0\
-0:00:00Z"))/864e5),X0=30,X1=326,Y0=10,Y1=90,B0=104,BH=28,x=i=>X0+i*(X1-X0)/(n-1),y=p=>Y1-Math.min(en,Math.max(0,p))/en*(Y1-Y0),noktalar=gunler.map(d=>({d,i:sira(d.day),p:Number(d.points??0),k:Number(d.
-gained??0)})).filter(o2=>o2.i>=0&&o2.i<n),enKazanc=Math.max(1,...noktalar.map(o2=>o2.k)),genis=Math.max(4,(X1-X0)/(n-1)*.5),cizgi=noktalar.map(o2=>`${x(o2.i).toFixed(1)},${y(o2.p).toFixed(1)}`).join("\
- "),o=g.summary??{},ozet2=(g.items??[]).length?\u00E7("Son {n} g\xFCn: ortalama {o}, en y\xFCksek {e} ({gun}); keyfin {h} g\xFCn yerindeydi.",{n:sayi(Number(o.count??gunler.length)),o:sayi(Number(o.avg??
-0)),e:sayi(Number(o.best?.points??0)),gun:o.best?.day===g.today.day?\u00E7("bug\xFCn"):keyifGunAdi(o.best?.day??g.today.day),h:sayi(Number(o.happy_days??0))}):\u00E7("Her g\xFCn\xFCn sonundaki keyfin burada\
- birikir; ilk g\xFCn yar\u0131n g\xF6r\xFCn\xFCr."),enCok=(o.top??[]).length?\u00E7("En \xE7ok keyif verenler: {liste}.",{liste:o.top.map(t=>`${KEYIF_KOVA[t.bucket]?.ad??t.bucket} +${sayi(Number(t.n))}`).
-join(", ")}):"",etiket=(i,yazi,hiza)=>`<text x="${x(i).toFixed(1)}" y="146" text-anchor="${hiza}" class="kg-etiket">${esc(yazi)}</text>`,ilkGun=new Date(bugunMs-(n-1)*864e5).toISOString().slice(0,10),
-ortaGun=new Date(bugunMs-Math.floor((n-1)/2)*864e5).toISOString().slice(0,10);return`<div class="keyif-gecmis" id="keyif-gecmis" data-gun="${noktalar.length}" data-ortalama="${Number(o.avg??0)}">
+const m=r?.mood;if(!m||typeof m!="object")return"";typeof Kazanc=="object"&&Kazanc.keyifBildirildi(Number(m.points??0));const a=Durum.v.askerlik;a&&(a.mood=m,Durum.yay("askerlik",a));const n=Number(r.
+mood_gain??0),kova=m.sources?.[kaynak];return n>0?" "+\u00E7("Keyfin +{n}: {p} / {m}.",{n,p:Number(m.points??0),m:Number(m.max??100)}):kova&&Number(m.today?.[kova]??0)>=Number(m.caps?.[kova]??0)?" "+\u00E7(
+"Bug\xFCnk\xFC {kova} keyfi doldu.",{kova:keyifKovaAdi(kova)}):""}function keyifSiparisNotu(cat){const r=keyifKurali(),m=Durum.v.askerlik?.mood,kaynak={drink:"drink",food:"food",gift:"gift"}[cat];if(!kaynak||
+!r.gains?.[kaynak])return"";const kova=r.sources?.[kaynak],g=Number(r.gains[kaynak]);return kaynak==="gift"?\u00E7("Hediye alan\u0131n keyfini {n} art\u0131r\u0131r.",{n:g}):\u00E7("Kendine al\u0131rsan ke\
+yfin {n} artar (bug\xFCn {kova}: {a} / {b}); \u0131smarlarsan alan\u0131nki.",{n:g,kova:keyifKovaAdi(kova),a:Number(m?.today?.[kova]??0),b:Number(r.caps?.[kova]??0)})}const keyifGunAdi=gun=>new Date(gun+
+"T12:00:00Z").toLocaleDateString(DIL.yerel,{day:"numeric",month:"short",timeZone:"UTC"});function keyifGecmisHtml(g,m){if(!g?.today)return"";const n=Math.max(2,Number(g.show??14)),en=Math.max(1,Number(
+g.max??100)),esik=Number(g.happy_at??70),bugun={...g.today,points:m?.points!=null?Number(m.points):Number(g.today.points??0)},gunler=[...g.items??[],bugun],bugunMs=Date.parse(String(g.today.day)+"T00:\
+00:00Z"),sira=gun=>n-1-Math.round((bugunMs-Date.parse(String(gun)+"T00:00:00Z"))/864e5),X0=30,X1=326,Y0=10,Y1=90,B0=104,BH=28,x=i=>X0+i*(X1-X0)/(n-1),y=p=>Y1-Math.min(en,Math.max(0,p))/en*(Y1-Y0),noktalar=gunler.
+map(d=>({d,i:sira(d.day),p:Number(d.points??0),k:Number(d.gained??0)})).filter(o2=>o2.i>=0&&o2.i<n),enKazanc=Math.max(1,...noktalar.map(o2=>o2.k)),genis=Math.max(4,(X1-X0)/(n-1)*.5),cizgi=noktalar.map(
+o2=>`${x(o2.i).toFixed(1)},${y(o2.p).toFixed(1)}`).join(" "),o=g.summary??{},ozet2=(g.items??[]).length?\u00E7("Son {n} g\xFCn: ortalama {o}, en y\xFCksek {e} ({gun}); keyfin {h} g\xFCn yerindeydi.",{
+n:sayi(Number(o.count??gunler.length)),o:sayi(Number(o.avg??0)),e:sayi(Number(o.best?.points??0)),gun:o.best?.day===g.today.day?\u00E7("bug\xFCn"):keyifGunAdi(o.best?.day??g.today.day),h:sayi(Number(o.
+happy_days??0))}):\u00E7("Her g\xFCn\xFCn sonundaki keyfin burada birikir; ilk g\xFCn yar\u0131n g\xF6r\xFCn\xFCr."),enCok=(o.top??[]).length?\u00E7("En \xE7ok keyif verenler: {liste}.",{liste:o.top.map(
+t=>`${KEYIF_KOVA[t.bucket]?.ad??t.bucket} +${sayi(Number(t.n))}`).join(", ")}):"",etiket=(i,yazi,hiza)=>`<text x="${x(i).toFixed(1)}" y="146" text-anchor="${hiza}" class="kg-etiket">${esc(yazi)}</text\
+>`,ilkGun=new Date(bugunMs-(n-1)*864e5).toISOString().slice(0,10),ortaGun=new Date(bugunMs-Math.floor((n-1)/2)*864e5).toISOString().slice(0,10);return`<div class="keyif-gecmis" id="keyif-gecmis" data-\
+gun="${noktalar.length}" data-ortalama="${Number(o.avg??0)}">
     <p class="ust-yazi" style="margin-top:12px">${\u00E7("Son {n} g\xFCn",{n:sayi(n)})}</p>
     <svg viewBox="0 0 336 150" role="img" aria-label="${esc(ozet2)}" preserveAspectRatio="xMidYMid meet">
       ${[0,50,100].filter(p=>p<=en).map(p=>`<line x1="${X0}" x2="${X1}" y1="${y(p).toFixed(1)}" y2="${y(p).toFixed(1)}" class="kg-izgara"/><text x="${X0-6}" y="${(y(p)+3).toFixed(1)}" text-anchor="end\
@@ -12282,25 +12294,29 @@ lik"),finish:\u00E7("eli bitirdi"),tiles:\u00E7("ortadaki ta\u015Flar bitti"),de
 OKEY_RENK=[\u00E7("k\u0131rm\u0131z\u0131"),\u00E7("sar\u0131"),\u00E7("mavi"),\u00E7("siyah")],OKEY_RENK_KOD=["#C33A2E","#D08A16","#2462A8","#24211E"],oyunAdi=o=>OYUN_AD[o]??String(o??""),masaOyuncuAdi=p=>p?.
 me?\u00E7("Sen"):p?.bot&&!p?.left?\u00E7("{ad} (m\xFCdavim)",{ad:p.bot}):p?.gone?\u00E7("Silinmi\u015F oyuncu"):p?.hidden?\u00E7("Gizli oyuncu"):p?.left?\u00E7("{ad} (yerine m\xFCdavim {m})",{ad:p.name??
 \u00E7("Biri"),m:p.bot??""}):String(p?.name??""),okeyTasAdi=(id,ind)=>id>=104?\u00E7("sahte okey"):OKEY.okeyMi(id,ind)?\u00E7("okey ({renk} {n})",{renk:OKEY_RENK[OKEY.yuzOf(id).c],n:OKEY.yuzOf(id).n}):
-\u00E7("{renk} {n}",{renk:OKEY_RENK[OKEY.yuzOf(id).c],n:OKEY.yuzOf(id).n});function masaNeden(neden,kim){return neden==="resign"?kim==="kaybeden"?\u00E7("\xE7ekildin"):kim==="kazanan"?\u00E7("rakibin \
-\xE7ekildi"):\u00E7("rakibi \xE7ekildi"):neden==="timeout"?kim==="kaybeden"?\u00E7("s\xFCren doldu"):\u00E7("rakibinin s\xFCresi doldu"):neden==="abandon"?kim==="kaybeden"?\u00E7("\xFCst \xFCste s\xFCren doldu\
-; masadan kalkm\u0131\u015F say\u0131ld\u0131n"):\u00E7("rakip masadan kalkm\u0131\u015F say\u0131ld\u0131"):OYUN_SONUC[neden]??""}function masaSonucYazisi(o){const ben=(o.players??[]).find(p=>p.seat===
-o.my_seat),kazanan=o.winner!=null?(o.players??[]).find(p=>p.seat===o.winner):null;return o.status==="cancelled"?\u00E7("Masa kapand\u0131: {neden}.",{neden:OYUN_SONUC[o.reason]??""}):kazanan?ben&&kazanan.
-seat===ben.seat?\u00E7("Kazand\u0131n: {neden}.",{neden:masaNeden(o.reason,"kazanan")}):\u00E7("{ad} kazand\u0131: {neden}.",{ad:masaOyuncuAdi(kazanan),neden:masaNeden(o.reason,ben?"kaybeden":"izleyic\
-i")}):["tiles","deleted","abandon"].includes(o.reason)?\u00E7("Kazanan yok: {neden}.",{neden:OYUN_SONUC[o.reason]??""}):\u00E7("Berabere: {neden}.",{neden:OYUN_SONUC[o.reason]??""})}const puanFarki=p=>p?.
-rated?Number(p.rating_after)-Number(p.rating_before):null,puanFarkYazisi=d=>d==null?"":d>0?"+"+sayi(d):d<0?"\u2212"+sayi(-d):"\xB10",MasaIzci=(()=>{let acik=null;const goruldu=new Set,son=new Map,koltuk=new Map;
-return Durum.dinle("olay",({olay,yuk})=>{if(olay!=="board.update")return;const d=yuk?.data??{};if(!d.game_id||d.game_id===acik||d.status!=="playing")return;const benimId=Durum.v.ozet?.character?.id,seat=koltuk.
-get(d.game_id)??(d.players??[]).find(p=>p.character_id&&p.character_id===benimId)?.seat;seat==null||seat!==d.turn||son.get(d.game_id)===d.move_no||(son.set(d.game_id,d.move_no),setTimeout(()=>{acik!==
-d.game_id&&tost(\u00E7("S\u0131ra sende: {oyun} (\u015Eehrim \u2192 Oyunlar).",{oyun:oyunAdi(d.game)}),OYUN_IK[d.game]??"dices")},1500))}),{ac(id){acik=id},kapat(id){acik===id&&(acik=null)},bil(id,seat){
-id&&seat!=null&&koltuk.set(id,Number(seat))},acikMi(id){return!!id&&acik===id},sonucGoruldu(id){id&&goruldu.add(id)},sonucGorulduMu(id){return!!id&&goruldu.has(id)}}})(),SATRANC_TAS={p:'<circle cx="5"\
- cy="3.4" r="1.35"/><path d="M3.6 7.9Q4 5.4 5 4.7Q6 5.4 6.4 7.9Z"/>',r:'<path d="M3 2.1h1v.85h.95v-.85h1.1v.85h.95v-.85h1v2.1H3Z"/><path d="M3.5 4.2h3l.45 3.7h-3.9Z"/>',n:'<path d="M3.2 7.9C3.1 6.1 4.\
-3 5.3 4.6 4.7 3.8 4.9 3.1 4.7 2.85 4.05 3.5 3.2 4.6 2.25 5.6 2.1L6 1.35 6.45 2.2C7.7 2.85 7.3 5.5 6.95 7.9Z"/><circle cx="5.25" cy="3.1" r=".32" class="satranc-goz"/>',b:'<circle cx="5" cy="1.75" r=".\
-62"/><path d="M5 2.45C6.65 3.55 6.85 5.4 6.2 6.6L6.6 7.9H3.4L3.8 6.6C3.15 5.4 3.35 3.55 5 2.45Z"/><path d="M5.45 3.75 4.6 4.85" class="satranc-cizik"/>',q:'<path d="M2.75 3.15 3.75 6.65H6.25L7.25 3.15\
- 5.95 5 5 2.55 4.05 5Z"/><circle cx="2.75" cy="2.9" r=".5"/><circle cx="5" cy="2.25" r=".5"/><circle cx="7.25" cy="2.9" r=".5"/><path d="M3.6 6.65h2.8l.4 1.25H3.2Z"/>',k:'<path d="M4.6 1.1h.8v.8h.8v.8\
-h-.8v1h-.8v-1h-.8v-.8h.8Z"/><path d="M3.4 7.9 3.8 5.6C3 5 3.2 3.8 4.2 3.8 4.6 3.8 4.8 4 5 4.3 5.2 4 5.4 3.8 5.8 3.8 6.8 3.8 7 5 6.2 5.6L6.6 7.9Z"/>'},SATRANC_TAS_AD={q:\u00E7("satranc::Vezir"),r:\u00E7(
-"satranc::Kale"),b:\u00E7("satranc::Fil"),n:\u00E7("satranc::At")},SATRANC_HARF={k:\u00E7("satranc::\u015E"),q:\u00E7("satranc::V"),r:\u00E7("satranc::K"),b:\u00E7("satranc::F"),n:\u00E7("satranc::A"),
-p:""},ZAR_NOKTA={1:[[3,3]],2:[[1.6,1.6],[4.4,4.4]],3:[[1.6,1.6],[3,3],[4.4,4.4]],4:[[1.6,1.6],[4.4,1.6],[1.6,4.4],[4.4,4.4]],5:[[1.6,1.6],[4.4,1.6],[3,3],[1.6,4.4],[4.4,4.4]],6:[[1.6,1.4],[4.4,1.4],[1.6,
-3],[4.4,3],[1.6,4.6],[4.4,4.6]]},zarSvg=(x,y,n,boy=6,soluk=!1)=>`<g transform="translate(${x} ${y}) scale(${boy/6})" class="tavla-zar${soluk?" kullanildi":""}">
+\u00E7("{renk} {n}",{renk:OKEY_RENK[OKEY.yuzOf(id).c],n:OKEY.yuzOf(id).n});function okeyHamleYazisi(p,hamle,ind){const ad=masaOyuncuAdi(p),ek=hamle.auto?" "+\u00E7("(s\xFCre doldu)"):"";if(hamle.kind===
+"draw"&&hamle.data?.src!=="discard")return(p?.me?\u00E7("Ortadan \xE7ektin."):\u00E7("{ad} ortadan \xE7ekti.",{ad}))+ek;if(hamle.kind==="finish"){const tur=hamle.data?.kind==="cift"?\u00E7("\xE7ift"):
+\u00E7("seri");return p?.me?\u00E7("Bitirdin ({tur}).",{tur}):\u00E7("{ad} bitirdi ({tur}).",{ad,tur})}const tas=okeyTasAdi(Number(hamle.data?.tile),ind);return hamle.kind==="draw"?(p?.me?\u00E7("Yerd\
+en ald\u0131n: {tas}.",{tas}):\u00E7("{ad} yerden ald\u0131: {tas}.",{ad,tas}))+ek:(p?.me?\u00E7("Att\u0131n: {tas}.",{tas}):\u00E7("{ad} att\u0131: {tas}.",{ad,tas}))+ek}function masaNeden(neden,kim){
+return neden==="finish"&&kim==="kazanan"?\u00E7("eli bitirdin"):neden==="resign"?kim==="kaybeden"?\u00E7("\xE7ekildin"):kim==="kazanan"?\u00E7("rakibin \xE7ekildi"):\u00E7("rakibi \xE7ekildi"):neden===
+"timeout"?kim==="kaybeden"?\u00E7("s\xFCren doldu"):\u00E7("rakibinin s\xFCresi doldu"):neden==="abandon"?kim==="kaybeden"?\u00E7("\xFCst \xFCste s\xFCren doldu; masadan kalkm\u0131\u015F say\u0131ld\u0131n"):
+\u00E7("rakip masadan kalkm\u0131\u015F say\u0131ld\u0131"):OYUN_SONUC[neden]??""}function masaSonucYazisi(o){const ben=(o.players??[]).find(p=>p.seat===o.my_seat),kazanan=o.winner!=null?(o.players??[]).
+find(p=>p.seat===o.winner):null;return o.status==="cancelled"?\u00E7("Masa kapand\u0131: {neden}.",{neden:OYUN_SONUC[o.reason]??""}):kazanan?ben&&kazanan.seat===ben.seat?\u00E7("Kazand\u0131n: {neden}.",
+{neden:masaNeden(o.reason,"kazanan")}):\u00E7("{ad} kazand\u0131: {neden}.",{ad:masaOyuncuAdi(kazanan),neden:masaNeden(o.reason,ben?"kaybeden":"izleyici")}):["tiles","deleted","abandon"].includes(o.reason)?
+\u00E7("Kazanan yok: {neden}.",{neden:OYUN_SONUC[o.reason]??""}):\u00E7("Berabere: {neden}.",{neden:OYUN_SONUC[o.reason]??""})}const puanFarki=p=>p?.rated?Number(p.rating_after)-Number(p.rating_before):
+null,puanFarkYazisi=d=>d==null?"":d>0?"+"+sayi(d):d<0?"\u2212"+sayi(-d):"\xB10",MasaIzci=(()=>{let acik=null;const goruldu=new Set,son=new Map,koltuk=new Map;return Durum.dinle("olay",({olay,yuk})=>{if(olay!==
+"board.update")return;const d=yuk?.data??{};if(!d.game_id||d.game_id===acik||d.status!=="playing")return;const benimId=Durum.v.ozet?.character?.id,seat=koltuk.get(d.game_id)??(d.players??[]).find(p=>p.
+character_id&&p.character_id===benimId)?.seat;seat==null||seat!==d.turn||son.get(d.game_id)===d.move_no||(son.set(d.game_id,d.move_no),setTimeout(()=>{acik!==d.game_id&&tost(\u00E7("S\u0131ra sende: {oyun}\
+ (\u015Eehrim \u2192 Oyunlar).",{oyun:oyunAdi(d.game)}),OYUN_IK[d.game]??"dices")},1500))}),{ac(id){acik=id},kapat(id){acik===id&&(acik=null)},bil(id,seat){id&&seat!=null&&koltuk.set(id,Number(seat))},
+acikMi(id){return!!id&&acik===id},sonucGoruldu(id){id&&goruldu.add(id)},sonucGorulduMu(id){return!!id&&goruldu.has(id)}}})(),SATRANC_TAS={p:'<circle cx="5" cy="3.4" r="1.35"/><path d="M3.6 7.9Q4 5.4 5\
+ 4.7Q6 5.4 6.4 7.9Z"/>',r:'<path d="M3 2.1h1v.85h.95v-.85h1.1v.85h.95v-.85h1v2.1H3Z"/><path d="M3.5 4.2h3l.45 3.7h-3.9Z"/>',n:'<path d="M3.2 7.9C3.1 6.1 4.3 5.3 4.6 4.7 3.8 4.9 3.1 4.7 2.85 4.05 3.5 3\
+.2 4.6 2.25 5.6 2.1L6 1.35 6.45 2.2C7.7 2.85 7.3 5.5 6.95 7.9Z"/><circle cx="5.25" cy="3.1" r=".32" class="satranc-goz"/>',b:'<circle cx="5" cy="1.75" r=".62"/><path d="M5 2.45C6.65 3.55 6.85 5.4 6.2 \
+6.6L6.6 7.9H3.4L3.8 6.6C3.15 5.4 3.35 3.55 5 2.45Z"/><path d="M5.45 3.75 4.6 4.85" class="satranc-cizik"/>',q:'<path d="M2.75 3.15 3.75 6.65H6.25L7.25 3.15 5.95 5 5 2.55 4.05 5Z"/><circle cx="2.75" cy\
+="2.9" r=".5"/><circle cx="5" cy="2.25" r=".5"/><circle cx="7.25" cy="2.9" r=".5"/><path d="M3.6 6.65h2.8l.4 1.25H3.2Z"/>',k:'<path d="M4.6 1.1h.8v.8h.8v.8h-.8v1h-.8v-1h-.8v-.8h.8Z"/><path d="M3.4 7.9\
+ 3.8 5.6C3 5 3.2 3.8 4.2 3.8 4.6 3.8 4.8 4 5 4.3 5.2 4 5.4 3.8 5.8 3.8 6.8 3.8 7 5 6.2 5.6L6.6 7.9Z"/>'},SATRANC_TAS_AD={q:\u00E7("satranc::Vezir"),r:\u00E7("satranc::Kale"),b:\u00E7("satranc::Fil"),n:\u00E7(
+"satranc::At")},SATRANC_HARF={k:\u00E7("satranc::\u015E"),q:\u00E7("satranc::V"),r:\u00E7("satranc::K"),b:\u00E7("satranc::F"),n:\u00E7("satranc::A"),p:""},ZAR_NOKTA={1:[[3,3]],2:[[1.6,1.6],[4.4,4.4]],
+3:[[1.6,1.6],[3,3],[4.4,4.4]],4:[[1.6,1.6],[4.4,1.6],[1.6,4.4],[4.4,4.4]],5:[[1.6,1.6],[4.4,1.6],[3,3],[1.6,4.4],[4.4,4.4]],6:[[1.6,1.4],[4.4,1.4],[1.6,3],[4.4,3],[1.6,4.6],[4.4,4.6]]},zarSvg=(x,y,n,boy=6,soluk=!1)=>`\
+<g transform="translate(${x} ${y}) scale(${boy/6})" class="tavla-zar${soluk?" kullanildi":""}">
   <rect width="6" height="6" rx="1.1"/>${(ZAR_NOKTA[n]??[]).map(([a,b])=>`<circle cx="${a}" cy="${b}" r=".62"/>`).join("")}</g>`,MasaKarti=(()=>{function ac(yer,ilk,secenek={}){let o=ilk,kapandi=!1,mesgul=!1,
 uyari="",fark=0;const izleme=secenek.izleme??null,tv={yapilan:[],kaynak:null,no:null},st={secili:null,terfi:null,no:null},ok={dizi:[],secili:null};let sorulan=null,kayitAcik=!1,sonCizim=0;const saatAyarla=sunucu=>{
 sunucu&&(fark=new Date(sunucu).getTime()-Date.now())};saatAyarla(o.server_time);const simdi=()=>Date.now()+fark,benimSeat=()=>o.my_seat==null?null:Number(o.my_seat),oyuncu=s=>(o.players??[]).find(p=>p.
@@ -12314,15 +12330,16 @@ if(Array.isArray(y.moves)&&y.moves.length){const sonNo=kayit.length?Number(kayit
 !0),kayit=kayit.concat(yeni).slice(-400)}if(tam)o={...y,log:kayit};else{const ben=benimSeat(),benYeni=ben==null?null:(y.players??[]).find(p=>p.seat===ben),kalkti=ben!=null&&(!benYeni||benYeni.left);o=
 {...y,log:kayit,my_seat:kalkti?null:onceki.my_seat,hand:kalkti?null:onceki.hand,created_by_me:onceki.created_by_me,rule:y.rule??onceki.rule,players:(y.players??[]).map(p=>p.seat===ben&&!kalkti?{...p,me:!0,
 name:oyuncu(ben)?.name??p.name,hidden:!1,character_id:oyuncu(ben)?.character_id??p.character_id}:p)},delete o.moves,kalkti&&(bosluk=!0)}o.server_time&&saatAyarla(o.server_time),o.move_no!==tv.no&&(tv.
-yapilan=[],tv.kaynak=null,tv.no=o.move_no),o.move_no!==st.no&&(st.secili=null,st.terfi=null,st.no=o.move_no),MasaIzci.bil(o.game_id,o.my_seat),(o.status==="finished"||o.status==="cancelled")&&MasaIzci.
-sonucGoruldu(o.game_id),diziGuncelle(),(!tam&&(bosluk||o.game==="okey"&&benimSeat()!=null&&(onceki.status!==o.status||(y.moves??[]).some(m=>m.seat===benimSeat()&&m.auto)))||!tam&&onceki.status==="wait\
-ing"&&o.status!=="waiting")&&tazele(),ciz()}async function tazele(){try{const y=await Masa.oku(o.game_id);kapandi||uygula(y,{tam:!0})}catch{}}async function isle(fn,basari){if(!mesgul){mesgul=!0,uyari=
-"",ciz();try{const y=await fn();if(kapandi)return;y?.game_id===o.game_id&&uygula(y,{tam:!0}),basari&&basari(y)}catch(e){if(kapandi)return;uyari=hataMetni(e),tazele()}finally{mesgul=!1,kapandi||ciz()}}}
-function sureMs(seat){if(izleme)return o.game==="satranc"?Number(o.clocks?.[seat]??0):null;if(o.game==="satranc"){const c=Number(o.clocks?.[seat]??0);return o.status==="playing"&&o.turn===seat?Math.max(
-0,c-(simdi()-new Date(o.turn_started_at).getTime())):c}return o.status==="playing"&&o.turn===seat?Math.max(0,new Date(o.turn_ends_at).getTime()-simdi()):null}const saatYazi=ms=>{const s=Math.ceil(ms/1e3);
-return`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};function oyuncularHtml(){return`<div class="masa-oyuncular" role="list">${(o.players??[]).map(p=>{const sira=o.status==="playing"&&o.turn===
-p.seat,ms=sureMs(p.seat),fark2=puanFarki(p),renk=o.game==="tavla"?`<span class="masa-renk tavla-${p.seat===0?"beyaz":"siyah"}" aria-hidden="true"></span>`:o.game==="satranc"?`<span class="masa-renk sa\
-tranc-${p.seat===0?"beyaz":"siyah"}" aria-hidden="true"></span>`:"";return`<div class="masa-oyuncu${sira?" sirada":""}${p.me?" ben":""}${p.left?" kalkti":""}" role="listitem" data-oturak="${p.seat}">
+yapilan=[],tv.kaynak=null,tv.no=o.move_no),o.move_no!==st.no&&(st.secili=null,st.terfi=null,st.no=o.move_no),MasaIzci.bil(o.game_id,o.my_seat),(o.status==="finished"||o.status==="cancelled")&&(MasaIzci.
+sonucGoruldu(o.game_id),onceki.status!==o.status&&secenek.sonuc?.(o)),diziGuncelle(),(!tam&&(bosluk||o.game==="okey"&&benimSeat()!=null&&(onceki.status!==o.status||(y.moves??[]).some(m=>m.seat===benimSeat()&&
+m.auto)))||!tam&&onceki.status==="waiting"&&o.status!=="waiting")&&tazele(),ciz()}async function tazele(){try{const y=await Masa.oku(o.game_id);kapandi||uygula(y,{tam:!0})}catch{}}async function isle(fn,basari){
+if(!mesgul){mesgul=!0,uyari="",ciz();try{const y=await fn();if(kapandi)return;y?.game_id===o.game_id&&uygula(y,{tam:!0}),basari&&basari(y)}catch(e){if(kapandi)return;uyari=hataMetni(e),tazele()}finally{
+mesgul=!1,kapandi||ciz()}}}function sureMs(seat){if(izleme)return o.game==="satranc"?Number(o.clocks?.[seat]??0):null;if(o.game==="satranc"){const c=Number(o.clocks?.[seat]??0);return o.status==="play\
+ing"&&o.turn===seat?Math.max(0,c-(simdi()-new Date(o.turn_started_at).getTime())):c}return o.status==="playing"&&o.turn===seat?Math.max(0,new Date(o.turn_ends_at).getTime()-simdi()):null}const saatYazi=ms=>{
+const s=Math.ceil(ms/1e3);return`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};function oyuncularHtml(){return`<div class="masa-oyuncular" role="list">${(o.players??[]).map(p=>{const sira=o.status===
+"playing"&&o.turn===p.seat,ms=sureMs(p.seat),fark2=puanFarki(p),renk=o.game==="tavla"?`<span class="masa-renk tavla-${p.seat===0?"beyaz":"siyah"}" aria-hidden="true"></span>`:o.game==="satranc"?`<span\
+ class="masa-renk satranc-${p.seat===0?"beyaz":"siyah"}" aria-hidden="true"></span>`:"";return`<div class="masa-oyuncu${sira?" sirada":""}${p.me?" ben":""}${p.left?" kalkti":""}" role="listitem" data-\
+oturak="${p.seat}">
           ${renk}<span class="masa-oyuncu-ad"><b>${esc(masaOyuncuAdi(p))}</b>
           <small>${p.bot&&!p.left?esc(\u00E7("puans\u0131z")):p.rating!=null?esc(\u00E7("{n} puan",{n:sayi(p.rating)})):""}${fark2!=null?` \xB7 <span class="masa-puan-fark ${fark2>0?"arti":fark2<0?"ek\
 si":""}">${esc(puanFarkYazisi(fark2))}</span>`:""}${Number(p.auto)>0&&o.status==="playing"?" \xB7 "+esc(\u00E7("s\xFCresi doldu ({n}/{m})",{n:Number(p.auto),m:Number(R().autoLimit??3)})):""}</small></\
@@ -12458,19 +12475,17 @@ class="dugme altin kucuk-d" data-masa="okey-at" ${d}>${ikon("send")}${esc(\u00E7
 \xE7ift)"):\u00E7("Bitir"))}</button>`)}return secili!=null&&l.push(`<button class="dugme ikincil kucuk-d" data-masa="okey-sola" aria-label="${esc(\u00E7("Ta\u015F\u0131 sola al"))}">${ikon("arrow-lef\
 t")}</button>`,`<button class="dugme ikincil kucuk-d" data-masa="okey-saga" aria-label="${esc(\u00E7("Ta\u015F\u0131 sa\u011Fa al"))}">${ikon("arrow-right")}</button>`),l.push(`<button class="dugme sa\
 de kucuk-d" data-masa="okey-seri">${ikon("layers")}${esc(\u00E7("Seri diz"))}</button>`,`<button class="dugme sade kucuk-d" data-masa="okey-cift">${ikon("layout-grid")}${esc(\u00E7("\xC7ift diz"))}</b\
-utton>`),l}function okeyDokun(el){const id=Number(el.dataset.tas);if(el.dataset.okey==="yerden"){okeyCek("discard");return}if(ok.secili==null||ok.secili===id){ok.secili=ok.secili===id?null:id,ciz();return}
-const a=ok.dizi.indexOf(ok.secili),b=ok.dizi.indexOf(id);if(a<0||b<0){ok.secili=id,ciz();return}ok.dizi.splice(a,1),ok.dizi.splice(b,0,ok.secili);try{localStorage.setItem(diziAnahtar(),JSON.stringify(
-ok.dizi))}catch{}ok.secili=null,ciz()}function okeyCek(kaynak){if(!siraBende()||o.phase!=="draw"||mesgul)return;const no=o.move_no,eldeki=new Set(o.hand??[]);isle(()=>Masa.hamle(o.game_id,no,{draw:kaynak===
-"discard"?"discard":"pool"}),y=>{const yeni=(y?.hand??[]).find(x=>!eldeki.has(x));yeni!=null&&(ok.dizi=ok.dizi.filter(x=>x!==yeni).concat([yeni]),ok.secili=yeni)})}function hamleYazisi(m){const p=oyuncu(
-m.seat),ad=m.seat==null?"":masaOyuncuAdi(p),ind=Number(o.state?.indicator),ek=m.auto?" "+\u00E7("(s\xFCre doldu)"):"",hane=(seat,i)=>i===-1?\u00E7("k\u0131r\u0131k"):String(seat===0?i+1:24-i);switch(m.
-kind){case"start":return \u00E7("Oyun ba\u015Flad\u0131.");case"roll":return Number(m.data?.max)===0?\u00E7("{ad}: zar {a}-{b}, oynanm\u0131yor; el ge\xE7ti.",{ad,a:m.data.roll[0],b:m.data.roll[1]}):\u00E7(
-"{ad}: zar {a}-{b}.",{ad,a:m.data.roll[0],b:m.data.roll[1]});case"move":if(o.game==="tavla")return \u00E7("{ad}: {adimlar}",{ad,adimlar:(m.data?.steps??[]).map(x=>`${hane(m.seat,x.f)}/${x.t===-1?\u00E7(
-"topla"):hane(m.seat,x.t)}`).join(" ")||\u00E7("ge\xE7ti")})+ek;{const h=SATRANC.coz(Number(m.data?.m));return \u00E7("{ad}: {f}\u2013{t}{p}",{ad,f:SATRANC.kare(h.f),t:SATRANC.kare(h.t),p:h.p?"="+(SATRANC_HARF[h.
-p]??h.p):""})+ek}case"draw":return(m.data?.src==="discard"?\u00E7("{ad} yerden ald\u0131: {tas}.",{ad,tas:okeyTasAdi(Number(m.data.tile),ind)}):\u00E7("{ad} ortadan \xE7ekti.",{ad}))+ek;case"discard":
-return \u00E7("{ad} att\u0131: {tas}.",{ad,tas:okeyTasAdi(Number(m.data?.tile),ind)})+ek;case"finish":return \u00E7("{ad} bitirdi ({tur}).",{ad,tur:m.data?.kind==="cift"?\u00E7("\xE7ift"):\u00E7("seri")});case"\
-resign":return \u00E7("{ad} \xE7ekildi.",{ad});case"timeout":return \u00E7("{ad}: s\xFCre doldu.",{ad});case"abandon":return \u00E7("{ad} masadan kalkt\u0131; yerine m\xFCdavim {m} oturdu.",{ad,m:m.data?.
-bot??""});case"end":return \u00E7("Oyun bitti.");default:return""}}function kayitHtml(){const l=(o.log??[]).filter(m=>m.kind!=="end").slice(-30).reverse();return l.length?`<details class="masa-kayit"${kayitAcik?
-" open":""}><summary>${ikon("scroll-text")}${esc(\u00E7("Son hamleler"))}</summary>
+utton>`),l}function okeyDokun(el){const id=Number(el.dataset.tas);if(el.dataset.okey==="yerden"){okeyCek("discard");return}mesgul||!ok.dizi.includes(id)||(ok.secili=ok.secili===id?null:id,ciz())}function okeyCek(kaynak){
+if(!siraBende()||o.phase!=="draw"||mesgul)return;const no=o.move_no,eldeki=new Set(o.hand??[]);isle(()=>Masa.hamle(o.game_id,no,{draw:kaynak==="discard"?"discard":"pool"}),y=>{const yeni=(y?.hand??[]).
+find(x=>!eldeki.has(x));yeni!=null&&(ok.dizi=ok.dizi.filter(x=>x!==yeni).concat([yeni]),ok.secili=yeni)})}function hamleYazisi(m){const p=oyuncu(m.seat),ad=m.seat==null?"":masaOyuncuAdi(p),ind=Number(
+o.state?.indicator),ek=m.auto?" "+\u00E7("(s\xFCre doldu)"):"",hane=(seat,i)=>i===-1?\u00E7("k\u0131r\u0131k"):String(seat===0?i+1:24-i);switch(m.kind){case"start":return \u00E7("Oyun ba\u015Flad\u0131.");case"\
+roll":return Number(m.data?.max)===0?\u00E7("{ad}: zar {a}-{b}, oynanm\u0131yor; el ge\xE7ti.",{ad,a:m.data.roll[0],b:m.data.roll[1]}):\u00E7("{ad}: zar {a}-{b}.",{ad,a:m.data.roll[0],b:m.data.roll[1]});case"\
+move":if(o.game==="tavla")return \u00E7("{ad}: {adimlar}",{ad,adimlar:(m.data?.steps??[]).map(x=>`${hane(m.seat,x.f)}/${x.t===-1?\u00E7("topla"):hane(m.seat,x.t)}`).join(" ")||\u00E7("ge\xE7ti")})+ek;
+{const h=SATRANC.coz(Number(m.data?.m));return \u00E7("{ad}: {f}\u2013{t}{p}",{ad,f:SATRANC.kare(h.f),t:SATRANC.kare(h.t),p:h.p?"="+(SATRANC_HARF[h.p]??h.p):""})+ek}case"draw":case"discard":case"finis\
+h":return okeyHamleYazisi(p,m,ind);case"resign":return p?.me?\u00E7("\xC7ekildin."):\u00E7("{ad} \xE7ekildi.",{ad});case"timeout":return \u00E7("{ad}: s\xFCre doldu.",{ad});case"abandon":return p?.me?
+\u00E7("Masadan kalkt\u0131n. Yerine m\xFCdavim {m} oturdu.",{m:m.data?.bot??""}):\u00E7("{ad} masadan kalkt\u0131; yerine m\xFCdavim {m} oturdu.",{ad,m:m.data?.bot??""});case"end":return \u00E7("Oyun\
+ bitti.");default:return""}}function kayitHtml(){const l=(o.log??[]).filter(m=>m.kind!=="end").slice(-30).reverse();return l.length?`<details class="masa-kayit"${kayitAcik?" open":""}><summary>${ikon(
+"scroll-text")}${esc(\u00E7("Son hamleler"))}</summary>
         <ol class="masa-kayit-liste">${l.map(m=>`<li>${esc(hamleYazisi(m))}</li>`).join("")}</ol></details>`:""}function bagla(){const kart=$(".masa-kart",yer);if(!kart)return;$("[data-masa-kapat]",kart)?.
 addEventListener("click",()=>secenek.kapat?.());const k=$("details.masa-kayit",kart);k?.addEventListener("toggle",()=>{kayitAcik=k.open});const tahta=$("#masa-tahta",kart);tahta?.addEventListener("cli\
 ck",e=>{const el=e.target.closest("[data-k], [data-bar], [data-off], [data-sq], [data-tas], [data-okey]");!el||!tahta.contains(el)||(o.game==="tavla"?tavlaDokun(el):o.game==="satranc"&&el.dataset.sq!=
@@ -14628,18 +14643,17 @@ rt\u0131\u015Fl\u0131 s\xFCrede her hamleden sonra saatine ekleme yap\u0131l\u01
 const p=(r.players??[]).find(x=>x.seat===a.seat),ad=masaOyuncuAdi(p),ek=a.auto?" "+\u00E7("(s\xFCre doldu)"):"";if(r.game==="tavla"){const[z1,z2]=(a.roll??a.state?.roll??[]).map(Number);if(a.kind==="p\
 ass")return \u00E7("{ad}: zar {a}-{b}, oynanm\u0131yor; el ge\xE7ti.",{ad,a:z1,b:z2})+ek;const hane=i=>i===-1?\u00E7("k\u0131r\u0131k"):String(a.seat===0?i+1:24-i);return \u00E7("{ad}: zar {a}-{b} \xB7 {\
 adimlar}",{ad,a:z1,b:z2,adimlar:(a.steps??[]).map(x=>`${hane(Number(x.f))}/${Number(x.t)===-1?\u00E7("topla"):hane(Number(x.t))}`).join(" ")})+ek}if(r.game==="satranc"){const h=SATRANC.coz(Number(a.m)),
-sah=a.state?.check?" "+\u00E7("\u015Eah!"):"";return \u00E7("{ad}: {f}\u2013{t}{p}",{ad,f:SATRANC.kare(h.f),t:SATRANC.kare(h.t),p:h.p?"="+(SATRANC_HARF[h.p]??h.p):""})+sah+ek}const ind=Number(r.start?.
-state?.indicator);return a.kind==="draw"?(a.data?.src==="discard"?\u00E7("{ad} yerden ald\u0131: {tas}.",{ad,tas:okeyTasAdi(Number(a.data.tile),ind)}):\u00E7("{ad} ortadan \xE7ekti.",{ad}))+ek:a.kind===
-"discard"?\u00E7("{ad} att\u0131: {tas}.",{ad,tas:okeyTasAdi(Number(a.data?.tile),ind)})+ek:\u00E7("{ad} bitirdi ({tur}).",{ad,tur:a.data?.kind==="cift"?\u00E7("\xE7ift"):\u00E7("seri")})}function izleOkeyEl(r,a){
-const ind=Number(r.start?.state?.indicator),tas=(id,atilan=!1)=>{const sahte=id>=104,f=OKEY.yuz(id,ind),okeyMi=OKEY.okeyMi(id,ind),y=OKEY.yuzOf(id),renk=sahte?OKEY_RENK_KOD[f.c]:OKEY_RENK_KOD[y.c];return`\
-<span class="okey-tas kucuk${okeyMi?" okey":""}${sahte?" sahte":""}${atilan?" atilan":""}" style="--renk:${renk}" role="img" aria-label="${esc(okeyTasAdi(id,ind))}">${sahte?'<svg viewBox="0 0 24 24" c\
-lass="okey-yildiz" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3.1-5.4 3.1 1.2-6-4.5-4.2 6.1-.7Z"/></svg>':`<b>${y.n}</b><i aria-hidden="true"></i>`}</span>`};return`<div class="\
-okey-acik-el" aria-label="${esc(\u00E7("Bitirenin eli"))}">${(a.data?.hand??[]).map(x=>tas(Number(x))).join("")}${tas(Number(a.data?.tile),!0)}</div>`}function izleHamleler(r,a){if(!a)return[];if(r.game===
-"tavla"){const roll=a.roll??a.state?.roll??null,l=[{kind:"roll",seat:a.seat,data:{roll}}];return a.kind!=="pass"&&(a.steps??[]).length&&l.push({kind:"move",seat:a.seat,data:{steps:a.steps,roll}}),l}return r.
-game==="satranc"?[{kind:"move",seat:a.seat,data:{m:a.m}}]:[{kind:a.kind,seat:a.seat,data:a.data??{}}]}const IZLE_ADIM_MS={tavla:1700,satranc:1250,okey:950};let masaIzle3bOrnek=null;async function masaIzlePenceresi(id){
-let r;try{r=await Masa.izle(id)}catch(e){return tost(hataMetni(e),"circle-alert"),null}const N=(r.steps??[]).length,perde=document.createElement("div");perde.className="perde masa-izle-perde";const bk=pencereBaslikKimligi();
-let k=N,oynuyor=!1,hiz=1,zaman=null,kapali=!1,kart=null,mod=Gorunum.uc()?"3b":"2b",sahneBagli=!1,hata3b=!1;const yerAdi=r.venue_system?mekanAdi({system:!0,region_id:r.region_id}):r.venue??"";perde.innerHTML=
-`<div class="pencere masa-izle-pencere" role="dialog" aria-modal="true" aria-labelledby="${bk}" id="masa-izle"
+sah=a.state?.check?" "+\u00E7("\u015Eah!"):"";return \u00E7("{ad}: {f}\u2013{t}{p}",{ad,f:SATRANC.kare(h.f),t:SATRANC.kare(h.t),p:h.p?"="+(SATRANC_HARF[h.p]??h.p):""})+sah+ek}return okeyHamleYazisi(p,
+a,Number(r.start?.state?.indicator))}function izleOkeyEl(r,a){const ind=Number(r.start?.state?.indicator),tas=(id,atilan=!1)=>{const sahte=id>=104,f=OKEY.yuz(id,ind),okeyMi=OKEY.okeyMi(id,ind),y=OKEY.
+yuzOf(id),renk=sahte?OKEY_RENK_KOD[f.c]:OKEY_RENK_KOD[y.c];return`<span class="okey-tas kucuk${okeyMi?" okey":""}${sahte?" sahte":""}${atilan?" atilan":""}" style="--renk:${renk}" role="img" aria-labe\
+l="${esc(okeyTasAdi(id,ind))}">${sahte?'<svg viewBox="0 0 24 24" class="okey-yildiz" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3.1-5.4 3.1 1.2-6-4.5-4.2 6.1-.7Z"/></svg>':`<b>${y.
+n}</b><i aria-hidden="true"></i>`}</span>`};return`<div class="okey-acik-el" aria-label="${esc(\u00E7("Bitirenin eli"))}">${(a.data?.hand??[]).map(x=>tas(Number(x))).join("")}${tas(Number(a.data?.tile),
+!0)}</div>`}function izleHamleler(r,a){if(!a)return[];if(r.game==="tavla"){const roll=a.roll??a.state?.roll??null,l=[{kind:"roll",seat:a.seat,data:{roll}}];return a.kind!=="pass"&&(a.steps??[]).length&&
+l.push({kind:"move",seat:a.seat,data:{steps:a.steps,roll}}),l}return r.game==="satranc"?[{kind:"move",seat:a.seat,data:{m:a.m}}]:[{kind:a.kind,seat:a.seat,data:a.data??{}}]}const IZLE_ADIM_MS={tavla:1700,
+satranc:1250,okey:950};let masaIzle3bOrnek=null;async function masaIzlePenceresi(id){let r;try{r=await Masa.izle(id)}catch(e){return tost(hataMetni(e),"circle-alert"),null}const N=(r.steps??[]).length,
+perde=document.createElement("div");perde.className="perde masa-izle-perde";const bk=pencereBaslikKimligi();let k=N,oynuyor=!1,hiz=1,zaman=null,kapali=!1,kart=null,mod=Gorunum.uc()?"3b":"2b",sahneBagli=!1,
+hata3b=!1;const yerAdi=r.venue_system?mekanAdi({system:!0,region_id:r.region_id}):r.venue??"";perde.innerHTML=`<div class="pencere masa-izle-pencere" role="dialog" aria-modal="true" aria-labelledby="${bk}\
+" id="masa-izle"
       data-oyun="${esc(r.game)}" data-adimlar="${N}">
     <div class="kart-bas"><div><p class="ust-yazi">${esc([yerAdi,bolgeAdi(r.region_id),r.finished_at?saatYaz(r.finished_at):""].filter(Boolean).join(" \xB7 "))}</p>
       <h2 class="b2" id="${bk}">${ikon(OYUN_IK[r.game]??"dices")} ${esc(\u00E7("{oyun}: oyunu izle",{oyun:oyunAdi(r.game)}))}</h2></div>
@@ -14831,50 +14845,51 @@ q.project_ppm),a:sayi(q.minutes_before_project),b:sayi(q.minutes)})});const ar=q
  {a} yerine {b} dakika",{arac:aracRenkliAdBas(x.kind,x.color),a:sayi(q.minutes_before_vehicle),b:sayi(q.minutes)})}),Number(x.accident_ppm??0)>0&&s.push({ik:"triangle-alert",yazi:\u00E7("Kaza olas\u0131l\u0131\u011F\
 \u0131 {oran}, {sigorta}",{oran:ppmYuzde(x.accident_ppm),sigorta:x.insured?\u00E7("sigortal\u0131"):\u00E7("sigortas\u0131z")})}),x.scrapped&&s.push({ik:"triangle-alert",yazi:\u00E7("Son yolculu\u011Fu: \xF6m\
 r\xFC doluyor ve hurdaya ayr\u0131lacak.")});else q.vehicle_note&&typeof YOL_ARAC_NOT=="object"&&YOL_ARAC_NOT[q.vehicle_note]&&s.push({ik:"car",yazi:YOL_ARAC_NOT[q.vehicle_note]});return s}function eceYolSozu({
-ys,hedefler=[]}){const tr=ys?.travel??null;if(tr){const an=yolculukAni(yolculukVerisi({ys,harita:null}));return an.durdu?{soz:\u00E7("Yolda kaza oldu: ara\xE7 kazan\u0131n yerinde bekliyor, {saat} saatinde yo\
-la devam eder. Var\u0131\u015F o kadar gecikir.",{saat:yolSaat(an.durdu)}),eylem:{tur:"yolculuk",ad:\u00E7("Yolculu\u011Fun"),ik:"triangle-alert"}}:Date.parse(tr.arrives_at)-Date.now()<=9e4?{soz:\u00E7(
-"{bolge} g\xF6r\xFCnd\xFC! Birazdan oradas\u0131n; meydanda seni bekleriz.",{bolge:bolgeAdi(tr.to)}),eylem:null}:{soz:\u00E7("{bolge} yolundas\u0131n; var\u0131\u015F {saat}. Yoldayken \xE7al\u0131\u015Famaz, cephede vuramazs\u0131n;\
- var\u0131nca haber gelir.",{bolge:bolgeAdi(tr.to),saat:yolSaat(tr.arrives_at)}),eylem:{tur:"harita",ad:\u00E7("Haritada izle"),ik:"globe"}}}const burasi=hedefler.find(h=>h.burada),yakin=hedefler.find(
-h=>!h.burada);if(!yakin)return{soz:\u00E7("Buradan \u015Fimdilik bir yere yol yok."),eylem:null};const eylem={tur:"nereye",ad:\u00E7("Nereye?"),ik:"compass"};if(burasi&&yakin.ulke!==burasi.ulke)return{
-soz:\u00E7("En yak\u0131n \u015Fehir s\u0131n\u0131r\u0131n \xF6b\xFCr yan\u0131nda: {bolge} ({ulke}), {dk} dakika, {kr} kredi. \u015Eehri panodan se\xE7, bileti g\xF6r, yola \xE7\u0131k.",{bolge:bolgeAdi(
-yakin.id),ulke:ulkeAdi(yakin.ulke),dk:sayi(yakin.dk),kr:kr(yakin.ucret)}),eylem};const yabanci=burasi?hedefler.find(h=>!h.burada&&h.ulke!==burasi.ulke):null;return{soz:yabanci&&yabanci.kenar<=2?\u00E7(
-"En yak\u0131n \u015Fehir {bolge}: {dk} dakika, {kr} kredi. S\u0131n\u0131r\u0131n \xF6b\xFCr yan\u0131 da yak\u0131n: {yabanci} ({ulke}). \u015Eehri panodan se\xE7, bileti g\xF6r, yola \xE7\u0131k.",
-{bolge:bolgeAdi(yakin.id),dk:sayi(yakin.dk),kr:kr(yakin.ucret),yabanci:bolgeAdi(yabanci.id),ulke:ulkeAdi(yabanci.ulke)}):\u00E7("En yak\u0131n \u015Fehir {bolge}: {dk} dakika, {kr} kredi. \u015Eehri panodan se\xE7, bil\
-eti g\xF6r, yola \xE7\u0131k.",{bolge:bolgeAdi(yakin.id),dk:sayi(yakin.dk),kr:kr(yakin.ucret)}),eylem}}function defneDunyaSozu({harita,ys}){const ch=Durum.v.ozet?.character??{},tr=ys?.travel??null;if(tr)
-return{soz:\u00E7("Haberin olsun: {a} \u2192 {b} yolundas\u0131n, arac\u0131n haritada ilerliyor. Var\u0131\u015F {saat}.",{a:bolgeAdi(tr.from),b:bolgeAdi(tr.to),saat:yolSaat(tr.arrives_at)}),eylem:{tur:"\
-yolculuk",ad:\u00E7("Yolculu\u011Fu izle"),ik:"route"}};const savaslar=harita?.campaigns??[],bizim=savaslar.filter(s=>[s.attacker_country_id,s.defender_country_id,...s.allies??[]].includes(ch.citizenship)),
-sicak=bizim.find(s=>s.open_round_no)??bizim[0];if(sicak)return{soz:\u00E7("Son dakika: {bolge} cephesinde {durum}. Kesik k\u0131rm\u0131z\u0131 \xE7izgi cepheyi g\xF6steriyor.",{bolge:bolgeAdi(sicak.target_region_id),
-durum:savasDurumMetni(sicak)}),eylem:{tur:"bolge",id:sicak.target_region_id,ad:\u00E7("Cepheyi g\xF6ster"),ik:"swords"}};const uzak=savaslar[0];return uzak?{soz:\u00E7("D\xFCnyada sava\u015F var: {a} ile {b},\
- {bolge} i\xE7in \xE7arp\u0131\u015F\u0131yor.",{a:ulkeAdi(uzak.attacker_country_id),b:ulkeAdi(uzak.defender_country_id),bolge:bolgeAdi(uzak.target_region_id)}),eylem:{tur:"bolge",id:uzak.target_region_id,
-ad:\u00E7("G\xF6ster"),ik:"eye"}}:{soz:\u00E7('Bir \u015Fehre dokun: kim y\xF6netiyor, seviyesi, havas\u0131 ve oraya yolun kartta. "Seyahat et" deyince bileti g\xF6r\xFCrs\xFCn.'),eylem:ch.location?{
-tur:"bolge",id:ch.location,ad:\u00E7("Bulundu\u011Fum yer"),ik:"locate-fixed"}:null}}function yolYolculukHtml(tr){const d=yolculukVerisi({ys:{travel:tr},harita:null}),an=yolculukAni(d),n=Math.max(1,tr.
-route.length-1),vardi=an.durum==="vardi",gec=vardi?tr.route.length-1:Math.min(n-1,Math.floor(an.f*n+1e-9)),duruslar=durusYaz(tr.pauses),halka=OyunDili.halka(an.f,{ic:`<span data-bitis="${esc(tr.arrives_at)}\
-" data-kisa></span>`,alt:esc(\u00E7("kalan")),bas:tr.departs_at,son:tr.arrives_at,duruslar,etiket:\u00E7("Yolun %{n} kadar\u0131 al\u0131nd\u0131",{n:Math.round(an.f*100)}),sinif:"yol-halka"}),duraklar=tr.
-route.map((r,i)=>`<li class="yol-durak ${i<gec||vardi?"gecildi":i===gec?"simdi":""}" data-durak="${esc(r)}"><i aria-hidden="true"></i><span>${esc(bolgeAdi(r))}</span>${i<n&&d.deniz.includes(i)?ikon("s\
-hip"):""}</li>`).join(""),araclar=[tr.vehicle?.land,tr.vehicle?.sea].filter(Boolean),arac=araclar.length?araclar.map(x=>`<div class="op-liste-satir" data-yol-arac-tur="${esc(x.kind)}">${ikon(ARAC_IK[x.
-kind]??"car")}<div><b>${esc(aracRenkliAdBas(x.kind,x.color))}${x.plate?` <span class="plaka kucuk-plaka">${esc(x.plate)}</span>`:""}</b><small>${esc(\u00E7("{n} kenar kendi arac\u0131nla",{n:Number(x.
-edges)}))}${x.owner?" \xB7 "+esc(\u00E7("kiral\u0131k (sahibi {ad})",{ad:x.owner})):""}</small></div></div>`).join(""):`<div class="op-liste-satir">${ikon(an.vapur?"ship":"bus")}<div><b>${esc(an.vapur?
-\u00E7("Vapurdas\u0131n"):\u00E7("Otob\xFCstesin"))}</b><small>${esc(\u00E7("Toplu ta\u015F\u0131ma; bileti \xF6dedin."))}</small></div></div>`,kazalar=araclar.filter(x=>x.accident).map(x=>{const a=x.
-accident,asinma=Number(a.applied??0),sonuc=a.insured?\u00E7("sigorta kar\u015F\u0131lad\u0131, ara\xE7 a\u015F\u0131nmad\u0131"):asinma>0?Number(a.durability)>0?\u00E7("a\u015F\u0131nma +{n} ({a}/{b})",
-{n:sayi(asinma),a:sayi(a.wear_after),b:sayi(a.durability)}):\u00E7("a\u015F\u0131nma +{n}",{n:sayi(asinma)}):\u00E7("ara\xE7 daha fazla a\u015F\u0131nmad\u0131");return`<p class="op-not yol-kaza" data\
--yol-kaza="${esc(a.severity)}">${ikon(a.insured?"shield-check":"triangle-alert")}<span>${esc(a.severity==="agir"?\u00E7("A\u011F\u0131r kaza"):\u00E7("Hafif kaza"))}: ${esc(sonuc)}${Number(a.delay_ms??
-0)>0?" \xB7 "+esc(\u00E7("kazada gecikme: {sure}",{sure:gecikmeYaz(a.delay_ms)})):""}</span></p>`}).join(""),yoldas=(tr.companions??[]).length;return`<div class="op-bas">${OyunDili.esya("otobus",{ik:"\
-bus",sinif:"kucuk"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("Yolculu\u011Fun")}</p>
+ys,hedefler=[]}){if(ys?.conflict)return{soz:yolEngeli(ys.conflict),eylem:null};const tr=ys?.travel??null;if(tr){const an=yolculukAni(yolculukVerisi({ys,harita:null}));return an.durdu?{soz:\u00E7("Yold\
+a kaza oldu: ara\xE7 kazan\u0131n yerinde bekliyor, {saat} saatinde yola devam eder. Var\u0131\u015F o kadar gecikir.",{saat:yolSaat(an.durdu)}),eylem:{tur:"yolculuk",ad:\u00E7("Yolculu\u011Fun"),ik:"\
+triangle-alert"}}:Date.parse(tr.arrives_at)-Date.now()<=9e4?{soz:\u00E7("{bolge} g\xF6r\xFCnd\xFC! Birazdan oradas\u0131n; meydanda seni bekleriz.",{bolge:bolgeAdi(tr.to)}),eylem:null}:{soz:\u00E7("{b\
+olge} yolundas\u0131n; var\u0131\u015F {saat}. Yoldayken \xE7al\u0131\u015Famaz, cephede vuramazs\u0131n; var\u0131nca haber gelir.",{bolge:bolgeAdi(tr.to),saat:yolSaat(tr.arrives_at)}),eylem:{tur:"ha\
+rita",ad:\u00E7("Haritada izle"),ik:"globe"}}}const burasi=hedefler.find(h=>h.burada),yakin=hedefler.find(h=>!h.burada);if(!yakin)return{soz:\u00E7("Buradan \u015Fimdilik bir yere yol yok."),eylem:null};
+const eylem={tur:"nereye",ad:\u00E7("Nereye?"),ik:"compass"};if(burasi&&yakin.ulke!==burasi.ulke)return{soz:\u00E7("En yak\u0131n \u015Fehir s\u0131n\u0131r\u0131n \xF6b\xFCr yan\u0131nda: {bolge} ({ulke}), {dk} dakika, {kr} kredi. \u015Eehr\
+i panodan se\xE7, bileti g\xF6r, yola \xE7\u0131k.",{bolge:bolgeAdi(yakin.id),ulke:ulkeAdi(yakin.ulke),dk:sayi(yakin.dk),kr:kr(yakin.ucret)}),eylem};const yabanci=burasi?hedefler.find(h=>!h.burada&&h.
+ulke!==burasi.ulke):null;return{soz:yabanci&&yabanci.kenar<=2?\u00E7("En yak\u0131n \u015Fehir {bolge}: {dk} dakika, {kr} kredi. S\u0131n\u0131r\u0131n \xF6b\xFCr yan\u0131 da yak\u0131n: {yabanci} ({ulke}). \u015Eehri panodan se\xE7, bileti g\xF6r, yo\
+la \xE7\u0131k.",{bolge:bolgeAdi(yakin.id),dk:sayi(yakin.dk),kr:kr(yakin.ucret),yabanci:bolgeAdi(yabanci.id),ulke:ulkeAdi(yabanci.ulke)}):\u00E7("En yak\u0131n \u015Fehir {bolge}: {dk} dakika, {kr} kredi. \u015Eehri\
+ panodan se\xE7, bileti g\xF6r, yola \xE7\u0131k.",{bolge:bolgeAdi(yakin.id),dk:sayi(yakin.dk),kr:kr(yakin.ucret)}),eylem}}function defneDunyaSozu({harita,ys}){const ch=Durum.v.ozet?.character??{},tr=ys?.
+travel??null;if(tr)return{soz:\u00E7("Haberin olsun: {a} \u2192 {b} yolundas\u0131n, arac\u0131n haritada ilerliyor. Var\u0131\u015F {saat}.",{a:bolgeAdi(tr.from),b:bolgeAdi(tr.to),saat:yolSaat(tr.arrives_at)}),
+eylem:{tur:"yolculuk",ad:\u00E7("Yolculu\u011Fu izle"),ik:"route"}};const savaslar=harita?.campaigns??[],bizim=savaslar.filter(s=>[s.attacker_country_id,s.defender_country_id,...s.allies??[]].includes(
+ch.citizenship)),sicak=bizim.find(s=>s.open_round_no)??bizim[0];if(sicak)return{soz:\u00E7("Son dakika: {bolge} cephesinde {durum}. Kesik k\u0131rm\u0131z\u0131 \xE7izgi cepheyi g\xF6steriyor.",{bolge:bolgeAdi(
+sicak.target_region_id),durum:savasDurumMetni(sicak)}),eylem:{tur:"bolge",id:sicak.target_region_id,ad:\u00E7("Cepheyi g\xF6ster"),ik:"swords"}};const uzak=savaslar[0];return uzak?{soz:\u00E7("D\xFCnyada\
+ sava\u015F var: {a} ile {b}, {bolge} i\xE7in \xE7arp\u0131\u015F\u0131yor.",{a:ulkeAdi(uzak.attacker_country_id),b:ulkeAdi(uzak.defender_country_id),bolge:bolgeAdi(uzak.target_region_id)}),eylem:{tur:"\
+bolge",id:uzak.target_region_id,ad:\u00E7("G\xF6ster"),ik:"eye"}}:{soz:\u00E7('Bir \u015Fehre dokun: kim y\xF6netiyor, seviyesi, havas\u0131 ve oraya yolun kartta. "Seyahat et" deyince bileti g\xF6r\xFCrs\xFCn.'),
+eylem:ch.location?{tur:"bolge",id:ch.location,ad:\u00E7("Bulundu\u011Fum yer"),ik:"locate-fixed"}:null}}function yolYolculukHtml(tr){const d=yolculukVerisi({ys:{travel:tr},harita:null}),an=yolculukAni(
+d),n=Math.max(1,tr.route.length-1),vardi=an.durum==="vardi",gec=vardi?tr.route.length-1:Math.min(n-1,Math.floor(an.f*n+1e-9)),duruslar=durusYaz(tr.pauses),halka=OyunDili.halka(an.f,{ic:`<span data-bit\
+is="${esc(tr.arrives_at)}" data-kisa></span>`,alt:esc(\u00E7("kalan")),bas:tr.departs_at,son:tr.arrives_at,duruslar,etiket:\u00E7("Yolun %{n} kadar\u0131 al\u0131nd\u0131",{n:Math.round(an.f*100)}),sinif:"\
+yol-halka"}),duraklar=tr.route.map((r,i)=>`<li class="yol-durak ${i<gec||vardi?"gecildi":i===gec?"simdi":""}" data-durak="${esc(r)}"><i aria-hidden="true"></i><span>${esc(bolgeAdi(r))}</span>${i<n&&d.
+deniz.includes(i)?ikon("ship"):""}</li>`).join(""),araclar=[tr.vehicle?.land,tr.vehicle?.sea].filter(Boolean),arac=araclar.length?araclar.map(x=>`<div class="op-liste-satir" data-yol-arac-tur="${esc(x.
+kind)}">${ikon(ARAC_IK[x.kind]??"car")}<div><b>${esc(aracRenkliAdBas(x.kind,x.color))}${x.plate?` <span class="plaka kucuk-plaka">${esc(x.plate)}</span>`:""}</b><small>${esc(\u00E7("{n} kenar kendi ar\
+ac\u0131nla",{n:Number(x.edges)}))}${x.owner?" \xB7 "+esc(\u00E7("kiral\u0131k (sahibi {ad})",{ad:x.owner})):""}</small></div></div>`).join(""):`<div class="op-liste-satir">${ikon(an.vapur?"ship":"bus")}\
+<div><b>${esc(an.vapur?\u00E7("Vapurdas\u0131n"):\u00E7("Otob\xFCstesin"))}</b><small>${esc(\u00E7("Toplu ta\u015F\u0131ma; bileti \xF6dedin."))}</small></div></div>`,kazalar=araclar.filter(x=>x.accident).
+map(x=>{const a=x.accident,asinma=Number(a.applied??0),sonuc=a.insured?\u00E7("sigorta kar\u015F\u0131lad\u0131, ara\xE7 a\u015F\u0131nmad\u0131"):asinma>0?Number(a.durability)>0?\u00E7("a\u015F\u0131nma +{n} (\
+{a}/{b})",{n:sayi(asinma),a:sayi(a.wear_after),b:sayi(a.durability)}):\u00E7("a\u015F\u0131nma +{n}",{n:sayi(asinma)}):\u00E7("ara\xE7 daha fazla a\u015F\u0131nmad\u0131");return`<p class="op-not yol-\
+kaza" data-yol-kaza="${esc(a.severity)}">${ikon(a.insured?"shield-check":"triangle-alert")}<span>${esc(a.severity==="agir"?\u00E7("A\u011F\u0131r kaza"):\u00E7("Hafif kaza"))}: ${esc(sonuc)}${Number(a.
+delay_ms??0)>0?" \xB7 "+esc(\u00E7("kazada gecikme: {sure}",{sure:gecikmeYaz(a.delay_ms)})):""}</span></p>`}).join(""),yoldas=(tr.companions??[]).length;return`<div class="op-bas">${OyunDili.esya("oto\
+bus",{ik:"bus",sinif:"kucuk"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("Yolculu\u011Fun")}</p>
       <h2>${esc(bolgeAdi(tr.to))}</h2></div></div>
     <div class="op-govde yol-zaman">${halka}
       <div class="op-sayi"><b>${esc(yolSaat(tr.arrives_at))}</b><small>${esc(\u00E7("var\u0131\u015F \xB7 {n} dakika yol",{n:Number(tr.minutes)}))}</small></div></div>
     <ol class="yol-duraklar" aria-label="${esc(\u00E7("Duraklar"))}">${duraklar}</ol>
     <div class="op-liste">${arac}</div>${kazalar}
     ${yoldas?`<p class="op-not" data-yol-yoldas="${yoldas}">${ikon("users-round")}<span>${esc(\u00E7("Bu yolda {n} yolcu daha",{n:yoldas}))}</span></p>`:""}
-    <div class="op-satir"><button class="dugme ikincil" type="button" id="yol-iptal">${ikon("x")}${\u00E7("Yolculu\u011Fu iptal et")}</button></div>`}function yolNereyeHtml(hedefler,{yolda=!1,ulkelerAcik=!1,
-acikUlke=null}={}){const{ulke,ulkede,yakin,ulkeler}=yolHedefBolumleri(hedefler),satir=h=>{const rz=yolHedefRozetleri(h).filter(([,ik])=>ik!=="map-pin"),alt=h.burada?\u00E7("Buradas\u0131n"):`${\u00E7(
-"{n} dk",{n:h.dk})} \xB7 ${\u00E7("{kr} kredi",{kr:kr(h.ucret)})} \xB7 ${\u00E7("{n} kenar",{n:h.kenar})}`;return`<div class="op-liste-satir yol-hedef${h.burada?" burada":""}" data-hedef="${esc(h.id)}\
-">${ikon(h.baskent?"landmark":"map-pin")}
+    <div class="op-satir"><button class="dugme ikincil" type="button" id="yol-iptal">${ikon("x")}${\u00E7("Yolculu\u011Fu iptal et")}</button></div>`}function yolNereyeHtml(hedefler,{yolda=!1,engel="",
+ulkelerAcik=!1,acikUlke=null}={}){const{ulke,ulkede,yakin,ulkeler}=yolHedefBolumleri(hedefler),satir=h=>{const rz=yolHedefRozetleri(h).filter(([,ik])=>ik!=="map-pin"),alt=h.burada?\u00E7("Buradas\u0131n"):
+`${\u00E7("{n} dk",{n:h.dk})} \xB7 ${\u00E7("{kr} kredi",{kr:kr(h.ucret)})} \xB7 ${\u00E7("{n} kenar",{n:h.kenar})}`;return`<div class="op-liste-satir yol-hedef${h.burada?" burada":""}" data-hedef="${esc(
+h.id)}">${ikon(h.baskent?"landmark":"map-pin")}
       <div><b>${esc(bolgeAdi(h.id))}</b><small>${esc(alt)}${rz.map(([y])=>" \xB7 "+esc(y)).join("")}</small></div>
-      ${h.burada?`<span class="yol-burada">${ikon("map-pin")}</span>`:`<button class="dugme kucuk-d" type="button" data-git-bolge="${esc(h.id)}"${yolda?" disabled":""}>${ikon("ticket")}${\u00E7("Git")}\
-</button>`}</div>`};return`<div class="op-bas">${OyunDili.esya("bilet",{ik:"ticket",sinif:"kucuk"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("Nereye?")}</p>
+      ${h.burada?`<span class="yol-burada">${ikon("map-pin")}</span>`:`<button class="dugme kucuk-d" type="button" data-git-bolge="${esc(h.id)}"${yolda?" disabled":""}>${ikon("ticket")}${engel?\u00E7(
+"Bileti g\xF6r"):\u00E7("Git")}</button>`}</div>`};return`<div class="op-bas">${OyunDili.esya("bilet",{ik:"ticket",sinif:"kucuk"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("Nereye?")}</p>
       <h2>${\u00E7("\u015Eehrini se\xE7")}</h2></div></div>
     ${yolda?`<p class="op-not">${ikon("info")}<span>${\u00E7("Yoldayken yeni yolculuk ba\u015Flamaz; \xF6nce var ya da iptal et.")}</span></p>`:""}
+    ${engel?`<p class="op-not">${ikon("clock")}<span>${esc(engel)}</span></p>`:""}
     ${ulke?`<p class="yol-ara"><span class="ulke-nokta" style="background:${ulkeRenk(ulke)}"></span>${esc(ulkeAdi(ulke))}</p><div class="op-liste">${ulkede.map(satir).join("")}</div>`:""}
     ${yakin.length?`<p class="yol-ara">${\u00E7("Yak\u0131ndaki \xFClkeler")}</p><div class="op-liste">${yakin.map(satir).join("")}</div>`:""}
     ${ulkeler.length?`<button class="dugme ikincil yol-ulkeler-dugme" type="button" data-ulkeler aria-expanded="${ulkelerAcik}">${ikon("earth")}${\u00E7("B\xFCt\xFCn \xFClkeler ({n})",{n:ulkeler.length})}${ikon(
@@ -14943,35 +14958,36 @@ yol-rehber",kap);rh.innerHTML=YerRehberi.html("ece",soz,yr),YerRehberi.bagla(rh,
 "#yol-yolculuk"):e.tur==="harita"&&Kabuk.git("dunya/harita"))}function sahneKur(){const tur=v.ys.travel||!v.ist?"yolculuk":"istasyon";tur!==sahneTur&&(sahne?.kapat(),sahne=tur==="yolculuk"?YolculukSahnesi.
 ac():IstasyonKarti.ac(),sahneTur=tur,$("#yol-sahne-yer",kap).replaceChildren(sahne.el),tur==="yolculuk"&&sahne.dinle("arac",()=>vurgula(v.ys.travel?"#yol-yolculuk":"#yol-nereye"))),tur==="yolculuk"?sahne.
 yaz({ys:v.ys,harita:v.harita}):sahne.yaz(v.ist),$("#yol-ekran",kap).dataset.gorunum=v.ys.travel?"yolda":"istasyon"}function panellerYaz(ilk=!1){const tr=v.ys.travel,yp=$("#yol-yolculuk",kap),np=$("#yo\
-l-nereye",kap),tp=$("#yol-tabela",kap),dp=$("#yol-defter",kap);yp.hidden=!tr,yp.innerHTML=tr?yolYolculukHtml(tr):"",np.innerHTML=yolNereyeHtml(v.hedefler,{yolda:!!tr,ulkelerAcik,acikUlke}),tp.hidden=!v.
-ist||!!tr,tp.innerHTML=v.ist&&!tr?yolTabelaHtml(v.ist):"",dp.innerHTML=yolDefterHtml(v.ys),OyunDili.canlandir($(".yol-paneller",kap),{ilk}),bagla(),durdur(),durdur=geriSay(kap,()=>varis())}function bagla(){
-for(const b of $$("[data-git-bolge]",kap))b.onclick=()=>seyahatSor(b.dataset.gitBolge,async()=>{varisDeneme=0,await tazele()});const ul=$("[data-ulkeler]",kap);ul&&(ul.onclick=()=>{ulkelerAcik=!ulkelerAcik,
-ulkelerAcik||(acikUlke=null),panellerYaz()});for(const b of $$("[data-ulke-ac]",kap))b.onclick=()=>{acikUlke=acikUlke===b.dataset.ulkeAc?null:b.dataset.ulkeAc,panellerYaz()};$("#yol-iptal",kap)?.addEventListener(
-"click",()=>pencere({ust:\u00E7("Yolculuk"),baslik:\u00E7("Yolculu\u011Fu iptal et"),govde:`<p class="aciklama">${\u00E7("\xC7\u0131kt\u0131\u011F\u0131n b\xF6lgede kal\u0131rs\u0131n; bilet bedeli geri verilmez.")}\
-</p>`,dugmeler:[{ad:\u00E7("Yola devam")},{ad:\u00E7("\u0130ptal et"),sinif:"mercan",ikon:"x",is:iptal}]}))}async function iptal(){try{const r=await Sunucu.yap("travel_cancel");tost(r.status==="arrive\
-d"?\u00E7("Yolculuk zaten bitmi\u015Fti; vard\u0131n."):\u00E7("Yolculuk iptal edildi; \xE7\u0131kt\u0131\u011F\u0131n b\xF6lgede kald\u0131n."),"map-pin")}catch(e){tost(hataMetni(e),"circle-alert")}Durum.
-ozet().catch(()=>{}),await tazele()}async function varis(){if(!v?.ys?.travel||varisDeneme>=6||kapandi)return;varisDeneme++;const tr=v.ys.travel;try{await Sunucu.cagir("travel_arrive"),typeof VarisAni==
-"object"&&VarisAni.goster({travel_id:tr.travel_id??null,region_id:tr.to})}catch(e){e.kod!=="TRAVEL_NOT_DUE"&&e.kod!=="NOT_TRAVELING"&&tost(hataMetni(e),"circle-alert")}Durum.ozet().catch(()=>{}),await tazele()}
-function ciz(ilk=!1){kapandi||(ustYaz(),rehberYaz(),sahneKur(),panellerYaz(ilk))}const tazele=tazeleyici(async()=>{await yukle(),ciz()});ciz(!0);const b1=Durum.dinle("olay",({olay})=>{/^(travel\.|vehicle\.accident$)/.
-test(olay)&&(varisDeneme=0,tazele())}),saat=setInterval(()=>{if(!(document.hidden||kapandi||!kap.isConnected)){if(v.ys.travel){rehberYaz();const yp=$("#yol-yolculuk",kap);yp&&(yp.innerHTML=yolYolculukHtml(
-v.ys.travel),bagla(),durdur(),durdur=geriSay(kap,()=>varis()));return}Sunucu.cagir("station_board").then(b=>{b&&!kapandi&&kap.isConnected&&!v.ys.travel&&(v.ist=b,sahneTur==="istasyon"&&sahne.yaz(b),$(
-"#yol-tabela",kap).innerHTML=yolTabelaHtml(b))}).catch(()=>{})}},15e3);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),sahne?.kapat(),YerRehberi.birak(yr)}}const TEL_DUNYA_ORAN=440/260;function telDunyaKutusu(kutular,idler){
-let minX=1/0,minY=1/0,maxX=-1/0,maxY=-1/0;for(const id of idler){const k=kutular?.get?.(id)??null,e=DUNYA.bolgeler?.[id]?.e??null,[x0,y0,x1,y1]=k?[k.minX,k.minY,k.maxX,k.maxY]:e?[e[0],e[1],e[0],e[1]]:
-[NaN,NaN,NaN,NaN];Number.isFinite(x0)&&(minX=Math.min(minX,x0),minY=Math.min(minY,y0),maxX=Math.max(maxX,x1),maxY=Math.max(maxY,y1))}if(!Number.isFinite(minX))return{x:1080,y:200,w:130,h:130/TEL_DUNYA_ORAN};
-let w=Math.max(28,(maxX-minX)*1.16),h=Math.max(28/TEL_DUNYA_ORAN,(maxY-minY)*1.24);return w/h<TEL_DUNYA_ORAN?w=h*TEL_DUNYA_ORAN:h=w/TEL_DUNYA_ORAN,{x:(minX+maxX)/2-w/2,y:(minY+maxY)/2-h/2,w,h}}const telKesisir=(k,vb)=>!!k&&
-!(k.maxX<vb.x||k.minX>vb.x+vb.w||k.maxY<vb.y||k.minY>vb.y+vb.h);let telUlkeKutuOnbellek=null;function telUlkeKutulari(veri2){if(telUlkeKutuOnbellek?.veri===veri2)return telUlkeKutuOnbellek.m;const m=new Map;
-for(const u of veri2.ulkeler??[]){let minX=1/0,minY=1/0,maxX=-1/0,maxY=-1/0;for(const p of u.p??[])for(const h of p){let x=0,y=0;for(let i=0;i<h.length;i+=2){x+=h[i],y+=h[i+1];const px=x/10,py=y/10;minX=
-Math.min(minX,px),maxX=Math.max(maxX,px),minY=Math.min(minY,py),maxY=Math.max(maxY,py)}}Number.isFinite(minX)&&m.set(u.id,{minX,minY,maxX,maxY})}return telUlkeKutuOnbellek={veri:veri2,m},m}function telDunyaPlani({
-veri:veri2=null,harita,ys,secili=null}){const ch=Durum.v.ozet?.character??{},tr=ys?.travel??null,konum=ys?.region_id??ch.location??null,y=veri2?yollar2b(veri2):null,odak=tr?[...tr.route]:[konum,...DUNYA.
-bolgeler?.[konum]?.komsu??[]];secili&&odak.push(secili);const vb=telDunyaKutusu(y?.bolgeKutu,odak.filter(Boolean)),nokta=id=>DUNYA.bolgeler?.[id]?.e??null,ici=p=>!!p&&p[0]>=vb.x&&p[0]<=vb.x+vb.w&&p[1]>=
-vb.y&&p[1]<=vb.y+vb.h,yuzde2=p=>[(p[0]-vb.x)/vb.w*100,(p[1]-vb.y)/vb.h*100],sahipOf=id=>harita?.sahip?.[id]??DUNYA.bolgeler?.[id]?.ulke??null,buradaUlke=DUNYA.bolgeler?.[konum]?.ulke??null,aday=[],ekle=(id,tur)=>{
-id&&DUNYA.bolgeler?.[id]&&!aday.some(a=>a.id===id)&&aday.push({id,tur})};tr||ekle(konum,"ben"),tr&&ekle(tr.to,"varis"),ekle(secili,"secili");for(const id of tr?.route??[])ekle(id,"rota");for(const[id,
-b]of Object.entries(DUNYA.bolgeler??{}))b.ulke===buradaUlke&&ekle(id,"sehir");for(const id of DUNYA.bolgeler?.[konum]?.komsu??[])ekle(id,"komsu");for(const[id,b]of Object.entries(DUNYA.bolgeler??{}))b.
-baskent&&ici(b.e)&&ekle(id,"baskent");const pinler=[];for(const a of aday){const p=nokta(a.id);if(!ici(p))continue;const[px,py]=yuzde2(p),zorunlu=a.tur==="ben"||a.tur==="varis"||a.tur==="secili";if(!(!zorunlu&&
-pinler.some(q=>Math.abs(q.x-px)<7&&Math.abs(q.y-py)<10))&&(pinler.push({...a,x:px,y:py,sahip:sahipOf(a.id),baskent:!!DUNYA.bolgeler[a.id].baskent,adli:zorunlu||!!DUNYA.bolgeler[a.id].baskent}),pinler.
-length>=22))break}let rota=null,arac=null;if(tr){rota=tr.route.map(nokta).filter(Boolean);const an=yolculukAni(yolculukVerisi({ys:{travel:tr},harita:null})),n=Math.max(1,rota.length-1),k=Math.min(n-1,
-Math.floor(an.f*n)),u=an.f*n-k,a0=rota[k],a1=rota[Math.min(rota.length-1,k+1)];if(a0&&a1){const p=[a0[0]+(a1[0]-a0[0])*u,a0[1]+(a1[1]-a0[1])*u];arac={p,x:yuzde2(p)[0],y:yuzde2(p)[1],vapur:an.vapur,kendi:an.
-kendi}}}return{vb,pinler,rota,arac,y,konum,tr}}function telDunyaPlanHtml(plan,{veri:veri2=null,harita}={}){const{vb,pinler,rota,arac,y}=plan;let zemin="";if(veri2&&y){const acik=new Set(harita?.open_countries??
+l-nereye",kap),tp=$("#yol-tabela",kap),dp=$("#yol-defter",kap);yp.hidden=!tr,yp.innerHTML=tr?yolYolculukHtml(tr):"",np.innerHTML=yolNereyeHtml(v.hedefler,{yolda:!!tr,engel:yolEngeli(v.ys.conflict),ulkelerAcik,
+acikUlke}),tp.hidden=!v.ist||!!tr,tp.innerHTML=v.ist&&!tr?yolTabelaHtml(v.ist):"",dp.innerHTML=yolDefterHtml(v.ys),OyunDili.canlandir($(".yol-paneller",kap),{ilk}),bagla(),durdur(),durdur=geriSay(kap,
+()=>varis())}function bagla(){for(const b of $$("[data-git-bolge]",kap))b.onclick=()=>seyahatSor(b.dataset.gitBolge,async()=>{varisDeneme=0,await tazele()});const ul=$("[data-ulkeler]",kap);ul&&(ul.onclick=
+()=>{ulkelerAcik=!ulkelerAcik,ulkelerAcik||(acikUlke=null),panellerYaz()});for(const b of $$("[data-ulke-ac]",kap))b.onclick=()=>{acikUlke=acikUlke===b.dataset.ulkeAc?null:b.dataset.ulkeAc,panellerYaz()};
+$("#yol-iptal",kap)?.addEventListener("click",()=>pencere({ust:\u00E7("Yolculuk"),baslik:\u00E7("Yolculu\u011Fu iptal et"),govde:`<p class="aciklama">${\u00E7("\xC7\u0131kt\u0131\u011F\u0131n b\xF6lgede kal\u0131rs\u0131n; bilet bedeli \
+geri verilmez.")}</p>`,dugmeler:[{ad:\u00E7("Yola devam")},{ad:\u00E7("\u0130ptal et"),sinif:"mercan",ikon:"x",is:iptal}]}))}async function iptal(){try{const r=await Sunucu.yap("travel_cancel");tost(r.
+status==="arrived"?\u00E7("Yolculuk zaten bitmi\u015Fti; vard\u0131n."):\u00E7("Yolculuk iptal edildi; \xE7\u0131kt\u0131\u011F\u0131n b\xF6lgede kald\u0131n."),"map-pin")}catch(e){tost(hataMetni(e),"\
+circle-alert")}Durum.ozet().catch(()=>{}),await tazele()}async function varis(){if(!v?.ys?.travel||varisDeneme>=6||kapandi)return;varisDeneme++;const tr=v.ys.travel;try{await Sunucu.cagir("travel_arri\
+ve"),typeof VarisAni=="object"&&VarisAni.goster({travel_id:tr.travel_id??null,region_id:tr.to})}catch(e){e.kod!=="TRAVEL_NOT_DUE"&&e.kod!=="NOT_TRAVELING"&&tost(hataMetni(e),"circle-alert")}Durum.ozet().
+catch(()=>{}),await tazele()}function ciz(ilk=!1){kapandi||(ustYaz(),rehberYaz(),sahneKur(),panellerYaz(ilk))}const tazele=tazeleyici(async()=>{await yukle(),ciz()});ciz(!0);const b1=Durum.dinle("olay",
+({olay})=>{/^(travel\.|job\.|vehicle\.accident$)/.test(olay)&&(varisDeneme=0,tazele())}),saat=setInterval(()=>{if(!(document.hidden||kapandi||!kap.isConnected)){if(v.ys.conflict&&Date.parse(v.ys.conflict.
+ends_at)<=Date.now()){tazele();return}if(v.ys.travel){rehberYaz();const yp=$("#yol-yolculuk",kap);yp&&(yp.innerHTML=yolYolculukHtml(v.ys.travel),bagla(),durdur(),durdur=geriSay(kap,()=>varis()));return}
+Sunucu.cagir("station_board").then(b=>{b&&!kapandi&&kap.isConnected&&!v.ys.travel&&(v.ist=b,sahneTur==="istasyon"&&sahne.yaz(b),$("#yol-tabela",kap).innerHTML=yolTabelaHtml(b))}).catch(()=>{})}},15e3);
+return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),sahne?.kapat(),YerRehberi.birak(yr)}}const TEL_DUNYA_ORAN=440/260;function telDunyaKutusu(kutular,idler){let minX=1/0,minY=1/0,maxX=-1/0,maxY=-1/0;
+for(const id of idler){const k=kutular?.get?.(id)??null,e=DUNYA.bolgeler?.[id]?.e??null,[x0,y0,x1,y1]=k?[k.minX,k.minY,k.maxX,k.maxY]:e?[e[0],e[1],e[0],e[1]]:[NaN,NaN,NaN,NaN];Number.isFinite(x0)&&(minX=
+Math.min(minX,x0),minY=Math.min(minY,y0),maxX=Math.max(maxX,x1),maxY=Math.max(maxY,y1))}if(!Number.isFinite(minX))return{x:1080,y:200,w:130,h:130/TEL_DUNYA_ORAN};let w=Math.max(28,(maxX-minX)*1.16),h=Math.
+max(28/TEL_DUNYA_ORAN,(maxY-minY)*1.24);return w/h<TEL_DUNYA_ORAN?w=h*TEL_DUNYA_ORAN:h=w/TEL_DUNYA_ORAN,{x:(minX+maxX)/2-w/2,y:(minY+maxY)/2-h/2,w,h}}const telKesisir=(k,vb)=>!!k&&!(k.maxX<vb.x||k.minX>
+vb.x+vb.w||k.maxY<vb.y||k.minY>vb.y+vb.h);let telUlkeKutuOnbellek=null;function telUlkeKutulari(veri2){if(telUlkeKutuOnbellek?.veri===veri2)return telUlkeKutuOnbellek.m;const m=new Map;for(const u of veri2.
+ulkeler??[]){let minX=1/0,minY=1/0,maxX=-1/0,maxY=-1/0;for(const p of u.p??[])for(const h of p){let x=0,y=0;for(let i=0;i<h.length;i+=2){x+=h[i],y+=h[i+1];const px=x/10,py=y/10;minX=Math.min(minX,px),
+maxX=Math.max(maxX,px),minY=Math.min(minY,py),maxY=Math.max(maxY,py)}}Number.isFinite(minX)&&m.set(u.id,{minX,minY,maxX,maxY})}return telUlkeKutuOnbellek={veri:veri2,m},m}function telDunyaPlani({veri:veri2=null,
+harita,ys,secili=null}){const ch=Durum.v.ozet?.character??{},tr=ys?.travel??null,konum=ys?.region_id??ch.location??null,y=veri2?yollar2b(veri2):null,odak=tr?[...tr.route]:[konum,...DUNYA.bolgeler?.[konum]?.
+komsu??[]];secili&&odak.push(secili);const vb=telDunyaKutusu(y?.bolgeKutu,odak.filter(Boolean)),nokta=id=>DUNYA.bolgeler?.[id]?.e??null,ici=p=>!!p&&p[0]>=vb.x&&p[0]<=vb.x+vb.w&&p[1]>=vb.y&&p[1]<=vb.y+
+vb.h,yuzde2=p=>[(p[0]-vb.x)/vb.w*100,(p[1]-vb.y)/vb.h*100],sahipOf=id=>harita?.sahip?.[id]??DUNYA.bolgeler?.[id]?.ulke??null,buradaUlke=DUNYA.bolgeler?.[konum]?.ulke??null,aday=[],ekle=(id,tur)=>{id&&
+DUNYA.bolgeler?.[id]&&!aday.some(a=>a.id===id)&&aday.push({id,tur})};tr||ekle(konum,"ben"),tr&&ekle(tr.to,"varis"),ekle(secili,"secili");for(const id of tr?.route??[])ekle(id,"rota");for(const[id,b]of Object.
+entries(DUNYA.bolgeler??{}))b.ulke===buradaUlke&&ekle(id,"sehir");for(const id of DUNYA.bolgeler?.[konum]?.komsu??[])ekle(id,"komsu");for(const[id,b]of Object.entries(DUNYA.bolgeler??{}))b.baskent&&ici(
+b.e)&&ekle(id,"baskent");const pinler=[];for(const a of aday){const p=nokta(a.id);if(!ici(p))continue;const[px,py]=yuzde2(p),zorunlu=a.tur==="ben"||a.tur==="varis"||a.tur==="secili";if(!(!zorunlu&&pinler.
+some(q=>Math.abs(q.x-px)<7&&Math.abs(q.y-py)<10))&&(pinler.push({...a,x:px,y:py,sahip:sahipOf(a.id),baskent:!!DUNYA.bolgeler[a.id].baskent,adli:zorunlu||!!DUNYA.bolgeler[a.id].baskent}),pinler.length>=
+22))break}let rota=null,arac=null;if(tr){rota=tr.route.map(nokta).filter(Boolean);const an=yolculukAni(yolculukVerisi({ys:{travel:tr},harita:null})),n=Math.max(1,rota.length-1),k=Math.min(n-1,Math.floor(
+an.f*n)),u=an.f*n-k,a0=rota[k],a1=rota[Math.min(rota.length-1,k+1)];if(a0&&a1){const p=[a0[0]+(a1[0]-a0[0])*u,a0[1]+(a1[1]-a0[1])*u];arac={p,x:yuzde2(p)[0],y:yuzde2(p)[1],vapur:an.vapur,kendi:an.kendi}}}
+return{vb,pinler,rota,arac,y,konum,tr}}function telDunyaPlanHtml(plan,{veri:veri2=null,harita}={}){const{vb,pinler,rota,arac,y}=plan;let zemin="";if(veri2&&y){const acik=new Set(harita?.open_countries??
 []),uk=telUlkeKutulari(veri2),ayr=haritaAyrinti(veri2,harita,{travel:plan.tr}).bolgeler,ayrUlke=new Set(ayr.map(b=>b.ulke)),ulkeler=(veri2.ulkeler??[]).filter(u=>y.ulke.has(u.id)&&!ayrUlke.has(u.id)&&
 telKesisir(uk.get(u.id),vb)).map(u=>`<path class="td-ulke" d="${y.ulke.get(u.id)}" style="fill:${renkKaristir(/^#[0-9a-f]{6}$/i.test(u.renk??"")?u.renk:"#8A8478",acik.has(u.id)?"#2A2017":"#3A342C",acik.
 has(u.id)?.25:.6)}"/>`).join(""),bolgeler=ayr.filter(b=>telKesisir(y.bolgeKutu.get(b.id),vb)).map(b=>`<path class="td-bolge" data-td-bolge="${esc(b.id)}" d="${y.bolge.get(b.id)}" style="fill:${ulkeRenk(
@@ -14996,18 +15012,19 @@ div>
       <button type="button" class="dugme ikincil" data-td-haritada>${ikon("globe")}${esc(\u00E7("Haritada"))}</button>
     </div>
     ${yolda&&!h.burada?`<p class="tel-bos">${esc(\u00E7("Yoldayken yeni yolculuk ba\u015Flamaz; \xF6nce var ya da iptal et."))}</p>`:""}`}function telBiletHtml(hedef,q,kredi){const yetmez=kredi<Number(
-q.fee_cr);return`<div class="td-bilet" data-td-bilet-kart="${esc(hedef)}">
+q.fee_cr),engel=yolEngeli(q.conflict);return`<div class="td-bilet" data-td-bilet-kart="${esc(hedef)}">
     <div class="td-bilet-bas">${ikon("ticket")}<div><small>${esc(\u00E7("Bilet"))}</small><b>${esc(bolgeAdi(hedef))}</b></div></div>
     <div class="td-bilet-rota">${q.route.map(r=>`<span>${esc(bolgeAdi(r))}</span>`).join(`<i aria-hidden="true">${ikon("arrow-right")}</i>`)}</div>
     <div class="td-bilet-izgara">
       <div><small>${esc(\u00E7("S\xFCre"))}</small><b>${esc(\u00E7("{n} dk",{n:Number(q.minutes)}))}</b></div>
       <div><small>${esc(\u00E7("Bilet"))}</small><b>${esc(\u00E7("{kr} kredi",{kr:kr(q.fee_cr)}))}</b></div>
-      <div><small>${esc(\u00E7("Var\u0131\u015F (yakla\u015F\u0131k)"))}</small><b>${esc(yolSaat(Date.now()+Number(q.minutes)*6e4))}</b></div>
+      ${engel?"":`<div><small>${esc(\u00E7("Var\u0131\u015F (yakla\u015F\u0131k)"))}</small><b>${esc(yolSaat(Date.now()+Number(q.minutes)*6e4))}</b></div>`}
     </div>
     ${yolBiletSatirlari(q).map(s=>`<p class="td-bilet-satir">${ikon(s.ik)}<span>${esc(s.yazi)}</span></p>`).join("")}
     ${yetmez?`<p class="td-bilet-uyari" role="alert">${ikon("circle-alert")}<span>${esc(\u00E7("Kasanda {kr} kredi var; bilete yetmiyor.",{kr:kr(kredi)}))}</span></p>`:""}
+    ${engel?`<p class="td-bilet-uyari" role="alert">${ikon("clock")}<span>${esc(engel)}</span></p>`:""}
     <div class="tel-harita-kart-dugmeler">
-      <button type="button" class="dugme altin" data-td-yola${yetmez?" disabled":""}>${ikon("route")}${esc(\u00E7("Yola \xE7\u0131k"))}</button>
+      <button type="button" class="dugme altin" data-td-yola${yetmez||engel?" disabled":""}>${ikon("route")}${esc(\u00E7("Yola \xE7\u0131k"))}</button>
       <button type="button" class="dugme ikincil" data-td-vazgec>${esc(\u00E7("Vazge\xE7"))}</button>
     </div>
     <p class="tel-bos">${esc(\u00E7("Bilet bedeli sisteme gider. Yoldayken \xE7al\u0131\u015Famaz, cephede vuramazs\u0131n; var\u0131nca haber gelir."))}</p>
@@ -15029,6 +15046,7 @@ v={ys,harita,kurallar,veri:veri2,hedefler:yolHedefleri({ys,harita,kurallar})}}co
 bolgeler?.[id]?.ulke??null,baskent:!!DUNYA.bolgeler?.[id]?.baskent,burada:!1,kenar:0,dk:0,ucret:0};function ciz(){if(!gecerli()||!v)return;durdur();const tr=v.ys.travel??null,plan=telDunyaPlani({veri:v.
 veri,harita:v.harita,ys:v.ys,secili}),yakin=v.hedefler.filter(h2=>!h2.burada).slice(0,6),h=secili?hedefOf(secili):null;kap.innerHTML=`<div class="td" data-td-yolda="${tr?1:0}">
         ${tr?telYolKartHtml(tr,iptalSor):""}
+        ${v.ys.conflict&&!bilet?`<p class="td-bilet-uyari">${esc(yolEngeli(v.ys.conflict))}</p>`:""}
         <div class="td-plan" id="td-plan" role="group" aria-label="${esc(\u00E7("\xC7evrenin haritas\u0131"))}">${telDunyaPlanHtml(plan,{veri:v.veri,harita:v.harita})}</div>
         <div class="tel-harita-kart td-kart" id="td-kart"${h?"":" hidden"}>${h?bilet?telBiletHtml(h.id,bilet,krediVar()):telSehirKartHtml(h,{yolda:!!tr,seviye:Number(v.harita?.cities?.[h.id]??1)}):""}\
 </div>
@@ -15048,21 +15066,22 @@ secili),t.tamEkran("dunya/harita")}),$("[data-td-yola]",kap)?.addEventListener("
 e]",kap)?.addEventListener("click",()=>t.tamEkran("sehir/yol")),$("[data-td-iptal]",kap)?.addEventListener("click",()=>{iptalSor=!0,ciz()}),$("[data-td-devam]",kap)?.addEventListener("click",()=>{iptalSor=
 !1,ciz()}),$("[data-td-iptal-et]",kap)?.addEventListener("click",iptal),$("[data-td-hepsi]",kap)?.addEventListener("click",()=>t.tamEkran("sehir/yol")),$("[data-td-dunya]",kap)?.addEventListener("clic\
 k",()=>t.tamEkran("dunya/harita"))}async function biletAl(e){const b=e.currentTarget,hedef=secili;b.disabled=!0;try{const q=await Sunucu.cagir("travel_quote",{p_to:hedef});if(!gecerli()||secili!==hedef)
-return;bilet=q,ciz(),kartGoster()}catch(err){tost(hataMetni(err),"circle-alert"),b.isConnected&&(b.disabled=!1)}}async function yolaCik(e){const b=e.currentTarget,hedef=secili,q=bilet;if(!(!q||!hedef)){
-b.disabled=!0,b.setAttribute("aria-busy","true");try{const r=await Sunucu.yap("travel_start",{p_to:hedef,p_expected_fee:q.fee_cr});tost(\u00E7("Yola \xE7\u0131kt\u0131n: {bolge}. Var\u0131\u015F {zaman}.",
-{bolge:bolgeAdi(hedef),zaman:saatYaz(r.arrives_at)}),"route"),bilet=null,secili=null,varisDeneme=0,Durum.ozet().catch(()=>{}),await tazele(),gecerli()&&kap.closest(".tel-uyg-govde")?.scrollTo?.({top:0,
-behavior:"auto"})}catch(err){tost(hataMetni(err),"circle-alert"),b.isConnected&&(b.disabled=!1,b.removeAttribute("aria-busy"))}}}async function iptal(e){e.currentTarget.disabled=!0;try{const r=await Sunucu.
-yap("travel_cancel");tost(r.status==="arrived"?\u00E7("Yolculuk zaten bitmi\u015Fti; vard\u0131n."):\u00E7("Yolculuk iptal edildi; \xE7\u0131kt\u0131\u011F\u0131n b\xF6lgede kald\u0131n."),"map-pin")}catch(err){
-tost(hataMetni(err),"circle-alert")}iptalSor=!1,Durum.ozet().catch(()=>{}),await tazele()}async function varis(){const tr=v?.ys?.travel;if(!(!tr||varisDeneme>=6||!gecerli())){varisDeneme++;try{await Sunucu.
-cagir("travel_arrive"),typeof VarisAni=="object"&&VarisAni.goster({travel_id:tr.travel_id??null,region_id:tr.to})}catch(err){err.kod!=="TRAVEL_NOT_DUE"&&err.kod!=="NOT_TRAVELING"&&tost(hataMetni(err),
-"circle-alert")}Durum.ozet().catch(()=>{}),await tazele()}}const tazele=tazeleyici(async()=>{await yukle(),ciz()});return(async()=>{try{await yukle()}catch(e){gecerli()&&(kap.innerHTML=`<div class="te\
-l-hata">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div>`);return}gecerli()&&(ciz(),b1=Durum.dinle("olay",({olay})=>{/^travel\./.test(olay)&&gecerli()&&(varisDeneme=0,tazele())}),kapandi&&
-b1())})(),birak}function vucutSozu(l){return l==="lean"?\u00E7("\u0130nce"):l==="full"?\u00E7("Dolgun"):\u00E7("Dengeli")}function vucutYarini(v){if(v.fixed)return \u00E7("G\xF6r\xFCn\xFC\u015F\xFCn sabit: fig\xFCr\xFCn de\u011F\
-i\u015Fmez (Ayarlar'dan a\xE7ars\u0131n).");const kas=Number(v.muscle??0),hedef=Number(v.muscle_target??0),k=hedef>kas?\u00E7("Kas\u0131n geli\u015Fiyor."):hedef<kas?\u00E7("Antrenmana ara verdin: kas\
-\u0131n biraz iniyor."):\u00E7("Kas\u0131n yerinde."),w=v.trend==="up"?\u00E7("Bug\xFCn \xE7ok yedin, az hareket ettin: yar\u0131n biraz dolgunla\u015F\u0131rs\u0131n."):v.trend==="down"?\u00E7("Bug\xFCn\
- \xE7ok hareket ettin: yar\u0131n biraz incelirsin."):\u00E7("Bug\xFCn dengedesin: kilon taban\u0131na d\xF6ner.");return k+" "+w}function vucutKarti(v){if(!v)return"";const kas=Math.max(0,Number(v.muscle??
-0)),enCok=Math.max(100,Number(v.muscle_max??500)),hedef=Math.max(0,Number(v.muscle_target??0)),basamak=Math.floor(kas/100),t=v.today??{},yuzde2=n=>Math.max(0,Math.min(100,Math.round(n*100/enCok)));return`\
-<section class="kart vucut-kart" id="vucut-kart" data-kas="${kas}" data-hedef="${hedef}" data-soz="${esc(v.label??"balanced")}" data-egilim="${esc(v.trend??"steady")}" data-sabit="${v.fixed?1:0}">
+return;bilet=q,ciz(),kartGoster()}catch(err){tost(hataMetni(err),"circle-alert"),b.isConnected&&(b.disabled=!1)}}async function yolaCik(e){const b=e.currentTarget,hedef=secili,q=bilet;if(!(!q||!hedef||
+q.conflict||krediVar()<Number(q.fee_cr))){b.disabled=!0,b.setAttribute("aria-busy","true");try{const r=await Sunucu.yap("travel_start",{p_to:hedef,p_expected_fee:q.fee_cr});tost(\u00E7("Yola \xE7\u0131kt\u0131n: {\
+bolge}. Var\u0131\u015F {zaman}.",{bolge:bolgeAdi(hedef),zaman:saatYaz(r.arrives_at)}),"route"),bilet=null,secili=null,varisDeneme=0,Durum.ozet().catch(()=>{}),await tazele(),gecerli()&&kap.closest(".\
+tel-uyg-govde")?.scrollTo?.({top:0,behavior:"auto"})}catch(err){tost(hataMetni(err),"circle-alert"),b.isConnected&&(b.disabled=!1,b.removeAttribute("aria-busy"))}}}async function iptal(e){e.currentTarget.
+disabled=!0;try{const r=await Sunucu.yap("travel_cancel");tost(r.status==="arrived"?\u00E7("Yolculuk zaten bitmi\u015Fti; vard\u0131n."):\u00E7("Yolculuk iptal edildi; \xE7\u0131kt\u0131\u011F\u0131n b\xF6lgede kald\u0131n."),
+"map-pin")}catch(err){tost(hataMetni(err),"circle-alert")}iptalSor=!1,Durum.ozet().catch(()=>{}),await tazele()}async function varis(){const tr=v?.ys?.travel;if(!(!tr||varisDeneme>=6||!gecerli())){varisDeneme++;
+try{await Sunucu.cagir("travel_arrive"),typeof VarisAni=="object"&&VarisAni.goster({travel_id:tr.travel_id??null,region_id:tr.to})}catch(err){err.kod!=="TRAVEL_NOT_DUE"&&err.kod!=="NOT_TRAVELING"&&tost(
+hataMetni(err),"circle-alert")}Durum.ozet().catch(()=>{}),await tazele()}}const tazele=tazeleyici(async()=>{await yukle(),ciz()});return(async()=>{try{await yukle()}catch(e){gecerli()&&(kap.innerHTML=
+`<div class="tel-hata">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div>`);return}gecerli()&&(ciz(),b1=Durum.dinle("olay",({olay})=>{/^(travel|job)\./.test(olay)&&gecerli()&&(varisDeneme=
+0,bilet=null,tazele())}),kapandi&&b1())})(),birak}function vucutSozu(l){return l==="lean"?\u00E7("\u0130nce"):l==="full"?\u00E7("Dolgun"):\u00E7("Dengeli")}function vucutYarini(v){if(v.fixed)return \u00E7(
+"G\xF6r\xFCn\xFC\u015F\xFCn sabit: fig\xFCr\xFCn de\u011Fi\u015Fmez (Ayarlar'dan a\xE7ars\u0131n).");const kas=Number(v.muscle??0),hedef=Number(v.muscle_target??0),k=hedef>kas?\u00E7("Kas\u0131n geli\u015Fiyor."):
+hedef<kas?\u00E7("Antrenmana ara verdin: kas\u0131n biraz iniyor."):\u00E7("Kas\u0131n yerinde."),w=v.trend==="up"?\u00E7("Bug\xFCn \xE7ok yedin, az hareket ettin: yar\u0131n biraz dolgunla\u015F\u0131rs\u0131n."):
+v.trend==="down"?\u00E7("Bug\xFCn \xE7ok hareket ettin: yar\u0131n biraz incelirsin."):\u00E7("Bug\xFCn dengedesin: kilon taban\u0131na d\xF6ner.");return k+" "+w}function vucutKarti(v){if(!v)return"";
+const kas=Math.max(0,Number(v.muscle??0)),enCok=Math.max(100,Number(v.muscle_max??500)),hedef=Math.max(0,Number(v.muscle_target??0)),basamak=Math.floor(kas/100),t=v.today??{},yuzde2=n=>Math.max(0,Math.
+min(100,Math.round(n*100/enCok)));return`<section class="kart vucut-kart" id="vucut-kart" data-kas="${kas}" data-hedef="${hedef}" data-soz="${esc(v.label??"balanced")}" data-egilim="${esc(v.trend??"st\
+eady")}" data-sabit="${v.fixed?1:0}">
     <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("V\xFCcudun")}</p><h2 class="b2">${\u00E7("Kas {n}/5",{n:basamak})} \xB7 ${esc(vucutSozu(v.label))}</h2></div>
       <span class="ik-kutu">${ikon("dumbbell")}</span></div>
     <div class="vucut-cubuk" role="img" aria-label="${esc(\u00E7("Kas {n}/5; hedef {m}/5",{n:(kas/100).toFixed(1),m:(hedef/100).toFixed(1)}))}">
@@ -15080,4 +15099,4 @@ ene ba\u011Fl\u0131 de\u011Fildir.")}</p>
       <button class="dugme ikincil kucuk-d" data-git="sehir/spor">${ikon("dumbbell")}${\u00E7("Spor salonu")}</button>
       <button class="dugme sade kucuk-d" data-git="hayat/ayarlar">${ikon("settings")}${\u00E7("G\xF6r\xFCn\xFC\u015F\xFCm sabit kals\u0131n")}</button>
     </div>
-  </section>`}Parcalar.tamam("app","2026-12-23-2e181e09-572ef55a");
+  </section>`}Parcalar.tamam("app","2026-12-23-900d65ab-4b542b4");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2e181e09-572ef55a (ek_98zs_oyunlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98zs_oyunlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/oyunlar",{async ac(kap){let r=null,hata=null,sistem=null,kapandi=!1,kart=null,kartOyun=null;const sec={oyun:"tavla",kapsam:"dunya",sezonOyun:"tavla",sezonKapsam:"ulke"};try{const s=JSON.
 parse(localStorage.getItem("civora.oyunlar")??"null");s?.oyun&&OYUN_AD[s.oyun]&&(sec.oyun=s.oyun),s?.kapsam==="ulke"&&(sec.kapsam="ulke"),s?.sezonOyun&&OYUN_AD[s.sezonOyun]&&(sec.sezonOyun=s.sezonOyun),
 s?.sezonKapsam==="sehir"&&(sec.sezonKapsam="sehir")}catch{}const siralamalar=new Map,sezonlar=new Map,sehrim=()=>Durum.v.ozet?.character?.residence??null,ulkem=()=>Durum.v.ozet?.character?.citizenship??
@@ -61,15 +61,16 @@ on kapan\u0131nca her \xFClkede oyunun birincisi (puan\u0131 artm\u0131\u015Fsa)
 ss="ik-kutu">${ikon("book-open")}</span></div>
               <div class="liste">${Object.keys(OYUN_AD).map(oy=>`<div class="liste-satir"><span class="liste-ikon">${ikon(OYUN_IK[oy])}</span>
                 <div><b>${esc(oyunAdi(oy))}</b><div class="alt">${esc(OYUN_ACIKLAMA[oy])}</div></div></div>`).join("")}</div>
-              <p class="kucuk">${esc(\u00E7("S\u0131ran gelince tavla ve okeyde {t} saniyen var; s\xFCre dolarsa elini sunucu oynar, \xFCst \xFCste {n} kez olursa masadan kalkm\u0131\u015F say\u0131l\u0131rs\u0131n. Satran\xE7ta saatin biters\
-e kaybedersin.",{t:Number(r.rule?.games?.tavla?.turnSec??60),n:Number(r.rule?.games?.tavla?.autoLimit??3)}))}</p>
+              ${["tavla","okey"].map(oy=>{const oyun=r.rule?.games?.[oy];return`<p class="kucuk">${esc(\u00E7("{oyun} \xB7 S\u0131ran geldi\u011Finde {sn} saniyen var. S\xFCren dolarsa sunucu oynar. \xDCst \xFCste {n} kez \
+s\xFCren dolarsa masadan kalkm\u0131\u015F say\u0131l\u0131rs\u0131n.",{oyun:oyunAdi(oy),sn:Number(oyun?.turnSec??(oy==="okey"?45:60)),n:Number(oyun?.autoLimit??3)}))}</p>`}).join("")}
+              <p class="kucuk">${\u00E7("Satran\xE7ta saatin biterse kaybedersin.")}</p>
               ${(r.rule?.games?.satranc?.clocks??[]).length?`<p class="kucuk" data-oyunlar-sureler>${esc(\u00E7("Satran\xE7 s\xFCreleri: {l}. Masay\u0131 a\xE7an se\xE7er.",{l:r.rule.games.satranc.clocks.
 map(satrancSureAdi).join(", ")}))}</p>`:""}
               ${r.rule?.replay?`<p class="kucuk">${esc(\u00E7("Biten oyunlar {n} g\xFCn ba\u015Ftan izlenir: oyuncular ve arkada\u015Flar\u0131 izleyebilir.",{n:sayi(Number(r.rule.replay.keepDays??30))}))}\
 </p>`:""}</section>
           </div>
         </div></div>`;const yer=$("#oyunlar-masa-yer",kap);if(kartKalsin&&kartYeri)yer.appendChild(kartYeri);else if(aktif){const k=document.createElement("div");k.id="oyunlar-masa",yer.appendChild(k),
-kart=MasaKarti.ac(k,aktif,{bitti:()=>{kartBirak(),tazele()}}),kartOyun=aktif.game_id}bagla(),siralamaCiz(),sezonCiz()}function kartBirak(){kart?.kapat(),kart=null,kartOyun=null}function davetSatir(d){
+kart=MasaKarti.ac(k,aktif,{sonuc:()=>tazele(),bitti:()=>{kartBirak(),tazele()}}),kartOyun=aktif.game_id}bagla(),siralamaCiz(),sezonCiz()}function kartBirak(){kart?.kapat(),kart=null,kartOyun=null}function davetSatir(d){
 const yer=d.venue_system?mekanAdi({system:!0,region_id:d.region_id}):d.venue??"";return`<div class="liste-satir" data-oyunlar-davet="${esc(d.game_id)}"><span class="liste-ikon altin">${ikon(OYUN_IK[d.
 game]??"dices")}</span>
         <div><span class="tur">${esc(zamanOnce(d.at))}</span><b>${esc(\u00E7("{ad} seni {oyun} masas\u0131na \xE7a\u011F\u0131rd\u0131",{ad:d.from_name??\u00E7("Biri"),oyun:oyunAdi(d.game)}))}</b>
@@ -111,5 +112,5 @@ for(const b of $$("[data-oyunlar-oyun]",kap)){const a=b.dataset.oyunlarOyun===se
 m]",kap)){const a=b.dataset.oyunlarKapsam===sec.kapsam;b.classList.toggle("ikincil",!a),b.setAttribute("aria-selected",String(a))}const el=$("#oyunlar-liste",kap);el&&(el.innerHTML=`<p class="kucuk">${\u00E7(
 "Y\xFCkleniyor\u2026")}</p>`),siralamaCiz()}const tazele=tazeleyici(async()=>{await yukle(),siralamalar.clear(),sezonlar.clear(),ciz()});if(await yukle(),!kap.isConnected)return()=>{};ciz();const durumlar=new Map,
 b1=Durum.dinle("olay",({olay,yuk})=>{if(olay==="board.invited"||olay==="board.ended"){tazele();return}if(olay==="board.update"){const d=yuk?.data??{},once=durumlar.get(d.game_id)??(r?.active?.game_id===
-d.game_id?r.active.status:void 0);durumlar.set(d.game_id,d.status),d.game_id!==kartOyun&&once!==d.status&&tazele()}}),saat=setInterval(()=>{!document.hidden&&!kart&&tazele()},3e4);return()=>{kapandi=!0,
-b1(),clearInterval(saat),kartBirak()}}}),Parcalar.tamam("ek_98zs_oyunlar","2026-12-23-2e181e09-572ef55a");
+d.game_id?r.active.status:void 0);durumlar.set(d.game_id,d.status),d.game_id!==kartOyun&&once!==d.status&&tazele()}}),saat=setInterval(()=>{!document.hidden&&(!kart||["finished","cancelled"].includes(
+kart.oyun?.status))&&tazele()},3e4);return()=>{kapandi=!0,b1(),clearInterval(saat),kartBirak()}}}),Parcalar.tamam("ek_98zs_oyunlar","2026-12-23-900d65ab-4b542b4");

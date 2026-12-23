@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2e181e09-572ef55a (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/spor",{async ac(kap){let v=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,gorunus,secilen=null,rekorSekme="sehir";const siralama={country:null,world:null},siralamaHata={country:null,
 world:null},salon=SporSalonu.ac(),ben=()=>Durum.v.ozet?.character??{},R=()=>sporKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.scrollIntoView({behavior:hareketAzalt?
 "auto":"smooth",block:"start"}),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".spor-paneller",kap);if(!yerModu()||
@@ -179,10 +179,11 @@ name),n:sayi(sira-say[x.id])}):\u00E7("{madalya}: b\xFCt\xFCn basamaklar",{madal
         ${m.mood?`<p class="kucuk">${ikon("face-grinning")} ${esc(\u00E7("Bug\xFCnk\xFC spor keyfi {a} / {b}.",{a:sayi(m.mood.today??0),b:sayi(m.mood.cap??0)}))}</p>`:""}
       </section>`}function faydaHtml(){const m=me(),b=m.benefits??{},r=R(),seviye=Number(m.level??1),xp=Durum.v.kurallar?.data?.progression?.xp?.gymSession,xpCap=Durum.v.kurallar?.data?.progression?.dailyCap?.
 gymSession,l=[["briefcase-business",\u00E7("\u0130\u015Flerin {o} k\u0131sa s\xFCrer (her 10 seviyede %1, en \xE7ok %5). \xDCr\xFCn ve \xFCcret de\u011Fi\u015Fmez.",{o:ppmYuzde(b.work_ppm??0)})],["hea\
-rt-pulse",\u00E7("Her antrenman yorgunlu\u011Funu {a} azalt\u0131r; esneklikte {b}.",{a:sayi(b.relief?.kuvvet??0),b:sayi(b.relief?.esneklik??0)})],b.race?["footprints",\u00E7("\u015Eehir yar\u0131\u015Flar\u0131nda marat\
-onu {a}, bisiklet turunu {b} daha k\u0131sa bitirirsin.",{a:sporSure(b.race.maraton??0),b:sporSure(b.race.bisiklet??0)})]:null,["mic-vocal",\u00E7("Sahnede icra becerine +{n} (dayan\u0131kl\u0131l\u0131k; her 10 sev\
-iyede +1).",{n:sayi(b.stage??0)})],xp?["award",\u00E7("Her antrenman +{n} deneyim (g\xFCnde en \xE7ok {m}).",{n:sayi(xp),m:sayi(xpCap??xp*2)})]:null].filter(Boolean);return`<section class="kart" id="s\
-por-fayda" data-is="${Number(b.work_ppm??0)}">
+rt-pulse",Number(b.relief?.kuvvet??0)===0?\u00E7("Yorgunlu\u011Fu yaln\u0131z esneklik antrenman\u0131 azalt\u0131r. Etkisi {n} puan.",{n:sayi(b.relief?.esneklik??0)}):\u00E7("Her antrenman yorgunlu\u011Fu\
+nu {a} azalt\u0131r; esneklikte {b}.",{a:sayi(b.relief?.kuvvet??0),b:sayi(b.relief?.esneklik??0)})],b.race?["footprints",\u00E7("\u015Eehir yar\u0131\u015Flar\u0131nda maratonu {a}, bisiklet turunu {b} daha k\u0131sa bitirirs\
+in.",{a:sporSure(b.race.maraton??0),b:sporSure(b.race.bisiklet??0)})]:null,["mic-vocal",\u00E7("Sahnede icra becerine +{n} (dayan\u0131kl\u0131l\u0131k; her 10 seviyede +1).",{n:sayi(b.stage??0)})],xp?
+["award",\u00E7("Her antrenman +{n} deneyim (g\xFCnde en \xE7ok {m}).",{n:sayi(xp),m:sayi(xpCap??xp*2)})]:null].filter(Boolean);return`<section class="kart" id="spor-fayda" data-is="${Number(b.work_ppm??
+0)}">
         <div class="kart-bas"><div><p class="ust-yazi">${esc(\u00E7("Atletik seviye {n}",{n:sayi(seviye)}))}</p><h2 class="b2">${\u00E7("Faydalar\u0131")}</h2></div><span class="ik-kutu">${ikon("spark\
 les")}</span></div>
         <div class="liste">${l.map(([ik,x])=>`<div class="liste-satir"><span class="liste-ikon">${ikon(ik)}</span><div><div class="alt" style="margin:0">${esc(x)}</div></div><span></span></div>`).join(
@@ -303,4 +304,4 @@ siralama[kapsam]=await Sunucu.cagir("gym_ranking",{p_scope:kapsam}),siralamaHata
 kapsam).catch(()=>{}),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});if(await yukle(),!kap.isConnected)return salon.kapat(),removeEventListener("resize",boyutDinle),()=>{};ciz();const b1=Durum.
 dinle("olay",({olay,yuk})=>{/^gym\./.test(olay)&&tazele().then(()=>{olay==="gym.completed"&&!kapandi&&salon.oyna(yuk?.data?.record_taken||yuk?.data?.city_record?"rekor":"bitti")})});let son=Date.now();
 const saat=setInterval(()=>{if(kapandi||document.hidden)return;sayacYaz();const a=me().active,bitti=a&&Date.parse(a.ends_at)<=simdi();Date.now()-son>=(bitti?1e4:3e4)&&(son=Date.now(),tazele())},1e3);return()=>{
-kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-23-2e181e09-572ef55a");
+kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-23-900d65ab-4b542b4");

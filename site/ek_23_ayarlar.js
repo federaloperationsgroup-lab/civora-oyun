@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2e181e09-572ef55a (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/ayarlar",{async ac(kap){const[liste,silme,dog,guven]=await Promise.all([Sunucu.cagir("my_feedback").catch(()=>null),Sunucu.cagir("account_deletion_status").catch(()=>null),Sunucu.cagir(
 "verification_status").catch(()=>null),Sunucu.cagir("trust_status").catch(()=>null)]),email=Sunucu.Giris.kullanici?.email??"",misafir=Sunucu.Giris.misafirMi,gbler=Array.isArray(liste)?liste:liste?.items??
 [],bekleyenSilme=silme?.status==="pending",baslangicKarti=()=>{const o=Durum.v.ozet?.onboarding;if(!o||typeof Rehber!="object")return"";const rol=o.role?Rehber.ROL[o.role]:null;return`<section class="\
@@ -12,9 +12,8 @@ pan></div>
             <hr class="ayrac">
             <label class="radyo"><input type="checkbox" id="rehber-ayar" ${o.guided?"checked":""} ${o.age_days>=o.guided_days?"disabled":""}>
               <span><b>${\u00E7("Rehberli ba\u015Flang\u0131\xE7")}</b><span class="kucuk">${o.age_days>=o.guided_days?\u00E7("Bitti: hesab\u0131n {n} g\xFCnl\xFCk, b\xFCt\xFCn sistemler a\xE7\u0131k.",
-{n:Number(o.age_days)}):o.guided?\u00E7("A\xE7\u0131k: sava\u015F, parti, i\u015Fletme, g\xF6lge, kul\xFCp ve m\xFCzik grubu g\xFCnler ilerledik\xE7e ya da ad\u0131mlarla a\xE7\u0131l\u0131r; {n} g\xFCn sonra kendili\u011Finden biter. Kapat\u0131rsan hepsi hemen a\
-\xE7\u0131l\u0131r.",{n:Number(o.guided_days)}):\u00E7("Kapal\u0131: b\xFCt\xFCn sistemler a\xE7\u0131k. A\xE7arsan kilitler yeniden gelir (ilk {n} g\xFCn).",{n:Number(o.guided_days)})}</span></span><\
-/label>
+{n:Number(o.age_days)}):o.guided?\u00E7("Hesab\u0131n\u0131n ilk {n} g\xFCn\xFCnde etkin. Sava\u015F, parti, i\u015Fletme, g\xF6lge, kul\xFCp ve m\xFCzik grubu g\xFCnler ilerledik\xE7e ya da ad\u0131mlarla a\xE7\u0131l\u0131r. Kapat\u0131rsan hepsi hemen a\xE7\u0131l\u0131r.",
+{n:Number(o.guided_days)}):\u00E7("Kapal\u0131: b\xFCt\xFCn sistemler a\xE7\u0131k. A\xE7arsan kilitler yeniden gelir (ilk {n} g\xFCn).",{n:Number(o.guided_days)})}</span></span></label>
             <label class="radyo" style="margin-top:10px"><input type="checkbox" id="rehberlik-ayar" ${o.guide?"checked":""} ${o.can_guide?"":"disabled"}>
               <span><b>${\u00E7("Rehber olmak istiyorum")}</b><span class="kucuk">${o.can_guide?\u00E7("Sohbet'teki Yeni gelenler kanal\u0131n\u0131 g\xF6r\xFCr, sorular\u0131 yan\u0131tlars\u0131n. Mesajlar\u0131nda rehber i\u015Fareti \xE7\u0131ka\
 r."):\u00E7("Hesab\u0131n en az bir haftal\u0131k olunca a\xE7\u0131l\u0131r; o zamana dek Yeni gelenler kanal\u0131 senin de sorular\u0131n\u0131 bekler.")}</span></span></label>
@@ -245,4 +244,4 @@ s="aciklama">${\u00E7("Karakterin, mesajlar\u0131n ve ki\u015Fisel verilerin sil
 {ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Silme talebini g\xF6nder"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("account_deletion_request",{p_confirm:onay}),tost(\u00E7("Silme talebin al\u0131nd\u0131."),
 "circle-alert"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){if(err.kod==="REAUTH_REQUIRED"){tost(\u00E7("G\xFCvenlik i\xE7in \xE7\u0131k\u0131\u015F yap\u0131p yeniden giri\u015F yap, sonra tekrar dene."),
 "lock");return}tost(hataMetni(err),"circle-alert")}}}]}),document.getElementById("silme-onay")?.addEventListener("input",e=>{onay=e.target.value})});const b1=Durum.dinle("ozet",()=>{const k=$("#baslan\
-gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-23-2e181e09-572ef55a");
+gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-23-900d65ab-4b542b4");

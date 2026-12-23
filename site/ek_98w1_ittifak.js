@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-2e181e09-572ef55a (ek_98w1_ittifak.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-900d65ab-4b542b4 (ek_98w1_ittifak.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/miting",{async ac(kap){let r=null,secili=null,durdur=()=>{},kapandi=!1;const sahne=MitingSahne.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti("miting");yerTanis("miting");let ilkCizim=!0,
 ilkIpucu=null,ipucuDegisti=!1;try{secili=sessionStorage.getItem("civora.miting"),sessionStorage.removeItem("civora.miting")}catch{}async function yukle(){[r]=await Promise.all([Sunucu.cagir("rallies"),
 Durum.ozet()])}const sec=()=>(r.live??[]).find(x=>x.rally_id===secili)??(r.live??[])[0]??null;function rizaSozu(s){const ic=mitingRizaSozu({r,s});if(ilkIpucu??=ic.soz,ic.soz!==ilkIpucu&&(ipucuDegisti=
@@ -30,7 +30,7 @@ const s=sec();secili=s?.rally_id??null;const kayma=$(".yer-paneller",kap)?.scrol
         ${YerRehberi.html("riza",riza,yr)}
         <div id="miting-sahne-yer"></div>
         <div class="izgara iki yer-paneller miting-paneller">
-          <div class="yigin">${seciliHtml(s)}${mitingPaneli(r,{kimlik:"miting-ac"})}</div>
+          <div class="yigin">${s||r.campaign?seciliHtml(s):""}${mitingPaneli(r,{kimlik:"miting-ac"})}</div>
           <div class="yigin">${sonHtml()}</div>
         </div></div>`,$("#miting-sahne-yer",kap).replaceWith(sahne.el),sahne.yaz(mitingSahneVerisi(s,r,ulke)),$("#miting-katil",kap)?.addEventListener("click",katil),mitingBagla(kap,r,{tazele,acilinca:m=>{
 secili=m?.rally_id??secili,tazele()}});for(const b of $$("[data-miting-git]",kap))b.onclick=()=>{secili=b.dataset.mitingGit,ciz()};if(kayma){const yp=$(".yer-paneller",kap);yp&&(yp.scrollTop=kayma)}yerUstBagla(
@@ -39,4 +39,4 @@ kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza.eylem)}),OyunDili.canland
 in artt\u0131."),"mic")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}function rizaEylem(e){e?.tur==="katil"?katil():e?.tur==="git"?Kabuk.git(e.rota):e?.tur==="kaydir"&&$(e.hedef,kap)?.scrollIntoView(
 {behavior:hareketAzalt?"auto":"smooth",block:"start"})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{olay==="party.ra\
 lly"&&tazele()}),t=setInterval(()=>{!document.hidden&&(r?.live??[]).length&&tazele()},2e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(t),removeEventListener("resize",boyutDinle),YerRehberi.birak(
-yr),sahne.kapat()}}}),Parcalar.tamam("ek_98w1_ittifak","2026-12-23-2e181e09-572ef55a");
+yr),sahne.kapat()}}}),Parcalar.tamam("ek_98w1_ittifak","2026-12-23-900d65ab-4b542b4");
