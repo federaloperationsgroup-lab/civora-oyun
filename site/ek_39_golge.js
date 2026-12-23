@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (ek_39_golge.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-d0f81237-d8096a21 (ek_39_golge.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/golge",{async ac(kap){let v=null,k=null,p=null,vg=null,sc=null,sekme="kacak";try{const s=sessionStorage.getItem("civora.golge");["kara","kolluk","vurgun","sicil"].includes(s)&&(sekme=
 s)}catch{}let durdur=()=>{},varisDeneme=0,kapandi=!1,vgBekleT=0,scBekleT=0;const scSayac={n:0},davadaGorulen=new Set,vgSayac={n:0},yoldaGorulen=new Set,planlandaGorulen=new Set,oynanan=new Set;let nabiz=null,
 sokakSaat=0;const sokak=SokakSahnesi.ac();sokak.dinle("sec",id=>{const el=$(`[data-kb-ilan="${CSS.escape(id)}"]`,kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.
@@ -107,9 +107,10 @@ high),k:Number(r.banned_multiplier)})}</p>
 </p>
         </div>
       </section>`}const karakolGozalti=()=>p.detention?{bas:Date.parse(p.detention.starts_at),bitis:Date.parse(p.detention.ends_at)}:null,karakolDurumu=()=>({polis:Number(p.on_duty.police),jandarma:Number(
-p.on_duty.gendarme),ulkeRenk:ulkeRenk(p.country_id),gozalti:karakolGozalti(),kendiRenk:kendiGiysiRengi()});function karakolKarti(){const d=p.detention,yazi=d?\u00E7("Nezarethanedesin: g\xF6zalt\u0131n {zaman}\
- tarihinde biter.",{zaman:esc(saatYaz(d.ends_at))}):\u00E7("Bu b\xF6lgede \u015Fu an {p} polis ve {j} jandarma n\xF6bette.",{p:sayi(p.on_duty.police),j:sayi(p.on_duty.gendarme)})+" "+\u00E7("Son 24 sa\
-atin devriyesi: polis {p}, jandarma {j}.",{p:devriyeSure(p.patrol.police_minutes),j:devriyeSure(p.patrol.gendarme_minutes)});return`<section class="kart karakol-kart" id="karakol-kart">
+p.on_duty.gendarme),ulkeRenk:ulkeRenk(p.country_id),gozalti:karakolGozalti(),kendiRenk:kendiGiysiRengi(),kendiGorunus:kayitliGorunus(Durum.v.ozet?.character?.name,Durum.v.ozet?.character?.id)});function karakolKarti(){
+const d=p.detention,yazi=d?\u00E7("Nezarethanedesin: g\xF6zalt\u0131n {zaman} tarihinde biter.",{zaman:esc(saatYaz(d.ends_at))}):\u00E7("Bu b\xF6lgede \u015Fu an {p} polis ve {j} jandarma n\xF6bette.",
+{p:sayi(p.on_duty.police),j:sayi(p.on_duty.gendarme)})+" "+\u00E7("Son 24 saatin devriyesi: polis {p}, jandarma {j}.",{p:devriyeSure(p.patrol.police_minutes),j:devriyeSure(p.patrol.gendarme_minutes)});
+return`<section class="kart karakol-kart" id="karakol-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Karakol")}</p><h2 class="b2">${esc(bolgeAdi(p.location))}</h2></div></div>
         <div class="karakol-sahne sahne3b" data-gozalti="${d?1:0}" id="karakol-sahne" data-mod="3b">${SahneKapak.html("karakol",\u00E7("Karakol a\xE7\u0131l\u0131yor\u2026"))}</div>
         <p class="kucuk" style="margin-top:8px" aria-live="polite">${yazi}</p>
@@ -817,4 +818,4 @@ tost(hataMetni(e),"circle-alert")}await tazele()}async function varis(){if(!(!v.
 OT_DUE"&&e.kod!=="NOT_TRAVELING"&&tost(hataMetni(e),"circle-alert")}await tazele()}}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(shadow\.|detention\.|travel\.|black_market\.|police\.|heist\.|appeal\.)/.
 test(olay)&&(varisDeneme=0,tazele())}),b2=Gorunum.dinle(()=>{if(v)for(const x of[sinirSahnesi,karakolSahnesi,masaSahnesi,mahkemeSahnesi])x.gorunum()});return sokakSaat=setInterval(()=>{document.hidden||
 sekme!=="kara"||!k||Sunucu.cagir("city_pulse").then(x=>{kapandi||!x||(nabiz=x,sokak.yaz({k,nabiz,run:v.run}))}).catch(()=>{})},6e4),()=>{kapandi=!0,durdur(),b1(),b2(),clearInterval(sokakSaat),clearTimeout(
-vgBekleT),clearTimeout(scBekleT),sinirBirak(),karakolBirak(),masaBirak(),mahkemeBirak(),sokak.kapat()}}}),Parcalar.tamam("ek_39_golge","2026-12-22-1b2cdcc4-e6b5e5e3");
+vgBekleT),clearTimeout(scBekleT),sinirBirak(),karakolBirak(),masaBirak(),mahkemeBirak(),sokak.kapat()}}}),Parcalar.tamam("ek_39_golge","2026-12-23-d0f81237-d8096a21");

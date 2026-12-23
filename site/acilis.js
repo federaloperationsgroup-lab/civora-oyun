@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-d0f81237-d8096a21 (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const IKON={activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />',anchor:'<path d="M12 6v16" /> <path d="m1\
 9 13 2-1a9 9 0 0 1-18 0l2 1" /> <path d="M9 11h6" /> <circle cx="12" cy="4" r="2" />',anvil:'<path d="M7 10H6a4 4 0 0 1-4-4 1 1 0 0 1 1-1h4" /> <path d="M7 5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1 7 7 0 0 1-7\
  7H8a1 1 0 0 1-1-1z" /> <path d="M9 12v5" /> <path d="M15 12v5" /> <path d="M5 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1" />',armchair:'<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-\
@@ -300,7 +300,7 @@ if(DILLER.includes(yeni)){try{localStorage.setItem("civora.dil",yeni)}catch{}yen
 if(DIL.kod!=="tr"){const k=DIL.katalog[metin];typeof k=="string"?s=k:k&&typeof k=="object"&&(s=k[DIL.cogul.select(Number(d?.n??(typeof d?.kr=="string"?d.kr.replace(/[^\d.-]/g,""):0)))]??k.other??metin)}
 return d?s.replace(/\{(\w+)\}/g,(m,a)=>a in d?typeof d[a]=="number"?d[a].toLocaleString(DIL.yerel):String(d[a]??""):m):s}const \u00E7v=(metin,d)=>metin==null?"":\u00E7(String(metin),d),veri=x=>x,listeYaz=l=>new Intl.
 ListFormat(DIL.yerel,{type:"conjunction"}).format(l.map(String));function dunyaAdlariniDileUydur(dunya){if(DIL.kod==="en"&&dunya)for(const grup of[dunya.ulkeler,dunya.bolgeler])for(const x of Object.values(
-grup??{}))x.en&&(x.ad=x.en)}const Parcalar=(()=>{const SURUM="2026-12-22-1b2cdcc4-e6b5e5e3";let dunyaYolu=null,yeniSurum=null,sonDenetim=0,denetimSozu=null;const sozler=new Map;function surumBulundu(s){
+grup??{}))x.en&&(x.ad=x.en)}const Parcalar=(()=>{const SURUM="2026-12-23-d0f81237-d8096a21";let dunyaYolu=null,yeniSurum=null,sonDenetim=0,denetimSozu=null;const sozler=new Map;function surumBulundu(s){
 if(!(typeof s!="string"||!s||s===SURUM||s===yeniSurum)){yeniSurum=s;try{dispatchEvent(new CustomEvent("civora-surum",{detail:{surum:s}}))}catch{}}}function denetle({zorla=!1}={}){if(denetimSozu)return denetimSozu;
 if(!zorla&&Date.now()-sonDenetim<6e4)return Promise.resolve(yeniSurum);sonDenetim=Date.now();try{denetimSozu=fetch(`surum.json?t=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>(surumBulundu(
 j?.surum),yeniSurum),()=>yeniSurum).finally(()=>{denetimSozu=null})}catch{return denetimSozu=null,Promise.resolve(yeniSurum)}return denetimSozu}function kayit(ad){if(!sozler.has(ad)){let tamam2,ret;const soz=new Promise(
@@ -463,10 +463,7 @@ q-1.6-.8-3.2 0z" fill="#D9776A"/>`},dalgin:{kas:cizgi("M25.8 25.1q1.9-1.1 3.8 0M
 ="29.7" rx="1.35" ry=".8" fill="${goz}"/>`+cizgi("M26.4 29q1.7-.5 3.4 0M35.2 29q1.7-.5 3.4 0",goz,.8),agiz:cizgi("M30.6 35q1.8.8 3.8-.2",agizR,1.3)},kararli:{kas:cizgi("M25.4 25.6l4 1.3M38.6 25.6l-4 1\
 .3",sac,1.35),goz:`<circle cx="27.6" cy="29.4" r="1.3" fill="${goz}"/><circle cx="36.4" cy="29.4" r="1.3" fill="${goz}"/>`,agiz:cizgi("M29 34.7q3 1.3 6 0",agizR,1.5)}},Y0=yuzler[g.yuz]??yuzler.sakin,Y=ek.
 keyif==="happy"?{...Y0,allik:!0,agiz:yuzler.gulec.agiz}:ek.keyif==="good"&&["ciddi","dalgin","kararli"].includes(g.yuz)?{...Y0,agiz:yuzler.sakin.agiz}:Y0,allik=Y.allik?'<circle cx="24.6" cy="32.8" r="\
-2.1" fill="#F29C8F" opacity=".45"/><circle cx="39.4" cy="32.8" r="2.1" fill="#F29C8F" opacity=".45"/>':"";return`<svg viewBox="0 0 64 64" role="img" aria-label="${esc(ad)}">${defs?`<defs>${defs}</defs\
->`:""}
-    <rect width="64" height="64" fill="${zemin}"/>${zeminDesen}
-    ${arkaSac}
+2.1" fill="#F29C8F" opacity=".45"/><circle cx="39.4" cy="32.8" r="2.1" fill="#F29C8F" opacity=".45"/>':"",cizim=()=>`${arkaSac}
     <g${enle(B.o)}>${kumasAlt}<path d="${govdeYol}" fill="${ust}"/>${kumasUst}
     ${KF?formaSvg:GW?GW.svg:kiyafet[g.kiyafet]??kiyafet.gunluk}</g>
     <rect x="${(32-B.boyun/2).toFixed(1)}" y="36" width="${B.boyun}" height="11.5" rx="4" fill="${ten}" style="filter:brightness(.93)"/>
@@ -476,7 +473,19 @@ keyif==="happy"?{...Y0,allik:!0,agiz:yuzler.gulec.agiz}:ek.keyif==="good"&&["cid
     <g${enle(B.rx/11.2)}>${sakal}</g>
     ${Y.kas??""}
     <g${enle(B.rx/11.2)}>${saclar[g.sac]??saclar.kisa}${kep}${sapkaUrun?magazaSapkaSvg(sapkaUrun):""}</g>
-    ${Y.goz}${Y.agiz}${U.gozluk?`<g${enle(B.rx/11.2)}>${magazaGozlukSvg(U.gozluk)}</g>`:""}
+    ${Y.goz}${Y.agiz}${U.gozluk?`<g${enle(B.rx/11.2)}>${magazaGozlukSvg(U.gozluk)}</g>`:""}`,E=ek.figur??{},tarif=typeof Portre=="object"&&typeof karakterTarifi=="function"&&Portre.durum!=="yok"?karakterTarifi(
+{g,E,KF,W,UN,U,renk:giysi,ten,sac,uniforma,onluk:!1,bant,sapka:["migfer","polis","jandarma"].includes(E.sapka)?E.sapka:null,sapkaUrun,boyunTaki,ayakTaki:null,keyif:ek.keyif,kas:Math.round(vuK),kilo:Math.
+round(vuW*5)*20,rutbe:{sira:ek.rutbe??0,sayi:12},var_:Portre.var_}):null,portre=tarif?Portre.al(tarif):null;let kisi="";if(!portre)kisi=cizim();else{const[a,b]=Portre.veri.yuzler[tarif.yuz],o=(b[0]-a[0])/
+8.8,orta=[(a[0]+b[0])/2,(a[1]+b[1])/2],yuzde2=ic=>`<g transform="translate(${orta[0].toFixed(2)} ${orta[1].toFixed(2)}) scale(${o.toFixed(3)}) translate(-32 -29.2)">${ic}</g>`;kisi=`<image class="port\
+re" data-portre="${portre.k}" x="0" y="0" width="64" height="64" preserveAspectRatio="none"${portre.url?` href="${portre.url}"`:""}/>
+      ${portre.url?"":`<g class="portre-bekle"><g class="portre-siluet" opacity=".55"><path d="M4 66c1.8-14 12-20.4 28-20.4S58.2 52 60 66z" fill="${ust}"/><rect x="26" y="38" width="12" height="11" rx\
+="4" fill="${ten}"/><ellipse cx="32" cy="29.5" rx="14.4" ry="16.4" fill="${ten}"/>
+        <path d="M17 27C16.6 15.6 23 10.4 32 10.4S47.4 15.6 47 27c-2-5.6-7-8.8-15-8.8S19 21.4 17 27z" fill="${sac}"/></g><g class="portre-eski" display="none">${cizim()}</g></g>`}
+      ${tarif.sapka?.tur&&sapkaUrun?yuzde2(magazaSapkaSvg(sapkaUrun)):""}${U.gozluk?yuzde2(magazaGozlukSvg(U.gozluk)):""}
+      ${KF?.no!=null?`<text x="38.4" y="61" text-anchor="middle" font-size="6.2" font-weight="800" fill="${KF.renk2}" font-family="system-ui, sans-serif">${esc(String(KF.no))}</text>`:""}`}return`<svg\
+ viewBox="0 0 64 64" role="img" aria-label="${esc(ad)}">${defs?`<defs>${defs}</defs>`:""}
+    <rect width="64" height="64" fill="${zemin}"/>${zeminDesen}
+    ${kisi}
     ${ek.defne?avatarDefne(ek.defne):""}
     ${cerceve?cerceve.svg:""}
   </svg>`}const URUN={tahil:{ad:\u00E7("Tah\u0131l"),birim:\u00E7("\xE7uval"),ikon:"tahil"},cevher:{ad:\u00E7("Cevher"),birim:\u00E7("ton"),ikon:"cevher"},lif:{ad:\u00E7("Lif"),birim:\u00E7("balya"),ikon:"\
@@ -1521,7 +1530,7 @@ Giris.sonlanmaHatasi){const kusak=Sunucu.Giris.kusak;return Sunucu.Giris.oturum|
 giris({hata:\u00E7("Oturumun sona erdi; yeniden giri\u015F yap.")})),!0)}function acilisHatasi(metin){$("#uygulama").innerHTML=`<div class="baslangic"><img src="img/amblem.png" alt="" width="72" heigh\
 t="72">
       <p>${esc(metin)}</p><button class="dugme ikincil" type="button" id="acilis-yenile">${\u00E7("Yeniden dene")}</button></div>`,$("#acilis-yenile").addEventListener("click",()=>location.reload()),addEventListener(
-"online",()=>location.reload(),{once:!0})}function parcaBoyutu(){return({"app":828546,"en":511157})}const mb=n=>\u00E7("{n} MB",{n:(Number(n||0)/1048576).toLocaleString(DIL.yerel,{minimumFractionDigits:1,maximumFractionDigits:1})});
+"online",()=>location.reload(),{once:!0})}function parcaBoyutu(){return({"app":837916,"en":511323})}const mb=n=>\u00E7("{n} MB",{n:(Number(n||0)/1048576).toLocaleString(DIL.yerel,{minimumFractionDigits:1,maximumFractionDigits:1})});
 function yavasIlerleme(){const t0=Date.now(),zaman=setInterval(()=>{const kap=$("#baslangic");if(!kap||Parcalar.hazir("app")){clearInterval(zaman);return}const sn=Math.round((Date.now()-t0)/1e3);if(sn<
 10)return;const B=parcaBoyutu(),liste=[...DIL.kod==="en"?[["en",\u00E7("Dil katalo\u011Fu")]]:[],["app",\u00E7("Oyun dosyas\u0131")]],toplam=liste.reduce((t,[a])=>t+Number(B?.[a]??0),0)||1,oran=Math.round(
 liste.reduce((t,[a])=>t+(Parcalar.hazir(a)?Number(B?.[a]??0):0),0)/toplam*100);let yer=$("#baslangic-ilerleme",kap);yer||(yer=document.createElement("div"),yer.id="baslangic-ilerleme",yer.className="b\

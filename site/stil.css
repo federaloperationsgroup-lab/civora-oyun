@@ -1835,6 +1835,14 @@ img { max-width: 100%; display: block; }
 .secim-cip .ik { width: 15px; height: 15px; }
 .secim-cip[aria-pressed="true"] { background: var(--orman); border-color: var(--orman); color: #F5F2E8; }
 .secim-cip:disabled { opacity: 0.55; cursor: default; }
+/* Hazır tipler ve yüzler (D-386): küçük resimli kutular */
+.yuz-sec { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; }
+.yuz-kutu { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 6px 4px 7px; border-radius: 14px; border: 1px solid var(--cizgi-2); background: var(--kagit); color: var(--murekkep);
+  font: inherit; font-size: 0.8125rem; line-height: 1.15; cursor: pointer; }
+.yuz-kutu .avatar { width: 58px; height: 58px; border: 0; border-radius: 12px; pointer-events: none; }
+.yuz-kutu > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yuz-kutu[aria-pressed="true"] { background: var(--orman); border-color: var(--orman); color: #F5F2E8; }
+.yuz-kutu[aria-pressed="true"] .avatar { box-shadow: 0 0 0 2px var(--altin); }
 .gorunus-not { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; }
 .gorunus-not .ik { width: 16px; height: 16px; flex: none; margin-top: 2px; }
 .gorunus-dugmeler { flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: flex-end; }
@@ -5660,6 +5668,9 @@ body:has(.arena .ar-alt) .hamle-hap, body:has(.harita-ekran) .hamle-hap, body:ha
 .yapim-icerik .renk-sec, .yapim-icerik .secim-sec { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 5px 3px 7px; }
 .yapim-icerik .renk-sec::-webkit-scrollbar, .yapim-icerik .secim-sec::-webkit-scrollbar { display: none; }
 .yapim-icerik .renk-kutu, .yapim-icerik .secim-cip { flex: none; }
+.yapim-icerik .yuz-sec { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 5px 3px 7px; }
+.yapim-icerik .yuz-sec::-webkit-scrollbar { display: none; }
+.yapim-icerik .yuz-kutu { flex: none; width: 78px; }
 .yapim-icerik .onay { margin-top: 2px; }
 .yapim-dugmeler { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .yapim-dugmeler .dugme { min-width: 124px; justify-content: center; }

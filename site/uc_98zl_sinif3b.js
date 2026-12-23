@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-22-1b2cdcc4-e6b5e5e3 (uc_98zl_sinif3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-23-d0f81237-d8096a21 (uc_98zl_sinif3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const SINIF_OLCEK=.64,SINIF_KALABALIK=.9,SINIF_OTURAK=.26;function sinif3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.
 PerspectiveCamera(32,1,.1,120);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={anahtar:"",bolge:null,sehir:"",gece:0,ders:null,ogrenciler:[],benOgrenci:-1,ben:{id:"",ad:"",gorunus:null,ulke:null,
 ogretmen:!1}};const dinleyici={},etkinMi=()=>cizici.etkin===api,malzeme=new Map,M=(renk,ek={})=>{const k=renk+JSON.stringify(ek);return malzeme.has(k)||malzeme.set(k,new THREE.MeshStandardMaterial({color:renk,
@@ -49,19 +49,19 @@ kok.position.set(-1.05,.02,-2.45),ogretmenYuva.kok.rotation.y=suruyor?.25:.1,ogr
 id=d.ben.id,benYuva.fp.kur({anahtar:d.ben.id,ad:d.ben.ad,gorunus:d.ben.gorunus,ulke:d.ben.ulke,rutbe:{sira:0,sayi:12},ek:null}),d.benOgrenci>=0){const[sx,sz]=SINIF_SIRA[d.benOgrenci];benYuva.eylem=suruyor?
 "oku":"otur",benYuva.kok.position.set(sx,.02,sz+.5),benYuva.kok.rotation.y=Math.PI}else benYuva.eylem="bekle",benYuva.kok.position.set(3.85,.02,2.45),benYuva.kok.rotation.y=-.5;kalabalik.yaz(d.ogrenciler.
 map((o,i)=>{if(o.ben)return null;const[sx,sz]=SINIF_SIRA[i],r=meydanKisiRenk(o.gorunus,o.ad??String(i));return{x:sx,z:sz+.5,y:.26-.3*.9,yon:Math.PI,eylem:suruyor?"otur":i%2?"otur_bekle":"otur",olcek:.9,
-giysi:r.giysi,ten:r.ten,alt:r.alt,sapka:r.sapka,faz:i*.31}}).filter(Boolean)),kirli=!0}}const YON=new THREE.Vector3(0,.78,1).normalize(),YON_DAR=new THREE.Vector3(0,1.05,1).normalize();function kameraKur(){
-kamera.aspect=w/h;const dar=w/h<1.3,n=[[-W/2,0,D/2],[W/2,0,D/2],[-W/2,2.9,-D/2],[W/2,2.9,-D/2]].map(([a,b,c])=>new THREE.Vector3(a,b,c));kameraSigdir(THREE,kamera,n,dar?YON_DAR:YON,{x:.99,ust:.95,alt:-.97}),
-kirli=!0}const isin=new THREE.Raycaster,imlec=new THREE.Vector2;tuval.addEventListener("pointerup",e=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();imlec.set((e.clientX-rr.left)/rr.width*
-2-1,-((e.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(imlec,kamera);const adaylar=tiklanir.filter(x=>x.nesne.visible).map(x=>x.nesne),vur=isin.intersectObjects(adaylar,!0)[0];if(!vur)return;let o=vur.
-object;for(;o&&!tiklanir.some(x=>x.nesne===o);)o=o.parent;const t=tiklanir.find(x=>x.nesne===o);if(t){if(t.ad==="kisi"){t.yuva===benYuva?dinleyici.sec?.("ben"):t.yuva.id&&dinleyici.sec?.("kisi",t.yuva.
-id);return}dinleyici.sec?.(t.ad,d.ders?.id??null)}});function isikUygula(){const g=d.gece??0;sahne.background.set("#E8E0D0").lerp(new THREE.Color("#1A1D2A"),g*.88),yari.intensity=(1.3-g*.25)*ISIK.yari,
-gunes.intensity=1.5*(1-g*.55),camMat.emissive.set(g>.5?"#1C2A3C":"#BFD9E8"),camMat.emissiveIntensity=g>.5?.25:.35,seritMat.color.set(SINIF_BECERI_RENK[d.ders?.beceri]??"#4E7A5A").lerp(beyaz,.45);for(const[
-ad,g2]of Object.entries(esyalar))g2.visible=ad===d.ders?.beceri;kirli=!0}function yaz(){if(tahtaYaz(),kisileriYaz(),isikUygula(),saatYazdir(),kapEl){const ds=kapEl.dataset,yeni={ders:d.ders?d.ders.durum:
-"yok",ogrenci:String(d.ogrenciler.length),ben:d.ben.ogretmen?"ogretmen":d.benOgrenci>=0?"ogrenci":"kapi"};for(const[k,v]of Object.entries(yeni))ds[k]!==v&&(ds[k]=v)}kirli=!0}let tahtaSaat=0;const api={
-get etiket(){return \u00E7("S\u0131n\u0131f (3B): kara tahta, \xF6\u011Fretmen ve \xF6\u011Frenciler")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){
-dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),
-gozcu.observe(kapEl)),kisiAnahtar="",tahtaAnahtar="",saatDakika=-1,yaz()},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y},yaz()},kalite(k){modelli.
-kalite(k),gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(
-sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(gorunur){for(const y of[ogretmenYuva,benYuva]){if(!y.kok.visible)continue;const sure=y.fp.eylemSuresi(y.eylem)||3;y.fp.pozla(y.eylem,(t+y.faz*sure)%sure/
-sure,t+y.faz*7,hareketAzalt,!0),hareketAzalt||y.fp.canli(t+y.faz*5)}hareketAzalt||kalabalik.guncelle(t),performance.now()-tahtaSaat>2e4&&(tahtaSaat=performance.now(),tahtaYaz(),saatYazdir()),kirli=!0}},
-cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zl_sinif3b","2026-12-22-1b2cdcc4-e6b5e5e3");
+...r,faz:i*.31}}).filter(Boolean)),kirli=!0}}const YON=new THREE.Vector3(0,.78,1).normalize(),YON_DAR=new THREE.Vector3(0,1.05,1).normalize();function kameraKur(){kamera.aspect=w/h;const dar=w/h<1.3,n=[
+[-W/2,0,D/2],[W/2,0,D/2],[-W/2,2.9,-D/2],[W/2,2.9,-D/2]].map(([a,b,c])=>new THREE.Vector3(a,b,c));kameraSigdir(THREE,kamera,n,dar?YON_DAR:YON,{x:.99,ust:.95,alt:-.97}),kirli=!0}const isin=new THREE.Raycaster,
+imlec=new THREE.Vector2;tuval.addEventListener("pointerup",e=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();imlec.set((e.clientX-rr.left)/rr.width*2-1,-((e.clientY-rr.top)/rr.height)*2+
+1),isin.setFromCamera(imlec,kamera);const adaylar=tiklanir.filter(x=>x.nesne.visible).map(x=>x.nesne),vur=isin.intersectObjects(adaylar,!0)[0];if(!vur)return;let o=vur.object;for(;o&&!tiklanir.some(x=>x.
+nesne===o);)o=o.parent;const t=tiklanir.find(x=>x.nesne===o);if(t){if(t.ad==="kisi"){t.yuva===benYuva?dinleyici.sec?.("ben"):t.yuva.id&&dinleyici.sec?.("kisi",t.yuva.id);return}dinleyici.sec?.(t.ad,d.
+ders?.id??null)}});function isikUygula(){const g=d.gece??0;sahne.background.set("#E8E0D0").lerp(new THREE.Color("#1A1D2A"),g*.88),yari.intensity=(1.3-g*.25)*ISIK.yari,gunes.intensity=1.5*(1-g*.55),camMat.
+emissive.set(g>.5?"#1C2A3C":"#BFD9E8"),camMat.emissiveIntensity=g>.5?.25:.35,seritMat.color.set(SINIF_BECERI_RENK[d.ders?.beceri]??"#4E7A5A").lerp(beyaz,.45);for(const[ad,g2]of Object.entries(esyalar))
+g2.visible=ad===d.ders?.beceri;kirli=!0}function yaz(){if(tahtaYaz(),kisileriYaz(),isikUygula(),saatYazdir(),kapEl){const ds=kapEl.dataset,yeni={ders:d.ders?d.ders.durum:"yok",ogrenci:String(d.ogrenciler.
+length),ben:d.ben.ogretmen?"ogretmen":d.benOgrenci>=0?"ogrenci":"kapi"};for(const[k,v]of Object.entries(yeni))ds[k]!==v&&(ds[k]=v)}kirli=!0}let tahtaSaat=0;const api={get etiket(){return \u00E7("S\u0131n\u0131f\
+ (3B): kara tahta, \xF6\u011Fretmen ve \xF6\u011Frenciler")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??
+null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kisiAnahtar="",tahtaAnahtar=
+"",saatDakika=-1,yaz()},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y},yaz()},kalite(k){modelli.kalite(k),gunes.castShadow=k!=="dusuk",kirli=!0},
+boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){
+if(gorunur){for(const y of[ogretmenYuva,benYuva]){if(!y.kok.visible)continue;const sure=y.fp.eylemSuresi(y.eylem)||3;y.fp.pozla(y.eylem,(t+y.faz*sure)%sure/sure,t+y.faz*7,hareketAzalt,!0),hareketAzalt||
+y.fp.canli(t+y.faz*5)}hareketAzalt||kalabalik.guncelle(t),performance.now()-tahtaSaat>2e4&&(tahtaSaat=performance.now(),tahtaYaz(),saatYazdir()),kirli=!0}},cizilmeli(){const c=kirli;return kirli=!1,c}};
+return api}Parcalar.tamam("uc_98zl_sinif3b","2026-12-23-d0f81237-d8096a21");
