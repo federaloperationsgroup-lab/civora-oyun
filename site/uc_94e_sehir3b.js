@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-23-203279da-9f2e871a (uc_94e_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-36e0b8da-dae73ca9 (uc_94e_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirYuru3bKur(THREE,modeller,yenile){const grup=new THREE.Group;grup.name="yurunen_sehir";const kendi={geo:new Set,mat:new Set,doku:new Set},M=(renk,ek={})=>{const m=new THREE.MeshStandardMaterial(
 {color:renk,roughness:.9,...ek});return kendi.mat.add(m),m},G=g=>(kendi.geo.add(g),g);let plan=null,katman=null,ANA_UZAK=60,ORTA_UZAK=110,GORUS=240;const _m=new THREE.Matrix4,_q=new THREE.Quaternion,_v=new THREE.
 Vector3,_s=new THREE.Vector3,_y=new THREE.Vector3(0,1,0),_c=new THREE.Color,SIFIR=new THREE.Matrix4().makeScale(0,0,0),katmanMat=(renk,sira,ek={})=>M(renk,{polygonOffset:!0,polygonOffsetFactor:-sira,polygonOffsetUnits:-sira*
@@ -82,4 +82,4 @@ o);for(const g of kendi.geo)g.dispose();for(const m of kendi.mat)m.dispose();for
 null}return{grup,kur,guncelle,gece,birak,evVur,trafik,get plan(){return plan},get kesilen(){return katman?.kesilen??0},trafikYerlestir(x,z,geri,tur=null){const D=katman?.trafikD;if(!D)return null;const i=D.
 araclar.findIndex(a=>tur?a.tur===tur:a.tur!=="otobus");return i>=0?sehirTrafikYerlestir(D,i,x,z,geri):null},get trafikDurum(){const D=katman?.trafikD;return D?{...katman.trafik.sayi,modeller:katman.trafik.
 modeller,yeniden:D.yeniden,hareketsiz:D.hareketsiz,araclar:D.araclar}:null},get evYerleri(){return katman?.evler?.liste??[]},get atolyeYerleri(){return katman?.evler?.atolyeler??[]}}}Parcalar.tamam("u\
-c_94e_sehir3b","2026-12-23-203279da-9f2e871a");
+c_94e_sehir3b","2026-12-24-36e0b8da-dae73ca9");
