@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-963430a7-ceba828c (uc_94l_senlik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-6b7a6306-a55432e1 (uc_94l_senlik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function senlikKur(THREE,sahne,o){const grup=new THREE.Group;grup.visible=!1,grup.name="senlik",sahne.add(grup);const S=MEYDAN_SENLIK,m4=new THREE.Matrix4,q=new THREE.Quaternion,e=new THREE.Euler,v=new THREE.
 Vector3,sv=new THREE.Vector3,renk=new THREE.Color;function agKur(parcalar2){let n=0;for(const g of parcalar2)n+=g.attributes.position.count;const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(
 n*3);let k=0;for(const g of parcalar2)g.computeVertexNormals(),pos.set(g.attributes.position.array,k*3),nor.set(g.attributes.normal.array,k*3),col.set(g.attributes.color.array,k*3),k+=g.attributes.position.
@@ -46,4 +46,4 @@ s>=0&&s<1.2?ust:G_TABAN,s>=1.2&&(atis=null);else if(s<0)h=G_TABAN;else if(s<CIK)
 IN;h=ust+(G_TABAN-ust)*u*u}else atis=null;const tepe=s>=(o.hareketAzalt?0:CIK);atis&&!atis.vurdu&&s>=0&&(atis.vurdu=!0,atis.ses?.("tokmak_vur",1)),atis&&atis.zil&&!atis.caldi&&tepe&&(atis.caldi=!0,zilSayisi++,
 atis.ses?.("guc_zil",.9)),gulle.position.y=h;const pz=atis&&atis.zil&&tepe?(s-(o.hareketAzalt?0:CIK))/.7:1;parilti.visible=pz<1&&!o.hareketAzalt,parilti.visible&&(parilti.material.opacity=1-pz*pz,parilti.
 scale.setScalar(.5+pz*1.2)),surer=!0}else parilti.visible&&(parilti.visible=!1);return surer},get durum(){return{acik,orkestra:orkestraTam?orkestra.filter(c=>c.kok.visible).length:0,ampul:ampulYer.length,
-ucgen,gulle:Math.round(gulle.position.y*100)/100,parilti:parilti.visible,atis:!!atis,zil:zilSayisi}}};return api}Parcalar.tamam("uc_94l_senlik3b","2026-12-24-963430a7-ceba828c");
+ucgen,gulle:Math.round(gulle.position.y*100)/100,parilti:parilti.visible,atis:!!atis,zil:zilSayisi}}};return api}Parcalar.tamam("uc_94l_senlik3b","2026-12-24-6b7a6306-a55432e1");

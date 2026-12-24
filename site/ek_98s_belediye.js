@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-963430a7-ceba828c (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-6b7a6306-a55432e1 (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/belediye",{async ac(kap){let s=null,bolge=bldBakilan;bldBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac(),oda=BelediyeOdasi.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti(
 "belediye");yerTanis("belediye");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;const sira=sahneSirasiKur();let saatFarki=0;sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#bld-adaylar",kap):$("#bld-oy",kap)??
 $("#bld-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"},duzen={tur:"maraton",gun:"",saat:"15:00",
@@ -37,7 +37,8 @@ at oylama.",{zaman:esc(saatYaz(e.voting_start)),saat:sayi(k.election?.votingH??4
             ${oylama&&secmen()&&!e.me_voted?`<button class="dugme altin kucuk-d" data-bld-oy="${esc(c.character_id)}">${ikon("vote")}${\u00E7("Oy ver")}</button>`:"<span></span>"}</div>`).join(""):`<p\
  class="kucuk">${adaylik?\u00E7("Hen\xFCz aday yok. Adayl\u0131k bitince aday yoksa yeni se\xE7im a\xE7\u0131l\u0131r."):\u00E7("Adaylar adayl\u0131k ba\u015Flay\u0131nca g\xF6r\xFCn\xFCr.")}</p>`}</d\
 iv>
-        ${oylama&&e.me_voted||adayOlabilir||adaylik&&e.me_candidate?`<div class="oneri-dugmeler" style="margin-top:10px">
+        ${oylama&&e.me_voted||adayOlabilir||(adaylik||oylama)&&e.me_candidate?`<div class="oneri-dugmeler" style="margin-top:10px">
+          ${(adaylik||oylama)&&e.me_candidate?Afis.dugme("candidate",e.election_id,"altin kucuk-d"):""}
           ${oylama&&e.me_voted?`<span class="cip yesil" data-bld-oyladin>${ikon("check")}${\u00E7("Oyunu kulland\u0131n")}</span>`:""}
           ${adaylik&&e.me_candidate?`<span class="cip yesil">${ikon("check")}${\u00E7("Adays\u0131n")}</span><button class="dugme sade kucuk-d" id="bld-cekil">${\u00E7("Adayl\u0131ktan \xE7ekil")}</bu\
 tton>`:adayOlabilir?`<button class="dugme ikincil" id="bld-aday">${ikon("user-round-plus")}${\u00E7("Belediye ba\u015Fkan\u0131 aday\u0131 ol")}</button>`:""}
@@ -287,4 +288,4 @@ kr:kr(alt),amac:esc(ozkAmac(odeme.amac))})}</p>`,ad:\u00E7("\xD6de"),ik:"hand-co
 tutar="",odeme.q="",odeme.secilen=null,odeme.sonuc=null,tost(\u00E7("\xD6deme yap\u0131ld\u0131; resm\xEE kayda girdi."),"hand-coins")}})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});
 await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{/^(mayor\.|municipal\.|cityevent\.|construction\.)/.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||document.visibilityState!=="vi\
 sible"||(sandik.el.isConnected?tazele():s?.municipality&&oda.el.isConnected&&(s.projects??[]).some(p=>p.project?.status==="building")&&oda.yaz(s,saatFarki))},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(
-saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-24-963430a7-ceba828c");
+saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-24-6b7a6306-a55432e1");

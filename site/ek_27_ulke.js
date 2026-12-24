@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-963430a7-ceba828c (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-6b7a6306-a55432e1 (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ozet",{async ac(kap){let o=null,g=null,isb=null,hk=null,cs=null,yv=null,ek=null;const baskent=BaskentSahnesi.ac();baskent.dinle("sec",ad=>{const rota={meclis:"ulke/meclis",kisla:"ul\
 ke/cephe",depo:"sehir/is",hazine:"ulke/ekonomi"}[ad];rota&&Kabuk.git(rota)});async function yukle(){[o,g,isb,hk,cs,ek,yv]=await Promise.all([Sunucu.cagir("country_overview"),Sunucu.cagir("customs").catch(
 ()=>null),Sunucu.cagir("coop_status").catch(()=>null),Sunucu.cagir("movement_status").catch(()=>null),Sunucu.cagir("capital_scene").catch(()=>null),Sunucu.cagir("seizure_status").catch(()=>null),Sunucu.
@@ -163,8 +163,8 @@ da."):\u00E7("Ba\u011F\u0131ms\u0131z aday.")}</span></span>
 adakine ge\xE7er."):\u00E7("\u0130kisini de kazan\u0131rsan ba\u015Fkanl\u0131\u011F\u0131 al\u0131rs\u0131n; meclis koltu\u011Fun s\u0131radaki uygun adaya ge\xE7er.")):""}${parti(benim[0])?"":" "+(e.
 list_vote?\u00E7("Bir partinin \xFCyesiysen parti ba\u015Fkan\u0131n seni partinin listesine yazabilir."):\u00E7("Bir partinin \xFCyesiysen parti ba\u015Fkan\u0131n seni partinin aday\u0131 g\xF6sterebilir."))}\
 </p>
-          ${iki&&benim.length===1?`<div class="satir"><button class="dugme ikincil" data-aday="${oteki}">${ikon(oteki==="president"?"crown":"landmark")}${oteki==="president"?\u00E7("Ba\u015Fkanl\u0131\u011Fa da aday\
- ol"):\u00E7("Meclise de aday ol")}</button></div>`:""}
+          <div class="satir">${Afis.dugme("candidate",e.election_id,"altin")}${iki&&benim.length===1?`<button class="dugme ikincil" data-aday="${oteki}">${ikon(oteki==="president"?"crown":"landmark")}${oteki===
+"president"?\u00E7("Ba\u015Fkanl\u0131\u011Fa da aday ol"):\u00E7("Meclise de aday ol")}</button>`:""}</div>
         </section>`}return`<section class="op secim-adaylik" id="aday-ol">${opBas("kursu","megaphone",\u00E7("Adayl\u0131k d\xF6nemi"),\u00E7("Aday ol"))}
         <p class="aciklama">${iki?e.list_vote?\u00E7("Adayl\u0131\u011F\u0131n herkese g\xF6r\xFCn\xFCr. \u0130ki yar\u0131\u015Fa da aday olabilirsin; ikisini de kazan\u0131rsan ba\u015Fkanl\u0131\u011F\u0131 al\u0131rs\u0131n, meclis koltu\u011Fun listende s\u0131radakine ge\xE7er. Me\
 clis aday\u0131n\u0131 partisi listesine yazar; yaz\u0131lmayan tek ki\u015Filik ba\u011F\u0131ms\u0131z listedir. Oylama ba\u015Flayana kadar \xE7ekilebilirsin."):\u00E7("Adayl\u0131\u011F\u0131n herkese g\xF6r\xFCn\xFCr. \u0130\
@@ -711,4 +711,4 @@ swords",govde:`<p class="aciklama">${\u00E7("Sald\u0131r\u0131 <b>{koken}</b> b\
 yap("campaign_declare",{p_authorization:yetki,p_target_region:hedef,p_origin_region:koken});tost(\u00E7("Sava\u015F ilan edildi. \u0130lk tur: {zaman}.",{zaman:saatYaz(s.first_round_at)}),"swords"),Durum.
 askerlik().catch(()=>{}),await tazele()}})}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{olay==="parliament.motion_voted"&&
 salon.oy(yuk?.data),/^(parliament\.|office\.|tax\.|citizenship\.policy|country\.war_)/.test(olay)&&tazele()});return()=>{durdur(),b1(),salon.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_27_ulke","2026-12-24-963430a7-ceba828c");
+Parcalar.tamam("ek_27_ulke","2026-12-24-6b7a6306-a55432e1");

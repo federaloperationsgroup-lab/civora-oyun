@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-963430a7-ceba828c (uc_55_elcilik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-6b7a6306-a55432e1 (uc_55_elcilik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function elcilik3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(30,1,.1,160);let w=1,h=1,kirli=!0,ciz=!1,d={anahtar:"",
 ulkem:null,ortaklar:[],sec:null,mesaj:!1};const azHareket=()=>matchMedia("(prefers-reduced-motion: reduce)").matches,M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.85,...ek}),kutu=(gx,gy,gz,mat,x=0,y=0,z=0)=>{
 const m=new THREE.Mesh(new THREE.BoxGeometry(gx,gy,gz),mat);return m.position.set(x,y+gy/2,z),m.castShadow=!0,m.receiveShadow=!0,m},ISIK={tonlama:"aces",pozlama:1.15,ortam:"dis",ortamPay:.6,yari:.75},
@@ -37,4 +37,4 @@ map(([x,y,z])=>new THREE.Vector3(x,y,z));kameraSigdir(THREE,kamera,n,YON,{x:.94,
 sahne,kamera,get kareMs(){return anim?50:1e3},durumYaz(y){d={...d,...y},yaz()},acikHava:!0,kalite(k){gunes.castShadow=k!=="dusuk",modelli.kalite(k),doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,
 kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),saatUygula(),kirli=!0)},guncelle(){if(anim){const s=(performance.
 now()-anim)/1e3,guc=s<3.2?1:Math.max(.6,1-(s-3.2)/1.5*.4);dalga(solBayrak,s,guc),dalga(sagBayrak,s+.7,guc),s>4.7&&(anim=0),kirli=!0}ciz=kirli,kirli=!1},cizilmeli(){return ciz}}}Parcalar.tamam("uc_55_e\
-lcilik3b","2026-12-24-963430a7-ceba828c");
+lcilik3b","2026-12-24-6b7a6306-a55432e1");

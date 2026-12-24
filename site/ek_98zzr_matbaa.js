@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-963430a7-ceba828c (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-6b7a6306-a55432e1 (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/matbaa",{async ac(kap){let n=null,b=null,kapandi=!1,ayr="",okunuyor=!1,ilkCizim=!0,kapak=null,bekliyor=!1,odakX=[-1,1];const yr=YerRehberi.durum(),tanisti=yerTanisti("matbaa");yerTanis(
 "matbaa");let ilkHaber=null,haberDegisti=!1;const makaleler=new Map;async function yukle(){[n,b]=await Promise.all([Sunucu.cagir("news_feed",{p_mode:"recent",p_limit:20}).catch(()=>({articles:[]})),Sunucu.
 cagir("morning_bulletin").catch(()=>null)]),makaleler.clear();for(const a of n?.articles??[])makaleler.set(a.article_id,a)}const veri=()=>matbaaVerisi(n,b),bultenSatirlari=()=>{const l=gundemBultenSatirlari(
@@ -28,6 +28,12 @@ matbaa3bOrnek)}const yerModu=()=>document.body.classList.contains("yer-modu")&&m
             <button class="dugme ikincil kucuk-d" type="button" id="matbaa-oku" hidden>${ikon("book-open")}${\u00E7("Haberi oku")}</button></div></section>
         <div class="izgara iki yer-paneller">
           <section class="matbaa-gunluk" id="matbaa-gunluk" data-gazete-kart></section>
+          ${Afis.acikMi()?`<section class="op" id="matbaa-afis">
+            <div class="op-bas"><span class="op-esya kucuk op-esya-ik">${ikon("image")}</span><div class="op-bas-yazi"><p class="op-ust">${\u00E7("Afi\u015F masas\u0131")}</p><h2>${\u00E7("Afi\u015Fini bas\
+, s\xFCtuna as")}</h2></div></div>
+            <p class="op-not">${\u00E7("Konserin, adayl\u0131\u011F\u0131n, d\xFCkk\xE2n\u0131n ya da ma\xE7\u0131n i\xE7in: karakterin afi\u015Fte, afi\u015Fin meydandaki s\xFCtunda.")}</p>
+            <div class="op-satir"><button type="button" class="dugme altin kucuk-d" data-afis-yap="">${ikon("image")}${\u00E7("Afi\u015Fini yap")}</button>
+              <button type="button" class="dugme ikincil kucuk-d" data-afis-sutun>${ikon("layout-grid")}${\u00E7("\u015Eehrin afi\u015Fleri")}</button></div></section>`:""}
           <section class="op matbaa-sayi" id="matbaa-sayi">
             <div class="op-bas">${esya("calisma_masasi",{ik:"newspaper"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("\xDClkenin gazeteleri")}</p>
               <h2>${d.baski?\u00E7("Yeni say\u0131 \xE7\u0131kt\u0131"):\u00E7("Bug\xFCnk\xFC say\u0131")}</h2></div></div>
@@ -64,4 +70,4 @@ throw new Error("webgl-bagla")}catch(e){if(console.warn("3B matbaa a\xE7\u0131la
 atbaa-sahne",kap)&&$("#matbaa-sahne",kap)!==kutu&&sahneBagla(veri())}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{
 (olay==="news.article_published"||olay==="news.paper_printed"||/^(issue|gov)\./.test(olay))&&tazele()}),b2=Gorunum.dinle(()=>{!n||!kapak||(Gorunum.uc()?etkin3b()||sahneBagla(veri()):(birak(),kapak.durum(
 "hata")))}),saat=setInterval(()=>{document.hidden||tazele()},3e5);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),birak(),okunuyor&&Seslendirme.dur(),YerRehberi.birak(yr),removeEventListener("resi\
-ze",boyutDinle)}}}),Parcalar.tamam("ek_98zzr_matbaa","2026-12-24-963430a7-ceba828c");
+ze",boyutDinle)}}}),Parcalar.tamam("ek_98zzr_matbaa","2026-12-24-6b7a6306-a55432e1");

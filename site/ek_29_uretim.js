@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-963430a7-ceba828c (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-6b7a6306-a55432e1 (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/uretim",{async ac(kap){let v=null,gorunus,ilkCizim=!0,secTarif=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("isletme");yerTanis("isletme");let ilkIpucu=null,ipucuDegisti=!1;
 const sahneKart=IsletmeSahnesi.ac();sahneKart.dinle("git",({ne,id})=>{const co=v?.isletmeler.find(x=>x.company_id===id);co&&(ne==="girdi"?aktar(id,"in","girdi"):ne==="cikti"?co.balances.some(b=>b.asset!==
 "CR"&&b.amount-b.held>0)?aktar(id,"out","mal"):tost(\u00E7("Depoda \xE7ekilecek \xFCr\xFCn yok."),"package"):ne==="kasa"?aktar(id,"in","CR"):ne==="ilan"&&ilanAc(id))}),sahneKart.dinle("sec",()=>secimYaz());
@@ -39,7 +39,8 @@ ana=isletmeUstaSozu({isletmeler:[co],tarifler:v.ek.recipes??[]}).eylem,anahtar=e
         <div class="op-satir isletme-depo" aria-label="${esc(\u00E7("Depo"))}">${stoklar.length?stoklar.map(x=>`<span class="op-cip">${urunEsya(x.asset)}<b>${sayi(x.amount-x.held)}</b> ${esc(varlikAdi(
 x.asset))}${x.held?" "+\u00E7("(+{n} i\u015Fte)",{n:Number(x.held)}):""}</span>`).join(""):`<span class="op-not">${ikon("package")}${\u00E7("Depo bo\u015F.")}</span>`}</div>
         <div class="op-islemler isletme-dugmeler">${isler.map(x=>`<button type="button" class="op-islem" data-aktar="${esc(co.company_id)}|${x.k}"${x.kapali?" disabled":""}>${ikon(x.ik)}<span>${esc(x.
-ad)}</span></button>`).join("")}</div>
+ad)}</span></button>`).join("")}${Afis.acikMi()?`<button type="button" class="op-islem" data-afis-yap="company:${esc(co.company_id)}">${ikon("image")}<span>${\u00E7("Afi\u015Fini yap")}</span></button\
+>`:""}</div>
         ${co.recipe_id==="insaat"?`<button type="button" class="dugme altin kucuk-d" data-uretim-insaat>${ikon("hard-hat")}${\u00E7("\u0130haleler ve \u015Fantiyeler")}</button>`:""}
         <div class="isletme-ilanlar">
           <div class="op-bas"><div class="op-bas-yazi"><p class="op-ust">${\u00E7("\u0130\u015F ilanlar\u0131")}</p><h3>${co.offers.length?\u00E7("{n} a\xE7\u0131k ilan",{n:co.offers.length}):\u00E7("\
@@ -141,4 +142,4 @@ $("input[name=ucret]",f).value),yer=adetAl($("input[name=yer]",f).value),cr=kasa
 gerek} kredi gerekir (\u015Fu an {var}).",{net:kr(ucret-Math.floor(ucret*vergiPpm/1e6)),n:yer,gerek:kr(ucret*yer),var:kr(cr.amount-cr.held)}):""};for(const g of $$(".perde input"))g.addEventListener("\
 input",ozetYaz);ozetYaz()}async function islem(fn,args,mesaj){try{await Sunucu.yap(fn,args),tost(mesaj,"factory")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{
 await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^job\./.test(olay)&&tazele()});return()=>{b1(),sahneKart.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_29_uretim","2026-12-24-963430a7-ceba828c");
+Parcalar.tamam("ek_29_uretim","2026-12-24-6b7a6306-a55432e1");
