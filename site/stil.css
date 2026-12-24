@@ -9454,6 +9454,34 @@ body:has(.ks-ortu) .tostlar.tostlar { top: calc(env(safe-area-inset-top, 0px) + 
 @media (max-aspect-ratio: 1 / 1) { .ks-masa { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 12px 14px max(12px, env(safe-area-inset-bottom, 0px)); } .ks-telefon { justify-content: center; } .ks-ekran { height: 52dvh; } .ks-bilgi { height: auto; } .ks-ortu .af-yan { height: auto; min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .ks-ortu, .ks-yukari, .ks-asagi { animation: none; } }
 
+/* ---------- Mitingin gösterisi (D-412): hatibin altyazısı ve sağdaki "Mitingini hazırla" masası ---------- */
+.miting-soz { position: absolute; z-index: 3; left: max(14px, env(safe-area-inset-left, 0px)); right: 14px; bottom: 14px; margin: 0; padding: 10px 16px; box-sizing: border-box; border-radius: 14px; background: rgba(16, 12, 8, 0.74); color: #FFF6E3;
+  font-family: var(--f-govde); font-size: 1.1875rem; font-weight: 800; line-height: 1.25; text-align: center; text-wrap: balance; pointer-events: none; }
+.miting-soz-gir { animation: miting-soz 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes miting-soz { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+.miting-masa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; min-width: 0; box-sizing: border-box; margin-top: 14px; padding: 12px 14px; border-radius: 18px; color: var(--op-yazi); background: linear-gradient(180deg, #3A2A1E, #241910);
+  border: 1px solid rgba(255, 236, 210, 0.16); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+.miting-masa button:focus-visible { outline: 3px solid var(--op-altin); outline-offset: 2px; }
+.miting-masa .af-cip { position: relative; }
+.miting-masa .af-sekmeler { display: flex; gap: 2px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }   /* uzun dillerde yana kayar, sözcük bölünmez */
+.miting-masa .af-sekmeler::-webkit-scrollbar { display: none; }
+.miting-masa .af-sekmeler button { flex: 1 0 auto; padding: 4px 8px; white-space: nowrap; overflow-wrap: normal; }
+@media (max-height: 380px) { .miting-masa { padding: 8px 12px; gap: 6px; } .miting-masa .af-bas h2 { font-size: 1.25rem; } .miting-masa .af-sekmeler { margin-top: 4px; } .miting-masa .af-durum { font-size: 0.75rem; line-height: 1.2; } }
+.miting-masa-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.miting-masa-ust h2 { min-width: 0; }
+.miting-kapat { flex: none; width: 44px; height: 44px; margin: -8px 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--op-yazi-2); }
+.miting-kapat svg { width: 20px; height: 20px; }
+.miting-film-ortu .ks-hazirla { background: #17110F; }
+.miting-film-ortu canvas { height: min(240px, 44vh); width: auto; aspect-ratio: 9 / 16; border-radius: 10px; background: #000; }
+.miting-bolum { display: grid; gap: 6px; min-width: 0; }
+.miting-bolum h3 { margin: 0; font-size: 0.8125rem; font-weight: 700; color: var(--op-yazi-2); }
+.miting-sira { flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #2B1E05; color: #FFE7A6; font-size: 0.75rem; font-style: normal; font-weight: 800; }
+@media (orientation: landscape) {
+  body.yer-modu .miting-masa { position: fixed; z-index: 30; margin: 0; top: calc(66px + env(safe-area-inset-top, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: calc(var(--yer-panel) + 26px); }
+  body.yer-modu .miting-sahne .miting-soz { left: calc(max(14px, env(safe-area-inset-left, 0px)) + 64px); right: calc(var(--yer-panel) + max(12px, env(safe-area-inset-right, 0px)) + 34px); }
+}
+@media (prefers-reduced-motion: reduce) { .miting-soz-gir { animation: none; } }
+
 /* Telefonun içindeki eski ekranlar (D-291): dar ekranın kuralları, .tel-eski önekiyle (tools/istemci/tel_dar.ts) */
 .tel-eski .dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tel-eski .uc { grid-template-columns: repeat(2, minmax(0, 1fr)); }

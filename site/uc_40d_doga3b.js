@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (uc_40d_doga3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-54504680-72426907 (uc_40d_doga3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DOGA_GOK=[{ust:"#3A7FC2",orta:"#86BFE8",ufuk:"#E9F1E6",bulut:"#FFFFFF",uzak:"#93B4C4",yakin:"#86AC80",hat:"#6C935C",gunes:"#FFF3D2"},{ust:"#3B3F7A",orta:"#BE7189",ufuk:"#FFBB7C",bulut:"#FFCDA8",
 uzak:"#93748C",yakin:"#77705F",hat:"#50583F",gunes:"#FFC27A"},{ust:"#070D20",orta:"#14203F",ufuk:"#2E3E66",bulut:"#31426A",uzak:"#223053",yakin:"#1B2A40",hat:"#13202C",gunes:"#DCE6FF"}],DOGA_ISIK=[{gok:"\
 #D6E8FF",yer:"#75804F",yari:1.7,gunes:"#FFF0D2",guc:2.9},{gok:"#F2BFA6",yer:"#5A5240",yari:1.25,gunes:"#FFB36B",guc:2.1},{gok:"#8FA5DC",yer:"#2E3848",yari:1.25,gunes:"#BFD0FF",guc:.95}],dogaKarisim=gece=>{
@@ -36,38 +36,39 @@ varying vec3 vYon; uniform vec3 uUst, uOrta, uUfuk, uBulut, uGunes, uYon; unifor
         }
         gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
-      }`}),gok=new THREE.Mesh(new THREE.SphereGeometry(UFUK*2.1,32,20),gokMat);gok.renderOrder=-20,gok.frustumCulled=!1,g.add(gok);const egri=(a,t)=>.5+.22*Math.sin(a*3+t)+.16*Math.sin(a*5+t*2.3)+.09*
-Math.sin(a*11+t*1.7)+.05*Math.sin(a*23+t),dis=(a,f,t)=>Math.abs(((a*f+t)%1+1)%1-.5)*2;function daglar(R,tavan,faz,renkAdi,sira){const p=[],c=[],ix=[];for(let i=0;i<=260;i++){const u=i/260,a=u*Math.PI*
-2,y=tavan*(.3+.4*dis(u,9,faz)+.22*dis(u,23,faz*1.7)+.1*dis(u,57,faz*2.3));for(let k=0;k<=7;k++){const o2=k/7,kir=o2>0&&o2<1?(dis(u,71+k*13,faz+k*.37)-.5)*tavan*.05:0,h=-2+(y+2)*o2+kir,rr=R*(1+(o2-.5)*
-.02);p.push(Math.sin(a)*rr,h,Math.cos(a)*rr);const yuz=.8+.34*(dis(u,23,faz*1.7+k*.11)-.5),kar=h>tavan*(.56+.1*dis(u,41,faz))?1:0;if(c.push(kar?1.42*(.92+yuz*.1):yuz*1.02,kar?1.3*(.92+yuz*.1):yuz*.94,
-kar?1.24*(.92+yuz*.1):yuz*.86),i<260&&k<7){const q=i*8+k;ix.push(q,q+7+1,q+1,q+1,q+7+1,q+7+2)}}}const geo=new THREE.BufferGeometry;geo.setAttribute("position",new THREE.Float32BufferAttribute(p,3)),geo.
-setAttribute("color",new THREE.Float32BufferAttribute(c,3)),geo.setIndex(ix);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:!0,side:THREE.DoubleSide,fog:!1,toneMapped:!1}));return m.
-renderOrder=sira,m.userData.renk=renkAdi,m.frustumCulled=!1,g.add(m),m}function tepeler(R,tavan,faz,renkAdi,sira){const p=[],c=[],ix=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,y=Math.max(.6,tavan*
-egri(a,faz)),x=Math.sin(a)*R,z=Math.cos(a)*R;if(p.push(x,-2,z,x,y,z),c.push(1,1,1,.86,.86,.86),i<120){const k=i*2;ix.push(k,k+2,k+1,k+1,k+2,k+3)}}const geo=new THREE.BufferGeometry;geo.setAttribute("p\
-osition",new THREE.Float32BufferAttribute(p,3)),geo.setAttribute("color",new THREE.Float32BufferAttribute(c,3)),geo.setIndex(ix);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:!0,
-side:THREE.DoubleSide,fog:!1,toneMapped:!1}));return m.renderOrder=sira,m.userData.renk=renkAdi,m.frustumCulled=!1,g.add(m),m}const uzaklar=o.dag?[daglar(UFUK*1.7,UFUK*.62,1.3,"uzak",-19),daglar(UFUK*
-1.35,UFUK*.3,4.1,"yakin",-18)]:[tepeler(UFUK*1.7,UFUK*.34,1.3,"uzak",-19),tepeler(UFUK*1.35,UFUK*.17,4.1,"yakin",-18)];let hat=null;if(o.hat!==!1){const c=tuval(1024,128),x=c.getContext("2d");for(let kat=0;kat<
-3;kat++)for(let i=0;i<46;i++){const u=r()*1024,boy=40+r()*46-kat*9,ton=Math.round(150+kat*34+r()*24),cam=r()<.34;for(const dx of u<80?[0,1024]:u>944?[0,-1024]:[0]){const X=u+dx;if(cam)for(let s=0;s<4;s++){
-const yy=128-boy*(.18+s*.24),en=boy*(.3-s*.062),t2=ton-14+s*8;x.fillStyle=`rgb(${t2},${t2},${t2})`,x.beginPath(),x.moveTo(X,yy-boy*.38),x.lineTo(X+en,yy),x.lineTo(X-en,yy),x.fill()}else for(let s=0;s<
-8;s++){const a=r()*6.28,m=r()*boy*.24,yar=boy*(.2+r()*.14),t2=ton-12+Math.round(r()*26);x.fillStyle=`rgb(${t2},${t2},${t2})`,x.beginPath(),x.arc(X+Math.cos(a)*m,128-boy*.56+Math.sin(a)*m*.8,yar,0,6.29),
-x.fill()}}}x.fillStyle="rgb(150,150,150)",x.fillRect(0,108,1024,20);const t=doku(c);t.wrapS=THREE.RepeatWrapping,t.repeat.set(5,1),hat=new THREE.Mesh(new THREE.CylinderGeometry(UFUK,UFUK,UFUK*.125,72,
-1,!0),new THREE.MeshBasicMaterial({map:t,alphaTest:.5,side:THREE.BackSide,fog:!1,toneMapped:!1})),hat.position.y=UFUK*.0625-.35,hat.renderOrder=-17,hat.userData.renk="hat",hat.frustumCulled=!1,g.add(hat),
-uzaklar.push(hat)}const cimC=tuval(512,512);{const x=cimC.getContext("2d");x.fillStyle="#8FA85C",x.fillRect(0,0,512,512);const ton=["#7C9A4E","#9DB767","#86A354","#AFC476","#6E8C46","#A4B565"];for(let i=0;i<
-9e3;i++){const u=r()*512,w=r()*512,b=5+r()*11,e=(r()-.5)*6;x.strokeStyle=ton[Math.floor(r()*ton.length)],x.globalAlpha=.5+r()*.5,x.lineWidth=1+r()*1.3,x.beginPath(),x.moveTo(u,w),x.lineTo(u+e,w-b),x.stroke(),
-w<16&&(x.beginPath(),x.moveTo(u,w+512),x.lineTo(u+e,w+512-b),x.stroke())}x.globalAlpha=1}const cimT=doku(cimC,!0);if(cimT.repeat.set(YAR/1.9,YAR/1.9),o.zemin!==!1){const zeminG=new THREE.PlaneGeometry(
-YAR*2,YAR*2,40,40).rotateX(-Math.PI/2);{const p=zeminG.attributes.position,c=new Float32Array(p.count*3),a1=r()*6,a2=r()*6;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),n=.5+.25*Math.sin(x*
-.31+a1)*Math.cos(z*.27+a2)+.25*Math.sin(x*.11-z*.17+a2),u=Math.min(1,Math.hypot(x,z)/YAR),k=.86+n*.26-u*u*.1;c[i*3]=k*(1+(n-.5)*.12),c[i*3+1]=k,c[i*3+2]=k*(.96-(n-.5)*.1)}zeminG.setAttribute("color",new THREE.
-BufferAttribute(c,3))}const cimMat=new THREE.MeshStandardMaterial({color:o.cimen??"#FFFFFF",map:cimT,vertexColors:!0,roughness:1,metalness:0});cimMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.
-replace("#include <map_fragment>","vec4 cA = texture2D(map, vMapUv); vec4 cB = texture2D(map, vMapUv * 0.17 + 0.31); diffuseColor.rgb *= cA.rgb * mix(0.78, 1.34, smoothstep(0.24, 0.52, cB.g));")};const zemin=new THREE.
-Mesh(zeminG,cimMat);zemin.position.y=-.012,zemin.receiveShadow=!0,g.add(zemin)}if(o.toprak?.length){const c=tuval(256,256),x=c.getContext("2d"),im=x.createImageData(256,256),h=Array.from({length:64},()=>r()*
-6.28);for(let yy=0;yy<256;yy++)for(let xx=0;xx<256;xx++){const u=(xx-128)/128,v=(yy-128)/128,a=Math.atan2(v,u),d=Math.hypot(u,v),kenar=.8+.07*Math.sin(a*5+h[0])+.05*Math.sin(a*9+h[1])+.03*Math.sin(a*17+
-h[2]),n=r(),t2=.5+.5*Math.sin(u*13+h[3])*Math.cos(v*11+h[4]),k=226-n*34-t2*16,i=(yy*256+xx)*4;im.data[i]=k,im.data[i+1]=k,im.data[i+2]=k,im.data[i+3]=Math.max(0,Math.min(1,(kenar-d)/.34))*(.72+.28*n)*
-255}x.putImageData(im,0,0);const t=doku(c),geo=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),kume=new Map;o.toprak.forEach((y,i)=>{const k=String(y.koyu??.9);kume.has(k)||kume.set(k,[]),kume.get(k).
-push([y,i])});let sira=1;for(const[koyu,l]of kume){const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({map:t,transparent:!0,opacity:Number(koyu),roughness:1,depthWrite:!1}),l.length),mm=new THREE.
-Matrix4,q=new THREE.Quaternion,v=new THREE.Vector3,b=new THREE.Vector3,yy=new THREE.Vector3(0,1,0),rk=new THREE.Color;l.forEach(([y,i],n)=>{m.setMatrixAt(n,mm.compose(v.set(y.x??0,.004+i*.0015,y.z??0),
-q.setFromAxisAngle(yy,y.yon??0),b.set(y.en,1,y.boy))),m.setColorAt(n,rk.set(y.renk??"#B79A6C"))}),m.receiveShadow=!0,m.renderOrder=sira++,m.frustumCulled=!1,g.add(m)}}const uZaman={value:0},uGeceSu={value:0},
-sular=[];for(const y of o.su??[]){const mat=new THREE.MeshStandardMaterial({color:y.renk??"#4F9DB8",roughness:.32,metalness:.05});mat.onBeforeCompile=s2=>{s2.uniforms.uZaman=uZaman,s2.uniforms.uGeceSu=
-uGeceSu,s2.uniforms.uYari={value:new THREE.Vector2(y.en/2,y.boy/2)},s2.uniforms.uKiyi={value:new THREE.Vector4(...y.kiyi??[0,0,0,0])},s2.vertexShader=`varying vec2 vSu;
+      }`}),gok=new THREE.Mesh(new THREE.SphereGeometry(UFUK*2.1,32,20),gokMat);gok.renderOrder=-20,gok.frustumCulled=!1,gok.userData.ufuk=!0,g.add(gok);const egri=(a,t)=>.5+.22*Math.sin(a*3+t)+.16*Math.
+sin(a*5+t*2.3)+.09*Math.sin(a*11+t*1.7)+.05*Math.sin(a*23+t),dis=(a,f,t)=>Math.abs(((a*f+t)%1+1)%1-.5)*2;function daglar(R,tavan,faz,renkAdi,sira){const p=[],c=[],ix=[];for(let i=0;i<=260;i++){const u=i/
+260,a=u*Math.PI*2,y=tavan*(.3+.4*dis(u,9,faz)+.22*dis(u,23,faz*1.7)+.1*dis(u,57,faz*2.3));for(let k=0;k<=7;k++){const o2=k/7,kir=o2>0&&o2<1?(dis(u,71+k*13,faz+k*.37)-.5)*tavan*.05:0,h=-2+(y+2)*o2+kir,
+rr=R*(1+(o2-.5)*.02);p.push(Math.sin(a)*rr,h,Math.cos(a)*rr);const yuz=.8+.34*(dis(u,23,faz*1.7+k*.11)-.5),kar=h>tavan*(.56+.1*dis(u,41,faz))?1:0;if(c.push(kar?1.42*(.92+yuz*.1):yuz*1.02,kar?1.3*(.92+
+yuz*.1):yuz*.94,kar?1.24*(.92+yuz*.1):yuz*.86),i<260&&k<7){const q=i*8+k;ix.push(q,q+7+1,q+1,q+1,q+7+1,q+7+2)}}}const geo=new THREE.BufferGeometry;geo.setAttribute("position",new THREE.Float32BufferAttribute(
+p,3)),geo.setAttribute("color",new THREE.Float32BufferAttribute(c,3)),geo.setIndex(ix);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:!0,side:THREE.DoubleSide,fog:!1,toneMapped:!1}));
+return m.renderOrder=sira,m.userData.renk=renkAdi,m.frustumCulled=!1,m.userData.ufuk=!0,g.add(m),m}function tepeler(R,tavan,faz,renkAdi,sira){const p=[],c=[],ix=[];for(let i=0;i<=120;i++){const a=i/120*
+Math.PI*2,y=Math.max(.6,tavan*egri(a,faz)),x=Math.sin(a)*R,z=Math.cos(a)*R;if(p.push(x,-2,z,x,y,z),c.push(1,1,1,.86,.86,.86),i<120){const k=i*2;ix.push(k,k+2,k+1,k+1,k+2,k+3)}}const geo=new THREE.BufferGeometry;
+geo.setAttribute("position",new THREE.Float32BufferAttribute(p,3)),geo.setAttribute("color",new THREE.Float32BufferAttribute(c,3)),geo.setIndex(ix);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial(
+{vertexColors:!0,side:THREE.DoubleSide,fog:!1,toneMapped:!1}));return m.renderOrder=sira,m.userData.renk=renkAdi,m.frustumCulled=!1,m.userData.ufuk=!0,g.add(m),m}const uzaklar=o.dag?[daglar(UFUK*1.7,UFUK*
+.62,1.3,"uzak",-19),daglar(UFUK*1.35,UFUK*.3,4.1,"yakin",-18)]:[tepeler(UFUK*1.7,UFUK*.34,1.3,"uzak",-19),tepeler(UFUK*1.35,UFUK*.17,4.1,"yakin",-18)];let hat=null;if(o.hat!==!1){const c=tuval(1024,128),
+x=c.getContext("2d");for(let kat=0;kat<3;kat++)for(let i=0;i<46;i++){const u=r()*1024,boy=40+r()*46-kat*9,ton=Math.round(150+kat*34+r()*24),cam=r()<.34;for(const dx of u<80?[0,1024]:u>944?[0,-1024]:[0]){
+const X=u+dx;if(cam)for(let s=0;s<4;s++){const yy=128-boy*(.18+s*.24),en=boy*(.3-s*.062),t2=ton-14+s*8;x.fillStyle=`rgb(${t2},${t2},${t2})`,x.beginPath(),x.moveTo(X,yy-boy*.38),x.lineTo(X+en,yy),x.lineTo(
+X-en,yy),x.fill()}else for(let s=0;s<8;s++){const a=r()*6.28,m=r()*boy*.24,yar=boy*(.2+r()*.14),t2=ton-12+Math.round(r()*26);x.fillStyle=`rgb(${t2},${t2},${t2})`,x.beginPath(),x.arc(X+Math.cos(a)*m,128-
+boy*.56+Math.sin(a)*m*.8,yar,0,6.29),x.fill()}}}x.fillStyle="rgb(150,150,150)",x.fillRect(0,108,1024,20);const t=doku(c);t.wrapS=THREE.RepeatWrapping,t.repeat.set(5,1),hat=new THREE.Mesh(new THREE.CylinderGeometry(
+UFUK,UFUK,UFUK*.125,72,1,!0),new THREE.MeshBasicMaterial({map:t,alphaTest:.5,side:THREE.BackSide,fog:!1,toneMapped:!1})),hat.position.y=UFUK*.0625-.35,hat.renderOrder=-17,hat.userData.renk="hat",hat.frustumCulled=
+!1,hat.userData.ufuk=!0,g.add(hat),uzaklar.push(hat)}const cimC=tuval(512,512);{const x=cimC.getContext("2d");x.fillStyle="#8FA85C",x.fillRect(0,0,512,512);const ton=["#7C9A4E","#9DB767","#86A354","#A\
+FC476","#6E8C46","#A4B565"];for(let i=0;i<9e3;i++){const u=r()*512,w=r()*512,b=5+r()*11,e=(r()-.5)*6;x.strokeStyle=ton[Math.floor(r()*ton.length)],x.globalAlpha=.5+r()*.5,x.lineWidth=1+r()*1.3,x.beginPath(),
+x.moveTo(u,w),x.lineTo(u+e,w-b),x.stroke(),w<16&&(x.beginPath(),x.moveTo(u,w+512),x.lineTo(u+e,w+512-b),x.stroke())}x.globalAlpha=1}const cimT=doku(cimC,!0);if(cimT.repeat.set(YAR/1.9,YAR/1.9),o.zemin!==
+!1){const zeminG=new THREE.PlaneGeometry(YAR*2,YAR*2,40,40).rotateX(-Math.PI/2);{const p=zeminG.attributes.position,c=new Float32Array(p.count*3),a1=r()*6,a2=r()*6;for(let i=0;i<p.count;i++){const x=p.
+getX(i),z=p.getZ(i),n=.5+.25*Math.sin(x*.31+a1)*Math.cos(z*.27+a2)+.25*Math.sin(x*.11-z*.17+a2),u=Math.min(1,Math.hypot(x,z)/YAR),k=.86+n*.26-u*u*.1;c[i*3]=k*(1+(n-.5)*.12),c[i*3+1]=k,c[i*3+2]=k*(.96-
+(n-.5)*.1)}zeminG.setAttribute("color",new THREE.BufferAttribute(c,3))}const cimMat=new THREE.MeshStandardMaterial({color:o.cimen??"#FFFFFF",map:cimT,vertexColors:!0,roughness:1,metalness:0});cimMat.onBeforeCompile=
+s=>{s.fragmentShader=s.fragmentShader.replace("#include <map_fragment>","vec4 cA = texture2D(map, vMapUv); vec4 cB = texture2D(map, vMapUv * 0.17 + 0.31); diffuseColor.rgb *= cA.rgb * mix(0.78, 1.34, \
+smoothstep(0.24, 0.52, cB.g));")};const zemin=new THREE.Mesh(zeminG,cimMat);zemin.position.y=-.012,zemin.receiveShadow=!0,zemin.userData.ufuk=!0,g.add(zemin)}if(o.toprak?.length){const c=tuval(256,256),
+x=c.getContext("2d"),im=x.createImageData(256,256),h=Array.from({length:64},()=>r()*6.28);for(let yy=0;yy<256;yy++)for(let xx=0;xx<256;xx++){const u=(xx-128)/128,v=(yy-128)/128,a=Math.atan2(v,u),d=Math.
+hypot(u,v),kenar=.8+.07*Math.sin(a*5+h[0])+.05*Math.sin(a*9+h[1])+.03*Math.sin(a*17+h[2]),n=r(),t2=.5+.5*Math.sin(u*13+h[3])*Math.cos(v*11+h[4]),k=226-n*34-t2*16,i=(yy*256+xx)*4;im.data[i]=k,im.data[i+
+1]=k,im.data[i+2]=k,im.data[i+3]=Math.max(0,Math.min(1,(kenar-d)/.34))*(.72+.28*n)*255}x.putImageData(im,0,0);const t=doku(c),geo=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),kume=new Map;o.toprak.
+forEach((y,i)=>{const k=String(y.koyu??.9);kume.has(k)||kume.set(k,[]),kume.get(k).push([y,i])});let sira=1;for(const[koyu,l]of kume){const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial(
+{map:t,transparent:!0,opacity:Number(koyu),roughness:1,depthWrite:!1}),l.length),mm=new THREE.Matrix4,q=new THREE.Quaternion,v=new THREE.Vector3,b=new THREE.Vector3,yy=new THREE.Vector3(0,1,0),rk=new THREE.
+Color;l.forEach(([y,i],n)=>{m.setMatrixAt(n,mm.compose(v.set(y.x??0,.004+i*.0015,y.z??0),q.setFromAxisAngle(yy,y.yon??0),b.set(y.en,1,y.boy))),m.setColorAt(n,rk.set(y.renk??"#B79A6C"))}),m.receiveShadow=
+!0,m.renderOrder=sira++,m.frustumCulled=!1,g.add(m)}}const uZaman={value:0},uGeceSu={value:0},sular=[];for(const y of o.su??[]){const mat=new THREE.MeshStandardMaterial({color:y.renk??"#4F9DB8",roughness:.32,
+metalness:.05});mat.onBeforeCompile=s2=>{s2.uniforms.uZaman=uZaman,s2.uniforms.uGeceSu=uGeceSu,s2.uniforms.uYari={value:new THREE.Vector2(y.en/2,y.boy/2)},s2.uniforms.uKiyi={value:new THREE.Vector4(...y.
+kiyi??[0,0,0,0])},s2.vertexShader=`varying vec2 vSu;
 `+s2.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
  vSu = vec2(position.x, position.z);`),s2.fragmentShader=`varying vec2 vSu; uniform float uZaman, uGeceSu; uniform vec2 uYari; uniform vec4 uKiyi;
 `+s2.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
@@ -140,4 +141,4 @@ Color("#E9F1E6"),sahne.fog=new THREE.Fog("#E9F1E6",...sis),{...d,saat(gece,pay=1
 copy(i.gok),yari.groundColor.copy(i.yer),yari.intensity=i.yari*yariPay*pay,gunes.color.copy(i.gunes),gunes.intensity=i.guc*gunesPay*pay}}}function dogaAgaclari(tohum,{ic=8,dis=20,adet=22,turler=["cina\
 r","ihlamur","cam","cinar"],olcek=[.5,.85],en=1.15,on=1.5,bos=null}={}){const r=rastgele(tohum),l=[];for(let i=0;i<adet;i++){const a=-Math.PI*1.04+(i+r()*.8)/adet*Math.PI*1.08,u=ic+(dis-ic)*Math.pow(r(),
 1.5),x=Math.cos(a)*u*en,z=Math.min(on,Math.sin(a)*u*.85);bos?.(x,z)||l.push({x,z,tur:turler[Math.floor(r()*turler.length)],olcek:olcek[0]+r()*(olcek[1]-olcek[0]),yon:r()*6.28})}return l}Parcalar.tamam(
-"uc_40d_doga3b","2026-12-24-d346aa4a-979d8a70");
+"uc_40d_doga3b","2026-12-24-54504680-72426907");

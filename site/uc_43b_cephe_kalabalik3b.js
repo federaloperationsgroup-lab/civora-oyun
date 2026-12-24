@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (uc_43b_cephe_kalabalik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-54504680-72426907 (uc_43b_cephe_kalabalik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const cepheSekiller=new WeakMap;function cepheSekli(THREE,g){if(cepheSekiller.has(g))return cepheSekiller.get(g);const p=g.parameters,en=g instanceof THREE.SphereGeometry?p.widthSegments:g instanceof THREE.
 TorusGeometry?p.tubularSegments:g instanceof THREE.CapsuleGeometry?g.attributes.position.count/(p.radialSegments+1)-1:0;if(!g.index||en<10||!Number.isInteger(en))return g;const boy=g.attributes.position.
 count/(en+1)-1;if(!Number.isInteger(boy)||boy<6)return g;const adim=(x,n)=>x===n?x:x-x%2,yeni=new Map,dizin=[];function esle(j){const i=adim(Math.floor(j/(en+1)),boy)*(en+1)+adim(j%(en+1),en);return yeni.
@@ -93,4 +93,4 @@ ust||y>sinir.alt||p.y-y>49,el.hidden||(dolu.push({x:p.x,y,gen}),el.style.transfo
 for(const id of yakin.keys())sil(id);for(const[ad,ag]of Object.entries(aglar))ag.geometry.dispose(),ag.material.dispose(),ag.dispose(),delete aglar[ad];yeni?.birak(),yeni=null,yakinlar=[],halka.geometry.
 dispose(),halka.material.dispose(),mat.dispose(),kok.removeFromParent(),kok.clear(),veri=ben=null,kim.clear(),bekleyen.clear(),sinirDisi.clear(),yerler=[],plan=[]}}function olc(){return{toplam:veri?.kisiler.
 size??0,cizilen:yerler.length,benYakin:!!ben&&yakin.has(ben.id),ates,kalite,yakin:yakin.size,orta:aglar.orta?.count??0,uzak:aglar.uzak?.count??0}}return{yaz,guncelle,etiketler,sozYeri,kendi,olc,birak}}
-Parcalar.tamam("uc_43b_cephe_kalabalik3b","2026-12-24-d346aa4a-979d8a70");
+Parcalar.tamam("uc_43b_cephe_kalabalik3b","2026-12-24-54504680-72426907");

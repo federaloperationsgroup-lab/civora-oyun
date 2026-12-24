@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (ek_98zc_rehber.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-54504680-72426907 (ek_98zc_rehber.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/gorevler",{async ac(kap){let g=null,sira=0;const aliniyor=new Set,yukle=async()=>{const n=++sira,sonuc=await Sunucu.cagir("missions");n===sira&&(g=sonuc)};await yukle();const ciz=()=>{
 const rol=g.role?Rehber.ROL[g.role]:null;kap.innerHTML=`<div class="sayfa sayfa-dar">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><div class="baslik-satir"><h1 class="b1">${\u00E7("G\xFCn\xFCn g\xF6revleri")}</h1>${yenileDugmesi("gorev-yenile")}\
@@ -27,4 +27,4 @@ day&&r.missions.claimed_today>=g.claimed_today?(sira++,g=r.missions):await yukle
 if(e.kod!=="MISSION_CLAIMED"&&e.kod!=="23505"){tost(hataMetni(e),"circle-alert");return}try{await yukle()}catch(hata){tost(hataMetni(hata),"circle-alert");return}if(gun!==g.day||!g.missions.some(m=>m.
 key===key&&m.claimed_at)){tost(hataMetni(e),"circle-alert");return}tost(\u00E7("Bu g\xF6revin \xF6d\xFCl\xFC zaten al\u0131nd\u0131."),"badge-check")}finally{aliniyor.delete(key),ciz()}typeof Hamle=="\
 object"&&Hamle.islemSonrasi(key),Durum.askerlik().catch(()=>{})}}};ciz();const b1=Durum.dinle("olay",({olay})=>{(olay==="mission.claimed"||olay==="progress.level_up")&&yukle().then(ciz).catch(()=>{})});
-return()=>b1()}}),Parcalar.tamam("ek_98zc_rehber","2026-12-24-d346aa4a-979d8a70");
+return()=>b1()}}),Parcalar.tamam("ek_98zc_rehber","2026-12-24-54504680-72426907");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (uc_94q_afis_sutun3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-54504680-72426907 (uc_94q_afis_sutun3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function afisSutunuKur(THREE,{hareketAzalt=!1,yenile=()=>{}}={}){const Y=MEYDAN_YER.afis,R=Y.r,N=6,ALT=.46,UST=1.9,EN=R*.94,BOY=EN*1.25,M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.78,
 envMapIntensity:.38,...ek}),grup=new THREE.Group,donen=new THREE.Group,demir=M("#1D4238",{roughness:.52,metalness:.25}),altin=M("#C9A24B",{roughness:.34,metalness:.7}),tas=M("#C9BEA8",{roughness:.95}),
 krem=M("#EFE4CB",{roughness:.9}),ekle=(geo,mat,y,nerede=grup)=>{const m=new THREE.Mesh(geo,mat);return m.position.y=y,m.castShadow=m.receiveShadow=!0,nerede.add(m),m},alti=(ru,ra,h)=>new THREE.CylinderGeometry(
@@ -25,4 +25,4 @@ map(p=>JSON.stringify([p.poster_id??p.ilan,p.template,p.slogan,p.pose,p.accent,p
 console.warn("Afi\u015F s\xFCtunu \xE7izilemedi:",e)}if(no!==kusakNo)return;t&&(kap.getContext("2d").drawImage(t,i%3*goz[0],Math.floor(i/3)*goz[1],goz[0],goz[1]),gozAnahtari[i]=k[i],tur[i]=l[i].kind,doku.
 needsUpdate=!0,yenile(),await new Promise(r=>setTimeout(r,0)))}}const BEKLE=7,DON=1.4;let adim=-1;function guncelle(t){if(hareketAzalt)return!1;const u=t/(BEKLE+DON),n=Math.floor(u),f=Math.max(0,((u-n)*
 (BEKLE+DON)-BEKLE)/DON),e=f<.5?4*f*f*f:1-(-2*f+2)**3/2;return f===0&&adim===n?!1:(adim=f===0?n:-1,donen.rotation.y=-((n+e)%N)*(Math.PI/3),!0)}return{grup,yaz,guncelle,gece:g=>{malzeme.emissiveIntensity=
-.42*Math.max(0,Math.min(1,g))},durum:()=>({dolu:gozAnahtari.filter(Boolean).length,yuzler:[...tur]})}}Parcalar.tamam("uc_94q_afis_sutun3b","2026-12-24-d346aa4a-979d8a70");
+.42*Math.max(0,Math.min(1,g))},durum:()=>({dolu:gozAnahtari.filter(Boolean).length,yuzler:[...tur]})}}Parcalar.tamam("uc_94q_afis_sutun3b","2026-12-24-54504680-72426907");
