@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-7ae24c7b-a6393eaa (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-963430a7-ceba828c (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KARAKTER_VERI={olcek:2.5,boy:2.18,kemikler:["kalca","bel","gogus","boyun","bas","ustkolSol","onkolSol","elSol","ustkolSag","onkolSag","elSag","uylukSol","baldirSol","ayakSol","uylukSag","baldirS\
 ag","ayakSag"],iskelet:{kalca:[0,.9658,-.008],bel:[0,1.0943,-.0149],gogus:[0,1.2227,-.0219],boyun:[0,1.4476,-.034],bas:[0,1.5584,-.04],ustkolSol:[-.254,1.3816,-.0379],ustkolSag:[.254,1.3816,-.0379],onkolSol:[
 -.3833,1.1394,-.0436],onkolSag:[.3833,1.1394,-.0436],elSol:[-.5291,.9372,.0126],elSag:[.5291,.9372,.0126],uylukSol:[-.1077,.8707,-.008],uylukSag:[.1077,.8707,-.008],baldirSol:[-.1576,.4904,.0518],baldirSag:[
@@ -317,24 +317,23 @@ arakter/arac_sedan_orta_doku.12e2a5e6b149d8ca.webp","arac_sedan_orta_maske.webp"
 kter/arac_teker_doku.e05398bbeecc250d.webp","arac_van.glb":"karakter/arac_van.5663a7910564e85e.glb","arac_van_doku.webp":"karakter/arac_van_doku.624a7b70d76e7fc9.webp","arac_van_maske.webp":"karakter/\
 arac_van_maske.4f10909df643dd51.webp","arac_van_orta.glb":"karakter/arac_van_orta.51170f34caccbd66.glb","arac_van_orta_doku.webp":"karakter/arac_van_orta_doku.44d6900e8523cd96.webp","arac_van_orta_mas\
 ke.webp":"karakter/arac_van_orta_maske.94f659205ba24d00.webp","arac_van_uzak.glb":"karakter/arac_van_uzak.0cdb76d4bff41828.glb","arac_van_uzak_doku.webp":"karakter/arac_van_uzak_doku.aaeeb70ad99ab6bf.\
-webp","arac_van_uzak_maske.webp":"karakter/arac_van_uzak_maske.80d09631fe7d47ed.webp"},KARAKTER_PARCA=new Map,KARAKTER_DOKU=new Map,KARAKTER_KALCA=.62,KARAKTER_BOSTA=8,KARAKTER_YAKIN_PX=240,KARAKTER_BUK={
-kos:.24,taarruz:.14,boks:.2,alkis:.14,dans:.12,calis:.05,yuru:.012,kupaKos:.08,sut:.08,calim:.12,kaleci:.1,golUcak:0,surucu:.12,motor:.05,anlat:.1,pozKalp:.16,pozKahkaha:.16,golDans:.1,zipla:.08},KARAKTER_ADIM={
-yuru:[8,.62],tasi:[9,.5],taarruz:[14,.95]},KARAKTER_EL={ye:{Sag:t=>{const i=(1+Math.sin(t*3.2))/2;return[.15-.04*i,-.2+.11*i,.42-.06*i]}},klarnetCal:{Sag:()=>[.085,-.28,.45],Sol:()=>[-.085,-.17,.36]},
-selamver:{Sol:()=>[-.335,.105,.17]},yemin:{Sol:()=>[-.43,-.02,.12]}},KARAKTER_KUTUP={selamver:{Sol:[-1,-.1,.1]},yemin:{Sol:[-.75,-1,0]}},KARAKTER_ESYA={klarnet:{ebeveyn:"bas",yer:[0,-.9,.86],don:[-.62,
-0,0],olcek:1.47},eldivenSol:{yer:[0,-.545,.015],olcek:1.22},eldivenSag:{yer:[0,-.545,.015],olcek:1.22}},karakterDosyasi=d=>typeof KARAKTER_DOSYALARI=="object"&&KARAKTER_DOSYALARI?KARAKTER_DOSYALARI[d]??
-null:null,karakterVar=()=>typeof KARAKTER_VERI=="object"&&!!KARAKTER_VERI&&!(typeof window<"u"&&window.__civoraKarakterYok);function karakterDoku(THREE,dosya,renkli){const yol=karakterDosyasi(dosya);if(!yol)
-return Promise.resolve(null);if(!KARAKTER_DOKU.has(dosya)){const bitir=t=>(t.flipY=!1,t.generateMipmaps=!0,t.minFilter=THREE.LinearMipmapLinearFilter,t.anisotropy=4,t.colorSpace=renkli?THREE.SRGBColorSpace:
-THREE.NoColorSpace,t.needsUpdate=!0,t),resimle=()=>new THREE.TextureLoader().loadAsync(yol).then(bitir);let p;if(typeof createImageBitmap=="function"){const y=new THREE.ImageBitmapLoader;y.setOptions(
-{imageOrientation:"none",premultiplyAlpha:"none",colorSpaceConversion:"none"}),p=y.loadAsync(yol).then(b=>bitir(new THREE.Texture(b))).catch(resimle)}else p=resimle();KARAKTER_DOKU.set(dosya,p),p.catch(
-()=>KARAKTER_DOKU.delete(dosya))}return KARAKTER_DOKU.get(dosya)}function karakterParca(THREE,ad,bitince,{doku=ad,maskeli=!0}={}){if(!karakterDosyasi(ad+".glb"))return!1;let k=KARAKTER_PARCA.get(ad);return k||
-(k={durum:"yukleniyor",bekleyen:new Set,geo:null,doku:null,maske:null,kullanan:0,sira:0,dosyalar:[doku+"_doku.webp",maskeli?doku+"_maske.webp":null]},KARAKTER_PARCA.set(ad,k),Promise.all([Modeller.yukleyici().
-then(y=>y.loadAsync(karakterDosyasi(ad+".glb"))),karakterDoku(THREE,k.dosyalar[0],!0),maskeli?karakterDoku(THREE,k.dosyalar[1],!1):null]).then(([g,d,m])=>{if(g.scene.traverse(o=>{o.isMesh&&!k.geo&&(k.
-geo=o.geometry)}),!k.geo||!d)throw new Error("parca-bos");k.geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.45,0),.75),k.doku=d,k.maske=m,k.durum="hazir"}).catch(e=>{k.durum="yok",console.warn(
-`karakter par\xE7as\u0131 y\xFCklenemedi (${ad}); kodla kurulan fig\xFCr kal\u0131r:`,e?.message??e)}).finally(()=>{const b=[...k.bekleyen];k.bekleyen.clear();for(const f of b)try{f(ad)}catch(e){console.
-error(e)}})),k.durum==="hazir"?k:k.durum==="yok"?!1:(bitince&&k.bekleyen.add(bitince),null)}let karakterSira=0;function karakterBirak(ad,k){k.kullanan--,k.sira=++karakterSira;const bos=[...KARAKTER_PARCA].
-filter(([a,x])=>x.durum==="hazir"&&x.kullanan<=0&&!a.endsWith("_uzak")).sort((a,b)=>a[1].sira-b[1].sira);for(const[a,x]of bos.slice(0,Math.max(0,bos.length-KARAKTER_BOSTA))){KARAKTER_PARCA.delete(a),x.
-geo.dispose();for(const d of x.dosyalar)d&&![...KARAKTER_PARCA.values()].some(y=>y.dosyalar.includes(d))&&(KARAKTER_DOKU.get(d)?.then(t=>{t?.dispose(),t?.image?.close?.()},()=>{}),KARAKTER_DOKU.delete(
-d))}}const KARAKTER_GLSL={ortak:`
+webp","arac_van_uzak_maske.webp":"karakter/arac_van_uzak_maske.80d09631fe7d47ed.webp"},KARAKTER_PARCA=new Map,KARAKTER_DOKU=new Map,KARAKTER_KALCA=.62,KARAKTER_BOSTA=8,KARAKTER_BUK={kos:.24,taarruz:.14,
+boks:.2,alkis:.14,dans:.12,calis:.05,yuru:.012,kupaKos:.08,sut:.08,calim:.12,kaleci:.1,golUcak:0,surucu:.12,motor:.05,anlat:.1,pozKalp:.16,pozKahkaha:.16,golDans:.1,zipla:.08},KARAKTER_ADIM={yuru:[8,.62],
+tasi:[9,.5],taarruz:[14,.95]},KARAKTER_EL={ye:{Sag:t=>{const i=(1+Math.sin(t*3.2))/2;return[.15-.04*i,-.2+.11*i,.42-.06*i]}},klarnetCal:{Sag:()=>[.085,-.28,.45],Sol:()=>[-.085,-.17,.36]},selamver:{Sol:()=>[
+-.335,.105,.17]},yemin:{Sol:()=>[-.43,-.02,.12]}},KARAKTER_KUTUP={selamver:{Sol:[-1,-.1,.1]},yemin:{Sol:[-.75,-1,0]}},KARAKTER_ESYA={klarnet:{ebeveyn:"bas",yer:[0,-.9,.86],don:[-.62,0,0],olcek:1.47},eldivenSol:{
+yer:[0,-.545,.015],olcek:1.22},eldivenSag:{yer:[0,-.545,.015],olcek:1.22}},karakterDosyasi=d=>typeof KARAKTER_DOSYALARI=="object"&&KARAKTER_DOSYALARI?KARAKTER_DOSYALARI[d]??null:null,karakterVar=()=>typeof KARAKTER_VERI==
+"object"&&!!KARAKTER_VERI&&!(typeof window<"u"&&window.__civoraKarakterYok);function karakterDoku(THREE,dosya,renkli){const yol=karakterDosyasi(dosya);if(!yol)return Promise.resolve(null);if(!KARAKTER_DOKU.
+has(dosya)){const bitir=t=>(t.flipY=!1,t.generateMipmaps=!0,t.minFilter=THREE.LinearMipmapLinearFilter,t.anisotropy=4,t.colorSpace=renkli?THREE.SRGBColorSpace:THREE.NoColorSpace,t.needsUpdate=!0,t),resimle=()=>new THREE.
+TextureLoader().loadAsync(yol).then(bitir);let p;if(typeof createImageBitmap=="function"){const y=new THREE.ImageBitmapLoader;y.setOptions({imageOrientation:"none",premultiplyAlpha:"none",colorSpaceConversion:"\
+none"}),p=y.loadAsync(yol).then(b=>bitir(new THREE.Texture(b))).catch(resimle)}else p=resimle();KARAKTER_DOKU.set(dosya,p),p.catch(()=>KARAKTER_DOKU.delete(dosya))}return KARAKTER_DOKU.get(dosya)}function karakterParca(THREE,ad,bitince,{
+doku=ad,maskeli=!0}={}){if(!karakterDosyasi(ad+".glb"))return!1;let k=KARAKTER_PARCA.get(ad);return k||(k={durum:"yukleniyor",bekleyen:new Set,geo:null,doku:null,maske:null,kullanan:0,sira:0,dosyalar:[
+doku+"_doku.webp",maskeli?doku+"_maske.webp":null]},KARAKTER_PARCA.set(ad,k),Promise.all([Modeller.yukleyici().then(y=>y.loadAsync(karakterDosyasi(ad+".glb"))),karakterDoku(THREE,k.dosyalar[0],!0),maskeli?
+karakterDoku(THREE,k.dosyalar[1],!1):null]).then(([g,d,m])=>{if(g.scene.traverse(o=>{o.isMesh&&!k.geo&&(k.geo=o.geometry)}),!k.geo||!d)throw new Error("parca-bos");k.geo.boundingSphere=new THREE.Sphere(
+new THREE.Vector3(0,.45,0),.75),k.doku=d,k.maske=m,k.durum="hazir"}).catch(e=>{k.durum="yok",console.warn(`karakter par\xE7as\u0131 y\xFCklenemedi (${ad}); kodla kurulan fig\xFCr kal\u0131r:`,e?.message??
+e)}).finally(()=>{const b=[...k.bekleyen];k.bekleyen.clear();for(const f of b)try{f(ad)}catch(e){console.error(e)}})),k.durum==="hazir"?k:k.durum==="yok"?!1:(bitince&&k.bekleyen.add(bitince),null)}let karakterSira=0;
+function karakterBirak(ad,k){k.kullanan--,k.sira=++karakterSira;const bos=[...KARAKTER_PARCA].filter(([a,x])=>x.durum==="hazir"&&x.kullanan<=0&&!a.endsWith("_uzak")).sort((a,b)=>a[1].sira-b[1].sira);for(const[
+a,x]of bos.slice(0,Math.max(0,bos.length-KARAKTER_BOSTA))){KARAKTER_PARCA.delete(a),x.geo.dispose();for(const d of x.dosyalar)d&&![...KARAKTER_PARCA.values()].some(y=>y.dosyalar.includes(d))&&(KARAKTER_DOKU.
+get(d)?.then(t=>{t?.dispose(),t?.image?.close?.()},()=>{}),KARAKTER_DOKU.delete(d))}}const KARAKTER_GLSL={ortak:`
 #if __VERSION__ >= 300
 #define K_ORNEK textureGrad
 #else
@@ -581,4 +580,4 @@ g.r**2))},birak(){for(const a of aglar.values())a.mesh.material.dispose(),karakt
 .9,.92,.86,.88,.92,.94,.88,.9,.94,.95],orta:[1,1,1,1,1,1,1,1,1,1],iri:[1.13,1.1,1.16,1.14,1.12,1.1,1.15,1.13,1.1,1.07]}[beden]??[1,1,1,1,1,1,1,1,1,1],k=Math.max(0,Math.min(5,Number(kas)||0)),w=Math.max(
 -1,Math.min(1,(Number(kilo)||0)/100)),c=kadin?[.93,.95,.87,.9,1.04,1.02,.87,.95,.88,.92]:[1,1,1,1,1,1,1,1,1,1],o=(i,a,b)=>T[i]*c[i]*(1+a*k)*(1+b*w),v=(x,z)=>({x,y:1,z});return{gogus:v(o(0,.045,.09),o(
 1,.035,.1)),bel:v(o(2,.008,.2),o(3,.004,.34)),kalca:v(o(4,.01,.13),o(5,.01,.15)),kol:o(6,.065,.09),onkol:1+(o(6,.05,.06)-1)*.8,uyluk:o(7,.032,.12),baldir:1+(o(7,.03,.06)-1)*.8,boyun:v(o(8,.03,.08),o(8,
-.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-24-7ae24c7b-a6393eaa");
+.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-24-963430a7-ceba828c");
