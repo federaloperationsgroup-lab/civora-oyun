@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-e88ac8c9-149bb008 (uc_98h_konser3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (uc_98h_konser3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KONSER_OLCEK=.66,KONSER_SEYIRCI_OLCEK=.92,KONSER_CALGI_OLCEK=.85,KONSER_KOLTUK={ara:.62,z:.08,ust:.286,takim:2,odak:20};function konserSeyirciYeri(mekan,n,tohum){const y=KONSER_YER[mekan]??KONSER_YER.
 kahvehane,s=konserSahneYeri(y),r=rastgele(tohum),zc=(s.zArka+s.zOn)/2,yon=(x,z)=>Math.atan2(-x*.55,zc-z),x0=-y.W/2+.55,x1=y.W/2-.55,z0=s.zOn+.75,z1=y.D/2-.45,oturaklar=[],takimlar=[];if(y.duzen==="mas\
 a")for(const z of[z0+.75,z0+2.25])for(const x of[-y.W*.3,0,y.W*.3])for(const[dx,dz]of[[-.55,0],[.55,0],[0,.55]])oturaklar.push([x+dx,z+dz,x,z]);else if(y.duzen==="sira"){const K=KONSER_KOLTUK,zF=zc-K.
@@ -172,4 +172,4 @@ mekanlar))m?.g?.userData.doga?.kalite(k);kirli=!0},boyut(gen,yuk){w=gen,h=yuk,ka
 fp.eylemSuresi(yv.eylem)||3;yv.fp.pozla(yv.eylem,(t+yv.faz*sure)%sure/sure,t+yv.faz*7,hareketAzalt,!0),hareketAzalt||yv.fp.canli(t+yv.faz*5)}),kalabalik.guncelle(hareketAzalt?0:t),mk?.g.userData.doga?.
 guncelle(t),konserCanliHal(d.hal)&&!hareketAzalt&&(davulGovde.forEach((m,i)=>{m.scale.y=1+Math.max(0,Math.sin(t*9+i*1.7))*.03}),isiklariYonelt(t),mk?.g.userData.top&&(mk.g.userData.top.rotation.y=t*.8),
 mk?.g.userData.neon&&(mk.g.userData.neon.emissiveIntensity=1.2+Math.sin(t*3.2)*.3),temaGuncelle(t)),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98h_konser3b",
-"2026-12-24-e88ac8c9-149bb008");
+"2026-12-24-d346aa4a-979d8a70");

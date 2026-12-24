@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-e88ac8c9-149bb008 (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KARAKTER_VERI={olcek:2.5,boy:2.18,kemikler:["kalca","bel","gogus","boyun","bas","ustkolSol","onkolSol","elSol","ustkolSag","onkolSag","elSag","uylukSol","baldirSol","ayakSol","uylukSag","baldirS\
 ag","ayakSag"],iskelet:{kalca:[0,.9658,-.008],bel:[0,1.0943,-.0149],gogus:[0,1.2227,-.0219],boyun:[0,1.4476,-.034],bas:[0,1.5584,-.04],ustkolSol:[-.254,1.3816,-.0379],ustkolSag:[.254,1.3816,-.0379],onkolSol:[
 -.3833,1.1394,-.0436],onkolSag:[.3833,1.1394,-.0436],elSol:[-.5291,.9372,.0126],elSag:[.5291,.9372,.0126],uylukSol:[-.1077,.8707,-.008],uylukSag:[.1077,.8707,-.008],baldirSol:[-.1576,.4904,.0518],baldirSag:[
@@ -559,25 +559,26 @@ Rk).add(pk),pg.subVectors(J.gogus,J.bel).applyQuaternion(Rbel).add(pb),pn.subVec
 Rn).add(pn);const nefes=P.govde.scale.y-1;yaz("kalca",pk,Rk,B.kalca),yaz("bel",pb,Rbel,B.bel),yaz("gogus",pg,Ru,_o.copy(B.gogus).setZ(B.gogus.z*(1+nefes*1.6))),yaz("boyun",pn,Rn,B.boyun),yaz("bas",ph,
 Rb),Sc.set(0,0,0);for(const y of YAN){const sol=y===YAN[0],ys=sol?-1:1,g=P["kol"+y];Ra.copy(Ru).multiply(g.quaternion),Om.subVectors(J["ustkol"+y],J.gogus),Om.x*=B.omuz,Om.applyQuaternion(Ru).add(pg),
 Sc.addScaledVector(Om,.5);const e=(L.kol1+L.kol2)*(.985-.09*yumus(.2,1.2,Math.min(1.7,Math.max(0,-g.rotation.x)))-(h?h.buk??KARAKTER_BUK[h.ad]??.02:.02));D.set(0,-1,0).applyQuaternion(Ra),H.copy(Om).addScaledVector(
-D,e);const hd=h&&(h.el??KARAKTER_EL[h.ad])?.[y];hd&&H.lerp(_o.set(...hd(h.t)).applyQuaternion(Rb).add(ph),h.e),bastanCik(H,Om,D,ph),kut.set(ys*.25,0,-1).applyQuaternion(Ra);const hk=h&&(h.kutup??KARAKTER_KUTUP[h.
-ad])?.[y];hk&&kut.lerp(_o.set(...hk).normalize().applyQuaternion(Ru),Math.min(1,h.e*1.5)),il.set(0,0,1).applyQuaternion(Ra),ara(Om,H,L.kol1,L.kol2,kut,di),uzuv("ustkol"+y,Om,di,il,B.kol),uzuv("onkol"+
-y,di,H,il,B.onkol),cerceve(M1,_o.subVectors(H,di),il),kem["el"+y].matrix.copy(M1).setPosition(H),_o.normalize(),elM[y].copy(M1).setPosition(_b.copy(H).addScaledVector(_o,.055)).multiply(TUT);const b=P["\
-bacak"+y],sy=b.scale.y,bx=J["uyluk"+y].x*B.ara;Rl.copy(Rk).multiply(b.quaternion),Ka.set(bx,0,0).applyQuaternion(Rk).add(C),t1.set(0,-HK*sy,0).applyQuaternion(Rl).add(Ka),t2.set(0,-KARAKTER_KALCA*sy,.05).
-applyQuaternion(Rl).add(_o.set(bx,b.position.y,0).applyQuaternion(Rk)).add(kp),t1.lerp(t2,ot),_q.copy(Rk),Rf.copy(Rl).slerp(_q,Math.max(ot,.35)),ay.set(0,J["ayak"+y].y,J["ayak"+y].z-HZ).applyQuaternion(
-Rf).add(t1),h?.ayak?(ay.set(...h.ayak[sol?0:1]).applyQuaternion(Rk).add(kp),Rf.copy(Rk).multiply(_q.setFromAxisAngle(_o.set(1,0,0),h.ayakDon??0))):h?.taban&&ay.y<J["ayak"+y].y&&(ay.y=J["ayak"+y].y);const dz=adim(
-h,sol);dz&&(ay.sub(Ka).multiplyScalar(1-dz*.24).add(Ka),Rf.multiply(_q.setFromAxisAngle(_o.set(1,0,0),dz*.5))),kut.set(ys*.12,0,1).applyQuaternion(Rl),il.set(0,0,1).applyQuaternion(Rl),ara(Ka,ay,L.bac1,
-L.bac2,kut,di),uzuv("uyluk"+y,Ka,di,il,B.uyluk),uzuv("baldir"+y,di,ay,il,B.baldir),yaz("ayak"+y,ay,Rf)}kap.matrixWorldNeedsUpdate=!0,M1.compose(_a.set(0,-KARAKTER_KALCA,0).applyQuaternion(Ru).add(Sc),
-Ru,BIR),M2.compose(kp,P.kok.quaternion,P.kok.scale).invert().multiply(M1),P.ust.matrixAutoUpdate=!1,P.ust.matrix.copy(M2),P.ust.matrixWorldNeedsUpdate=!0,M3.copy(M1).invert(),KAFA.compose(_a.set(0,K.kafa.
-y-J.bas.y,K.kafa.z-J.bas.z).applyQuaternion(Rb).add(ph),Rb,_o.setScalar(K.kafa.r/.44)),P.bas.matrixAutoUpdate=!1,P.bas.matrix.copy(M3).multiply(KAFA),P.kolSol.matrixAutoUpdate=P.kolSag.matrixAutoUpdate=
-!1,P.kolSol.matrix.copy(M3).multiply(elM.Sol),P.kolSag.matrix.copy(M3).multiply(elM.Sag)}return{kap,iskelet,kem,ters,yuva,giydir,coz,kapak:{userData:{boy:1},scale:{get y(){return yuzU?1-yuzU.uYuz.value.
-x:1},set y(v){yuzU&&(yuzU.uYuz.value.x=Math.min(1,Math.max(0,1-v)))}}},bedenVer(b){B=b},get gorunus(){return gor},get beden(){return B},get aglar(){return[...aglar.values()].map(a=>a.mesh)},get px(){return olcum},
-set uzakDegis(f){uzakDegis=f},tazele(){iz.fill(NaN)},esyaYeri(P,acik){for(const[ad,y]of Object.entries(KARAKTER_ESYA)){const n=P.esya[ad];if(!n)continue;n.userData.eski??={ebeveyn:n.parent,yer:n.position.
-clone(),don:n.rotation.clone(),olcek:n.userData.olcek};const s=n.userData.eski;acik?(y.ebeveyn&&P[y.ebeveyn].add(n),n.position.set(...y.yer),y.don&&n.rotation.set(...y.don),n.userData.olcek=y.olcek):(s.
-ebeveyn.add(n),n.position.copy(s.yer),n.rotation.copy(s.don),n.userData.olcek=s.olcek)}const h=P.esya.halter;h&&(h.userData.eskiX??=h.position.x,h.position.x=acik?J.ustkolSag.x*(B?.omuz??1):h.userData.
-eskiX)},on(x,y){const O=gor&&K.giysiler[gor.giysi]?.on;if(!O)return .12;const fx=Math.min(K.onX.length-1.001,Math.max(0,(x-K.onX[0])/.04)),fy=Math.min(K.onY.length-1.001,Math.max(0,(y-K.onY[0])/.05)),
-i=Math.floor(fx),j=Math.floor(fy),a=fx-i,b=fy-j,z=(O[j][i]*(1-a)+O[j][i+1]*a)*(1-b)+(O[j+1][i]*(1-a)+O[j+1][i+1]*a)*b,g=K.gogus;return z+(B?.gogusKab??0)*Math.exp(-((Math.abs(x)-g.x)**2+(y-g.y)**2)/(2*
-g.r**2))},birak(){for(const a of aglar.values())a.mesh.material.dispose(),karakterBirak(a.ad,a.parca);aglar.clear(),iskelet.dispose()}}}function karakterBedeni(beden,kas=0,kilo=0,kadin=!1){const T={ince:[
-.9,.92,.86,.88,.92,.94,.88,.9,.94,.95],orta:[1,1,1,1,1,1,1,1,1,1],iri:[1.13,1.1,1.16,1.14,1.12,1.1,1.15,1.13,1.1,1.07]}[beden]??[1,1,1,1,1,1,1,1,1,1],k=Math.max(0,Math.min(5,Number(kas)||0)),w=Math.max(
--1,Math.min(1,(Number(kilo)||0)/100)),c=kadin?[.93,.95,.87,.9,1.04,1.02,.87,.95,.88,.92]:[1,1,1,1,1,1,1,1,1,1],o=(i,a,b)=>T[i]*c[i]*(1+a*k)*(1+b*w),v=(x,z)=>({x,y:1,z});return{gogus:v(o(0,.045,.09),o(
-1,.035,.1)),bel:v(o(2,.008,.2),o(3,.004,.34)),kalca:v(o(4,.01,.13),o(5,.01,.15)),kol:o(6,.065,.09),onkol:1+(o(6,.05,.06)-1)*.8,uyluk:o(7,.032,.12),baldir:1+(o(7,.03,.06)-1)*.8,boyun:v(o(8,.03,.08),o(8,
-.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-24-e88ac8c9-149bb008");
+D,e);const hd=h&&(h.el??KARAKTER_EL[h.ad])?.[y];hd&&H.lerp(_o.set(...hd(h.t)).applyQuaternion(Rb).add(ph),h.e),h?.elGovde&&H.set(...h.elGovde[sol?0:1]).applyQuaternion(Ru).add(pg),bastanCik(H,Om,D,ph),
+kut.set(ys*.25,0,-1).applyQuaternion(Ra);const hk=h&&(h.kutup??KARAKTER_KUTUP[h.ad])?.[y];hk&&kut.lerp(_o.set(...hk).normalize().applyQuaternion(Ru),Math.min(1,h.e*1.5)),il.set(0,0,1).applyQuaternion(
+Ra),ara(Om,H,L.kol1,L.kol2,kut,di),uzuv("ustkol"+y,Om,di,il,B.kol),uzuv("onkol"+y,di,H,il,B.onkol),cerceve(M1,_o.subVectors(H,di),il),kem["el"+y].matrix.copy(M1).setPosition(H),_o.normalize(),elM[y].copy(
+M1).setPosition(_b.copy(H).addScaledVector(_o,.055)).multiply(TUT);const b=P["bacak"+y],sy=b.scale.y,bx=J["uyluk"+y].x*B.ara;Rl.copy(Rk).multiply(b.quaternion),Ka.set(bx,0,0).applyQuaternion(Rk).add(C),
+t1.set(0,-HK*sy,0).applyQuaternion(Rl).add(Ka),t2.set(0,-KARAKTER_KALCA*sy,.05).applyQuaternion(Rl).add(_o.set(bx,b.position.y,0).applyQuaternion(Rk)).add(kp),t1.lerp(t2,ot),_q.copy(Rk),Rf.copy(Rl).slerp(
+_q,Math.max(ot,.35)),ay.set(0,J["ayak"+y].y,J["ayak"+y].z-HZ).applyQuaternion(Rf).add(t1),h?.ayak?(ay.set(...h.ayak[sol?0:1]).applyQuaternion(Rk).add(kp),Rf.copy(Rk).multiply(_q.setFromAxisAngle(_o.set(
+1,0,0),Array.isArray(h.ayakDon)?h.ayakDon[sol?0:1]:h.ayakDon??0))):h?.taban&&ay.y<J["ayak"+y].y&&(ay.y=J["ayak"+y].y);const dz=adim(h,sol);dz&&(ay.sub(Ka).multiplyScalar(1-dz*.24).add(Ka),Rf.multiply(
+_q.setFromAxisAngle(_o.set(1,0,0),dz*.5))),kut.set(ys*.12,0,1).applyQuaternion(Rl),il.set(0,0,1).applyQuaternion(Rl),ara(Ka,ay,L.bac1,L.bac2,kut,di),uzuv("uyluk"+y,Ka,di,il,B.uyluk),uzuv("baldir"+y,di,
+ay,il,B.baldir),yaz("ayak"+y,ay,Rf)}kap.matrixWorldNeedsUpdate=!0,M1.compose(_a.set(0,-KARAKTER_KALCA,0).applyQuaternion(Ru).add(Sc),Ru,BIR),M2.compose(kp,P.kok.quaternion,P.kok.scale).invert().multiply(
+M1),P.ust.matrixAutoUpdate=!1,P.ust.matrix.copy(M2),P.ust.matrixWorldNeedsUpdate=!0,M3.copy(M1).invert(),KAFA.compose(_a.set(0,K.kafa.y-J.bas.y,K.kafa.z-J.bas.z).applyQuaternion(Rb).add(ph),Rb,_o.setScalar(
+K.kafa.r/.44)),P.bas.matrixAutoUpdate=!1,P.bas.matrix.copy(M3).multiply(KAFA),P.kolSol.matrixAutoUpdate=P.kolSag.matrixAutoUpdate=!1,P.kolSol.matrix.copy(M3).multiply(elM.Sol),P.kolSag.matrix.copy(M3).
+multiply(elM.Sag)}return{kap,iskelet,kem,ters,yuva,giydir,coz,kapak:{userData:{boy:1},scale:{get y(){return yuzU?1-yuzU.uYuz.value.x:1},set y(v){yuzU&&(yuzU.uYuz.value.x=Math.min(1,Math.max(0,1-v)))}}},
+bedenVer(b){B=b},get gorunus(){return gor},get beden(){return B},get aglar(){return[...aglar.values()].map(a=>a.mesh)},get px(){return olcum},set uzakDegis(f){uzakDegis=f},tazele(){iz.fill(NaN)},esyaYeri(P,acik){
+for(const[ad,y]of Object.entries(KARAKTER_ESYA)){const n=P.esya[ad];if(!n)continue;n.userData.eski??={ebeveyn:n.parent,yer:n.position.clone(),don:n.rotation.clone(),olcek:n.userData.olcek};const s=n.userData.
+eski;acik?(y.ebeveyn&&P[y.ebeveyn].add(n),n.position.set(...y.yer),y.don&&n.rotation.set(...y.don),n.userData.olcek=y.olcek):(s.ebeveyn.add(n),n.position.copy(s.yer),n.rotation.copy(s.don),n.userData.
+olcek=s.olcek)}const h=P.esya.halter;h&&(h.userData.eskiX??=h.position.x,h.position.x=acik?J.ustkolSag.x*(B?.omuz??1):h.userData.eskiX)},on(x,y){const O=gor&&K.giysiler[gor.giysi]?.on;if(!O)return .12;
+const fx=Math.min(K.onX.length-1.001,Math.max(0,(x-K.onX[0])/.04)),fy=Math.min(K.onY.length-1.001,Math.max(0,(y-K.onY[0])/.05)),i=Math.floor(fx),j=Math.floor(fy),a=fx-i,b=fy-j,z=(O[j][i]*(1-a)+O[j][i+
+1]*a)*(1-b)+(O[j+1][i]*(1-a)+O[j+1][i+1]*a)*b,g=K.gogus;return z+(B?.gogusKab??0)*Math.exp(-((Math.abs(x)-g.x)**2+(y-g.y)**2)/(2*g.r**2))},birak(){for(const a of aglar.values())a.mesh.material.dispose(),
+karakterBirak(a.ad,a.parca);aglar.clear(),iskelet.dispose()}}}function karakterBedeni(beden,kas=0,kilo=0,kadin=!1){const T={ince:[.9,.92,.86,.88,.92,.94,.88,.9,.94,.95],orta:[1,1,1,1,1,1,1,1,1,1],iri:[
+1.13,1.1,1.16,1.14,1.12,1.1,1.15,1.13,1.1,1.07]}[beden]??[1,1,1,1,1,1,1,1,1,1],k=Math.max(0,Math.min(5,Number(kas)||0)),w=Math.max(-1,Math.min(1,(Number(kilo)||0)/100)),c=kadin?[.93,.95,.87,.9,1.04,1.02,
+.87,.95,.88,.92]:[1,1,1,1,1,1,1,1,1,1],o=(i,a,b)=>T[i]*c[i]*(1+a*k)*(1+b*w),v=(x,z)=>({x,y:1,z});return{gogus:v(o(0,.045,.09),o(1,.035,.1)),bel:v(o(2,.008,.2),o(3,.004,.34)),kalca:v(o(4,.01,.13),o(5,.01,
+.15)),kol:o(6,.065,.09),onkol:1+(o(6,.05,.06)-1)*.8,uyluk:o(7,.032,.12),baldir:1+(o(7,.03,.06)-1)*.8,boyun:v(o(8,.03,.08),o(8,.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,.01,.13)-1)*.7,gogusKab:kadin?.034*
+(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-24-d346aa4a-979d8a70");

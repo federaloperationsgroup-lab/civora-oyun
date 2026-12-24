@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-e88ac8c9-149bb008 (uc_43g_arena_arazi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (uc_43g_arena_arazi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function arenaArazi3b(THREE,sahne,birlestir,{kucuk=!1,kalite="orta",kirlet=()=>{}}={}){let doga=null,simdi="",geceSimdi=0,kaliteAdi=kalite,hucumda=!1;const M4=()=>new THREE.Matrix4,LANE=[-4.3,0,4.3],TON={
 ova:{cimen:"#FFFFFF",toprak:"#B9986A",cukur:"#6B5138"},orman:{cimen:"#CFE0B4",toprak:"#9C8059",cukur:"#574230"},dag_gecidi:{cimen:"#D8C6A4",toprak:"#B3A084",cukur:"#6C5D4B"},kiyi:{cimen:"#F1E6BE",toprak:"\
 #D9C391",cukur:"#93794F"}},boya=(geo,renk)=>{const c=new THREE.Color(renk),n=geo.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++){const k=.92+i*37%11/70;a[i*3]=c.r*k,a[i*3+1]=c.g*
@@ -34,4 +34,4 @@ kirlet,cimen:T.cimen,agaclar,kayalar,calilar,toprak,dag,ot:{ic:0,dis:26,adet:kuc
 x<-7.4,su:kiyi?[{x:-42.6,z:0,en:68,boy:150,kiyi:[0,1,0,0],kum:3.4,y:.015}]:null});return d.g.position.y=-.006,sahne.add(d.g),d}function yaz(arazi){return arazi===simdi?!1:(simdi=arazi,doga?.birak(),doga=
 kur(arazi),doga.gece(geceSimdi),hucumda&&doga.kizil(1),ufukYaz(),!0)}function ufukYaz(){doga&&(sahne.fog??=new THREE.Fog("#E9F1E6",46,150),doga.ufukRengi(sahne.fog.color),sahne.background?.isColor||(sahne.
 background=new THREE.Color),sahne.background.copy(sahne.fog.color))}return{yaz,get arazi(){return simdi},gece(g){geceSimdi=g,doga?.gece(g),ufukYaz()},kalite(k){kaliteAdi=k,doga?.kalite(k),modelli?.kalite(
-k),kirlet()},hucum(acik){acik!==hucumda&&(hucumda=acik,doga?.kizil(acik?1:0))},guncelle(t){doga?.guncelle(t)&&(ufukYaz(),kirlet())}}}Parcalar.tamam("uc_43g_arena_arazi3b","2026-12-24-e88ac8c9-149bb008");
+k),kirlet()},hucum(acik){acik!==hucumda&&(hucumda=acik,doga?.kizil(acik?1:0))},guncelle(t){doga?.guncelle(t)&&(ufukYaz(),kirlet())}}}Parcalar.tamam("uc_43g_arena_arazi3b","2026-12-24-d346aa4a-979d8a70");

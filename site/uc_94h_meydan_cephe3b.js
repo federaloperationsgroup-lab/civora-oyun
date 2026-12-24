@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-e88ac8c9-149bb008 (uc_94h_meydan_cephe3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (uc_94h_meydan_cephe3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydanCepheKur(THREE,ana,meydanYuva,boyalar,camYanar){const tas=new THREE.MeshStandardMaterial({vertexColors:!0,roughness:.84,envMapIntensity:.32}),kiremit=new THREE.MeshStandardMaterial({vertexColors:!0,
 roughness:.77,envMapIntensity:.35}),yari=Math.PI/2,fildisi="#ffedcb",koyu="#563e36",demir="#364447",pirinc="#c18946",girinti="#463637",roller=["belediye","pansiyon","okul","dukkan","atolye","kahvehane",
 "ev"],m=new THREE.Matrix4,n=new THREE.Matrix4,e=new THREE.Euler,v=new THREE.Vector3,q=new THREE.Quaternion,s=new THREE.Vector3,c=new THREE.Color,isin=new THREE.Ray,yerel=new THREE.Ray,soluklar=new Map,
@@ -64,4 +64,4 @@ oyuncu):0;hareketli.soluk&&(hareketli.soluk.count=0);for(const p of tenteler){co
 .46+Math.sin(t*2.23+p.faz)*.048;if(!soluk&&!p.soluk&&p.aci===aci)continue;const degisim=!!p.soluk!==soluk;if(p.soluk=soluk,p.aci=aci,p.mentese){degisim&&p.mentese.traverse(o2=>{o2.isMesh&&(o2.userData.
 tenteAsil??=o2.material,o2.material=soluk?saydam(o2.userData.tenteAsil):o2.userData.tenteAsil)}),p.mentese.matrix.multiplyMatrices(p.konum,n.makeRotationX(aci-.46)),p.mentese.matrixWorldNeedsUpdate=!0;
 continue}n.makeRotationX(aci),yaz(p),degisti=!0}degisti&&(hareketli.ag.instanceMatrix.needsUpdate=!0);const o=hareketli.soluk;o&&(o.visible=o.count>0,o.visible&&(o.instanceMatrix.needsUpdate=o.instanceColor.
-needsUpdate=!0))}return{kur,birak,guncelle,get meclis(){return meclis}}}Parcalar.tamam("uc_94h_meydan_cephe3b","2026-12-24-e88ac8c9-149bb008");
+needsUpdate=!0))}return{kur,birak,guncelle,get meclis(){return meclis}}}Parcalar.tamam("uc_94h_meydan_cephe3b","2026-12-24-d346aa4a-979d8a70");

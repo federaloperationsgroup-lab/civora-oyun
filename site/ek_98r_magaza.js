@@ -1,18 +1,18 @@
-// Civora istemcisi 2026-12-24-e88ac8c9-149bb008 (ek_98r_magaza.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
-"use strict";Kabuk.kaydet("hayat/magaza",{async ac(kap){let v=null,l=null,tur="cerceve",suzgec="hepsi",hedefUrun=null,kapandi=!1,mesgul=!1;try{const s=JSON.parse(sessionStorage.getItem("civora.magaza")??"null");sessionStorage.
-removeItem("civora.magaza"),s&&MAGAZA_TURLER.some(([k])=>k===s.tur)&&(tur=s.tur,hedefUrun=typeof s.urun=="string"?s.urun:null)}catch{}async function yukle(){const[s,m]=await Promise.all([Sunucu.cagir(
-"store_view"),Sunucu.cagir("my_look"),Durum.kurallar()]);v=s,l=m,v.pass?.pending>0&&(v=await Sunucu.yap("store_sync"))}const urunler=()=>v.products??[],urun=id=>urunler().find(p=>p.id===id)??null,gorunus=()=>l?.
-look??varsayilanGorunus(l?.name??""),ek=()=>({ulke:l?.country_id,rutbe:l?.rank}),yuvasi=p=>Object.keys(MAGAZA_YUVALAR).find(k=>MAGAZA_YUVALAR[k]===p.kind)??null,turu=p=>MAGAZA_TURLER.find(t=>t[1]===p.
-kind)?.[0]??null,kullanilir=p=>p.owned||p.free,vitrinde=p=>(v.showcase?.products??[]).includes(p.id),onizleme=(p,kucuk=!1)=>{const svg=p.kind==="furniture"?EsyaOnizleme.resmi(p):magazaOnizlemeSvg(p);if(svg)
-return`<span class="magaza-resim${kucuk?" kucuk-o":""}">${svg}</span>`;const y=yuvasi(p),g={...gorunus(),...p.kind==="uniform"?{kiyafet:"uniforma",giysi:null}:{},urunler:{...gorunus().urunler??{},...y?
-{[y]:p.id}:{}}};return`<span class="avatar magaza-onizleme${kucuk?" kucuk-o":""}">${avatarSvg(l?.name??"",g,ek())}</span>`},urunResmi=p=>p.kind!=="furniture"?onizleme(p):`<button type="button" class="\
-magaza-resim magaza-esya-3b" data-esya-onizle="${esc(p.id)}" aria-label="${esc(\u00E7("{ad}: 3B \xF6nizleme",{ad:\u00E7v(p.name)}))}">${EsyaOnizleme.resmi(p)}<span class="magaza-3b-rozet" aria-hidden=\
-"true">${ikon("rotate-3d")}</span></button>`,giyili=p=>{const y=yuvasi(p);return!!y&&gorunus().urunler?.[y]===p.id},eksikPuan=p=>!p.owned&&!p.free&&p.priceHonor!=null&&(v.honor?.balance??0)<p.priceHonor,
-fiyatYazisi=p=>{if(p.owned)return"";if(p.free)return \u00E7("Herkese a\xE7\u0131k");if(p.priceHonor!=null)return eksikPuan(p)?\u00E7("{n} / {m} \u015Feref puan\u0131",{n:sayi(v.honor?.balance??0),m:sayi(
-p.priceHonor)}):\u00E7("{n} \u015Feref puan\u0131",{n:p.priceHonor});if(p.id===v.gift?.product)return \u00E7("A\xE7\u0131l\u0131\u015F hediyesi");const odul=(v.pass?.rewards??[]).find(r=>r.product===p.
-id);if(odul)return odul.track==="premium"?\u00E7("Sezon kart\u0131 \xB7 se\xE7kin yol, {n}. seviye",{n:odul.level}):\u00E7("Sezon kart\u0131 \xB7 {n}. seviye",{n:odul.level});const kurucu=(v.founder?.
-tiers??[]).find(t=>t.products.includes(p.id));return kurucu?\u00E7v(kurucu.name):p.priceTry!=null?v.sales_open?tlYaz(p.priceTry):\u00E7("{tl} (sat\u0131\u015F a\xE7\u0131l\u0131nca)",{tl:tlYaz(p.priceTry)}):
-\u00E7("Sat\u0131\u015Fta de\u011Fil")};kap.innerHTML=`<div class="sayfa yer-ekran magaza-yer-ekran" id="magaza-ekran">
+// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (ek_98r_magaza.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";Kabuk.kaydet("hayat/magaza",{async ac(kap){let v=null,l=null,tur="cerceve",suzgec="hepsi",hedefUrun=null,hedefPaket=null,kapandi=!1,mesgul=!1;try{const s=JSON.parse(sessionStorage.getItem("civora.maga\
+za")??"null");sessionStorage.removeItem("civora.magaza"),s&&MAGAZA_TURLER.some(([k])=>k===s.tur)&&(tur=s.tur,hedefUrun=typeof s.urun=="string"?s.urun:null),s&&Object.hasOwn(PAKET_RAF,s.paket??"")&&(hedefPaket=
+s.paket)}catch{}async function yukle(){const[s,m]=await Promise.all([Sunucu.cagir("store_view"),Sunucu.cagir("my_look"),Durum.kurallar()]);v=s,l=m,v.pass?.pending>0&&(v=await Sunucu.yap("store_sync"))}
+const urunler=()=>v.products??[],urun=id=>urunler().find(p=>p.id===id)??null,gorunus=()=>l?.look??varsayilanGorunus(l?.name??""),ek=()=>({ulke:l?.country_id,rutbe:l?.rank}),yuvasi=p=>Object.keys(MAGAZA_YUVALAR).
+find(k=>MAGAZA_YUVALAR[k]===p.kind)??null,turu=p=>MAGAZA_TURLER.find(t=>t[1]===p.kind)?.[0]??null,kullanilir=p=>p.owned||p.free,vitrinde=p=>(v.showcase?.products??[]).includes(p.id),onizleme=(p,kucuk=!1)=>{
+const svg=p.kind==="furniture"?EsyaOnizleme.resmi(p):magazaOnizlemeSvg(p);if(svg)return`<span class="magaza-resim${kucuk?" kucuk-o":""}">${svg}</span>`;const y=yuvasi(p),g={...gorunus(),...p.kind==="u\
+niform"?{kiyafet:"uniforma",giysi:null}:{},urunler:{...gorunus().urunler??{},...y?{[y]:p.id}:{}}};return`<span class="avatar magaza-onizleme${kucuk?" kucuk-o":""}">${avatarSvg(l?.name??"",g,ek())}</sp\
+an>`},urunResmi=p=>p.kind!=="furniture"?onizleme(p):`<button type="button" class="magaza-resim magaza-esya-3b" data-esya-onizle="${esc(p.id)}" aria-label="${esc(\u00E7("{ad}: 3B \xF6nizleme",{ad:\u00E7v(
+p.name)}))}">${EsyaOnizleme.resmi(p)}<span class="magaza-3b-rozet" aria-hidden="true">${ikon("rotate-3d")}</span></button>`,giyili=p=>{const y=yuvasi(p);return!!y&&gorunus().urunler?.[y]===p.id},eksikPuan=p=>!p.
+owned&&!p.free&&p.priceHonor!=null&&(v.honor?.balance??0)<p.priceHonor,fiyatYazisi=p=>{if(p.owned)return"";if(p.free)return \u00E7("Herkese a\xE7\u0131k");if(p.priceHonor!=null)return eksikPuan(p)?\u00E7(
+"{n} / {m} \u015Feref puan\u0131",{n:sayi(v.honor?.balance??0),m:sayi(p.priceHonor)}):\u00E7("{n} \u015Feref puan\u0131",{n:p.priceHonor});if(p.id===v.gift?.product)return \u00E7("A\xE7\u0131l\u0131\u015F hediyesi");
+const odul=(v.pass?.rewards??[]).find(r=>r.product===p.id);if(odul)return odul.track==="premium"?\u00E7("Sezon kart\u0131 \xB7 se\xE7kin yol, {n}. seviye",{n:odul.level}):\u00E7("Sezon kart\u0131 \xB7 {n}. se\
+viye",{n:odul.level});const kurucu=(v.founder?.tiers??[]).find(t=>t.products.includes(p.id));return kurucu?\u00E7v(kurucu.name):p.priceTry!=null?v.sales_open?tlYaz(p.priceTry):\u00E7("{tl} (sat\u0131\u015F a\xE7\u0131l\
+\u0131nca)",{tl:tlYaz(p.priceTry)}):\u00E7("Sat\u0131\u015Fta de\u011Fil")};kap.innerHTML=`<div class="sayfa yer-ekran magaza-yer-ekran" id="magaza-ekran">
       ${typeof yerUstHtml=="function"?yerUstHtml({ust:\u00E7("\xC7ar\u015F\u0131 \xB7 Ma\u011Faza"),ad:\u00E7("G\xF6r\xFCn\xFCm s\xFCsleri"),kapi:"",geriAd:carsidanMi()?\u00E7("\xC7ar\u015F\u0131ya d\xF6n"):
 null}):""}
       <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><h1 class="b1">${\u00E7("Ma\u011Faza")}</h1>
@@ -20,6 +20,7 @@ null}):""}
  ya da oy vermez; s\xFCrpriz kutu yok. Pilotta sat\u0131\u015F kapal\u0131: \xFCr\xFCnler \u015Feref puan\u0131 ve sezon kart\u0131yla al\u0131n\u0131r.")}</p></div></div>
       <div class="magaza-sol">${carsiYerleriHtml({secili:"magaza",kapali:carsiKapalilari()})}<div class="magaza-ust" id="magaza-ust"></div></div>
       <div class="magaza-sag">
+      <section class="kart" id="magaza-paketler" style="margin-bottom:20px" hidden></section>
       <section class="kart" id="magaza-vitrin" style="margin-bottom:20px"></section>
       <section class="kart" id="magaza-katalog"></section>
       <section class="kart" id="magaza-sezon" style="margin-top:20px"></section>
@@ -58,9 +59,20 @@ points_per_level,m:p.levels})}
               ${p.pending>0?`<button type="button" class="dugme altin kucuk-d" id="magaza-esle">${ikon("sparkles")}${\u00E7("\xD6d\xFClleri al ({n})",{n:p.pending})}</button>`:""}</div>`:`<p class="ku\
 cuk">${\u00E7("\u015Eu anda etkin bir sezon kart\u0131 yok. Kart a\xE7\u0131ld\u0131\u011F\u0131nda her etkin g\xFCn puan kazand\u0131r\u0131r.")}</p>`}
         </section>`,$("#magaza-hediye-al",kap)?.addEventListener("click",()=>al(v.gift.product)),$("#magaza-esle",kap)?.addEventListener("click",esle),$("[data-git='magaza-sezon']",kap)?.addEventListener(
-"click",e=>{e.preventDefault(),$("#magaza-sezon",kap).scrollIntoView({behavior:"smooth",block:"start"})})}function vitrinCiz(){const s=v.showcase,kutu=$("#magaza-vitrin",kap),liste=(s?.products??[]).map(
-urun).filter(Boolean);if(!liste.length){kutu.hidden=!0;return}kutu.hidden=!1,kutu.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Haftal\u0131k vitrin")}</p><h2 class="b2">${\u00E7(
-"Bu haftan\u0131n \xFCr\xFCnleri")}</h2></div>
+"click",e=>{e.preventDefault(),$("#magaza-sezon",kap).scrollIntoView({behavior:"smooth",block:"start"})})}function paketlerCiz(){const kutu=$("#magaza-paketler",kap),liste=urunler().filter(p=>p.kind===
+"pack"&&PAKET_RAF[p.id]?.acik());if(kutu.hidden=!liste.length,!!liste.length){kutu.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Paketler")}</p><h2 class="b2">${\u00E7("\xC7ektikler\
+in daha renkli")}</h2></div></div>
+        ${liste.map(p=>{const R=PAKET_RAF[p.id];return`<article class="magaza-paket" data-paket="${esc(p.id)}"><div class="magaza-paket-resimler" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="magaza-paket-bilgi"><h3 class="b3">${esc(\u00E7v(p.name))}</h3><p class="kucuk">${esc(R.aciklama)}</p>
+            <ul class="magaza-liste">${R.icerik().map(([ik,m])=>`<li>${ikon(ik)}${esc(m)}</li>`).join("")}</ul>
+            <div class="satir" style="flex-wrap:wrap;gap:8px"><button type="button" class="dugme ikincil kucuk-d" data-paket-dene="${esc(p.id)}">${ikon(p.owned?"video":"eye")}${p.owned?\u00E7("Kullan"):
+\u00E7("Dene")}</button>
+              ${p.owned?`<span class="cip yesil">${ikon("check")}${\u00E7("Sende")}</span>`:v.sales_open?`<button type="button" class="dugme altin kucuk-d" data-paket-al="${esc(p.id)}" ${mesgul?"disab\
+led":""}>${ikon("store")}${\u00E7("Sat\u0131n al: {tl}",{tl:tlYaz(p.priceTry)})}</button>`:`<span class="cip">${esc(fiyatYazisi(p))}</span>`}</div></div></article>`}).join("")}`;for(const x of $$("[da\
+ta-paket]",kutu))PAKET_RAF[x.dataset.paket].resim([...x.querySelectorAll(".magaza-paket-resimler i")]);for(const b of $$("[data-paket-dene]",kutu))b.onclick=()=>PAKET_RAF[b.dataset.paketDene].dene();for(const b of $$(
+"[data-paket-al]",kutu))b.onclick=()=>{const p=urun(b.dataset.paketAl);satinAl(p.id,\u00E7v(p.name),p.priceTry)};hedefPaket&&($(`[data-paket="${CSS.escape(hedefPaket)}"]`,kutu)?.scrollIntoView({behavior:"\
+smooth",block:"center"}),hedefPaket=null)}}function vitrinCiz(){const s=v.showcase,kutu=$("#magaza-vitrin",kap),liste=(s?.products??[]).map(urun).filter(Boolean);if(!liste.length){kutu.hidden=!0;return}
+kutu.hidden=!1,kutu.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Haftal\u0131k vitrin")}</p><h2 class="b2">${\u00E7("Bu haftan\u0131n \xFCr\xFCnleri")}</h2></div>
           <span class="cip" id="magaza-vitrin-sayac">${\u00E7("Yeni vitrin: {zaman}",{zaman:esc(new Date(s.next_at).toLocaleString(DIL.yerel,{weekday:"long",hour:"2-digit",minute:"2-digit"}))})}</span\
 ></div>
         <p class="kucuk">${\u00E7("Her Pazartesi sekiz \xFCr\xFCn \xF6ne \xE7\u0131kar; fiyatlar ayn\u0131d\u0131r, indirim ya da s\xFCrpriz kutu yoktur.")}</p>
@@ -154,19 +166,19 @@ cu paketi ({ad})",{ad:\u00E7v((v.founder?.tiers??[]).find(y=>y.id===x.package.sl
 5)}):\u00E7v(urun(x.package)?.name??x.package);return`<li>${ikon(x.status==="verified"?"check":x.status==="pending"?"hourglass":"x")}<span><b>${esc(t)}</b> \xB7 ${tlYaz(x.price_try)}<br><span class="k\
 ucuk">${esc(\u00E7v(MAGAZA_SATIN_DURUM[x.status]??x.status))} \xB7 ${tarih(x.created_at)}</span></span></li>`}).join("")}</ul>`:""}
         <p class="kucuk magaza-not">${\u00E7(`\xDCr\xFCnler hesab\u0131na ba\u011Fl\u0131d\u0131r, ba\u015Fkas\u0131na verilmez ve krediye d\xF6nmez. Sat\u0131n almalar Google Play'de do\u011Frulan\u0131r; iade edilen \xFCr\xFCn hesaptan d\xFC\u015Fer. Cihaz de\u011Fi\u015Ftiri\
-nce "Geri y\xFCkle" haklar\u0131 yeniden e\u015Fler.`)}</p>`,$("#magaza-geri-yukle",kap).onclick=esle}function ciz(){ustCiz(),vitrinCiz(),katalogCiz(),sezonCiz(),kurucuCiz(),haklarCiz()}async function islem(f,tamam){
-if(!mesgul){mesgul=!0,ciz();try{await f(),tamam&&tost(...tamam)}catch(e){tost(hataMetni(e),"circle-alert")}finally{mesgul=!1}kapandi||ciz()}}const al=id=>islem(async()=>{const p=urun(id);await Sunucu.
-yap("store_claim",{p_product:id}),v=await Sunucu.cagir("store_view"),tost(p?.priceHonor!=null&&id!==v.gift?.product?\u00E7("{ad} al\u0131nd\u0131: {n} \u015Feref puan\u0131 harcand\u0131.",{ad:\u00E7v(
-p.name),n:p.priceHonor}):\u00E7("{ad} hesab\u0131na eklendi.",{ad:\u00E7v(p?.name??id)}),"check")}),esle=()=>islem(async()=>{v=await Sunucu.yap("store_sync")},[\u00E7("Haklar ve sezon kart\u0131 e\u015Flendi."),
-"check"]),giy=(id,tak)=>islem(async()=>{const p=urun(id),g={...gorunus()},u={...g.urunler??{}};tak?u[yuvasi(p)]=id:delete u[yuvasi(p)],g.urunler=u,l=await Sunucu.yap("look_save",{p_look:g}),Gorunus.yaz(
-l.character_id,{character_id:l.character_id,look:l.look,country_id:l.country_id,rank:l.rank}),typeof gorunusTaslak<"u"&&gorunusTaslak?.kimlik===l.character_id&&(gorunusTaslak=null),tost(tak?\u00E7("{a\
-d} tak\u0131ld\u0131.",{ad:\u00E7v(p.name)}):\u00E7("{ad} \xE7\u0131kar\u0131ld\u0131.",{ad:\u00E7v(p.name)}),"check")}),kullan=(hedef,id)=>islem(async()=>{v=(await Sunucu.yap("store_use",{p_target:hedef,
-p_product:id})).view??await Sunucu.cagir("store_view");const yer={band:\u00E7("grubun sahnesi"),party:\u00E7("parti"),unit:\u00E7("birlik"),...MAGAZA_KULUP_YER}[hedef];tost(id?\u00E7("{ad} tak\u0131ld\u0131: {y\
-er}.",{ad:\u00E7v(urun(id)?.name??id),yer}):\u00E7("\xC7\u0131kar\u0131ld\u0131: {yer}.",{yer}),"check")}),satinAl=(paket,ad,fiyat)=>pencere({ust:\u00E7("Sat\u0131n alma"),baslik:ad,govde:`<p>${\u00E7(
-"Bedel: {tl}. \xD6deme Google Play \xFCzerinden al\u0131n\u0131r; sunucu sat\u0131n almay\u0131 do\u011Frulay\u0131nca \xFCr\xFCnler hesab\u0131na eklenir.",{tl:tlYaz(fiyat)})}</p>
+nce "Geri y\xFCkle" haklar\u0131 yeniden e\u015Fler.`)}</p>`,$("#magaza-geri-yukle",kap).onclick=esle}function ciz(){ustCiz(),paketlerCiz(),vitrinCiz(),katalogCiz(),sezonCiz(),kurucuCiz(),haklarCiz()}
+async function islem(f,tamam){if(!mesgul){mesgul=!0,ciz();try{await f(),tamam&&tost(...tamam)}catch(e){tost(hataMetni(e),"circle-alert")}finally{mesgul=!1}kapandi||ciz()}}const al=id=>islem(async()=>{
+const p=urun(id);await Sunucu.yap("store_claim",{p_product:id}),v=await Sunucu.cagir("store_view"),tost(p?.priceHonor!=null&&id!==v.gift?.product?\u00E7("{ad} al\u0131nd\u0131: {n} \u015Feref puan\u0131 harcand\u0131.",
+{ad:\u00E7v(p.name),n:p.priceHonor}):\u00E7("{ad} hesab\u0131na eklendi.",{ad:\u00E7v(p?.name??id)}),"check")}),esle=()=>islem(async()=>{v=await Sunucu.yap("store_sync")},[\u00E7("Haklar ve sezon kart\
+\u0131 e\u015Flendi."),"check"]),giy=(id,tak)=>islem(async()=>{const p=urun(id),g={...gorunus()},u={...g.urunler??{}};tak?u[yuvasi(p)]=id:delete u[yuvasi(p)],g.urunler=u,l=await Sunucu.yap("look_save",
+{p_look:g}),Gorunus.yaz(l.character_id,{character_id:l.character_id,look:l.look,country_id:l.country_id,rank:l.rank}),typeof gorunusTaslak<"u"&&gorunusTaslak?.kimlik===l.character_id&&(gorunusTaslak=null),
+tost(tak?\u00E7("{ad} tak\u0131ld\u0131.",{ad:\u00E7v(p.name)}):\u00E7("{ad} \xE7\u0131kar\u0131ld\u0131.",{ad:\u00E7v(p.name)}),"check")}),kullan=(hedef,id)=>islem(async()=>{v=(await Sunucu.yap("stor\
+e_use",{p_target:hedef,p_product:id})).view??await Sunucu.cagir("store_view");const yer={band:\u00E7("grubun sahnesi"),party:\u00E7("parti"),unit:\u00E7("birlik"),...MAGAZA_KULUP_YER}[hedef];tost(id?\u00E7(
+"{ad} tak\u0131ld\u0131: {yer}.",{ad:\u00E7v(urun(id)?.name??id),yer}):\u00E7("\xC7\u0131kar\u0131ld\u0131: {yer}.",{yer}),"check")}),satinAl=(paket,ad,fiyat)=>pencere({ust:\u00E7("Sat\u0131n alma"),baslik:ad,
+govde:`<p>${\u00E7("Bedel: {tl}. \xD6deme Google Play \xFCzerinden al\u0131n\u0131r; sunucu sat\u0131n almay\u0131 do\u011Frulay\u0131nca \xFCr\xFCnler hesab\u0131na eklenir.",{tl:tlYaz(fiyat)})}</p>
         <p class="kucuk">${\u00E7("Sat\u0131n alma kozmetiktir: g\xFC\xE7, gelir ya da oy vermez; ba\u015Fkas\u0131na devredilmez; krediye d\xF6nmez.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7(
 "Devam"),sinif:"altin",ikon:"crown",is:()=>islem(async()=>{const r=await Sunucu.yap("store_purchase_begin",{p_package:paket});v=await Sunucu.cagir("store_view"),tost(\u00E7("Sat\u0131n alma ba\u015Flat\u0131ld\u0131 ({tl\
 }); \xF6deme do\u011Frulan\u0131nca \xFCr\xFCnler eklenir.",{tl:tlYaz(r.price_try)}),"hourglass")})}]});await yukle(),ciz();const sayac=setInterval(()=>{const n=v?.showcase?.next_at?Date.parse(v.showcase.
 next_at):0;n&&Date.now()>=n&&!mesgul&&!kapandi&&Sunucu.cagir("store_view").then(x=>{v=x,kapandi||ciz()}).catch(()=>{})},6e4),b0=Gorunus.dinle(k=>{if(!kapandi&&l&&k.includes(l.character_id)){const x=Gorunus.
 al(l.character_id);x?.look&&(l={...l,look:x.look},ciz())}}),b1=typeof Ezgi=="object"?Ezgi.dinle(()=>{!kapandi&&tur==="mars"&&katalogCiz()}):()=>{};return()=>{kapandi=!0,b0(),b1(),clearInterval(sayac),
-typeof Ezgi=="object"&&String(Ezgi.calan??"").startsWith("mars:")&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98r_magaza","2026-12-24-e88ac8c9-149bb008");
+typeof Ezgi=="object"&&String(Ezgi.calan??"").startsWith("mars:")&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98r_magaza","2026-12-24-d346aa4a-979d8a70");

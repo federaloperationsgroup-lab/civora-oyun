@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-e88ac8c9-149bb008 (ek_98j_medya.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-d346aa4a-979d8a70 (ek_98j_medya.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/medya",{async ac(kap){let v={m:null,sirketler:[],kurallar:null,kariyer:null,okunmamis:0};const kareler=new Map;async function yukle(){const[m,kurallar,kariyer,kartpostallar]=await Promise.
 all([Sunucu.cagir("media_overview"),Durum.kurallar(),Sunucu.cagir("media_career").catch(()=>null),Sunucu.cagir("postcards",{p_limit:1})]);v.m=m,v.kurallar=kurallar,v.kariyer=kariyer,v.okunmamis=Number(
 kartpostallar.unread??0),v.sirketler=await Promise.all((m.companies??[]).map(c=>Sunucu.cagir("company_sponsorships",{p_company:c.company_id}).catch(()=>({company_id:c.company_id,company:c.name,offers:[]})))),
@@ -20,6 +20,7 @@ n:Number(t.next.need_followers),g:Number(v.kurallar.data.media?.activeDays??7)})
 channel?` \xB7 ${\u00E7("{n} video",{n:Number(m.channel.count??0)})}`:""}</p>
           <div class="oneri-dugmeler" style="margin-top:10px">
             <button class="dugme altin" id="medya-kare">${ikon("camera")}${\u00E7("Kare \xE7ek")}</button>
+            ${Kisa.acikMi()?`<button class="dugme altin" id="medya-kisa">${ikon("video")}${\u00E7("K\u0131sa video \xE7ek")}</button>`:""}
             <button class="dugme ikincil" id="medya-album">${ikon("image")}${\u00E7("Alb\xFCm\xFCm")}</button>
             <button class="dugme ikincil" id="medya-kartpostal">${ikon("mail-open")}${\u00E7("Kartpostallar\u0131m")} <span class="cip altin">${esc(\u00E7("{n} okunmam\u0131\u015F",{n:sayi(v.okunmamis)}))}\
 </span></button>
@@ -83,23 +84,24 @@ c.spendable_cr??0)})}</span>
         <p class="kucuk" style="margin-top:12px">${\u00E7("Kurallar: g\xFCnde en \xE7ok {k} Kare, iki Kare aras\u0131nda {d} dakika; sponsorluk g\xFCnde en \xE7ok {n} i\xE7erik ve {kr} kredi; kendi i\u015Fletmen seni sponsorl\
 ayamaz; siyasi reklam yok.",{k:Number(v.kurallar.data.media?.photo?.perDay??10),d:Number(v.kurallar.data.media?.photo?.minIntervalMin??2),n:Number(s.perDayPerCreator??2),kr:kr(s.dailyIncomeCapCr??0)})}\
 </p>
-      </div>`,bagla(),geriDurdur(),geriDurdur=geriSay(kap,()=>tazele())}function bagla(){const m=v.m;$("#medya-kare",kap).onclick=()=>kareStudyo({sonra:tazele}),$("#medya-album",kap).onclick=()=>Kabuk.
-git("hayat/kare-album"),$("#medya-kartpostal",kap).onclick=()=>Kabuk.git("hayat/kartpostal"),$("#medya-makale",kap)?.addEventListener("click",()=>makaleYaz({ilanlar:(m.offers?.accepted??[]).filter(o=>o.
-kind==="ad"),sonra:tazele})),$("#medya-vaat",kap)?.addEventListener("click",()=>vaatYaz({sonra:tazele})),$("#medya-matbaa",kap)?.addEventListener("click",()=>Kabuk.git("sehir/matbaa")),$("#medya-gazet\
-e-kur",kap)?.addEventListener("click",()=>gazeteKur(tazele)),$("#medya-gazete-ad",kap)?.addEventListener("click",()=>gazeteAdiYenile(m.newspaper,tazele)),$("#medya-akis",kap).onclick=()=>Kabuk.git("me\
-ydan/akis"),kareKartlariBagla(kap,kareler,tazele),kanalBagla(kap,m,tazele,v.kariyer),gazeteciBagla(kap,v.kariyer,tazele),ImzaGunu.bagla(kap,"medya",tazele);for(const b of $$("[data-makale-ac]",kap))b.
-onclick=()=>makaleAc(b.dataset.makaleAc,tazele);for(const b of $$("[data-teklif-kabul]",kap))b.onclick=async()=>{const o=(m.offers?.open??[]).find(x=>x.offer_id===b.dataset.teklifKabul);pencere({ust:\u00E7(
-"Sponsorluk"),baslik:\u00E7("Teklifi kabul et"),govde:`<p class="aciklama">${\u00E7("{isletme}: {urun}, {kr} kredi b\xFCt\xE7e, {g} g\xFCn tan\u0131t\u0131m. Kabul edince {s} saat i\xE7inde yay\u0131mlaman gerekir; aksi h\xE2lde t\
-eklif d\xFC\u015Fer. Yay\u0131nda b\xFCt\xE7eden \xFClkenin sat\u0131\u015F vergisi ve %{p} platform pay\u0131 d\xFC\u015Fer, kalan\u0131 sana ge\xE7er.",{isletme:esc(o?.company??""),urun:esc(varlikAdi(
-o?.asset)),kr:kr(o?.budget_cr??0),g:Number(o?.days??0),s:Number(v.kurallar.data.media?.sponsorship?.publishH??48),p:Number(v.kurallar.data.media?.sponsorship?.platformFeePpm??3e4)/1e4})}</p>`,dugmeler:[
-{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kabul et"),sinif:"altin",ikon:"check",is:async()=>{try{await Sunucu.yap("sponsorship_accept",{p_offer:b.dataset.teklifKabul}),tost(\u00E7("Teklif kabul edildi; \u015Fim\
-di yay\u0131mla."),"megaphone")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}}]})};for(const b of $$("[data-teklif-yayimla]",kap))b.onclick=()=>{const o=(m.offers?.accepted??[]).find(x=>x.
-offer_id===b.dataset.teklifYayimla);o&&(o.kind==="ad"?makaleYaz({ilan:o,sonra:tazele}):kareStudyo({sponsorluk:o,sonra:tazele}))};for(const b of $$("[data-teklif-video]",kap))b.onclick=()=>{const o=(m.
-offers?.accepted??[]).find(x=>x.offer_id===b.dataset.teklifVideo),acik=m.channel?.open_session;acik&&Date.parse(acik.ends_at)<=Date.now()?videoKurgula(acik,{sponsorluklar:[o].filter(Boolean),sonra:tazele}):
-acik?tost(\u00E7('\xC7ekim ve kurgu s\xFCr\xFCyor; bitince "Kurgula ve yay\u0131mla" ile sponsorlu\u011Fu se\xE7ersin.'),"hourglass"):videoCek({sonra:tazele})};for(const b of $$("[data-teklif-ver]",kap))
-b.onclick=()=>{const c=v.sirketler.find(x=>x.company_id===b.dataset.teklifVer);teklifVer({company_id:c.company_id,name:c.company},c.rule??v.kurallar.data.media?.sponsorship,tazele)};for(const b of $$(
-"[data-teklif-iptal]",kap))b.onclick=async()=>{try{await Sunucu.yap("sponsorship_offer_cancel",{p_offer:b.dataset.teklifIptal}),tost(\u00E7("Teklif geri \xE7ekildi; b\xFCt\xE7e kasaya d\xF6nd\xFC."),"\
-undo-2")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()};for(const b of $$("[data-teklif-icerik]",kap))b.onclick=()=>{const[tur,id]=b.dataset.teklifIcerik.split(":");tur==="article"?makaleAc(
+      </div>`,bagla(),geriDurdur(),geriDurdur=geriSay(kap,()=>tazele())}function bagla(){const m=v.m;$("#medya-kare",kap).onclick=()=>kareStudyo({sonra:tazele}),$("#medya-kisa",kap)?.addEventListener(
+"click",()=>Kisa.cek({sonra:tazele})),$("#medya-album",kap).onclick=()=>Kabuk.git("hayat/kare-album"),$("#medya-kartpostal",kap).onclick=()=>Kabuk.git("hayat/kartpostal"),$("#medya-makale",kap)?.addEventListener(
+"click",()=>makaleYaz({ilanlar:(m.offers?.accepted??[]).filter(o=>o.kind==="ad"),sonra:tazele})),$("#medya-vaat",kap)?.addEventListener("click",()=>vaatYaz({sonra:tazele})),$("#medya-matbaa",kap)?.addEventListener(
+"click",()=>Kabuk.git("sehir/matbaa")),$("#medya-gazete-kur",kap)?.addEventListener("click",()=>gazeteKur(tazele)),$("#medya-gazete-ad",kap)?.addEventListener("click",()=>gazeteAdiYenile(m.newspaper,tazele)),
+$("#medya-akis",kap).onclick=()=>Kabuk.git("meydan/akis"),kareKartlariBagla(kap,kareler,tazele),kanalBagla(kap,m,tazele,v.kariyer),gazeteciBagla(kap,v.kariyer,tazele),ImzaGunu.bagla(kap,"medya",tazele);
+for(const b of $$("[data-makale-ac]",kap))b.onclick=()=>makaleAc(b.dataset.makaleAc,tazele);for(const b of $$("[data-teklif-kabul]",kap))b.onclick=async()=>{const o=(m.offers?.open??[]).find(x=>x.offer_id===
+b.dataset.teklifKabul);pencere({ust:\u00E7("Sponsorluk"),baslik:\u00E7("Teklifi kabul et"),govde:`<p class="aciklama">${\u00E7("{isletme}: {urun}, {kr} kredi b\xFCt\xE7e, {g} g\xFCn tan\u0131t\u0131m. Kabul edince {s} s\
+aat i\xE7inde yay\u0131mlaman gerekir; aksi h\xE2lde teklif d\xFC\u015Fer. Yay\u0131nda b\xFCt\xE7eden \xFClkenin sat\u0131\u015F vergisi ve %{p} platform pay\u0131 d\xFC\u015Fer, kalan\u0131 sana ge\xE7er.",
+{isletme:esc(o?.company??""),urun:esc(varlikAdi(o?.asset)),kr:kr(o?.budget_cr??0),g:Number(o?.days??0),s:Number(v.kurallar.data.media?.sponsorship?.publishH??48),p:Number(v.kurallar.data.media?.sponsorship?.
+platformFeePpm??3e4)/1e4})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kabul et"),sinif:"altin",ikon:"check",is:async()=>{try{await Sunucu.yap("sponsorship_accept",{p_offer:b.dataset.teklifKabul}),
+tost(\u00E7("Teklif kabul edildi; \u015Fimdi yay\u0131mla."),"megaphone")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}}]})};for(const b of $$("[data-teklif-yayimla]",kap))b.onclick=()=>{
+const o=(m.offers?.accepted??[]).find(x=>x.offer_id===b.dataset.teklifYayimla);o&&(o.kind==="ad"?makaleYaz({ilan:o,sonra:tazele}):kareStudyo({sponsorluk:o,sonra:tazele}))};for(const b of $$("[data-tek\
+lif-video]",kap))b.onclick=()=>{const o=(m.offers?.accepted??[]).find(x=>x.offer_id===b.dataset.teklifVideo),acik=m.channel?.open_session;acik&&Date.parse(acik.ends_at)<=Date.now()?videoKurgula(acik,{
+sponsorluklar:[o].filter(Boolean),sonra:tazele}):acik?tost(\u00E7('\xC7ekim ve kurgu s\xFCr\xFCyor; bitince "Kurgula ve yay\u0131mla" ile sponsorlu\u011Fu se\xE7ersin.'),"hourglass"):videoCek({sonra:tazele})};
+for(const b of $$("[data-teklif-kisa]",kap))b.onclick=()=>{const o=(m.offers?.accepted??[]).find(x=>x.offer_id===b.dataset.teklifKisa);o&&Kisa.cek({sponsorluk:o,sonra:tazele})};for(const b of $$("[dat\
+a-teklif-ver]",kap))b.onclick=()=>{const c=v.sirketler.find(x=>x.company_id===b.dataset.teklifVer);teklifVer({company_id:c.company_id,name:c.company},c.rule??v.kurallar.data.media?.sponsorship,tazele)};
+for(const b of $$("[data-teklif-iptal]",kap))b.onclick=async()=>{try{await Sunucu.yap("sponsorship_offer_cancel",{p_offer:b.dataset.teklifIptal}),tost(\u00E7("Teklif geri \xE7ekildi; b\xFCt\xE7e kasaya d\xF6nd\xFC."),
+"undo-2")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()};for(const b of $$("[data-teklif-icerik]",kap))b.onclick=()=>{const[tur,id]=b.dataset.teklifIcerik.split(":");tur==="article"?makaleAc(
 id,tazele):tur==="video"?videoAc(id,tazele):kareAc(id,tazele)}}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{(/^media\./.test(olay)||
 olay==="news.article_published")&&tazele()}),b2=Durum.dinle("ulke-olay",({olay})=>{(olay==="media.offer_opened"||olay==="media.stream_started"||olay==="media.stream_ended")&&tazele()});return()=>{b1(),
-b2(),geriDurdur()}}}),Parcalar.tamam("ek_98j_medya","2026-12-24-e88ac8c9-149bb008");
+b2(),geriDurdur()}}}),Parcalar.tamam("ek_98j_medya","2026-12-24-d346aa4a-979d8a70");
