@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-2e3f1c6c-853f431b (uc_94e_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-0ed6ed75-12ef17c4 (uc_94e_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirYuru3bKur(THREE,modeller,yenile){const grup=new THREE.Group;grup.name="yurunen_sehir";const kendi={geo:new Set,mat:new Set,doku:new Set},M=(renk,ek={})=>{const m=new THREE.MeshStandardMaterial(
 {color:renk,roughness:.9,...ek});return kendi.mat.add(m),m},G=g=>(kendi.geo.add(g),g);let plan=null,katman=null,ANA_UZAK=60,ORTA_UZAK=110,GORUS=240;const UFUK_UZAK=155,VITRIN_SAYI=40,VITRIN_UZAK=70,VITRINLI=/dukkan|kahve|is_hani|kulup|pansiyon/,
 _m=new THREE.Matrix4,_q=new THREE.Quaternion,_v=new THREE.Vector3,_s=new THREE.Vector3,_y=new THREE.Vector3(0,1,0),_c=new THREE.Color,SIFIR=new THREE.Matrix4().makeScale(0,0,0),SEHIR_TONLAR=["#FFFFFF",
@@ -71,35 +71,36 @@ hazir(ad);return model?(k[surum]=ornekModel(model,k.yerler.reduce((n,b)=>n+Math.
 ...YEDEK[surum]],istenen=sira.find(x=>modeller.var(k.model+EK[x]));return istenen?katmanAl(k,istenen)??sira.filter(x=>x!==istenen).map(x=>katmanAl(k,x,!1)).find(Boolean)??null:null}function guncelle(kamera,kus=!1,zorla=!1,uzak=!1){
 if(!plan||!katman)return!1;const K=katman,kam=kamera.isCamera?kamera.position:kamera;let ileri=null;kamera.isCamera&&(kamera.updateMatrixWorld(),kamera.getWorldDirection(_ileri),ileri=[_ileri.x,_ileri.
 y,_ileri.z]);const dondu=!!ileri&&(!K.sonIleri||ileri[0]*K.sonIleri[0]+ileri[1]*K.sonIleri[1]+ileri[2]*K.sonIleri[2]<DONUS_COS),engel=K.esya.engel(kam,kus?null:ileri);if(!zorla&&!dondu&&!engel&&K.son&&
-K.sonMod===kus&&K.sonUzak===uzak&&Math.hypot(kam.x-K.son.x,kam.z-K.son.z)<5&&Math.abs(kam.y-K.son.y)<5)return!1;K.son={x:kam.x,y:kam.y,z:kam.z},K.sonMod=kus,K.sonUzak=uzak,K.sonIleri=ileri;const koni=ileri?
-_koni.setFromProjectionMatrix(_pv.multiplyMatrices(kamera.projectionMatrix,kamera.matrixWorldInverse)):null,anaSinir=kus?0:ANA_UZAK,ortaSinir=kus?ORTA_UZAK*1.2:ORTA_UZAK,gorus=kus||uzak?GORUS*1.4:GORUS;
-K.esya.basla(),K.sokak.basla(kam,koni,kus,gorus);let nd=0,np=0,nv=0;const vitrin=kus?null:K.lamba?.vitrin;K.kesilen=0;const kodla=b=>{const yuk=b.tur==="bina"?Math.max(3.2,b.kat*3.1+.6):b.tur==="cesme"?
-1.1:2.6,gx=b.tur==="bina"?b.w*.74:b.w*.5,gz=b.tur==="bina"?b.d*.7:b.d*.5;if(_q.setFromAxisAngle(_y,b.yon),K.duvar.setMatrixAt(nd,_m.compose(_v.set(b.x,0,b.z),_q,_s.set(gx,yuk,gz))),K.duvar.setColorAt(
-nd,_c.set(b.tur==="bina"?b.duvarRenk:"#D8CFC0")),K.cati.setMatrixAt(nd,b.tur==="bina"&&b.egik!==!1?_m.compose(_v.set(b.x,yuk,b.z),_q,_s.set(gx*1.08,Math.min(gx,gz)*.32,gz*1.08)):SIFIR),K.cati.setColorAt(
-nd,_c.set(b.catiRenk)),nd++,b.tur==="bina"&&np<K.pencere.instanceMatrix.count-1){const fx=Math.sin(b.yon),fz=Math.cos(b.yon);for(let k=0;k<Math.min(2,b.kat)&&(K.pencere.setMatrixAt(np++,_m.compose(_v.
-set(b.x+fx*(gz/2+.02),1.6+k*3.1,b.z+fz*(gz/2+.02)),_q,_s.set(gx*.7,1.2,1))),!(np>=K.pencere.instanceMatrix.count));k++);}},sayac=new Map;for(const k of K.kumeler.values())for(const kat of[k.ana,k.uzak,
-k.cokuzak,k.ufuk])if(kat)for(const p of kat)p.im.count=0;for(const b of K.yerler){const u=Math.hypot(b.x-kam.x,b.z-kam.z);if(u>gorus+Math.max(b.w,b.d)){b.tur==="bina"&&K.sokak.ufuk(b);continue}if(koni&&
-u>25&&(_kure.center.set(b.x,b.yuk/2,b.z),_kure.radius=Math.hypot(Math.max(b.w,b.d)/2,b.yuk/2)+2+u*.2,!koni.intersectsSphere(_kure))){K.kesilen++;continue}const k=b.model&&!(b.kod&&(kus||u<145))?K.kumeler.
-get(b.model):null,kat=k?katmanSec(k,u<anaSinir?"ana":u<ortaSinir?"uzak":u<UFUK_UZAK||kus?"cokuzak":"ufuk"):null;if(!kat){b.tur==="bina"&&(b.cepheli||u<100)?K.sokak.cephe(b,u,kus):kodla(b);continue}const cok=b.
-yuzler.length>1,dx=kam.x-b.x,dz=kam.z-b.z,kat2=cok&&u>30&&u<anaSinir?katmanSec(k,"uzak")??kat:kat;let esas=0;kat2!==kat&&b.yuzler.forEach((y,n)=>{const e=b.yuzler[esas];dx*y.fx+dz*y.fz>dx*e.fx+dz*e.fz&&
-(esas=n)}),b.yuzler.forEach((y,n)=>{const on=dx*y.fx+dz*y.fz;if(cok?on<(n<2?-2.5:b.en/2):n>0)return;const kt=n===esas?kat:kat2;let i=sayac.get(kt)??0;_q.setFromAxisAngle(_y,y.yon),_m.compose(_v.set(y.
-x,0,y.z),_q,_s.set(b.olcek*b.dar,b.olcek*b.oy,b.olcek*y.derin));for(const p of kt)i>=p.im.instanceMatrix.count||(p.im.setMatrixAt(i,_m2.multiplyMatrices(_m,p.yerel)),p.im.setColorAt(i,b.ton));if(sayac.
-set(kt,++i),vitrin&&nv<VITRIN_SAYI&&u<VITRIN_UZAK&&b.tur==="bina"&&VITRINLI.test(b.model)){const kutu=MODEL_KUTU?.[b.model],on2=kutu?kutu[2]*b.olcek*y.derin/2+.1:b.d/2;kutu&&vitrin.setMatrixAt(nv++,_m.
-compose(_v.set(y.x+y.fx*on2,1.55,y.z+y.fz*on2),_q,_s.set(kutu[0]*b.olcek*b.dar*1.05,3.3,1)))}!kus&&u<105&&b.tur==="bina"&&n<2&&K.sokak.avlu(b,u,y.yon)})}for(const[kat,i]of sayac)for(const p of kat)p.im.
-count=Math.min(i,p.im.instanceMatrix.count);if(K.sokak.bitir(),K.lamba&&(K.lamba.vitrin.count=nv,K.lamba.vitrin.instanceMatrix.needsUpdate=!0),K.lamba){const{liste,direk,fener,parilti}=K.lamba;liste.forEach(
-(l,i)=>{const u=Math.hypot(l.x-kam.x,l.z-kam.z);_kure.center.set(l.x,2.5,l.z),_kure.radius=3+u*.14;const yakin=!kus&&u<46&&(u<10||!koni||koni.intersectsSphere(_kure))&&K.esya.koy("meydan_fener",l.x,-.03,
-l.z,l.yon,1.12,void 0,void 0,u>20?28:0);_q.identity(),direk.setMatrixAt(i,yakin?SIFIR:_m.compose(_v.set(l.x,0,l.z),_q,_s.set(.14,4.6,.14))),fener.setMatrixAt(i,yakin?_m.compose(_v.set(l.x,3.44,l.z),_q,
-_s.set(.2,.4,.2)):_m.compose(_v.set(l.x,4.5,l.z),_q,_s.set(.48,.34,.48))),parilti.setMatrixAt(i,_m.compose(_v.set(l.x,.04,l.z),_q.setFromAxisAngle(_y,Math.atan2(kam.x-l.x,kam.z-l.z)),_s.set(1,yakin?1:
-1.3,1)))}),direk.instanceMatrix.needsUpdate=fener.instanceMatrix.needsUpdate=parilti.instanceMatrix.needsUpdate=!0}K.esya.agacCiz(kam,koni,kus,gorus),K.esya.bitir();for(const kat of sayac.keys())for(const p of kat)
-p.im.instanceMatrix.needsUpdate=p.im.instanceColor.needsUpdate=!0;for(const k of K.kumeler.values())for(const kat of[k.ana,k.uzak,k.cokuzak,k.ufuk])if(kat)for(const p of kat)p.im.visible=p.im.count>0;
-K.duvar.count=K.cati.count=nd,K.pencere.count=np;for(const im of[K.duvar,K.cati,K.pencere])im.instanceMatrix.needsUpdate=!0,im.instanceColor&&(im.instanceColor.needsUpdate=!0);return!0}const _m2=new THREE.
-Matrix4,_pv=new THREE.Matrix4,_koni=new THREE.Frustum,_kure=new THREE.Sphere,_ileri=new THREE.Vector3,DONUS_COS=Math.cos(.12);function bakisYuksekligi(x,z,hedef){if(!katman)return 0;const dx=hedef.x-x,
-dz=hedef.z-z,D=Math.hypot(dx,dz)||1,taban=Math.min(10,hedef.y*.4);let en=0;for(const b of katman.yerler){if(b.tur!=="bina")continue;const px=b.x-x,pz=b.z-z,one=(px*dx+pz*dz)/D,yan=Math.abs(px*dz-pz*dx)/
-D;if(one<6||one>D*.8||yan>9+one*.05)continue;const t=one/D;en=Math.max(en,(b.yuk+1.6-taban*t)/(1-t))}return Math.min(48,en-2.2)}function gece(oran){const f=grup.userData.fener,p=grup.userData.pencere,
-i=grup.userData.parilti;if(f&&(f.emissiveIntensity=1.6*oran),i)for(const[im,guc]of[[i,1],[grup.userData.vitrin,.5]])im.visible=oran>.05,im.material.opacity=.9*oran,im.material.emissiveIntensity=guc*oran;
-p&&(p.emissiveIntensity=.9*oran),katman?.sokak.gece(oran),katman?.trafik?.gece(oran)}function birak(){katman?.trafik?.birak();for(const o of[...grup.children])o.isInstancedMesh&&o.dispose(),grup.remove(
-o);for(const g of kendi.geo)g.dispose();for(const m of kendi.mat)m.dispose();for(const t of kendi.doku)t.dispose();kendi.geo.clear(),kendi.mat.clear(),kendi.doku.clear(),grup.userData={},plan=null,katman=
-null}return{grup,kur,guncelle,gece,birak,evVur,trafik,bakisYuksekligi,get plan(){return plan},get kesilen(){return katman?.kesilen??0},trafikYerlestir(x,z,geri,tur=null){const D=katman?.trafikD;if(!D)
-return null;const i=D.araclar.findIndex(a=>tur?a.tur===tur:a.tur!=="otobus");return i>=0?sehirTrafikYerlestir(D,i,x,z,geri):null},get trafikDurum(){const D=katman?.trafikD;return D?{...katman.trafik.sayi,
-modeller:katman.trafik.modeller,yeniden:D.yeniden,hareketsiz:D.hareketsiz,araclar:D.araclar}:null},get evYerleri(){return katman?.evler?.liste??[]},get kapilar(){return katman?.evler?.kapilar}}}Parcalar.
-tamam("uc_94e_sehir3b","2026-12-24-2e3f1c6c-853f431b");
+K.sonMod===kus&&K.sonUzak===uzak&&Math.abs((kamera.fov??0)-K.sonFov)<2&&Math.hypot(kam.x-K.son.x,kam.z-K.son.z)<5&&Math.abs(kam.y-K.son.y)<5)return!1;K.son={x:kam.x,y:kam.y,z:kam.z},K.sonMod=kus,K.sonUzak=
+uzak,K.sonFov=kamera.fov??0,K.sonIleri=ileri;const koni=ileri?_koni.setFromProjectionMatrix(_pv.multiplyMatrices(kamera.projectionMatrix,kamera.matrixWorldInverse)):null,yakinlik=uzak&&kamera.isCamera?
+Math.max(.3,Math.min(1,Math.tan(kamera.fov*Math.PI/360)/Math.tan(Math.PI/9))):1,olcu=u=>uzak?Math.hypot(u,kam.y)*yakinlik:u,anaSinir=kus||uzak?0:ANA_UZAK,ortaSinir=kus?ORTA_UZAK*1.2:ORTA_UZAK,gorus=kus||
+uzak?GORUS*1.4:GORUS;K.esya.basla(),K.sokak.basla(kam,koni,kus,gorus);let nd=0,np=0,nv=0;const vitrin=kus?null:K.lamba?.vitrin;K.kesilen=0;const kodla=b=>{const yuk=b.tur==="bina"?Math.max(3.2,b.kat*3.1+
+.6):b.tur==="cesme"?1.1:2.6,gx=b.tur==="bina"?b.w*.74:b.w*.5,gz=b.tur==="bina"?b.d*.7:b.d*.5;if(_q.setFromAxisAngle(_y,b.yon),K.duvar.setMatrixAt(nd,_m.compose(_v.set(b.x,0,b.z),_q,_s.set(gx,yuk,gz))),
+K.duvar.setColorAt(nd,_c.set(b.tur==="bina"?b.duvarRenk:"#D8CFC0")),K.cati.setMatrixAt(nd,b.tur==="bina"&&b.egik!==!1?_m.compose(_v.set(b.x,yuk,b.z),_q,_s.set(gx*1.08,Math.min(gx,gz)*.32,gz*1.08)):SIFIR),
+K.cati.setColorAt(nd,_c.set(b.catiRenk)),nd++,b.tur==="bina"&&np<K.pencere.instanceMatrix.count-1){const fx=Math.sin(b.yon),fz=Math.cos(b.yon);for(let k=0;k<Math.min(2,b.kat)&&(K.pencere.setMatrixAt(np++,
+_m.compose(_v.set(b.x+fx*(gz/2+.02),1.6+k*3.1,b.z+fz*(gz/2+.02)),_q,_s.set(gx*.7,1.2,1))),!(np>=K.pencere.instanceMatrix.count));k++);}},sayac=new Map;for(const k of K.kumeler.values())for(const kat of[
+k.ana,k.uzak,k.cokuzak,k.ufuk])if(kat)for(const p of kat)p.im.count=0;for(const b of K.yerler){const u=Math.hypot(b.x-kam.x,b.z-kam.z);if(u>gorus+Math.max(b.w,b.d)){b.tur==="bina"&&K.sokak.ufuk(b);continue}
+if(koni&&u>25&&(_kure.center.set(b.x,b.yuk/2,b.z),_kure.radius=Math.hypot(Math.max(b.w,b.d)/2,b.yuk/2)+2+u*.2,!koni.intersectsSphere(_kure))){K.kesilen++;continue}const k=b.model&&!(b.kod&&(kus||u<145))?
+K.kumeler.get(b.model):null,L=olcu(u),kat=k?katmanSec(k,L<anaSinir?"ana":L<ortaSinir?"uzak":L<UFUK_UZAK||kus?"cokuzak":"ufuk"):null;if(!kat){b.tur==="bina"&&(b.cepheli||u<100)?K.sokak.cephe(b,u,kus):kodla(
+b);continue}const cok=b.yuzler.length>1,dx=kam.x-b.x,dz=kam.z-b.z,kat2=cok&&u>30&&u<anaSinir?katmanSec(k,"uzak")??kat:kat;let esas=0;kat2!==kat&&b.yuzler.forEach((y,n)=>{const e=b.yuzler[esas];dx*y.fx+
+dz*y.fz>dx*e.fx+dz*e.fz&&(esas=n)}),b.yuzler.forEach((y,n)=>{const on=dx*y.fx+dz*y.fz;if(cok?on<(n<2?-2.5:b.en/2):n>0)return;const kt=n===esas?kat:kat2;let i=sayac.get(kt)??0;_q.setFromAxisAngle(_y,y.
+yon),_m.compose(_v.set(y.x,0,y.z),_q,_s.set(b.olcek*b.dar,b.olcek*b.oy,b.olcek*y.derin));for(const p of kt)i>=p.im.instanceMatrix.count||(p.im.setMatrixAt(i,_m2.multiplyMatrices(_m,p.yerel)),p.im.setColorAt(
+i,b.ton));if(sayac.set(kt,++i),vitrin&&nv<VITRIN_SAYI&&u<VITRIN_UZAK&&b.tur==="bina"&&VITRINLI.test(b.model)){const kutu=MODEL_KUTU?.[b.model],on2=kutu?kutu[2]*b.olcek*y.derin/2+.1:b.d/2;kutu&&vitrin.
+setMatrixAt(nv++,_m.compose(_v.set(y.x+y.fx*on2,1.55,y.z+y.fz*on2),_q,_s.set(kutu[0]*b.olcek*b.dar*1.05,3.3,1)))}!kus&&u<105&&b.tur==="bina"&&n<2&&K.sokak.avlu(b,u,y.yon)})}for(const[kat,i]of sayac)for(const p of kat)
+p.im.count=Math.min(i,p.im.instanceMatrix.count);if(K.sokak.bitir(),K.lamba&&(K.lamba.vitrin.count=nv,K.lamba.vitrin.instanceMatrix.needsUpdate=!0),K.lamba){const{liste,direk,fener,parilti}=K.lamba;liste.
+forEach((l,i)=>{const u=Math.hypot(l.x-kam.x,l.z-kam.z);_kure.center.set(l.x,2.5,l.z),_kure.radius=3+u*.14;const yakin=!kus&&u<46&&(u<10||!koni||koni.intersectsSphere(_kure))&&K.esya.koy("meydan_fener",
+l.x,-.03,l.z,l.yon,1.12,void 0,void 0,u>20?28:0);_q.identity(),direk.setMatrixAt(i,yakin?SIFIR:_m.compose(_v.set(l.x,0,l.z),_q,_s.set(.14,4.6,.14))),fener.setMatrixAt(i,yakin?_m.compose(_v.set(l.x,3.44,
+l.z),_q,_s.set(.2,.4,.2)):_m.compose(_v.set(l.x,4.5,l.z),_q,_s.set(.48,.34,.48))),parilti.setMatrixAt(i,_m.compose(_v.set(l.x,.04,l.z),_q.setFromAxisAngle(_y,Math.atan2(kam.x-l.x,kam.z-l.z)),_s.set(1,
+yakin?1:1.3,1)))}),direk.instanceMatrix.needsUpdate=fener.instanceMatrix.needsUpdate=parilti.instanceMatrix.needsUpdate=!0}K.esya.agacCiz(kam,koni,kus,gorus,olcu),K.esya.bitir();for(const kat of sayac.
+keys())for(const p of kat)p.im.instanceMatrix.needsUpdate=p.im.instanceColor.needsUpdate=!0;for(const k of K.kumeler.values())for(const kat of[k.ana,k.uzak,k.cokuzak,k.ufuk])if(kat)for(const p of kat)
+p.im.visible=p.im.count>0;K.duvar.count=K.cati.count=nd,K.pencere.count=np;for(const im of[K.duvar,K.cati,K.pencere])im.instanceMatrix.needsUpdate=!0,im.instanceColor&&(im.instanceColor.needsUpdate=!0);
+return!0}const _m2=new THREE.Matrix4,_pv=new THREE.Matrix4,_koni=new THREE.Frustum,_kure=new THREE.Sphere,_ileri=new THREE.Vector3,DONUS_COS=Math.cos(.12);function bakisYuksekligi(x,z,hedef){if(!katman)
+return 0;const dx=hedef.x-x,dz=hedef.z-z,D=Math.hypot(dx,dz)||1,taban=Math.min(10,hedef.y*.4);let en=0;for(const b of katman.yerler){if(b.tur!=="bina")continue;const px=b.x-x,pz=b.z-z,one=(px*dx+pz*dz)/
+D,yan=Math.abs(px*dz-pz*dx)/D;if(one<6||one>D*.8||yan>9+one*.05)continue;const t=one/D;en=Math.max(en,(b.yuk+1.6-taban*t)/(1-t))}return Math.min(48,en-2.2)}function gece(oran){const f=grup.userData.fener,
+p=grup.userData.pencere,i=grup.userData.parilti;if(f&&(f.emissiveIntensity=1.6*oran),i)for(const[im,guc]of[[i,1],[grup.userData.vitrin,.5]])im.visible=oran>.05,im.material.opacity=.9*oran,im.material.
+emissiveIntensity=guc*oran;p&&(p.emissiveIntensity=.9*oran),katman?.sokak.gece(oran),katman?.trafik?.gece(oran)}function birak(){katman?.trafik?.birak();for(const o of[...grup.children])o.isInstancedMesh&&
+o.dispose(),grup.remove(o);for(const g of kendi.geo)g.dispose();for(const m of kendi.mat)m.dispose();for(const t of kendi.doku)t.dispose();kendi.geo.clear(),kendi.mat.clear(),kendi.doku.clear(),grup.userData=
+{},plan=null,katman=null}return{grup,kur,guncelle,gece,birak,evVur,trafik,bakisYuksekligi,get plan(){return plan},get kesilen(){return katman?.kesilen??0},trafikYerlestir(x,z,geri,tur=null){const D=katman?.
+trafikD;if(!D)return null;const i=D.araclar.findIndex(a=>tur?a.tur===tur:a.tur!=="otobus");return i>=0?sehirTrafikYerlestir(D,i,x,z,geri):null},get trafikDurum(){const D=katman?.trafikD;return D?{...katman.
+trafik.sayi,modeller:katman.trafik.modeller,yeniden:D.yeniden,hareketsiz:D.hareketsiz,araclar:D.araclar}:null},get evYerleri(){return katman?.evler?.liste??[]},get kapilar(){return katman?.evler?.kapilar}}}
+Parcalar.tamam("uc_94e_sehir3b","2026-12-24-0ed6ed75-12ef17c4");

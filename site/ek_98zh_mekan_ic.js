@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-2e3f1c6c-853f431b (ek_98zh_mekan_ic.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-0ed6ed75-12ef17c4 (ek_98zh_mekan_ic.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/mekan",{async ac(kap){let kapandi=!1,zy=null,panelBirak=null,burada=null,kapi=null;const[harita]=await Promise.all([Durum.harita().catch(()=>null),Durum.kurallar().catch(()=>null)]),
 birak=()=>{panelBirak?.(),panelBirak=null,zy?.kapat(),zy=null},listeye=(bildiri=null)=>{if(!kapandi){if(birak(),MekanYolu.hedefUnut(),kapi&&typeof MeydanYolu=="object"){bildiri&&tost(bildiri,"door-ope\
 n"),MeydanYolu.don(kapi);return}mekanBildiri=bildiri,Kabuk.git("sehir/mekanlar")}},kalis=()=>burada?.stay&&burada.stay.venue_id===zy?.s?.venue?.venue_id?burada.stay:null,ust=(altYazi,ad)=>yerUstHtml({
@@ -26,4 +26,4 @@ s."):\u00E7("Kul\xFCpleri oyuncular a\xE7ar (\u015Fehir 2. seviyede). Biri a\xE7
         </section></div>`,yerUstBagla(kap),$("#mekan-yok-don",kap)?.addEventListener("click",()=>listeye(null)),$("#mekan-yok-liste",kap)?.addEventListener("click",()=>{kapi=null,listeye(null)}),typeof Ses==
 "object"&&Ses.ortam("meydan")}const h=MekanYolu.hedefAl();if(kapi=h?.kapi??null,h?.tur)await turdan(h.tur);else if(h)await gir(h.mekan,h.yer??"main",{duzenle:!!h.duzenle});else{const d=await MekanYolu.
 durum().catch(()=>null);if(!kap.isConnected)return()=>{};d?.in_venue&&d.venue?.venue_id?await gir(d.venue.venue_id,d.space??"main"):setTimeout(()=>listeye(null))}return()=>{kapandi=!0,birak(),MekanYolu.
-hedefUnut()}}}),Parcalar.tamam("ek_98zh_mekan_ic","2026-12-24-2e3f1c6c-853f431b");
+hedefUnut()}}}),Parcalar.tamam("ek_98zh_mekan_ic","2026-12-24-0ed6ed75-12ef17c4");

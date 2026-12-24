@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-2e3f1c6c-853f431b (uc_94p_sehir_esya3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-0ed6ed75-12ef17c4 (uc_94p_sehir_esya3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const SEHIR_AGAC={cinar:{model:"meydan_cinar",saksi:.95,olcek:1.42,bicim:"yuvarlak",renk:"#93B24E"},ihlamur:{model:"meydan_ihlamur",saksi:.9,olcek:1.45,bicim:"yuvarlak",renk:"#64913F"},servi:{model:"m\
 eydan_servi",saksi:.85,dip:[1.42,.24],olcek:1.6,bicim:"koni",renk:"#3A5A3A"},zeytin:{model:"meydan_zeytin",saksi:.8,dip:[1.12,.56],olcek:1.25,bicim:"yuvarlak",renk:"#7E8F74"},palmiye:{model:"agac_palm\
 iye",saksi:0,olcek:.86,bicim:"palmiye",renk:"#7F9A4C"}},SEHIR_AGAC_BICIM={koni:["servi"],kavak:["servi","cinar"],yuvarlak:["cinar","ihlamur"],palmiye:["palmiye"]};function sehirAgacTuru(palet,tohum,kiyi=!1){
@@ -28,10 +28,10 @@ if(agaclar=liste.map(t=>({...t,cins:SEHIR_AGAC[sehirAgacTuru(palet,t.tur,kiyi)],
 InstancedMesh(G(geo),mat,n);return im.count=0,im.frustumCulled=!1,im.castShadow=im.receiveShadow=!0,im.setColorAt(0,renk.set("#FFFFFF")),grup.add(im),im};sade={govde:kur(new THREE.CylinderGeometry(.16,
 .24,1,7).translate(0,.5,0),M("#FFFFFF")),yuvarlak:kur(new THREE.IcosahedronGeometry(1,1).translate(0,1,0),duz()),koni:kur(new THREE.ConeGeometry(1,2.6,8).translate(0,1.3,0),duz())},agaclar.some(t=>t.cins.
 bicim==="palmiye")&&(sade.palmiye=kur(sehirPalmiyeTaci(THREE),M("#FFFFFF",{roughness:.8})))}const yaz=(im,x,y,z,sx,sy,sz,c,yon=0)=>{im.setMatrixAt(im.count,m4.compose(v.set(x,y,z),q.setFromAxisAngle(yukari,
-yon),s3.set(sx,sy,sz))),im.setColorAt(im.count++,renk.set(c))};function agacCiz(kam,koni,kus,gorus){if(sade){for(const im of Object.values(sade))im.count=0;for(const t of agaclar){if(!kus&&engeller.has(
-t))continue;const c=t.cins,o=t.olcek,u=Math.hypot(t.x-kam.x,t.z-kam.z);if(u>gorus+8||(kure.center.set(t.x,3,t.z),kure.radius=5+u*.16,!kus&&koni&&u>14&&!koni.intersectsSphere(kure))||(kus?agacKoy(c,t.x,
-t.z,t.don,o,Math.hypot(u,kam.y),AGAC_KUS):agacKoy(c,t.x,t.z,t.don,o,u)))continue;const k=o*1.25;c.bicim==="palmiye"?(yaz(sade.govde,t.x,0,t.z,.8*k,5.4*k,.8*k,"#9A7A55"),yaz(sade.palmiye,t.x,4.1*k,t.z,
-2.3*k,1.5*k,2.3*k,c.renk,t.don)):c.bicim==="koni"?(yaz(sade.govde,t.x,0,t.z,.75*k,1.3*k,.75*k,"#5B4634"),yaz(sade.koni,t.x,.75*k,t.z,1.05*k,2.3*k,1.05*k,c.renk,t.don)):(yaz(sade.govde,t.x,0,t.z,k,2.5*
-k,k,"#6F5238"),yaz(sade.yuvarlak,t.x,2*k,t.z,2.05*k,1.65*k,2.05*k,c.renk,t.don))}}}function basla(){for(const h of havuzlar.values())h.n=0}function bitir(){for(const h of havuzlar.values())for(const p of h.
+yon),s3.set(sx,sy,sz))),im.setColorAt(im.count++,renk.set(c))};function agacCiz(kam,koni,kus,gorus,olcu=u=>u){if(sade){for(const im of Object.values(sade))im.count=0;for(const t of agaclar){if(!kus&&engeller.
+has(t))continue;const c=t.cins,o=t.olcek,u=Math.hypot(t.x-kam.x,t.z-kam.z);if(u>gorus+8||(kure.center.set(t.x,3,t.z),kure.radius=5+u*.16,!kus&&koni&&u>14&&!koni.intersectsSphere(kure))||(kus?agacKoy(c,
+t.x,t.z,t.don,o,Math.hypot(u,kam.y),AGAC_KUS):agacKoy(c,t.x,t.z,t.don,o,olcu(u))))continue;const k=o*1.25;c.bicim==="palmiye"?(yaz(sade.govde,t.x,0,t.z,.8*k,5.4*k,.8*k,"#9A7A55"),yaz(sade.palmiye,t.x,
+4.1*k,t.z,2.3*k,1.5*k,2.3*k,c.renk,t.don)):c.bicim==="koni"?(yaz(sade.govde,t.x,0,t.z,.75*k,1.3*k,.75*k,"#5B4634"),yaz(sade.koni,t.x,.75*k,t.z,1.05*k,2.3*k,1.05*k,c.renk,t.don)):(yaz(sade.govde,t.x,0,
+t.z,k,2.5*k,k,"#6F5238"),yaz(sade.yuvarlak,t.x,2*k,t.z,2.05*k,1.65*k,2.05*k,c.renk,t.don))}}}function basla(){for(const h of havuzlar.values())h.n=0}function bitir(){for(const h of havuzlar.values())for(const p of h.
 parcalar)p.im.count=h.n,p.im.visible=h.n>0,p.im.instanceMatrix.needsUpdate=!0;if(sade)for(const im of Object.values(sade))im.visible=im.count>0,im.instanceMatrix.needsUpdate=im.instanceColor.needsUpdate=
-!0}return{basla,koy,agacKoy,agacKur,agacCiz,engel,bitir}}Parcalar.tamam("uc_94p_sehir_esya3b","2026-12-24-2e3f1c6c-853f431b");
+!0}return{basla,koy,agacKoy,agacKur,agacCiz,engel,bitir}}Parcalar.tamam("uc_94p_sehir_esya3b","2026-12-24-0ed6ed75-12ef17c4");

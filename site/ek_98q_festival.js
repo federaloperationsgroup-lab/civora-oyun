@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-2e3f1c6c-853f431b (ek_98q_festival.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-0ed6ed75-12ef17c4 (ek_98q_festival.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/festival",{async ac(kap){let fv=null,sezon=null,kapandi=!1,durdur=()=>{},secili=FestivalHedef.al()?.basvuru??null;const salon=KonserSalonu.ac();salon.dinle("sec",(ad,id)=>{if(ad===
 "kisi"){id&&profilAc(id,()=>tazele());return}if(ad==="ekran"){const e=gosterilen();e&&festivalBasvuruKartiAc(e,fv,()=>tazele())}});const ben=()=>Durum.v.ozet?.character??{};let bekleyen=null;const yakinda=()=>{
 clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||tazele()},600)};async function yukle(){fv=await Sunucu.cagir("festival_view",{p_season:sezon}),secili&&!festivalListe(fv).some(e=>e.entry_id===
@@ -97,4 +97,4 @@ Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Sunucu.Canli.dinle("
 yakinda()}),b3=Durum.dinle("olay",({olay})=>{/^(festival\.|travel\.arrived)/.test(olay)&&yakinda()});let kanalBirak=null;const kanal=fv?.mine?.band_id??null;kanal&&(kanalBirak=Sunucu.Canli.dinle("band\
 :"+kanal,olay=>{olay==="band.festival"&&yakinda()}));const saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4),sarki=setInterval(()=>{!document.hidden&&fv?.now_on_stage&&
 salon.yaz({c:sahneKonseri(),sehir:sehirVerisi()})},15e3);return()=>{kapandi=!0,durdur(),b1(),b2(),b3(),kanalBirak?.(),clearInterval(saat),clearInterval(sarki),clearTimeout(bekleyen),salon.kapat(),TamSahne.
-birak(kap)}}}),Parcalar.tamam("ek_98q_festival","2026-12-24-2e3f1c6c-853f431b");
+birak(kap)}}}),Parcalar.tamam("ek_98q_festival","2026-12-24-0ed6ed75-12ef17c4");
