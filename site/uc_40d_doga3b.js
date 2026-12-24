@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-4e0b4ef5-50c6e9ab (uc_40d_doga3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-2e3f1c6c-853f431b (uc_40d_doga3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DOGA_GOK=[{ust:"#3A7FC2",orta:"#86BFE8",ufuk:"#E9F1E6",bulut:"#FFFFFF",uzak:"#93B4C4",yakin:"#86AC80",hat:"#6C935C",gunes:"#FFF3D2"},{ust:"#3B3F7A",orta:"#BE7189",ufuk:"#FFBB7C",bulut:"#FFCDA8",
 uzak:"#93748C",yakin:"#77705F",hat:"#50583F",gunes:"#FFC27A"},{ust:"#070D20",orta:"#14203F",ufuk:"#2E3E66",bulut:"#31426A",uzak:"#223053",yakin:"#1B2A40",hat:"#13202C",gunes:"#DCE6FF"}],DOGA_ISIK=[{gok:"\
 #D6E8FF",yer:"#75804F",yari:1.7,gunes:"#FFF0D2",guc:2.9},{gok:"#F2BFA6",yer:"#5A5240",yari:1.25,gunes:"#FFB36B",guc:2.1},{gok:"#8FA5DC",yer:"#2E3848",yari:1.25,gunes:"#BFD0FF",guc:.95}],dogaKarisim=gece=>{
@@ -140,4 +140,4 @@ Color("#E9F1E6"),sahne.fog=new THREE.Fog("#E9F1E6",...sis),{...d,saat(gece,pay=1
 copy(i.gok),yari.groundColor.copy(i.yer),yari.intensity=i.yari*yariPay*pay,gunes.color.copy(i.gunes),gunes.intensity=i.guc*gunesPay*pay}}}function dogaAgaclari(tohum,{ic=8,dis=20,adet=22,turler=["cina\
 r","ihlamur","cam","cinar"],olcek=[.5,.85],en=1.15,on=1.5,bos=null}={}){const r=rastgele(tohum),l=[];for(let i=0;i<adet;i++){const a=-Math.PI*1.04+(i+r()*.8)/adet*Math.PI*1.08,u=ic+(dis-ic)*Math.pow(r(),
 1.5),x=Math.cos(a)*u*en,z=Math.min(on,Math.sin(a)*u*.85);bos?.(x,z)||l.push({x,z,tur:turler[Math.floor(r()*turler.length)],olcek:olcek[0]+r()*(olcek[1]-olcek[0]),yon:r()*6.28})}return l}Parcalar.tamam(
-"uc_40d_doga3b","2026-12-24-4e0b4ef5-50c6e9ab");
+"uc_40d_doga3b","2026-12-24-2e3f1c6c-853f431b");
