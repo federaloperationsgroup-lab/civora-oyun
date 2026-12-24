@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-6b7a6306-a55432e1 (uc_94m_sehir_cephe3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-e88ac8c9-149bb008 (uc_94m_sehir_cephe3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirCepheCiz(b,ekle,u,az,kus){const w=b.gx,d=b.gz,h=b.yuk,z=d/2,tur=b.cephe||b.cesit,sanayi=["atolye","depo","fabrika","tarla","maden"].includes(tur),han=tur==="is_hani",pazar=tur==="carsi"||
 tur==="kapali_carsi",dukkan=pazar||han||!!b.cephe||tur==="apartman_dukkanli",ince=!kus&&u<(az?27:49),orta=u<(az?58:105),kirik="#FFF1D5",kiremit=b.catiRenk,metal="#344B56",golge="#584338",boya={kahvehane:"\
 #157269",kulup:"#673F68",otel:"#9B3742",studyo:"#2D5C7F",kapali_carsi:"#277363",is_hani:"#32465A",maden:"#725447",tarla:"#92723C",depo:"#536775",fabrika:"#AC5540",atolye:"#447972"}[tur]??["#B94936","#\
@@ -23,4 +23,4 @@ DE574D","tac")}}}for(let i=0;i<n*4;i++)ekle((i+.5)*adim/4-w/2,2.65,z+.56,adim/4,
 (w/2-1.25);ekle(x,2.15,z+.32,.2,.38,.25,"#FFA450","cam"),ekle(x,2.53,z+.32,.35,.07,.36,metal),tur==="kahvehane"?(ekle(x,0,z+1.27,.21,.8,.23,metal),ekle(x,.76,z+1.27,.87,.11,.82,"#A8663B"),ekle(x-i*.77,
 0,z+1.3,.41,.52,.41,boya)):tur==="studyo"&&ekle(x,3.15,z+.18,1.02,.97,.29,"#F9BA54","tac")}if(tur==="kapali_carsi"||tur==="otel"||tur==="kulup"){for(const i of[-1,1])ekle(i*1.63,0,z+.63,.28,3.1,.31,kirik),
 ekle(i*1.63,2,z+.91,.29,.72,.27,"#F9CC67","cam");ekle(0,2.95,z+.65,3.92,.36,1.47,boya),ekle(0,3.28,z+.65,3.8,.79,1.33,"#DF9A4B","kiremit")}}}function sehirCatiKur(THREE){const g=new THREE.ConeGeometry(
-Math.SQRT1_2,1,4).rotateY(Math.PI/4).translate(0,.5,0).toNonIndexed();return g.computeVertexNormals(),g}Parcalar.tamam("uc_94m_sehir_cephe3b","2026-12-24-6b7a6306-a55432e1");
+Math.SQRT1_2,1,4).rotateY(Math.PI/4).translate(0,.5,0).toNonIndexed();return g.computeVertexNormals(),g}Parcalar.tamam("uc_94m_sehir_cephe3b","2026-12-24-e88ac8c9-149bb008");

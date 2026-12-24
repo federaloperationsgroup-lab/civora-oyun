@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-6b7a6306-a55432e1 (ek_26_pazar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-e88ac8c9-149bb008 (ek_26_pazar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/pazar",{async ac(kap){let secili="erzak@1",yalnizBurada=!1;try{secili=sessionStorage.getItem("civora.pazar")||"erzak@1",yalnizBurada=sessionStorage.getItem("civora.pazar.burada")===
 "1"}catch{}PAZAR_URUNLER.includes(secili)||(secili="erzak@1");let kaynak="",satisHatasi=null,satisTaslak=null;const taslakOku=f=>({varlik:f.elements.namedItem("varlik")?.value??"",miktar:f.elements.namedItem(
 "miktar")?.value??"1",fiyat:f.elements.namedItem("fiyat")?.value??""});try{kaynak=sessionStorage.getItem("civora.pazar.kaynak")||"",sessionStorage.removeItem("civora.pazar.kaynak")}catch{}let ozetler=[],
@@ -305,4 +305,4 @@ teklifSaat=setTimeout(teklifYaz,250)})}async function tazele(){try{await yukle()
 test(olay)&&tazele()}),b2=Durum.dinle("bayat",()=>tazele()),b3=Durum.dinle("olay",async({olay})=>{const butik=/^(boutique\.|hobby\.completed|garment\.gift)/.test(olay),magaza=/^(store\.|medal\.)/.test(
 olay);!butik&&!magaza||(await ozetYukle({butik,magaza}),ciz())}),nabizZaman=setInterval(async()=>{if(document.visibilityState!=="visible")return;const[oz,nb,sh]=await Promise.all([Sunucu.cagir("market\
 _overview").catch(()=>null),Sunucu.cagir("market_pulse").catch(()=>null),Sunucu.cagir("city_pulse").catch(()=>null)]);oz&&(ozetler=oz),nb&&(nabiz=nb),sh&&(sehir=sh),carsiYaz()},6e4);return()=>{b1(),b2(),
-b3(),clearInterval(nabizZaman),removeEventListener("resize",boyutDinle),carsi.kapat()}}}),Parcalar.tamam("ek_26_pazar","2026-12-24-6b7a6306-a55432e1");
+b3(),clearInterval(nabizZaman),removeEventListener("resize",boyutDinle),carsi.kapat()}}}),Parcalar.tamam("ek_26_pazar","2026-12-24-e88ac8c9-149bb008");
