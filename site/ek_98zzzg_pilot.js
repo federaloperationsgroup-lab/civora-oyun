@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-2b0388b5-ffdd68c2 (ek_98zzzg_pilot.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-b5d95104-4f16cd0f (ek_98zzzg_pilot.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/pilot",{async ac(kap){let p;try{p=await Sunucu.cagir("pilot_info")}catch(e){kap.innerHTML=`<div class="sayfa sayfa-dar"><div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(
 hataMetni(e))}</span></div></div>`;return}const gunler=Number(p.days??14),gun=p.day==null?null:Number(p.day),TAKVIM={start:\u00E7("A\xE7\u0131l\u0131\u015F: kay\u0131t, karakter ve tatbikatla temel e\u011Fitim. \u0130ki \xFClke a\xE7\u0131l\u0131r; \
 Kurucu Meclis'in takvimi ba\u015Flar."),economy:\u00E7("\xDCretim, i\u015F, pazar ve e\u011Fitim; parti kurma ve adayl\u0131k."),government:\u00E7("\u0130lk meclis ve ba\u015Fkan g\xF6reve ba\u015Flar; sava\u015F yetkisi oy\
@@ -60,4 +60,4 @@ div>
           <a class="dugme ikincil kucuk-d" href="gizlilik.html" target="_blank" rel="noopener">${ikon("shield-check")}${\u00E7("Gizlilik metni")}</a>
         </section>
       </div></div>`;for(const b of kap.querySelectorAll("[data-pilot-git]"))b.onclick=()=>Kabuk.git(b.dataset.pilotGit);$("#pilot-sorun",kap).onclick=()=>GeriBildirim.ac({ekran:"hayat/pilot"})}}),Parcalar.
-tamam("ek_98zzzg_pilot","2026-12-24-2b0388b5-ffdd68c2");
+tamam("ek_98zzzg_pilot","2026-12-24-b5d95104-4f16cd0f");

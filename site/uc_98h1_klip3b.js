@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-2b0388b5-ffdd68c2 (uc_98h1_klip3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-b5d95104-4f16cd0f (uc_98h1_klip3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function klipGokKubbe(THREE,renkler,yildiz=0,gunes=null){const c=document.createElement("canvas");c.width=1024,c.height=512;const g=c.getContext("2d"),k=g.createLinearGradient(0,0,0,512);renkler.forEach(
 ([p,r2])=>k.addColorStop(p,r2)),g.fillStyle=k,g.fillRect(0,0,1024,512);const r=rastgele(77);for(let i=0;i<yildiz;i++){const y=r()**1.4*235,b=.35+r()*.65;g.fillStyle=`rgba(255,255,255,${b.toFixed(2)})`;
 const q=r()<.08?1.7:.9;g.fillRect(r()*1024,y,q,q)}if(gunes){const[x,y,R,ic,dis]=gunes,h=g.createRadialGradient(x,y,R*.6,x,y,R*6);h.addColorStop(0,dis),h.addColorStop(1,"rgba(255,190,120,0)"),g.fillStyle=
@@ -157,4 +157,4 @@ const[x,z]=K(r);return{f,p:[x+dx+kx*e,Y+dy,z+dz*(1-.1*e)],h:[x+hx,Y+hy,z+.05]}};
 return{...yak("ritim",.5,1.6,dik?1.3:1.2,.78,dik?56:48,-.85)};case"alcak":return{f:dik?60:48,p:[-.85+.6*e,Y+.24,s.zOn+.75],h:[.15,Y+1.02,zc-.2]};case"arkadan":return{f:dik?62:46,p:[dik?.6-.3*e:1.3-.7*
 e,Y+(y.ic?2.05:1.85),s.zArka+(dik?.55:.42)],h:[dik?-.5:-.55,Y+(y.ic?.05:.5),s.zOn+(y.ic?1.4:1.7)]};case"halktan":return{f:dik?50:36,p:[.75-1.2*e,yuksek?1.75:1.62,s.zOn+4*gen],h:[0,Y+(yuksek?.75:.85),zc]};case"\
 ust":return{f:dik?54:42,p:[2.3-1.7*e,Y+3.3-1*e,s.zOn+3.7*gen],h:[0,Y+.6,zc]};default:return{f:dik?54:40,p:[-.6+.8*e,Y+(yuksek?.9:1.55),s.zOn+(dik?5:4.7)*gen-1*e],h:[0,Y+(dik?1.05:.95),zc]}}}Parcalar.tamam(
-"uc_98h1_klip3b","2026-12-24-2b0388b5-ffdd68c2");
+"uc_98h1_klip3b","2026-12-24-b5d95104-4f16cd0f");
