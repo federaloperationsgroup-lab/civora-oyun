@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-54504680-72426907 (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-bbe4680c-6e8f0ff2 (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/futbol",{async ac(kap){let v=null,mac=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,izlenen=futbolIzlenecek;futbolIzlenecek=null;let sonCanli=0,sonGenel=0,yoklamaZaman=null,sonEvre=null;
 const saha=HaliSaha.ac(),spiker=MacSpikeri.ac("futbol-spiker"),ben=()=>Durum.v.ozet?.character??{},R=()=>futbolKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.
 scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="ben"){git("#futbol-ben");return}git("#futbol-macim")});
@@ -363,4 +363,4 @@ x>150&&x<bekle&&(bekle=x)}const Z=futbolZaman();for(const x of[-el+300,Z.yari-el
 hidden){sonrakiYoklama();return}const evre=mac?.phase;canli?(await canliYukle(),mac?.phase!==evre||mac?.phase==="finished"||Date.now()-sonGenel>3e4?(await yukle(),!kapandi&&!mesgul&&!document.querySelector(
 ".perde")&&ciz()):canliCiz()):(await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()),sonEvre=mac?.phase??null,sonrakiYoklama()},Math.max(150,bekle))}if(await yukle(),!kap.isConnected)
 return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{/^football\./.test(olay)&&tazele().then(()=>sonrakiYoklama())});return()=>{kapandi=!0,b1(),clearTimeout(yoklamaZaman),
-kararKapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-24-54504680-72426907");
+kararKapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-24-bbe4680c-6e8f0ff2");

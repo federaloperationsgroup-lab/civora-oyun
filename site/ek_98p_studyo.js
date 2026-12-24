@@ -1,9 +1,16 @@
-// Civora istemcisi 2026-12-24-54504680-72426907 (ek_98p_studyo.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
-"use strict";Kabuk.kaydet("sehir/studyo",{async ac(kap){let v=null,m=null,kapandi=!1,durdur=()=>{};const sahne=StudyoSahnesi.ac();sahne.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}if(ad===
-"ep"){id&&epKartiAc(id,()=>tazele());return}const el=$({masa:"#studyo-kayitta",levha:"#studyo-son"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"}),el.classList.
-remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||
-tazele()},500)};let kanal=null,kanalBirak=null;async function yukle(){v=await Sunucu.cagir("studio_view",{p_region:null});const id=v?.my_band?.band_id??null;id!==kanal&&(kanalBirak?.(),kanalBirak=null,
-kanal=id,id&&(kanalBirak=Sunucu.Canli.dinle("band:"+id,olay=>{/^band\.(recording|ep)/.test(olay)&&yakinda()})))}async function muzikYukle(){return m=await Sunucu.cagir("music_overview"),m}function kayittaHtml(){
+// Civora istemcisi 2026-12-24-bbe4680c-6e8f0ff2 (ek_98p_studyo.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";Kabuk.kaydet("sehir/studyo",{async ac(kap){let v=null,m=null,kapandi=!1,durdur=()=>{},masa=null,klipS=null;const sahne=StudyoSahnesi.ac();sahne.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&profilAc(id,()=>tazele());
+return}if(ad==="ep"){id&&epKartiAc(id,()=>tazele());return}const el=$({masa:"#studyo-kayitta",levha:"#studyo-son"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"\
+start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=
+setTimeout(()=>{kapandi||tazele()},500)};let kanal=null,kanalBirak=null;async function yukle(){v=await Sunucu.cagir("studio_view",{p_region:null});const id=v?.my_band?.band_id??null;id!==kanal&&(kanalBirak?.(),
+kanalBirak=null,kanal=id,id&&(kanalBirak=Sunucu.Canli.dinle("band:"+id,olay=>{/^band\.(recording|ep)/.test(olay)&&yakinda()})))}async function muzikYukle(){return m=await Sunucu.cagir("music_overview"),
+m}async function masaAc(ilk={}){if(!studyoKurali()||masa||kapandi)return;let desk;try{desk=await Sunucu.cagir("studio_desk")}catch(e){tost(hataMetni(e),"circle-alert");return}kapandi||masa||(klipS=KlipSahnesi.
+ac(),masa=StudyoMasa.kur({desk,ilk,sahne:klipS,vazgec:masaKapat}),ciz(),masa.surdur(0))}function masaKapat(){masa?.kapat(),klipS?.kapat(),masa=klipS=null,kapandi||tazele()}const masaHtml=()=>studyoKurali()?
+`<section class="kart studyo-masa-kart" id="studyo-masa-kart"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Masa")}</p><h2 class="b2">${\u00E7("\u015Eark\u0131n\u0131 d\xFCzenle, klibini \xE7ek")}\
+</h2></div><span class="ik-kutu">${ikon("clapperboard")}</span></div>
+        <p class="kucuk">${v.my_band?\u00E7("Davulu, gitar\u0131, klavyeyi ve soloyu se\xE7; \u015Fark\u0131n her yerde \xF6yle \xE7alar. Grubunun klibini video olarak g\xF6nder."):\u00E7("Grubun yoks\
+a deneme \u015Fark\u0131s\u0131yla oyna; kendi karakterinle klip \xE7ekip g\xF6nder.")}</p>
+        <div class="satir" style="margin-top:10px"><button class="dugme altin" type="button" data-studyo-masa>${ikon("sliders-horizontal")}${\u00E7("Masaya ge\xE7")}</button></div></section>`:"";function kayittaHtml(){
 const hepsi=v.recording_now??[],benId=ben().id,l=[...hepsi.filter(k=>k.character_id===benId),...hepsi.filter(k=>k.character_id!==benId)].slice(0,20);return`<section class="kart" id="studyo-kayitta"><d\
 iv class="kart-bas"><div><p class="ust-yazi">${\u00E7("Kabin")}</p>
           <h2 class="b2">${hepsi.length?\u00E7("{n} ki\u015Fi kay\u0131tta",{n:hepsi.length}):\u00E7("Kabin bo\u015F")}</h2></div><span class="ik-kutu">${ikon("mic")}</span></div>
@@ -58,8 +65,10 @@ length?\u00E7("{n} kay\u0131t",{n:l.length}):\u00E7("Hen\xFCz kay\u0131t yok")}<
         ${l.length?`<div class="liste">${l.map(k=>`<div class="liste-satir"><span class="liste-ikon">${muzikAfis({genre:k.genre})}</span>
             <div><span class="tur"><button class="baglanti" type="button" data-grup-ac="${esc(k.band_id)}">${esc(k.band_name??"")}</button> \xB7 ${\u00E7("kay\u0131t kalitesi {q}",{q:Number(k.quality??
 0)})} \xB7 ${esc(zamanOnce(k.done_at))}</span><b>${esc(k.title)}</b></div>
-            ${muzikDinle({song_id:k.song_id,...k.play})}</div>`).join("")}</div>`:`<p class="bos">${\u00E7("\u0130lk kayd\u0131 yapan grup burada g\xF6r\xFCn\xFCr.")}</p>`}</section>`}function ciz(){durdur(),
-kap.innerHTML=`<div class="sayfa">
+            ${muzikDinle({song_id:k.song_id,...k.play})}</div>`).join("")}</div>`:`<p class="bos">${\u00E7("\u0130lk kayd\u0131 yapan grup burada g\xF6r\xFCn\xFCr.")}</p>`}</section>`}function ciz(){if(durdur(),
+masa){if($("#studyo-masa",kap))return;kap.innerHTML=`<div class="sayfa"><div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("\u015Eehrim \xB7 St\xFCdyo")}</p><h1 class="b1">${\u00E7("St\xFCdyonun ma\
+sas\u0131")}</h1></div></div><div id="klip-yer"></div>${masa.html()}</div>`,$("#klip-yer",kap).replaceWith(klipS.el),TamSahne.kur(kap,klipS.el);{const el=$("#studyo-masa",kap);klipS.el.closest(".sayfa").
+append(el),$(".tam-sahne-paneller",kap)?.remove(),TamSahne.mercek(kap,klipS.el,el)}masa.bagla(kap),masa.sahneYaz(),durdur=()=>{};return}kap.innerHTML=`<div class="sayfa">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("\u015Eehrim \xB7 St\xFCdyo")}</p>
           <h1 class="b1">${\u00E7("Kay\u0131t st\xFCdyosu \xB7 {sehir}",{sehir:esc(v.region_id?bolgeAdi(v.region_id):v.region_name??"")})}</h1>
           <p class="aciklama">${\u00E7("Gruplar \u015Fark\u0131lar\u0131n\u0131 burada kaydeder; kay\u0131tl\u0131 \u015Fark\u0131lardan EP yay\u0131mlan\u0131r, oyuncular al\u0131r ve dinler.")}</p><\
@@ -69,14 +78,15 @@ kap.innerHTML=`<div class="sayfa">
 n bo\u015F")}</span></div></div>
         <div id="studyo-sahne-yer"></div>
         <div class="izgara iki">
-          <div class="yigin">${kayittaHtml()}${sonHtml()}</div>
+          <div class="yigin">${masaHtml()}${kayittaHtml()}${sonHtml()}</div>
           <div class="yigin">${grubumHtml()}${studyolarHtml()}${duvarHtml()}</div>
         </div></div>`;const yer=$("#studyo-sahne-yer",kap);yer&&(yer.replaceWith(sahne.el),sahne.yaz({s:v,ben:ben().id}),TamSahne.kur(kap,sahne.el)),bagla(),durdur=geriSay(kap,()=>setTimeout(()=>{kapandi||
 tazele()},1500))}function bagla(){meydanaDonBagla(kap),epBagla(kap,()=>tazele());for(const b of $$("[data-profil]",kap))b.onclick=()=>profilAc(b.dataset.profil,()=>tazele());for(const b of $$("[data-g\
 it]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);for(const b of $$("[data-grup-ac]",kap))b.onclick=()=>muzikKartiAc(b.dataset.grupAc);for(const b of $$("[data-mekan-git]",kap))b.onclick=()=>MekanYolu.
-git(b.dataset.mekanGit);for(const b of $$("[data-mekan-yonet]",kap))b.onclick=()=>mekanimGit(b.dataset.mekanYonet);for(const b of $$("[data-kayit-yap]",kap))b.onclick=async()=>{b.disabled=!0;try{const mo=await muzikYukle();
-if(!mo?.band){tost(\u00E7("Bir grubun \xFCyesi de\u011Filsin."),"circle-alert");return}kayitYap(mo.band,mo,{...mo.rule??{},studio:mo.studio_rule??{},ep:mo.ep_rule??{}},b.dataset.kayitYap,()=>tazele())}catch(e){
-tost(hataMetni(e),"circle-alert")}finally{b.disabled=!1}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),
-await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^travel\.arrived/.test(olay)&&yakinda()}),b2=Sunucu.Canli.dinle("public:city",(olay,yuk)=>{olay==="city.ep"&&yuk?.data?.region_id===v?.region_id&&
-yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,durdur(),b1(),b2(),kanalBirak?.(),clearInterval(saat),clearTimeout(bekleyen),
-sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98p_studyo","2026-12-24-54504680-72426907");
+git(b.dataset.mekanGit);for(const b of $$("[data-mekan-yonet]",kap))b.onclick=()=>mekanimGit(b.dataset.mekanYonet);for(const b of $$("[data-studyo-masa]",kap))b.onclick=()=>{b.disabled=!0,masaAc().finally(
+()=>{b.disabled=!1})};for(const b of $$("[data-kayit-yap]",kap))b.onclick=async()=>{b.disabled=!0;try{const mo=await muzikYukle();if(!mo?.band){tost(\u00E7("Bir grubun \xFCyesi de\u011Filsin."),"circl\
+e-alert");return}kayitYap(mo.band,mo,{...mo.rule??{},studio:mo.studio_rule??{},ep:mo.ep_rule??{}},b.dataset.kayitYap,()=>tazele())}catch(e){tost(hataMetni(e),"circle-alert")}finally{b.disabled=!1}}}const tazele=tazeleyici(
+async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();{const is=StudyoMasa.istek();is&&masaAc(is)}const b1=Durum.
+dinle("olay",({olay})=>{/^travel\.arrived/.test(olay)&&yakinda()}),b2=Sunucu.Canli.dinle("public:city",(olay,yuk)=>{olay==="city.ep"&&yuk?.data?.region_id===v?.region_id&&yakinda()}),saat=setInterval(
+()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,durdur(),b1(),b2(),kanalBirak?.(),clearInterval(saat),clearTimeout(bekleyen),masa?.kapat(),klipS?.kapat(),
+sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98p_studyo","2026-12-24-bbe4680c-6e8f0ff2");

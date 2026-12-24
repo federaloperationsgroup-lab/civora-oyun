@@ -9302,6 +9302,7 @@ select.gz-dugme { max-width: 220px; font-family: inherit; }
   color: var(--op-yazi); font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1.2; text-align: left; cursor: pointer; }
 .af-cip .ik { width: 18px; height: 18px; flex: none; }
 .af-cip .af-tamam { color: #8FD3A6; }
+.af-sablonlar { flex-wrap: wrap; overflow: visible; }
 .af-sira .af-cip span { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .af-cip[aria-checked="true"] { background: var(--op-altin); border-color: #FFE7A6; color: #2B1E05; }
 .af-cip[aria-checked="true"] .af-tamam { color: #1F5B35; }
@@ -9447,6 +9448,7 @@ body:has(.ks-ortu) .tostlar.tostlar { top: calc(env(safe-area-inset-top, 0px) + 
 .magaza-paket { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 14px; border: 1px solid var(--cizgi-2); border-radius: var(--r-m); background: linear-gradient(120deg, rgba(92, 61, 122, 0.12), transparent 60%), var(--kagit); }
 .magaza-paket + .magaza-paket { margin-top: 12px; }
 .magaza-paket-resimler { display: flex; flex: none; gap: 8px; }
+.magaza-paket[data-paket="paket_afis"] .magaza-paket-resimler i { width: 104px; aspect-ratio: 4 / 5; }
 .magaza-paket-resimler i { display: block; width: 86px; aspect-ratio: 9 / 16; border-radius: 12px; background: linear-gradient(160deg, #5C3D7A, #2A1B3A) center / cover; box-shadow: var(--golge-1); }
 .magaza-paket-bilgi { flex: 1 1 240px; min-width: 0; display: grid; gap: 8px; }
 .magaza-paket-bilgi > * { margin: 0; }
@@ -9481,6 +9483,45 @@ body:has(.ks-ortu) .tostlar.tostlar { top: calc(env(safe-area-inset-top, 0px) + 
   body.yer-modu .miting-sahne .miting-soz { left: calc(max(14px, env(safe-area-inset-left, 0px)) + 64px); right: calc(var(--yer-panel) + max(12px, env(safe-area-inset-right, 0px)) + 34px); }
 }
 @media (prefers-reduced-motion: reduce) { .miting-soz-gir { animation: none; } }
+
+/* ---------- Stüdyonun masası (D-413): sahnenin altında şarkının çizelgesi, masada çal düğmesi, düzey ve ölçer ---------- */
+.klip-cizelge { position: absolute; z-index: 3; left: 14px; right: 14px; bottom: 14px; height: 44px; display: flex; gap: 3px; }
+.klip-cizelge button { min-width: 0; display: flex; align-items: flex-end; padding: 0 0 4px; border: 0; background: none; color: #FFF6E3; font: inherit; font-size: 0.78125rem; font-weight: 700; line-height: 1; cursor: pointer; position: relative; }
+.klip-cizelge button::after { content: ""; position: absolute; inset: auto 0 0; height: 24px; border-radius: 7px; background: rgba(16, 12, 8, 0.66); border: 1px solid rgba(255, 236, 210, 0.2); box-sizing: border-box; }
+.klip-cizelge button.simdi::after { background: rgba(245, 197, 83, 0.34); border-color: var(--op-altin); }
+.klip-cizelge button span { position: relative; z-index: 1; padding: 0 7px 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) { .klip-cizelge button span { visibility: hidden; } .klip-cizelge button.simdi span { visibility: visible; overflow: visible; } }   /* dar telefonda yalnız çalan bölümün adı */
+.klip-cizelge > i { position: absolute; z-index: 2; bottom: -3px; width: 3px; height: 30px; margin-inline-start: -1.5px; border-radius: 2px; background: #FFF6E3; box-shadow: 0 0 0 1px rgba(16, 12, 8, 0.6); pointer-events: none; }
+.klip-cizelge button:focus-visible { outline: 3px solid var(--op-altin); outline-offset: 2px; border-radius: 8px; }
+.studyo-masa .miting-masa-ust { gap: 10px; }
+.st-cal { flex: none; width: 44px; height: 44px; margin: -4px 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--op-altin); color: #2B1E05; cursor: pointer; }
+.st-cal .ik { width: 20px; height: 20px; }
+.st-cal.bekliyor { animation: st-bekle 1s ease-in-out infinite alternate; }
+@keyframes st-bekle { to { opacity: 0.55; } }
+.st-sarki { flex: 1 1 auto; min-width: 0; min-height: 44px; margin: -4px 0; padding: 0; display: grid; align-content: center; gap: 3px; border: 0; background: none; color: var(--op-yazi); font: inherit; text-align: start; cursor: pointer; }
+.st-sarki:disabled { cursor: default; }
+.st-sarki b { font-family: var(--f-baslik); font-size: 1.1875rem; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-sarki:not(:disabled) b::after { content: " ▾"; color: var(--op-altin); font-size: 0.9375rem; }
+.st-sarki small { font-size: 0.78125rem; line-height: 1.1; color: var(--op-yazi-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.studyo-masa .af-cip { padding-inline: 11px; gap: 7px; font-size: 0.875rem; }
+.st-duzey { flex: none; display: grid; gap: 4px; }
+.st-duzey-secim { display: flex; gap: 2px; padding: 2px; border-radius: 12px; background: rgba(20, 12, 6, 0.42); }
+.st-duzey-secim button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--op-yazi-2); cursor: pointer; position: relative; }
+.st-duzey-secim button .ik { width: 19px; height: 19px; }
+.st-duzey-secim button[aria-checked="true"] { background: var(--op-altin); color: #2B1E05; }
+.st-olcer { display: block; height: 5px; border-radius: 3px; overflow: hidden; background: rgba(20, 12, 6, 0.5); }
+.st-olcer b { display: block; width: 100%; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #4FB286 0 60%, #F5C553 60% 85%, #E4573D 85%); }
+[dir="rtl"] .st-olcer b { transform-origin: 100% 50%; }
+.st-ezgi { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.st-ezgi .dugme { min-height: 44px; background: rgba(255, 240, 220, 0.08); border-color: rgba(245, 197, 83, 0.6); color: var(--op-yazi); }
+.st-ezgi span { font-size: 0.875rem; font-weight: 700; color: var(--op-yazi-2); }
+.st-aciklama { margin: 0; color: var(--op-yazi-2); }
+.studyo-masa .st-not { flex: 1 1 140px; min-width: 0; }
+.st-sarkilar .liste-satir { width: 100%; text-align: start; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--cizgi); cursor: pointer; }
+.st-sarkilar .liste-satir:last-child { border-bottom: 0; }
+.st-sarkilar .liste-satir[aria-pressed="true"] { background: var(--yuzey-2, rgba(20, 80, 60, 0.08)); }
+@media (orientation: landscape) { body.yer-modu .klip-cizelge { left: calc(max(14px, env(safe-area-inset-left, 0px)) + 64px); right: calc(var(--yer-panel) + max(12px, env(safe-area-inset-right, 0px)) + 40px); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .st-cal.bekliyor { animation: none; } }
 
 /* Telefonun içindeki eski ekranlar (D-291): dar ekranın kuralları, .tel-eski önekiyle (tools/istemci/tel_dar.ts) */
 .tel-eski .dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -9879,3 +9920,5 @@ body:has(.ks-ortu) .tostlar.tostlar { top: calc(env(safe-area-inset-top, 0px) + 
 .tel-eski .ks-masa { gap: 12px; }
 .tel-eski .ks-kumanda { display: none; }
 .tel-eski .ks-sekmeler button { padding-left: 4px; padding-right: 4px; }
+.tel-eski .klip-cizelge button span { visibility: hidden; }
+.tel-eski .klip-cizelge button.simdi span { visibility: visible; overflow: visible; }
