@@ -1,18 +1,19 @@
-// Civora istemcisi 2026-12-24-bbe4680c-6e8f0ff2 (ek_98r_magaza.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-2b0388b5-ffdd68c2 (ek_98r_magaza.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/magaza",{async ac(kap){let v=null,l=null,tur="cerceve",suzgec="hepsi",hedefUrun=null,hedefPaket=null,kapandi=!1,mesgul=!1;try{const s=JSON.parse(sessionStorage.getItem("civora.maga\
 za")??"null");sessionStorage.removeItem("civora.magaza"),s&&MAGAZA_TURLER.some(([k])=>k===s.tur)&&(tur=s.tur,hedefUrun=typeof s.urun=="string"?s.urun:null),s&&Object.hasOwn(PAKET_RAF,s.paket??"")&&(hedefPaket=
 s.paket)}catch{}async function yukle(){const[s,m]=await Promise.all([Sunucu.cagir("store_view"),Sunucu.cagir("my_look"),Durum.kurallar()]);v=s,l=m,v.pass?.pending>0&&(v=await Sunucu.yap("store_sync"))}
 const urunler=()=>v.products??[],urun=id=>urunler().find(p=>p.id===id)??null,gorunus=()=>l?.look??varsayilanGorunus(l?.name??""),ek=()=>({ulke:l?.country_id,rutbe:l?.rank}),yuvasi=p=>Object.keys(MAGAZA_YUVALAR).
 find(k=>MAGAZA_YUVALAR[k]===p.kind)??null,turu=p=>MAGAZA_TURLER.find(t=>t[1]===p.kind)?.[0]??null,kullanilir=p=>p.owned||p.free,vitrinde=p=>(v.showcase?.products??[]).includes(p.id),onizleme=(p,kucuk=!1)=>{
 const svg=p.kind==="furniture"?EsyaOnizleme.resmi(p):magazaOnizlemeSvg(p);if(svg)return`<span class="magaza-resim${kucuk?" kucuk-o":""}">${svg}</span>`;const y=yuvasi(p),g={...gorunus(),...p.kind==="u\
-niform"?{kiyafet:"uniforma",giysi:null}:{},urunler:{...gorunus().urunler??{},...y?{[y]:p.id}:{}}};return`<span class="avatar magaza-onizleme${kucuk?" kucuk-o":""}">${avatarSvg(l?.name??"",g,ek())}</sp\
-an>`},urunResmi=p=>p.kind!=="furniture"?onizleme(p):`<button type="button" class="magaza-resim magaza-esya-3b" data-esya-onizle="${esc(p.id)}" aria-label="${esc(\u00E7("{ad}: 3B \xF6nizleme",{ad:\u00E7v(
-p.name)}))}">${EsyaOnizleme.resmi(p)}<span class="magaza-3b-rozet" aria-hidden="true">${ikon("rotate-3d")}</span></button>`,giyili=p=>{const y=yuvasi(p);return!!y&&gorunus().urunler?.[y]===p.id},eksikPuan=p=>!p.
-owned&&!p.free&&p.priceHonor!=null&&(v.honor?.balance??0)<p.priceHonor,fiyatYazisi=p=>{if(p.owned)return"";if(p.free)return \u00E7("Herkese a\xE7\u0131k");if(p.priceHonor!=null)return eksikPuan(p)?\u00E7(
-"{n} / {m} \u015Feref puan\u0131",{n:sayi(v.honor?.balance??0),m:sayi(p.priceHonor)}):\u00E7("{n} \u015Feref puan\u0131",{n:p.priceHonor});if(p.id===v.gift?.product)return \u00E7("A\xE7\u0131l\u0131\u015F hediyesi");
-const odul=(v.pass?.rewards??[]).find(r=>r.product===p.id);if(odul)return odul.track==="premium"?\u00E7("Sezon kart\u0131 \xB7 se\xE7kin yol, {n}. seviye",{n:odul.level}):\u00E7("Sezon kart\u0131 \xB7 {n}. se\
-viye",{n:odul.level});const kurucu=(v.founder?.tiers??[]).find(t=>t.products.includes(p.id));return kurucu?\u00E7v(kurucu.name):p.priceTry!=null?v.sales_open?tlYaz(p.priceTry):\u00E7("{tl} (sat\u0131\u015F a\xE7\u0131l\
-\u0131nca)",{tl:tlYaz(p.priceTry)}):\u00E7("Sat\u0131\u015Fta de\u011Fil")};kap.innerHTML=`<div class="sayfa yer-ekran magaza-yer-ekran" id="magaza-ekran">
+niform"?{kiyafet:"uniforma",giysi:null,forma:null,hayran:null}:["color","pattern"].includes(p.kind)?{hayran:null}:{},urunler:{...gorunus().urunler??{},...y?{[y]:p.id}:{}}};return`<span class="avatar m\
+agaza-onizleme${kucuk?" kucuk-o":""}">${avatarSvg(l?.name??"",g,ek())}</span>`},urunResmi=p=>p.kind!=="furniture"?onizleme(p):`<button type="button" class="magaza-resim magaza-esya-3b" data-esya-onizl\
+e="${esc(p.id)}" aria-label="${esc(\u00E7("{ad}: 3B \xF6nizleme",{ad:\u00E7v(p.name)}))}">${EsyaOnizleme.resmi(p)}<span class="magaza-3b-rozet" aria-hidden="true">${ikon("rotate-3d")}</span></button>`,
+giyili=p=>{const y=yuvasi(p);return!!y&&gorunus().urunler?.[y]===p.id},eksikPuan=p=>!p.owned&&!p.free&&p.priceHonor!=null&&(v.honor?.balance??0)<p.priceHonor,fiyatYazisi=p=>{if(p.owned)return"";if(p.free)
+return \u00E7("Herkese a\xE7\u0131k");if(p.priceHonor!=null)return eksikPuan(p)?\u00E7("{n} / {m} \u015Feref puan\u0131",{n:sayi(v.honor?.balance??0),m:sayi(p.priceHonor)}):\u00E7("{n} \u015Feref puan\u0131",
+{n:p.priceHonor});if(p.id===v.gift?.product)return \u00E7("A\xE7\u0131l\u0131\u015F hediyesi");const odul=(v.pass?.rewards??[]).find(r=>r.product===p.id);if(odul)return odul.track==="premium"?\u00E7("\
+Sezon kart\u0131 \xB7 se\xE7kin yol, {n}. seviye",{n:odul.level}):\u00E7("Sezon kart\u0131 \xB7 {n}. seviye",{n:odul.level});const kurucu=(v.founder?.tiers??[]).find(t=>t.products.includes(p.id));return kurucu?
+\u00E7v(kurucu.name):p.priceTry!=null?v.sales_open?tlYaz(p.priceTry):\u00E7("{tl} (sat\u0131\u015F a\xE7\u0131l\u0131nca)",{tl:tlYaz(p.priceTry)}):\u00E7("Sat\u0131\u015Fta de\u011Fil")};kap.innerHTML=
+`<div class="sayfa yer-ekran magaza-yer-ekran" id="magaza-ekran">
       ${typeof yerUstHtml=="function"?yerUstHtml({ust:\u00E7("\xC7ar\u015F\u0131 \xB7 Ma\u011Faza"),ad:\u00E7("G\xF6r\xFCn\xFCm s\xFCsleri"),kapi:"",geriAd:carsidanMi()?\u00E7("\xC7ar\u015F\u0131ya d\xF6n"):
 null}):""}
       <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><h1 class="b1">${\u00E7("Ma\u011Faza")}</h1>
@@ -181,4 +182,4 @@ govde:`<p>${\u00E7("Bedel: {tl}. \xD6deme Google Play \xFCzerinden al\u0131n\u01
 }); \xF6deme do\u011Frulan\u0131nca \xFCr\xFCnler eklenir.",{tl:tlYaz(r.price_try)}),"hourglass")})}]});await yukle(),ciz();const sayac=setInterval(()=>{const n=v?.showcase?.next_at?Date.parse(v.showcase.
 next_at):0;n&&Date.now()>=n&&!mesgul&&!kapandi&&Sunucu.cagir("store_view").then(x=>{v=x,kapandi||ciz()}).catch(()=>{})},6e4),b0=Gorunus.dinle(k=>{if(!kapandi&&l&&k.includes(l.character_id)){const x=Gorunus.
 al(l.character_id);x?.look&&(l={...l,look:x.look},ciz())}}),b1=typeof Ezgi=="object"?Ezgi.dinle(()=>{!kapandi&&tur==="mars"&&katalogCiz()}):()=>{};return()=>{kapandi=!0,b0(),b1(),clearInterval(sayac),
-typeof Ezgi=="object"&&String(Ezgi.calan??"").startsWith("mars:")&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98r_magaza","2026-12-24-bbe4680c-6e8f0ff2");
+typeof Ezgi=="object"&&String(Ezgi.calan??"").startsWith("mars:")&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98r_magaza","2026-12-24-2b0388b5-ffdd68c2");

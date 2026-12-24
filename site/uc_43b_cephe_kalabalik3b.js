@@ -1,13 +1,13 @@
-// Civora istemcisi 2026-12-24-bbe4680c-6e8f0ff2 (uc_43b_cephe_kalabalik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-2b0388b5-ffdd68c2 (uc_43b_cephe_kalabalik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const cepheSekiller=new WeakMap;function cepheSekli(THREE,g){if(cepheSekiller.has(g))return cepheSekiller.get(g);const p=g.parameters,en=g instanceof THREE.SphereGeometry?p.widthSegments:g instanceof THREE.
 TorusGeometry?p.tubularSegments:g instanceof THREE.CapsuleGeometry?g.attributes.position.count/(p.radialSegments+1)-1:0;if(!g.index||en<10||!Number.isInteger(en))return g;const boy=g.attributes.position.
 count/(en+1)-1;if(!Number.isInteger(boy)||boy<6)return g;const adim=(x,n)=>x===n?x:x-x%2,yeni=new Map,dizin=[];function esle(j){const i=adim(Math.floor(j/(en+1)),boy)*(en+1)+adim(j%(en+1),en);return yeni.
 has(i)||yeni.set(i,yeni.size),yeni.get(i)}for(let j=0;j<g.index.count;j+=3){const a=esle(g.index.getX(j)),b=esle(g.index.getX(j+1)),c=esle(g.index.getX(j+2));a!==b&&a!==c&&b!==c&&dizin.push(a,b,c)}const kop=attr=>{
 const array=new Float32Array(yeni.size*3);for(const[i,j]of yeni)array.set(attr.array.subarray(3*i,3*i+3),3*j);return{array,count:yeni.size}},sekil={attributes:{position:kop(g.attributes.position),normal:kop(
 g.attributes.normal)},index:{count:dizin.length,getX:i=>dizin[i]}};return cepheSekiller.set(g,sekil),sekil}function cepheAskerFigur(THREE,kisi,malzeme){const fp=figurParcasi(THREE),gorunus={...kisi.look??
-varsayilanGorunus(kisi.name),kiyafet:"uniforma",giysi:null,forma:null};fp.kur({ad:kisi.name,anahtar:kisi.character_id,gorunus,ulke:kisi.country_id,rutbe:{sira:kisi.rank,sayi:12}}),fp.dinlen();const kemik=[];
-fp.grup.traverseVisible(o=>{o.isMesh&&kemik.push(o)});const kumas=kemik.some(o=>o.material.map)?new THREE.Color(uniformaRenkleri(gorunusUrunleri(gorunus)).kumas):null,geo=new THREE.BufferGeometry,n=kemik.
-reduce((s,o)=>s+cepheSekli(THREE,o.geometry).attributes.position.count,0),konum=new Float32Array(n*3),normal=new Float32Array(n*3),renk=new Float32Array(n*3),sira=new Uint16Array(n*4),agirlik=new Uint8Array(
+varsayilanGorunus(kisi.name),kiyafet:"uniforma",giysi:null,forma:null,hayran:null};fp.kur({ad:kisi.name,anahtar:kisi.character_id,gorunus,ulke:kisi.country_id,rutbe:{sira:kisi.rank,sayi:12}}),fp.dinlen();
+const kemik=[];fp.grup.traverseVisible(o=>{o.isMesh&&kemik.push(o)});const kumas=kemik.some(o=>o.material.map)?new THREE.Color(uniformaRenkleri(gorunusUrunleri(gorunus)).kumas):null,geo=new THREE.BufferGeometry,
+n=kemik.reduce((s,o)=>s+cepheSekli(THREE,o.geometry).attributes.position.count,0),konum=new Float32Array(n*3),normal=new Float32Array(n*3),renk=new Float32Array(n*3),sira=new Uint16Array(n*4),agirlik=new Uint8Array(
 n*4),dizin=[];let bas=0;kemik.forEach((o,i)=>{const g=cepheSekli(THREE,o.geometry),sayi=g.attributes.position.count;konum.set(g.attributes.position.array,bas*3),normal.set(g.attributes.normal.array,bas*
 3);const ton=o.material.map?kumas:o.material.color;for(let j=bas;j<bas+sayi;j++)ton.toArray(renk,j*3),sira[j*4]=i,agirlik[j*4]=1;for(let j=0;j<(g.index?.count??sayi);j++)dizin.push(bas+(g.index?g.index.
 getX(j):j));bas+=sayi});for(const[ad,veri,boy]of[["position",konum,3],["normal",normal,3],["color",renk,3],["skinIndex",sira,4],["skinWeight",agirlik,4]])geo.setAttribute(ad,new THREE.BufferAttribute(
@@ -47,12 +47,12 @@ ribute vec2 evre; uniform float cepheAn;
 InstancedMesh(kumeTufekGeo(THREE),new THREE.MeshLambertMaterial({vertexColors:!0}),Math.max(1,en));tufek.frustumCulled=!1,tufek.count=0,tufek.raycast=()=>{},kume.grup.add(tufek);const EL=new THREE.Vector3(
 ...KARAKTER_VERI.iskelet.elSag),ELS=new THREE.Vector3(...KARAKTER_VERI.iskelet.elSol),m=new THREE.Matrix4,a=new THREE.Vector3,b=new THREE.Vector3,q=new THREE.Quaternion,Z=new THREE.Vector3(0,0,1),o=new THREE.
 Vector3,M=new THREE.Matrix4,Y=new THREE.Vector3(0,1,0),KLIP={bekle:"nobet",mevzi:"nisan",taarruz:"nisan",yuru:"hucum:0.60"};return{grup:kume.grup,get durum(){return kume.durum},get cizim(){return kume.
-cizim+1},yaz(kisiler,renkler){const r=kume.yaz(kisiler.map(k=>{const t=kisiTarifi({ad:k.name,gorunus:{...k.look??varsayilanGorunus(k.name),kiyafet:"uniforma",giysi:null,forma:null},ulke:k.country_id,rutbe:{
-sira:k.rank,sayi:12},ek:{sapka:"migfer"}},var_),taraf=renkler?.[k.taraf]?.renk;return!t||!/^#[0-9a-f]{6}$/i.test(taraf??"")?t:{...t,renk1:renkKaristir(t.renk1,taraf,.5),sapka:{...t.sapka,renk1:renkKaristir(
-t.sapka.renk1,taraf,.6)}}}));return tufek.count=kisiler.length,r},poz(i,k,ad,t,dt){const g=kume.gorunus(i),biz=k.taraf==="biz",S=.35*k.olcek,geri=dt<.3?.09*S*Math.exp(-dt*16):0,klip=kumeKlip(THREE,KLIP[ad]??
-"nobet",g.kadin,g.beden);kume.koy(i,k.px,.03,k.pz+(biz?geri:-geri),biz?Math.PI:0,S,klip,ad==="yuru"?t*1.7+k.id%7/7:k.id%41/41+(ad==="bekle"?0:t*.4),t),a.copy(EL).applyMatrix4(kume.kemik(i,"elSag",m)),
-b.copy(ELS).applyMatrix4(kume.kemik(i,"elSol",m)),o.subVectors(b,a),M.lookAt(b,a,Y),q.setFromRotationMatrix(M),tufek.setMatrixAt(i,m.compose(a.addScaledVector(o,.12),q,o.setScalar(S)))},bitir(){kume.bitir(),
-tufek.instanceMatrix.needsUpdate=!0},golge(v){kume.golgeVer(v),tufek.castShadow=v},birak(){kume.birak(),tufek.geometry.dispose(),tufek.material.dispose(),tufek.dispose()}}}function cepheKalabalik3b(THREE,sahne,simdiZ,izAt){
+cizim+1},yaz(kisiler,renkler){const r=kume.yaz(kisiler.map(k=>{const t=kisiTarifi({ad:k.name,gorunus:{...k.look??varsayilanGorunus(k.name),kiyafet:"uniforma",giysi:null,forma:null,hayran:null},ulke:k.
+country_id,rutbe:{sira:k.rank,sayi:12},ek:{sapka:"migfer"}},var_),taraf=renkler?.[k.taraf]?.renk;return!t||!/^#[0-9a-f]{6}$/i.test(taraf??"")?t:{...t,renk1:renkKaristir(t.renk1,taraf,.5),sapka:{...t.sapka,
+renk1:renkKaristir(t.sapka.renk1,taraf,.6)}}}));return tufek.count=kisiler.length,r},poz(i,k,ad,t,dt){const g=kume.gorunus(i),biz=k.taraf==="biz",S=.35*k.olcek,geri=dt<.3?.09*S*Math.exp(-dt*16):0,klip=kumeKlip(
+THREE,KLIP[ad]??"nobet",g.kadin,g.beden);kume.koy(i,k.px,.03,k.pz+(biz?geri:-geri),biz?Math.PI:0,S,klip,ad==="yuru"?t*1.7+k.id%7/7:k.id%41/41+(ad==="bekle"?0:t*.4),t),a.copy(EL).applyMatrix4(kume.kemik(
+i,"elSag",m)),b.copy(ELS).applyMatrix4(kume.kemik(i,"elSol",m)),o.subVectors(b,a),M.lookAt(b,a,Y),q.setFromRotationMatrix(M),tufek.setMatrixAt(i,m.compose(a.addScaledVector(o,.12),q,o.setScalar(S)))},
+bitir(){kume.bitir(),tufek.instanceMatrix.needsUpdate=!0},golge(v){kume.golgeVer(v),tufek.castShadow=v},birak(){kume.birak(),tufek.geometry.dispose(),tufek.material.dispose(),tufek.dispose()}}}function cepheKalabalik3b(THREE,sahne,simdiZ,izAt){
 const kok=new THREE.Group;sahne.add(kok);const mat=new THREE.MeshLambertMaterial({vertexColors:!0}),halka=new THREE.Mesh(new THREE.RingGeometry(.47,.55,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial(
 {color:"#FFD46B"}));halka.visible=!1,kok.add(halka);const v=new THREE.Vector3,m=new THREE.Matrix4,c=new THREE.Color,beyaz=new THREE.Color("#FFEFCC"),ulkeRenkC=new THREE.Color,aglar={},yakin=new Map,adlar=new Map;
 let yeni=null,yakinlar=[],yerler=[],kim=new Map,ben=null,veri=null,once="",kalite="",son=-1/0,yayin=null,dakika=null,plan=[],sira=0,ates=0,kipir=!1,birakildi=!1;const bekleyen=new Map,sinirDisi=new Set,
@@ -93,4 +93,4 @@ ust||y>sinir.alt||p.y-y>49,el.hidden||(dolu.push({x:p.x,y,gen}),el.style.transfo
 for(const id of yakin.keys())sil(id);for(const[ad,ag]of Object.entries(aglar))ag.geometry.dispose(),ag.material.dispose(),ag.dispose(),delete aglar[ad];yeni?.birak(),yeni=null,yakinlar=[],halka.geometry.
 dispose(),halka.material.dispose(),mat.dispose(),kok.removeFromParent(),kok.clear(),veri=ben=null,kim.clear(),bekleyen.clear(),sinirDisi.clear(),yerler=[],plan=[]}}function olc(){return{toplam:veri?.kisiler.
 size??0,cizilen:yerler.length,benYakin:!!ben&&yakin.has(ben.id),ates,kalite,yakin:yakin.size,orta:aglar.orta?.count??0,uzak:aglar.uzak?.count??0}}return{yaz,guncelle,etiketler,sozYeri,kendi,olc,birak}}
-Parcalar.tamam("uc_43b_cephe_kalabalik3b","2026-12-24-bbe4680c-6e8f0ff2");
+Parcalar.tamam("uc_43b_cephe_kalabalik3b","2026-12-24-2b0388b5-ffdd68c2");

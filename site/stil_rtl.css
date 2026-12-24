@@ -9519,6 +9519,43 @@ body:has(.ks-ortu) .tostlar.tostlar { top: calc(env(safe-area-inset-top, 0px) + 
 @media (orientation: landscape) { body.yer-modu .klip-cizelge { right: calc(max(14px, env(safe-area-inset-right, 0px)) + 64px); left: calc(var(--yer-panel) + max(12px, env(safe-area-inset-left, 0px)) + 40px); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) { .st-cal.bekliyor { animation: none; } }
 
+/* ---------- Yayıncı kodu (D-415; 98zzp6_yayinci.js, 11b_yapim.js) ---------- */
+.yy-kod { font-weight: 850; letter-spacing: 0.03em; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.yy-buyuk { display: block; font-size: clamp(22px, 3.4vw, 32px); line-height: 1.1; }
+.yy-girdi { text-transform: uppercase; font-weight: 750; letter-spacing: 0.04em; }
+.yy-girdi::placeholder { text-transform: none; font-weight: 500; letter-spacing: 0; }
+.yy-satir, .yy-yonetim { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.yy-satir + .bilgi-kutusu, .yy-satir + .aciklama { margin-top: 10px; }
+.yy-bas { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.yy-bas > span { min-width: 0; }
+.yy-bas .dugme { flex: none; min-height: 44px; }
+.yy-sayilar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 10px; }
+.yy-sayilar > div { display: grid; align-content: start; gap: 2px; padding: 9px 8px 10px; border-radius: 13px; text-align: center; background: var(--kagit-3); border: 1px solid var(--cizgi); min-width: 0; }
+.yy-sayilar b { font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.yy-sayilar span { font-size: 0.75rem; font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+.yy-hedef { display: grid; gap: 5px; margin-bottom: 12px; }
+.yy-hedef i { display: block; height: 9px; border-radius: 9px; background: linear-gradient(-90deg, var(--altin) var(--d), var(--cizgi) var(--d)); }
+.yy-grafik-ad { margin-bottom: 6px; }
+.yy-grafik { display: flex; align-items: flex-end; gap: 3px; height: 74px; border-bottom: 2px solid var(--cizgi); }
+.yy-grafik i { flex: 1; min-width: 2px; height: max(var(--b), 5px); border-radius: 3px 3px 0 0; background: var(--altin); }
+.yy-grafik i.bos { height: 3px; background: var(--cizgi); }
+.yy-eksen { display: flex; justify-content: space-between; margin: 4px 0 8px; }
+.yy-renkler { flex-wrap: wrap; }
+.yy-kart { display: grid; place-items: center; }
+.yy-kart canvas { display: block; width: min(100%, 236px); height: auto; aspect-ratio: 4 / 5; border-radius: 12px; background: var(--kagit-3); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); transition: opacity 0.18s ease; }
+.yy-kart[aria-busy] canvas { opacity: 0.45; }
+.yy-kart-dugme { justify-content: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.yy-kart-dugme .dugme { min-height: 44px; }
+.yy-hazir { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.yy-hazir-resim { width: 112px; height: 112px; }
+.yapim-kod-form { margin-top: 10px; }
+.yapim-kod-sira { display: flex; gap: 8px; }
+.yapim-kod-sira input { flex: 1; min-width: 0; }
+.yapim-kod-sira .dugme { flex: none; }
+.yapim-kod-hata { color: var(--mercan); font-weight: 650; }
+.yapim-kod { margin-top: 10px; }
+#yapim-kod-ac { justify-self: start; }
+
 /* Telefonun içindeki eski ekranlar (D-291): dar ekranın kuralları, .tel-eski önekiyle (tools/istemci/tel_dar.ts) */
 .tel-eski .dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tel-eski .uc { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-bbe4680c-6e8f0ff2 (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-2b0388b5-ffdd68c2 (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KARAKTER_VERI={olcek:2.5,boy:2.18,kemikler:["kalca","bel","gogus","boyun","bas","ustkolSol","onkolSol","elSol","ustkolSag","onkolSag","elSag","uylukSol","baldirSol","ayakSol","uylukSag","baldirS\
 ag","ayakSag"],iskelet:{kalca:[0,.9658,-.008],bel:[0,1.0943,-.0149],gogus:[0,1.2227,-.0219],boyun:[0,1.4476,-.034],bas:[0,1.5584,-.04],ustkolSol:[-.254,1.3816,-.0379],ustkolSag:[.254,1.3816,-.0379],onkolSol:[
 -.3833,1.1394,-.0436],onkolSag:[.3833,1.1394,-.0436],elSol:[-.5291,.9372,.0126],elSag:[.5291,.9372,.0126],uylukSol:[-.1077,.8707,-.008],uylukSag:[.1077,.8707,-.008],baldirSol:[-.1576,.4904,.0518],baldirSag:[
@@ -359,6 +359,16 @@ uniform sampler2D uMaske; varying vec3 vBag; varying vec3 vBagN; varying vec3 vB
   if (vBagN.z < -0.2 && vBol.z > 0.5) { vec2 q = vec2(0.5 - (vBag.x - uNo.x) / uNo.z, (vBag.y - uNo.y) / uNo.w + 0.5); if (q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) { vec4 no = texture2D(uNoDo\
 ku, q); r1 = mix(r1, no.rgb, no.a); } }
 #endif
+#ifdef K_YAZI
+  if (abs(vBagN.z) > 0.12 && vBol.z > 0.5) { vec2 q = vec2((vBag.x - uYazi.x) * sign(vBagN.z) / uYazi.z + 0.5, (vBag.y - uYazi.y) / uYazi.w + 0.5); if (q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0\
+) {
+#ifdef K_KUME
+    vec3 y = vYaziSira > 0.5 ? texture2D(uYaziDoku, vec2(q.x, 1.0 - (vYaziSira - q.y) / K_YAZI_SATIR)).rgb : vec3(0.0);
+#else
+    vec3 y = texture2D(uYaziDoku, q).rgb;
+#endif
+    y *= smoothstep(0.12, 0.3, abs(vBagN.z)); r1 = mix(mix(mix(r1, vec3(0.88), y.g), vec3(0.012), y.b), uR2, y.r); } }
+#endif
   vec3 s = mix(mix(mix(c, c * uTen, k.b), r1 * d, k.r), r2 * d, k.g);
 #ifdef K_KENAR
   { float t = 0.0; for (int i = 0; i < 2; i++) { vec3 b = i == 0 ? uBilek : uBilek * vec3(-1.0, 1.0, 1.0); vec3 y = i == 0 ? uBilekYon : uBilekYon * vec3(-1.0, 1.0, 1.0); vec3 f = vBag - b; float u = \
@@ -419,15 +429,16 @@ uniform vec4 uGoz1; uniform vec4 uGoz2; ${BIL} vec3 uYuz; ${BIL} vec2 uKafa; ${B
 ${BIL} vec2 uKes;`}[tur];const ekle=(ad,bildirim,x)=>{tanim[ad]="",bil+=`
 `+bildirim,Object.assign(u,x)};if(tur==="giysi"){if(s.forma?ekle("K_FORMA","uniform sampler2D uDesen; uniform vec3 uFormaYer; uniform vec2 uFormaKol; uniform vec3 uFormaIki;",{uDesen:{value:s.forma.doku},
 uFormaYer:V3([...s.forma.yer,0]),uFormaKol:V2([s.forma.omuz?1:0,s.forma.ikiye?1:0]),uFormaIki:R(s.forma.renk2)}):s.desen&&ekle("K_DESEN","uniform sampler2D uDesen; uniform float uDesenSik;",{uDesen:{value:s.
-desen},uDesenSik:{value:s.desenSik??3.2}}),s.numara&&ekle("K_NUMARA","uniform sampler2D uNoDoku; uniform vec4 uNo;",{uNoDoku:{value:s.numara.doku},uNo:V4(s.numara.yer)}),s.yelek&&ekle("K_YELEK","unifo\
-rm vec3 uYelek; uniform vec2 uYelekY;",{uYelek:R(s.yelek),uYelekY:V2([.955,1.44])}),(s.pay||kume?.yer==="boyun")&&(tanim.K_PAY="",kume||(u.uPay=V3(s.pay))),s.kusak&&ekle("K_KUSAK","uniform vec3 uKusak\
-;",{uKusak:R(s.kusak)}),s.el&&ekle("K_EL","uniform vec3 uEl;",{uEl:R(s.el)}),s.kenar){const J=K.iskelet,y=new THREE.Vector3(...J.elSag).sub(new THREE.Vector3(...J.onkolSag)).normalize();ekle("K_KENAR",
-"uniform vec3 uBilek; uniform vec3 uBilekYon; uniform vec3 uKenar; uniform vec3 uKenarRenk;",{uBilek:V3(J.elSag),uBilekYon:{value:y},uKenar:V3([s.kenar.kol,s.kenar.etek??0,s.kenar.altin?1:0]),uKenarRenk:R(
-s.kenar.renk)})}s.ayak&&ekle("K_AYAK","uniform vec3 uAyak1; uniform vec3 uAyak2; uniform vec3 uAyakY;",{uAyak1:R(s.ayak.renk1),uAyak2:R(s.ayak.renk2),uAyakY:V3([s.ayak.konc??0,s.ayak.taban??0,s.ayak.etekli?
-1:0])})}else if(tur==="yuz"){const[a,b]=s.goz;Object.assign(u,{uGoz1:V4([a.x,a.y,a.rx,a.ry]),uGoz2:V4([b.x,b.y,b.rx,b.ry]),uYuz:V3([0,s.kas??.5,s.allik??0]),uKafa:V2([s.kafa??0,s.kafaTon??1]),uTenAcik:R(
-s.ten??"#E8BC94")})}else u.uKes=V2(s.kes?s.kes:[99,0]),parca.geo.attributes._basik&&(tanim.K_BASIK="",Object.assign(u,{uBasOrta:V3(K.basOrta),uBas:V3(s.bant?[...s.bant,1]:s.kes?[...s.kes,0]:[99,0,0])}));
-if(kume){const H={giysi:[54,55,56],yuz:[58,58,57],sac:[58,58],sakal:[58,58],sapka:[60,61],boyun:[63,64]}[kume.yer];Object.assign(tanim,{K_KUME:"",K_S1:H[0],K_S2:H[1]},H[2]?{K_ST:H[2]}:{},kume.basa?{K_BASA:K.
-kemikler.indexOf("bas")}:{},tur==="giysi"?{K_GIYSI:"",...kume.yer==="giysi"?{K_KUSAKLI:""}:{}}:tur==="yuz"?{K_YUZ:""}:{K_TEK:""}),kume.yer==="giysi"&&(bil+=`
+desen},uDesenSik:{value:s.desenSik??3.2}}),s.numara&&ekle("K_NUMARA","uniform sampler2D uNoDoku; uniform vec4 uNo;",{uNoDoku:{value:s.numara.doku},uNo:V4(s.numara.yer)}),s.yazi&&(ekle("K_YAZI",`unifor\
+m sampler2D uYaziDoku; uniform vec4 uYazi;${kume?" flat varying float vYaziSira;":""}`,{uYaziDoku:{value:s.yazi.doku},uYazi:V4(s.yazi.yer)}),kume&&(tanim.K_YAZI_SATIR=s.yazi.satir.toFixed(1))),s.yelek&&
+ekle("K_YELEK","uniform vec3 uYelek; uniform vec2 uYelekY;",{uYelek:R(s.yelek),uYelekY:V2([.955,1.44])}),(s.pay||kume?.yer==="boyun")&&(tanim.K_PAY="",kume||(u.uPay=V3(s.pay))),s.kusak&&ekle("K_KUSAK",
+"uniform vec3 uKusak;",{uKusak:R(s.kusak)}),s.el&&ekle("K_EL","uniform vec3 uEl;",{uEl:R(s.el)}),s.kenar){const J=K.iskelet,y=new THREE.Vector3(...J.elSag).sub(new THREE.Vector3(...J.onkolSag)).normalize();
+ekle("K_KENAR","uniform vec3 uBilek; uniform vec3 uBilekYon; uniform vec3 uKenar; uniform vec3 uKenarRenk;",{uBilek:V3(J.elSag),uBilekYon:{value:y},uKenar:V3([s.kenar.kol,s.kenar.etek??0,s.kenar.altin?
+1:0]),uKenarRenk:R(s.kenar.renk)})}s.ayak&&ekle("K_AYAK","uniform vec3 uAyak1; uniform vec3 uAyak2; uniform vec3 uAyakY;",{uAyak1:R(s.ayak.renk1),uAyak2:R(s.ayak.renk2),uAyakY:V3([s.ayak.konc??0,s.ayak.
+taban??0,s.ayak.etekli?1:0])})}else if(tur==="yuz"){const[a,b]=s.goz;Object.assign(u,{uGoz1:V4([a.x,a.y,a.rx,a.ry]),uGoz2:V4([b.x,b.y,b.rx,b.ry]),uYuz:V3([0,s.kas??.5,s.allik??0]),uKafa:V2([s.kafa??0,
+s.kafaTon??1]),uTenAcik:R(s.ten??"#E8BC94")})}else u.uKes=V2(s.kes?s.kes:[99,0]),parca.geo.attributes._basik&&(tanim.K_BASIK="",Object.assign(u,{uBasOrta:V3(K.basOrta),uBas:V3(s.bant?[...s.bant,1]:s.kes?
+[...s.kes,0]:[99,0,0])}));if(kume){const H={giysi:[54,55,56],yuz:[58,58,57],sac:[58,58],sakal:[58,58],sapka:[60,61],boyun:[63,64]}[kume.yer];Object.assign(tanim,{K_KUME:"",K_S1:H[0],K_S2:H[1]},H[2]?{K_ST:H[2]}:
+{},kume.basa?{K_BASA:K.kemikler.indexOf("bas")}:{},tur==="giysi"?{K_GIYSI:"",...kume.yer==="giysi"?{K_KUSAKLI:""}:{}}:tur==="yuz"?{K_YUZ:""}:{K_TEK:""}),kume.yer==="giysi"&&(bil+=`
 flat varying vec4 uKusK;`),u.uKisiler=kume.uKisiler}m.defines={...m.defines??{},...tanim},m.karakterMaske=parca.maske;const O=K.olcek.toFixed(4),Gg=K.gogus;return m.onBeforeCompile=g=>{Object.assign(g.
 uniforms,u),g.vertexShader=g.vertexShader.replace("#include <common>",`#include <common>
 varying vec3 vBag; varying vec3 vBagN; varying vec3 vBol;
@@ -439,6 +450,9 @@ ${kume?KARAKTER_GLSL.kume:""}
 flat varying vec3 uR1; flat varying vec3 uR2; flat varying vec3 uTen; float uGogus; vec3 uBas; vec3 uPay;
 #ifdef K_KUSAKLI
 flat varying vec4 uKusK;
+#endif
+#ifdef K_YAZI
+flat varying float vYaziSira;
 #endif
 #ifdef K_YUZ
 flat varying vec3 uYuz; flat varying vec2 uKafa; flat varying vec3 uTenAcik;
@@ -466,6 +480,9 @@ uniform vec3 uBas;
   uGogus = kK(54).w;
 #ifdef K_KUSAKLI
   uKusK = kK(65);
+#endif
+#ifdef K_YAZI
+  vYaziSira = kK(55).w;
 #endif
 #endif
 #endif
@@ -513,73 +530,78 @@ uniform float uIsi; uniform float uMetal1;`).replace("#include <map_fragment>",`
 `+KARAKTER_GLSL[tur]).replace("#include <metalnessmap_fragment>",`#include <metalnessmap_fragment>
 if (uMetal1 > 0.0) { metalnessFactor = mix(metalnessFactor, 0.55, kM1 * uMetal1); roughnessFactor = mix(roughnessFactor, 0.36, kM1 * uMetal1); } if (kM2 > 0.0) { metalnessFactor = mix(metalnessFactor,\
  0.65, kM2); roughnessFactor = mix(roughnessFactor, 0.32, kM2); }`).replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
-if (uIsi > 0.0) totalEmissiveRadiance += diffuseColor.rgb * kM1 * uIsi;`)},m.customProgramCacheKey=()=>`karakter-${tur}-${Object.keys(tanim).join("-")}`,m.userData.karakter=u,m}const karakterParcaAdlari=(g,ek)=>[
-["giysi",`giysi_${g.giysi}${ek}`],["yuz",`yuz_${g.yuz}${ek}`],g.sac&&["sac",`sac_${g.sac}${ek}`,{maskeli:!1}],g.sakal&&["sakal",`sakal_${g.sakal}_${g.yuz}${ek}`,{doku:`sakal_${g.sakal}${ek}`,maskeli:!1}],
-g.sapka?.model&&["sapka",`sapka_${g.sapka.model}${ek}`],g.boyun&&["boyun",`boyunluk_${g.boyun.model}${ek}`]].filter(Boolean);function karakterKur(THREE,yenile){const K=KARAKTER_VERI,S=K.kemikler,V=()=>new THREE.
-Vector3,J=Object.fromEntries(Object.entries(K.iskelet).map(([k,v])=>[k,new THREE.Vector3(...v)])),kap=new THREE.Group;kap.name="karakter";const UZUV={ustkolSol:"onkolSol",onkolSol:"elSol",ustkolSag:"o\
-nkolSag",onkolSag:"elSag",uylukSol:"baldirSol",baldirSol:"ayakSol",uylukSag:"baldirSag",baldirSag:"ayakSag"},_x=V(),_y=V(),_z=V(),cerceve=(m,yon,ileri,en=1)=>(_y.copy(yon).negate().normalize(),_z.copy(
-ileri).addScaledVector(_y,-ileri.dot(_y)),_z.lengthSq()<1e-8&&_z.set(0,0,1).addScaledVector(_y,-_y.z),_z.normalize(),_x.crossVectors(_y,_z),m.makeBasis(_x.multiplyScalar(en),_y,_z.multiplyScalar(en))),
-kem={},ters=[],ILERI=new THREE.Vector3(0,0,1),yuvalar=new Map;for(const ad of S){const b=new THREE.Bone,m=new THREE.Matrix4;b.name=ad,b.matrixAutoUpdate=!1;const uz=ad.startsWith("el")?ad.replace("el",
-"onkol"):ad;UZUV[uz]&&cerceve(m,V().subVectors(J[UZUV[uz]],J[uz]),ILERI),m.setPosition(J[ad]),b.matrix.copy(m),ters.push(m.clone().invert()),kem[ad]=b,kap.add(b)}const iskelet=new THREE.Skeleton(S.map(
-ad=>kem[ad]),ters),olcek=new THREE.Matrix4().makeScale(K.olcek,K.olcek,K.olcek),kutu=new THREE.Sphere(new THREE.Vector3(0,1.1,0),1.5),basIc=new THREE.Matrix4().makeTranslation(-J.bas.x,-J.bas.y,-J.bas.
-z).multiply(olcek),yuva=ad=>{if(!yuvalar.has(ad)){const g=new THREE.Group;g.matrixAutoUpdate=!1,g.matrix.copy(ters[S.indexOf(ad)]),g.name="yuva",kem[ad].add(g),yuvalar.set(ad,g)}return yuvalar.get(ad)},
-aglar=new Map;function takAg(yer,ad,parca,mat,deri){let a=aglar.get(yer);if(a&&a.ad!==ad&&(a.mesh.removeFromParent(),a.mesh.material.dispose(),aglar.delete(yer),karakterBirak(a.ad,a.parca),a=null),!parca)
-return null;if(a)return a.mesh.material.dispose(),a.mesh.material=mat,a.mesh;let m;return deri?(m=new THREE.SkinnedMesh(parca.geo,mat),m.bind(iskelet,olcek),m.boundingSphere=kutu,kap.add(m)):(m=new THREE.
-Mesh(parca.geo,mat),m.matrixAutoUpdate=!1,m.matrix.copy(basIc),kem.bas.add(m)),m.castShadow=m.receiveShadow=!0,m.raycast=()=>{},m.userData.figur=!0,m.userData.karakter=yer,m.name="karakter-"+yer,parca.
-kullanan++,aglar.set(yer,{ad,mesh:m,parca}),m}let gor=null,B=null,yuzU=null,olcum=null;function giydir(g){const ist=karakterParcaAdlari(g,g.uzak?"_uzak":""),P={};let bekle=!1;for(const[y,ad,o]of ist){
-const p=karakterParca(THREE,ad,yenile,o);if(p===!1)return!1;p?P[y]=[ad,p]:bekle=!0}if(bekle)return null;const tut=Object.values(P).map(x=>x[1]);for(const p of tut)p.kullanan++;try{return takHepsi(g,P)}finally{
-for(const p of tut)p.kullanan--}}function takHepsi(g,P){const oran=(hex,ref)=>{const c=new THREE.Color(hex);return ref?[c.r/ref[0],c.g/ref[1],c.b/ref[2]]:[1,1,1]},GV=K.giysiler[g.giysi],YV=K.yuzler[g.
-yuz],kadin=YV.cinsiyet==="kadin",kes=g.sapka?.model?K.sapkalar[g.sapka.model].kes:null;B=karakterBedeni(g.beden,g.kas,g.kilo,kadin),takAg("giysi",P.giysi[0],P.giysi[1],karakterMalzemesi(THREE,"giysi",
-P.giysi[1],{renk1:g.renk1,renk2:g.renk2,tenOran:oran(g.ten,GV.ten),desen:g.desen,desenSik:g.desenSik,forma:g.forma,numara:g.numara,puruz:g.puruz,metal:g.metal,metal1:g.metal1,isi:g.isi,gogus:B.gogusKab,
-yelek:g.yelek,kusak:g.kusak,el:g.el,ayak:g.ayak,kenar:g.kenar&&{...g.kenar,kol:GV.kolUcu??-.01,etek:g.kenar.etek?GV.etek:0}}),!0).onBeforeRender=olcul,yuzU=takAg("yuz",P.yuz[0],P.yuz[1],karakterMalzemesi(
-THREE,"yuz",P.yuz[1],{renk1:g.sacRenk,tenOran:oran(g.ten,YV.ten),ten:g.ten,goz:YV.goz,allik:g.allik,kas:g.kas0??.4,kafa:g.duz?-1:g.sac||g.kirpik?1:0,kafaTon:g.kirpik?1.25:.9,puruz:.6}),!0).material.userData.
-karakter;const sc=takAg("sac",P.sac?.[0],P.sac?.[1],P.sac&&karakterMalzemesi(THREE,"tek",P.sac[1],{renk1:g.sacRenk,puruz:.62,kes,bant:g.sapka?.bant}),!1);sc&&(sc.castShadow=!g.sapka),takAg("sakal",P.sakal?.[0],
-P.sakal?.[1],P.sakal&&karakterMalzemesi(THREE,"tek",P.sakal[1],{renk1:g.sacRenk,puruz:.75}),!1),takAg("sapka",P.sapka?.[0],P.sapka?.[1],P.sapka&&karakterMalzemesi(THREE,"giysi",P.sapka[1],{renk1:g.sapka.
-renk1,renk2:g.sapka.renk2,desen:g.sapka.desen,desenSik:2.6,puruz:g.sapka.puruz,metal:g.sapka.metal}),!1);const b=takAg("boyun",P.boyun?.[0],P.boyun?.[1],P.boyun&&karakterMalzemesi(THREE,"giysi",P.boyun[1],
-{renk1:g.boyun.renk1,renk2:g.boyun.renk2,desen:g.boyun.desen,desenSik:2.6,puruz:g.boyun.puruz,gogus:B.gogusKab*.8,pay:GV.pay?.[g.boyun.model]??[0,0,0]}),!0);return b&&(b.onBeforeRender=()=>{}),gor=g,olcum=
-null,!0}let kare=0,uzakDegis=null;const _w=V(),_c=V();function olcul(renderer,sahne,kamera){if(!uzakDegis||kare++%12)return;const me=kap.matrixWorld.elements,o=Math.hypot(me[4],me[5],me[6])*K.boy,H2=renderer.
-getRenderTarget()?0:renderer.domElement.height;if(!H2)return;const uz=_w.setFromMatrixPosition(kap.matrixWorld).distanceTo(_c.setFromMatrixPosition(kamera.matrixWorld)),px=(kamera.isOrthographicCamera?
-o*kamera.zoom/(kamera.top-kamera.bottom):o*kamera.projectionMatrix.elements[5]/(2*Math.max(.05,uz)))*H2;olcum=px;const uzak=px<KARAKTER_YAKIN_PX*(gor?.uzak?1:.8);if(gor&&uzak!==!!gor.uzak){const f=uzakDegis;
-queueMicrotask(()=>f(uzak))}}const L={kol1:J.ustkolSag.distanceTo(J.onkolSag),kol2:J.onkolSag.distanceTo(J.elSag),bac1:J.uylukSag.distanceTo(J.baldirSag),bac2:J.baldirSag.distanceTo(J.ayakSag)},HK=J.uylukSag.
-y,HZ=J.uylukSag.z,YAN=["kolSol","kolSag"].map(k=>k.slice(3)),q=()=>new THREE.Quaternion,Rk=q(),Ru=q(),Rb=q(),Rbel=q(),Rn=q(),Ra=q(),Rl=q(),Rf=q(),_q=q(),BIR=new THREE.Vector3(1,1,1),C=V(),pk=V(),pb=V(),
-pg=V(),pn=V(),ph=V(),Om=V(),H=V(),D=V(),kut=V(),di=V(),il=V(),Ka=V(),t1=V(),t2=V(),ay=V(),Sc=V(),_a=V(),_b=V(),_o=V(),M1=new THREE.Matrix4,M2=new THREE.Matrix4,M3=new THREE.Matrix4,TUT=new THREE.Matrix4().
-makeTranslation(0,.5,-.01),KAFA=new THREE.Matrix4,elM={Sol:new THREE.Matrix4,Sag:new THREE.Matrix4},yumus=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},yaz=(ad,p,r,o=BIR)=>{
-kem[ad].matrix.compose(p,r,o)},uzuv=(ad,a,b,ileri,en)=>{cerceve(M1,_o.subVectors(b,a),ileri,en),kem[ad].matrix.copy(M1).setPosition(a)};function ara(A,Bn,l1,l2,kutup,cik){_a.subVectors(Bn,A);let u=_a.
-length();const en=(l1+l2)*.9995;u>en&&(_a.multiplyScalar(en/u),u=en,Bn.copy(A).add(_a)),u<1e-4&&(u=1e-4),_a.divideScalar(u);const a=(l1*l1-l2*l2+u*u)/(2*u),h=Math.sqrt(Math.max(0,l1*l1-a*a));return _b.
-copy(kutup).addScaledVector(_a,-kutup.dot(_a)).normalize(),cik.copy(A).addScaledVector(_a,a).addScaledVector(_b,h)}const BR=[.3,.37,.33],_qi=q(),_h=V(),_hv=V();function bastanCik(H2,Om2,D2,ph2){if(!(H2.
-y<ph2.y-.12)){_qi.copy(Rb).invert();for(let tur=0;tur<3;tur++){let it=0,yan=0;for(const u of[0,.09]){_hv.copy(H2).addScaledVector(D2,u).sub(ph2).applyQuaternion(_qi);const x=_hv.x/BR[0],y=(_hv.y-(K.basOrta[1]-
-J.bas.y))/BR[1],z=(_hv.z-K.basOrta[2])/BR[2];x*x+y*y+z*z>=1||(z>-.25?it=Math.max(it,(Math.sqrt(Math.max(0,1-x*x-y*y))-z)*BR[2]):yan=Math.max(yan,(Math.sqrt(Math.max(0,1-y*y-z*z))-Math.abs(x))*BR[0])||
-yan)}if(!it&&!yan)return;H2.add(_h.set(Math.sign(H2.x-ph2.x||1)*yan,0,it).applyQuaternion(Rb));const boy=(L.kol1+L.kol2)*.995,uz=H2.distanceTo(Om2);uz>boy&&H2.sub(Om2).multiplyScalar(boy/uz).add(Om2)}}}
-const adim=(h,sol)=>{if(h?.diz)return h.diz[sol?0:1];const A=h&&(h.adim??KARAKTER_ADIM[h.ad]);if(!A)return 0;const c=Math.cos(h.t*A[0])*h.e;return Math.max(0,sol?-c:c)*A[1]},iz=new Float64Array(56);let izB=null,
-izH=null;function degisti(P,h){let i=0,d=izB!==B||izH!==(h?.ad??null);const k=x=>{iz[i]!==x&&(iz[i]=x,d=!0),i++};for(const o of[P.kok,P.ust,P.bas,P.kolSol,P.kolSag,P.bacakSol,P.bacakSag]){const r=o.quaternion,
-p=o.position;k(r.x),k(r.y),k(r.z),k(r.w),k(p.x),k(p.y),k(p.z)}return k(P.bacakSol.scale.y),k(P.bacakSag.scale.y),k(P.govde.scale.y),k(h?h.t:0),k(h?h.e:0),izB=B,izH=h?.ad??null,d}function coz(P){if(!B)
-return;const h=P.hareket??null,kp=P.kok.position;if(!degisti(P,h))return;Rk.copy(P.kok.quaternion),Ru.copy(Rk).multiply(P.ust.quaternion),Rb.copy(Ru).multiply(P.bas.quaternion);const ot=yumus(.12,.5,Math.
-min(-P.bacakSol.rotation.x,-P.bacakSag.rotation.x)),hE=P.ust.position.y,hY=hE+(HK-KARAKTER_KALCA)*(1-ot)*(hE/KARAKTER_KALCA)*Math.max(0,Math.cos(P.bacakSol.rotation.x),Math.cos(P.bacakSag.rotation.x));
-C.set(P.ust.position.x,hY,P.ust.position.z).applyQuaternion(Rk).add(kp),pk.copy(J.kalca).sub(_o.set(0,HK,HZ)).applyQuaternion(Rk).add(C),Rbel.copy(Rk).slerp(Ru,.5),pb.subVectors(J.bel,J.kalca).applyQuaternion(
-Rk).add(pk),pg.subVectors(J.gogus,J.bel).applyQuaternion(Rbel).add(pb),pn.subVectors(J.boyun,J.gogus).applyQuaternion(Ru).add(pg),Rn.copy(Ru).slerp(Rb,.5),ph.subVectors(J.bas,J.boyun).applyQuaternion(
-Rn).add(pn);const nefes=P.govde.scale.y-1;yaz("kalca",pk,Rk,B.kalca),yaz("bel",pb,Rbel,B.bel),yaz("gogus",pg,Ru,_o.copy(B.gogus).setZ(B.gogus.z*(1+nefes*1.6))),yaz("boyun",pn,Rn,B.boyun),yaz("bas",ph,
-Rb),Sc.set(0,0,0);for(const y of YAN){const sol=y===YAN[0],ys=sol?-1:1,g=P["kol"+y];Ra.copy(Ru).multiply(g.quaternion),Om.subVectors(J["ustkol"+y],J.gogus),Om.x*=B.omuz,Om.applyQuaternion(Ru).add(pg),
-Sc.addScaledVector(Om,.5);const e=(L.kol1+L.kol2)*(.985-.09*yumus(.2,1.2,Math.min(1.7,Math.max(0,-g.rotation.x)))-(h?h.buk??KARAKTER_BUK[h.ad]??.02:.02));D.set(0,-1,0).applyQuaternion(Ra),H.copy(Om).addScaledVector(
-D,e);const hd=h&&(h.el??KARAKTER_EL[h.ad])?.[y];hd&&H.lerp(_o.set(...hd(h.t)).applyQuaternion(Rb).add(ph),h.e),h?.elGovde&&H.set(...h.elGovde[sol?0:1]).applyQuaternion(Ru).add(pg),bastanCik(H,Om,D,ph),
-kut.set(ys*.25,0,-1).applyQuaternion(Ra);const hk=h&&(h.kutup??KARAKTER_KUTUP[h.ad])?.[y];hk&&kut.lerp(_o.set(...hk).normalize().applyQuaternion(Ru),Math.min(1,h.e*1.5)),il.set(0,0,1).applyQuaternion(
-Ra),ara(Om,H,L.kol1,L.kol2,kut,di),uzuv("ustkol"+y,Om,di,il,B.kol),uzuv("onkol"+y,di,H,il,B.onkol),cerceve(M1,_o.subVectors(H,di),il),kem["el"+y].matrix.copy(M1).setPosition(H),_o.normalize(),elM[y].copy(
-M1).setPosition(_b.copy(H).addScaledVector(_o,.055)).multiply(TUT);const b=P["bacak"+y],sy=b.scale.y,bx=J["uyluk"+y].x*B.ara;Rl.copy(Rk).multiply(b.quaternion),Ka.set(bx,0,0).applyQuaternion(Rk).add(C),
-t1.set(0,-HK*sy,0).applyQuaternion(Rl).add(Ka),t2.set(0,-KARAKTER_KALCA*sy,.05).applyQuaternion(Rl).add(_o.set(bx,b.position.y,0).applyQuaternion(Rk)).add(kp),t1.lerp(t2,ot),_q.copy(Rk),Rf.copy(Rl).slerp(
-_q,Math.max(ot,.35)),ay.set(0,J["ayak"+y].y,J["ayak"+y].z-HZ).applyQuaternion(Rf).add(t1),h?.ayak?(ay.set(...h.ayak[sol?0:1]).applyQuaternion(Rk).add(kp),Rf.copy(Rk).multiply(_q.setFromAxisAngle(_o.set(
-1,0,0),Array.isArray(h.ayakDon)?h.ayakDon[sol?0:1]:h.ayakDon??0))):h?.taban&&ay.y<J["ayak"+y].y&&(ay.y=J["ayak"+y].y);const dz=adim(h,sol);dz&&(ay.sub(Ka).multiplyScalar(1-dz*.24).add(Ka),Rf.multiply(
-_q.setFromAxisAngle(_o.set(1,0,0),dz*.5))),kut.set(ys*.12,0,1).applyQuaternion(Rl),il.set(0,0,1).applyQuaternion(Rl),ara(Ka,ay,L.bac1,L.bac2,kut,di),uzuv("uyluk"+y,Ka,di,il,B.uyluk),uzuv("baldir"+y,di,
-ay,il,B.baldir),yaz("ayak"+y,ay,Rf)}kap.matrixWorldNeedsUpdate=!0,M1.compose(_a.set(0,-KARAKTER_KALCA,0).applyQuaternion(Ru).add(Sc),Ru,BIR),M2.compose(kp,P.kok.quaternion,P.kok.scale).invert().multiply(
-M1),P.ust.matrixAutoUpdate=!1,P.ust.matrix.copy(M2),P.ust.matrixWorldNeedsUpdate=!0,M3.copy(M1).invert(),KAFA.compose(_a.set(0,K.kafa.y-J.bas.y,K.kafa.z-J.bas.z).applyQuaternion(Rb).add(ph),Rb,_o.setScalar(
-K.kafa.r/.44)),P.bas.matrixAutoUpdate=!1,P.bas.matrix.copy(M3).multiply(KAFA),P.kolSol.matrixAutoUpdate=P.kolSag.matrixAutoUpdate=!1,P.kolSol.matrix.copy(M3).multiply(elM.Sol),P.kolSag.matrix.copy(M3).
-multiply(elM.Sag)}return{kap,iskelet,kem,ters,yuva,giydir,coz,kapak:{userData:{boy:1},scale:{get y(){return yuzU?1-yuzU.uYuz.value.x:1},set y(v){yuzU&&(yuzU.uYuz.value.x=Math.min(1,Math.max(0,1-v)))}}},
-bedenVer(b){B=b},get gorunus(){return gor},get beden(){return B},get aglar(){return[...aglar.values()].map(a=>a.mesh)},get px(){return olcum},set uzakDegis(f){uzakDegis=f},tazele(){iz.fill(NaN)},esyaYeri(P,acik){
-for(const[ad,y]of Object.entries(KARAKTER_ESYA)){const n=P.esya[ad];if(!n)continue;n.userData.eski??={ebeveyn:n.parent,yer:n.position.clone(),don:n.rotation.clone(),olcek:n.userData.olcek};const s=n.userData.
-eski;acik?(y.ebeveyn&&P[y.ebeveyn].add(n),n.position.set(...y.yer),y.don&&n.rotation.set(...y.don),n.userData.olcek=y.olcek):(s.ebeveyn.add(n),n.position.copy(s.yer),n.rotation.copy(s.don),n.userData.
-olcek=s.olcek)}const h=P.esya.halter;h&&(h.userData.eskiX??=h.position.x,h.position.x=acik?J.ustkolSag.x*(B?.omuz??1):h.userData.eskiX)},on(x,y){const O=gor&&K.giysiler[gor.giysi]?.on;if(!O)return .12;
-const fx=Math.min(K.onX.length-1.001,Math.max(0,(x-K.onX[0])/.04)),fy=Math.min(K.onY.length-1.001,Math.max(0,(y-K.onY[0])/.05)),i=Math.floor(fx),j=Math.floor(fy),a=fx-i,b=fy-j,z=(O[j][i]*(1-a)+O[j][i+
-1]*a)*(1-b)+(O[j+1][i]*(1-a)+O[j+1][i+1]*a)*b,g=K.gogus;return z+(B?.gogusKab??0)*Math.exp(-((Math.abs(x)-g.x)**2+(y-g.y)**2)/(2*g.r**2))},birak(){for(const a of aglar.values())a.mesh.material.dispose(),
-karakterBirak(a.ad,a.parca);aglar.clear(),iskelet.dispose()}}}function karakterBedeni(beden,kas=0,kilo=0,kadin=!1){const T={ince:[.9,.92,.86,.88,.92,.94,.88,.9,.94,.95],orta:[1,1,1,1,1,1,1,1,1,1],iri:[
-1.13,1.1,1.16,1.14,1.12,1.1,1.15,1.13,1.1,1.07]}[beden]??[1,1,1,1,1,1,1,1,1,1],k=Math.max(0,Math.min(5,Number(kas)||0)),w=Math.max(-1,Math.min(1,(Number(kilo)||0)/100)),c=kadin?[.93,.95,.87,.9,1.04,1.02,
-.87,.95,.88,.92]:[1,1,1,1,1,1,1,1,1,1],o=(i,a,b)=>T[i]*c[i]*(1+a*k)*(1+b*w),v=(x,z)=>({x,y:1,z});return{gogus:v(o(0,.045,.09),o(1,.035,.1)),bel:v(o(2,.008,.2),o(3,.004,.34)),kalca:v(o(4,.01,.13),o(5,.01,
-.15)),kol:o(6,.065,.09),onkol:1+(o(6,.05,.06)-1)*.8,uyluk:o(7,.032,.12),baldir:1+(o(7,.03,.06)-1)*.8,boyun:v(o(8,.03,.08),o(8,.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,.01,.13)-1)*.7,gogusKab:kadin?.034*
-(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-24-bbe4680c-6e8f0ff2");
+if (uIsi > 0.0) totalEmissiveRadiance += diffuseColor.rgb * kM1 * uIsi;`)},m.customProgramCacheKey=()=>`karakter-${tur}-${Object.keys(tanim).join("-")}`,m.userData.karakter=u,m}const KARAKTER_YAZI_YER=[
+.004,1.245,.42,.13125],KARAKTER_YAZI=new Map,karakterYaziAnahtar=({metin,kenar})=>`${metin}|${kenar?giysiAcik(kenar)>.5?"a":"k":""}`;function karakterYaziCiz(g,x,y,W,H,{metin,kenar}){g.fillStyle="#000\
+000",g.fillRect(x,y,W,H),g.save(),g.translate(x+W/2,y+H/2);const b=yaziBoyu(metin,W*.96,H*.8,.68);g.font=`900 ${b}px Figtree, system-ui, sans-serif`,g.textAlign="center",g.textBaseline="alphabetic",g.
+lineJoin="round",kenar&&(g.strokeStyle=giysiAcik(kenar)>.5?"#00FF00":"#0000FF",g.lineWidth=b*.16,g.strokeText(metin,0,b*.36,W*.96)),g.fillStyle="#FF0000",g.fillText(metin,0,b*.36,W*.96),g.restore()}function karakterYaziHazir(metin,ciz){
+const F=document.fonts,f="900 60px Figtree, sans-serif";ciz(),F?.check&&!F.check(f,metin)&&F.load(f,metin).then(ciz,()=>{})}function karakterYaziDokusu(THREE,yazi){const k=karakterYaziAnahtar(yazi);if(KARAKTER_YAZI.
+has(k))return KARAKTER_YAZI.get(k);const c=document.createElement("canvas"),t=new THREE.CanvasTexture(c);return c.width=1024,c.height=320,t.anisotropy=4,karakterYaziHazir(yazi.metin,()=>{karakterYaziCiz(
+c.getContext("2d"),0,0,1024,320,yazi),t.needsUpdate=!0}),KARAKTER_YAZI.set(k,t),t}const karakterParcaAdlari=(g,ek)=>[["giysi",`giysi_${g.giysi}${ek}`],["yuz",`yuz_${g.yuz}${ek}`],g.sac&&["sac",`sac_${g.
+sac}${ek}`,{maskeli:!1}],g.sakal&&["sakal",`sakal_${g.sakal}_${g.yuz}${ek}`,{doku:`sakal_${g.sakal}${ek}`,maskeli:!1}],g.sapka?.model&&["sapka",`sapka_${g.sapka.model}${ek}`],g.boyun&&["boyun",`boyunl\
+uk_${g.boyun.model}${ek}`]].filter(Boolean);function karakterKur(THREE,yenile){const K=KARAKTER_VERI,S=K.kemikler,V=()=>new THREE.Vector3,J=Object.fromEntries(Object.entries(K.iskelet).map(([k,v])=>[k,
+new THREE.Vector3(...v)])),kap=new THREE.Group;kap.name="karakter";const UZUV={ustkolSol:"onkolSol",onkolSol:"elSol",ustkolSag:"onkolSag",onkolSag:"elSag",uylukSol:"baldirSol",baldirSol:"ayakSol",uylukSag:"\
+baldirSag",baldirSag:"ayakSag"},_x=V(),_y=V(),_z=V(),cerceve=(m,yon,ileri,en=1)=>(_y.copy(yon).negate().normalize(),_z.copy(ileri).addScaledVector(_y,-ileri.dot(_y)),_z.lengthSq()<1e-8&&_z.set(0,0,1).
+addScaledVector(_y,-_y.z),_z.normalize(),_x.crossVectors(_y,_z),m.makeBasis(_x.multiplyScalar(en),_y,_z.multiplyScalar(en))),kem={},ters=[],ILERI=new THREE.Vector3(0,0,1),yuvalar=new Map;for(const ad of S){
+const b=new THREE.Bone,m=new THREE.Matrix4;b.name=ad,b.matrixAutoUpdate=!1;const uz=ad.startsWith("el")?ad.replace("el","onkol"):ad;UZUV[uz]&&cerceve(m,V().subVectors(J[UZUV[uz]],J[uz]),ILERI),m.setPosition(
+J[ad]),b.matrix.copy(m),ters.push(m.clone().invert()),kem[ad]=b,kap.add(b)}const iskelet=new THREE.Skeleton(S.map(ad=>kem[ad]),ters),olcek=new THREE.Matrix4().makeScale(K.olcek,K.olcek,K.olcek),kutu=new THREE.
+Sphere(new THREE.Vector3(0,1.1,0),1.5),basIc=new THREE.Matrix4().makeTranslation(-J.bas.x,-J.bas.y,-J.bas.z).multiply(olcek),yuva=ad=>{if(!yuvalar.has(ad)){const g=new THREE.Group;g.matrixAutoUpdate=!1,
+g.matrix.copy(ters[S.indexOf(ad)]),g.name="yuva",kem[ad].add(g),yuvalar.set(ad,g)}return yuvalar.get(ad)},aglar=new Map;function takAg(yer,ad,parca,mat,deri){let a=aglar.get(yer);if(a&&a.ad!==ad&&(a.mesh.
+removeFromParent(),a.mesh.material.dispose(),aglar.delete(yer),karakterBirak(a.ad,a.parca),a=null),!parca)return null;if(a)return a.mesh.material.dispose(),a.mesh.material=mat,a.mesh;let m;return deri?
+(m=new THREE.SkinnedMesh(parca.geo,mat),m.bind(iskelet,olcek),m.boundingSphere=kutu,kap.add(m)):(m=new THREE.Mesh(parca.geo,mat),m.matrixAutoUpdate=!1,m.matrix.copy(basIc),kem.bas.add(m)),m.castShadow=
+m.receiveShadow=!0,m.raycast=()=>{},m.userData.figur=!0,m.userData.karakter=yer,m.name="karakter-"+yer,parca.kullanan++,aglar.set(yer,{ad,mesh:m,parca}),m}let gor=null,B=null,yuzU=null,olcum=null;function giydir(g){
+const ist=karakterParcaAdlari(g,g.uzak?"_uzak":""),P={};let bekle=!1;for(const[y,ad,o]of ist){const p=karakterParca(THREE,ad,yenile,o);if(p===!1)return!1;p?P[y]=[ad,p]:bekle=!0}if(bekle)return null;const tut=Object.
+values(P).map(x=>x[1]);for(const p of tut)p.kullanan++;try{return takHepsi(g,P)}finally{for(const p of tut)p.kullanan--}}function takHepsi(g,P){const oran=(hex,ref)=>{const c=new THREE.Color(hex);return ref?
+[c.r/ref[0],c.g/ref[1],c.b/ref[2]]:[1,1,1]},GV=K.giysiler[g.giysi],YV=K.yuzler[g.yuz],kadin=YV.cinsiyet==="kadin",kes=g.sapka?.model?K.sapkalar[g.sapka.model].kes:null;B=karakterBedeni(g.beden,g.kas,g.
+kilo,kadin),takAg("giysi",P.giysi[0],P.giysi[1],karakterMalzemesi(THREE,"giysi",P.giysi[1],{renk1:g.renk1,renk2:g.renk2,tenOran:oran(g.ten,GV.ten),desen:g.desen,desenSik:g.desenSik,forma:g.forma,numara:g.
+numara,yazi:g.yazi,puruz:g.puruz,metal:g.metal,metal1:g.metal1,isi:g.isi,gogus:B.gogusKab,yelek:g.yelek,kusak:g.kusak,el:g.el,ayak:g.ayak,kenar:g.kenar&&{...g.kenar,kol:GV.kolUcu??-.01,etek:g.kenar.etek?
+GV.etek:0}}),!0).onBeforeRender=olcul,yuzU=takAg("yuz",P.yuz[0],P.yuz[1],karakterMalzemesi(THREE,"yuz",P.yuz[1],{renk1:g.sacRenk,tenOran:oran(g.ten,YV.ten),ten:g.ten,goz:YV.goz,allik:g.allik,kas:g.kas0??
+.4,kafa:g.duz?-1:g.sac||g.kirpik?1:0,kafaTon:g.kirpik?1.25:.9,puruz:.6}),!0).material.userData.karakter;const sc=takAg("sac",P.sac?.[0],P.sac?.[1],P.sac&&karakterMalzemesi(THREE,"tek",P.sac[1],{renk1:g.
+sacRenk,puruz:.62,kes,bant:g.sapka?.bant}),!1);sc&&(sc.castShadow=!g.sapka),takAg("sakal",P.sakal?.[0],P.sakal?.[1],P.sakal&&karakterMalzemesi(THREE,"tek",P.sakal[1],{renk1:g.sacRenk,puruz:.75}),!1),takAg(
+"sapka",P.sapka?.[0],P.sapka?.[1],P.sapka&&karakterMalzemesi(THREE,"giysi",P.sapka[1],{renk1:g.sapka.renk1,renk2:g.sapka.renk2,desen:g.sapka.desen,desenSik:2.6,puruz:g.sapka.puruz,metal:g.sapka.metal}),
+!1);const b=takAg("boyun",P.boyun?.[0],P.boyun?.[1],P.boyun&&karakterMalzemesi(THREE,"giysi",P.boyun[1],{renk1:g.boyun.renk1,renk2:g.boyun.renk2,desen:g.boyun.desen,desenSik:2.6,puruz:g.boyun.puruz,gogus:B.
+gogusKab*.8,pay:GV.pay?.[g.boyun.model]??[0,0,0]}),!0);return b&&(b.onBeforeRender=()=>{}),gor=g,olcum=null,!0}let kare=0,uzakDegis=null;const _w=V(),_c=V();function olcul(renderer,sahne,kamera){if(!uzakDegis||
+kare++%12)return;const me=kap.matrixWorld.elements,o=Math.hypot(me[4],me[5],me[6])*K.boy,H2=renderer.getRenderTarget()?0:renderer.domElement.height;if(!H2)return;const uz=_w.setFromMatrixPosition(kap.
+matrixWorld).distanceTo(_c.setFromMatrixPosition(kamera.matrixWorld)),px=(kamera.isOrthographicCamera?o*kamera.zoom/(kamera.top-kamera.bottom):o*kamera.projectionMatrix.elements[5]/(2*Math.max(.05,uz)))*
+H2;olcum=px;const uzak=px<KARAKTER_YAKIN_PX*(gor?.uzak?1:.8);if(gor&&uzak!==!!gor.uzak){const f=uzakDegis;queueMicrotask(()=>f(uzak))}}const L={kol1:J.ustkolSag.distanceTo(J.onkolSag),kol2:J.onkolSag.
+distanceTo(J.elSag),bac1:J.uylukSag.distanceTo(J.baldirSag),bac2:J.baldirSag.distanceTo(J.ayakSag)},HK=J.uylukSag.y,HZ=J.uylukSag.z,YAN=["kolSol","kolSag"].map(k=>k.slice(3)),q=()=>new THREE.Quaternion,
+Rk=q(),Ru=q(),Rb=q(),Rbel=q(),Rn=q(),Ra=q(),Rl=q(),Rf=q(),_q=q(),BIR=new THREE.Vector3(1,1,1),C=V(),pk=V(),pb=V(),pg=V(),pn=V(),ph=V(),Om=V(),H=V(),D=V(),kut=V(),di=V(),il=V(),Ka=V(),t1=V(),t2=V(),ay=V(),
+Sc=V(),_a=V(),_b=V(),_o=V(),M1=new THREE.Matrix4,M2=new THREE.Matrix4,M3=new THREE.Matrix4,TUT=new THREE.Matrix4().makeTranslation(0,.5,-.01),KAFA=new THREE.Matrix4,elM={Sol:new THREE.Matrix4,Sag:new THREE.
+Matrix4},yumus=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},yaz=(ad,p,r,o=BIR)=>{kem[ad].matrix.compose(p,r,o)},uzuv=(ad,a,b,ileri,en)=>{cerceve(M1,_o.subVectors(b,a),ileri,
+en),kem[ad].matrix.copy(M1).setPosition(a)};function ara(A,Bn,l1,l2,kutup,cik){_a.subVectors(Bn,A);let u=_a.length();const en=(l1+l2)*.9995;u>en&&(_a.multiplyScalar(en/u),u=en,Bn.copy(A).add(_a)),u<1e-4&&
+(u=1e-4),_a.divideScalar(u);const a=(l1*l1-l2*l2+u*u)/(2*u),h=Math.sqrt(Math.max(0,l1*l1-a*a));return _b.copy(kutup).addScaledVector(_a,-kutup.dot(_a)).normalize(),cik.copy(A).addScaledVector(_a,a).addScaledVector(
+_b,h)}const BR=[.3,.37,.33],_qi=q(),_h=V(),_hv=V();function bastanCik(H2,Om2,D2,ph2){if(!(H2.y<ph2.y-.12)){_qi.copy(Rb).invert();for(let tur=0;tur<3;tur++){let it=0,yan=0;for(const u of[0,.09]){_hv.copy(
+H2).addScaledVector(D2,u).sub(ph2).applyQuaternion(_qi);const x=_hv.x/BR[0],y=(_hv.y-(K.basOrta[1]-J.bas.y))/BR[1],z=(_hv.z-K.basOrta[2])/BR[2];x*x+y*y+z*z>=1||(z>-.25?it=Math.max(it,(Math.sqrt(Math.max(
+0,1-x*x-y*y))-z)*BR[2]):yan=Math.max(yan,(Math.sqrt(Math.max(0,1-y*y-z*z))-Math.abs(x))*BR[0])||yan)}if(!it&&!yan)return;H2.add(_h.set(Math.sign(H2.x-ph2.x||1)*yan,0,it).applyQuaternion(Rb));const boy=(L.
+kol1+L.kol2)*.995,uz=H2.distanceTo(Om2);uz>boy&&H2.sub(Om2).multiplyScalar(boy/uz).add(Om2)}}}const adim=(h,sol)=>{if(h?.diz)return h.diz[sol?0:1];const A=h&&(h.adim??KARAKTER_ADIM[h.ad]);if(!A)return 0;
+const c=Math.cos(h.t*A[0])*h.e;return Math.max(0,sol?-c:c)*A[1]},iz=new Float64Array(56);let izB=null,izH=null;function degisti(P,h){let i=0,d=izB!==B||izH!==(h?.ad??null);const k=x=>{iz[i]!==x&&(iz[i]=
+x,d=!0),i++};for(const o of[P.kok,P.ust,P.bas,P.kolSol,P.kolSag,P.bacakSol,P.bacakSag]){const r=o.quaternion,p=o.position;k(r.x),k(r.y),k(r.z),k(r.w),k(p.x),k(p.y),k(p.z)}return k(P.bacakSol.scale.y),
+k(P.bacakSag.scale.y),k(P.govde.scale.y),k(h?h.t:0),k(h?h.e:0),izB=B,izH=h?.ad??null,d}function coz(P){if(!B)return;const h=P.hareket??null,kp=P.kok.position;if(!degisti(P,h))return;Rk.copy(P.kok.quaternion),
+Ru.copy(Rk).multiply(P.ust.quaternion),Rb.copy(Ru).multiply(P.bas.quaternion);const ot=yumus(.12,.5,Math.min(-P.bacakSol.rotation.x,-P.bacakSag.rotation.x)),hE=P.ust.position.y,hY=hE+(HK-KARAKTER_KALCA)*
+(1-ot)*(hE/KARAKTER_KALCA)*Math.max(0,Math.cos(P.bacakSol.rotation.x),Math.cos(P.bacakSag.rotation.x));C.set(P.ust.position.x,hY,P.ust.position.z).applyQuaternion(Rk).add(kp),pk.copy(J.kalca).sub(_o.set(
+0,HK,HZ)).applyQuaternion(Rk).add(C),Rbel.copy(Rk).slerp(Ru,.5),pb.subVectors(J.bel,J.kalca).applyQuaternion(Rk).add(pk),pg.subVectors(J.gogus,J.bel).applyQuaternion(Rbel).add(pb),pn.subVectors(J.boyun,
+J.gogus).applyQuaternion(Ru).add(pg),Rn.copy(Ru).slerp(Rb,.5),ph.subVectors(J.bas,J.boyun).applyQuaternion(Rn).add(pn);const nefes=P.govde.scale.y-1;yaz("kalca",pk,Rk,B.kalca),yaz("bel",pb,Rbel,B.bel),
+yaz("gogus",pg,Ru,_o.copy(B.gogus).setZ(B.gogus.z*(1+nefes*1.6))),yaz("boyun",pn,Rn,B.boyun),yaz("bas",ph,Rb),Sc.set(0,0,0);for(const y of YAN){const sol=y===YAN[0],ys=sol?-1:1,g=P["kol"+y];Ra.copy(Ru).
+multiply(g.quaternion),Om.subVectors(J["ustkol"+y],J.gogus),Om.x*=B.omuz,Om.applyQuaternion(Ru).add(pg),Sc.addScaledVector(Om,.5);const e=(L.kol1+L.kol2)*(.985-.09*yumus(.2,1.2,Math.min(1.7,Math.max(0,
+-g.rotation.x)))-(h?h.buk??KARAKTER_BUK[h.ad]??.02:.02));D.set(0,-1,0).applyQuaternion(Ra),H.copy(Om).addScaledVector(D,e);const hd=h&&(h.el??KARAKTER_EL[h.ad])?.[y];hd&&H.lerp(_o.set(...hd(h.t)).applyQuaternion(
+Rb).add(ph),h.e),h?.elGovde&&H.set(...h.elGovde[sol?0:1]).applyQuaternion(Ru).add(pg),bastanCik(H,Om,D,ph),kut.set(ys*.25,0,-1).applyQuaternion(Ra);const hk=h&&(h.kutup??KARAKTER_KUTUP[h.ad])?.[y];hk&&
+kut.lerp(_o.set(...hk).normalize().applyQuaternion(Ru),Math.min(1,h.e*1.5)),il.set(0,0,1).applyQuaternion(Ra),ara(Om,H,L.kol1,L.kol2,kut,di),uzuv("ustkol"+y,Om,di,il,B.kol),uzuv("onkol"+y,di,H,il,B.onkol),
+cerceve(M1,_o.subVectors(H,di),il),kem["el"+y].matrix.copy(M1).setPosition(H),_o.normalize(),elM[y].copy(M1).setPosition(_b.copy(H).addScaledVector(_o,.055)).multiply(TUT);const b=P["bacak"+y],sy=b.scale.
+y,bx=J["uyluk"+y].x*B.ara;Rl.copy(Rk).multiply(b.quaternion),Ka.set(bx,0,0).applyQuaternion(Rk).add(C),t1.set(0,-HK*sy,0).applyQuaternion(Rl).add(Ka),t2.set(0,-KARAKTER_KALCA*sy,.05).applyQuaternion(Rl).
+add(_o.set(bx,b.position.y,0).applyQuaternion(Rk)).add(kp),t1.lerp(t2,ot),_q.copy(Rk),Rf.copy(Rl).slerp(_q,Math.max(ot,.35)),ay.set(0,J["ayak"+y].y,J["ayak"+y].z-HZ).applyQuaternion(Rf).add(t1),h?.ayak?
+(ay.set(...h.ayak[sol?0:1]).applyQuaternion(Rk).add(kp),Rf.copy(Rk).multiply(_q.setFromAxisAngle(_o.set(1,0,0),Array.isArray(h.ayakDon)?h.ayakDon[sol?0:1]:h.ayakDon??0))):h?.taban&&ay.y<J["ayak"+y].y&&
+(ay.y=J["ayak"+y].y);const dz=adim(h,sol);dz&&(ay.sub(Ka).multiplyScalar(1-dz*.24).add(Ka),Rf.multiply(_q.setFromAxisAngle(_o.set(1,0,0),dz*.5))),kut.set(ys*.12,0,1).applyQuaternion(Rl),il.set(0,0,1).
+applyQuaternion(Rl),ara(Ka,ay,L.bac1,L.bac2,kut,di),uzuv("uyluk"+y,Ka,di,il,B.uyluk),uzuv("baldir"+y,di,ay,il,B.baldir),yaz("ayak"+y,ay,Rf)}kap.matrixWorldNeedsUpdate=!0,M1.compose(_a.set(0,-KARAKTER_KALCA,
+0).applyQuaternion(Ru).add(Sc),Ru,BIR),M2.compose(kp,P.kok.quaternion,P.kok.scale).invert().multiply(M1),P.ust.matrixAutoUpdate=!1,P.ust.matrix.copy(M2),P.ust.matrixWorldNeedsUpdate=!0,M3.copy(M1).invert(),
+KAFA.compose(_a.set(0,K.kafa.y-J.bas.y,K.kafa.z-J.bas.z).applyQuaternion(Rb).add(ph),Rb,_o.setScalar(K.kafa.r/.44)),P.bas.matrixAutoUpdate=!1,P.bas.matrix.copy(M3).multiply(KAFA),P.kolSol.matrixAutoUpdate=
+P.kolSag.matrixAutoUpdate=!1,P.kolSol.matrix.copy(M3).multiply(elM.Sol),P.kolSag.matrix.copy(M3).multiply(elM.Sag)}return{kap,iskelet,kem,ters,yuva,giydir,coz,kapak:{userData:{boy:1},scale:{get y(){return yuzU?
+1-yuzU.uYuz.value.x:1},set y(v){yuzU&&(yuzU.uYuz.value.x=Math.min(1,Math.max(0,1-v)))}}},bedenVer(b){B=b},get gorunus(){return gor},get beden(){return B},get aglar(){return[...aglar.values()].map(a=>a.
+mesh)},get px(){return olcum},set uzakDegis(f){uzakDegis=f},tazele(){iz.fill(NaN)},esyaYeri(P,acik){for(const[ad,y]of Object.entries(KARAKTER_ESYA)){const n=P.esya[ad];if(!n)continue;n.userData.eski??=
+{ebeveyn:n.parent,yer:n.position.clone(),don:n.rotation.clone(),olcek:n.userData.olcek};const s=n.userData.eski;acik?(y.ebeveyn&&P[y.ebeveyn].add(n),n.position.set(...y.yer),y.don&&n.rotation.set(...y.
+don),n.userData.olcek=y.olcek):(s.ebeveyn.add(n),n.position.copy(s.yer),n.rotation.copy(s.don),n.userData.olcek=s.olcek)}const h=P.esya.halter;h&&(h.userData.eskiX??=h.position.x,h.position.x=acik?J.ustkolSag.
+x*(B?.omuz??1):h.userData.eskiX)},on(x,y){const O=gor&&K.giysiler[gor.giysi]?.on;if(!O)return .12;const fx=Math.min(K.onX.length-1.001,Math.max(0,(x-K.onX[0])/.04)),fy=Math.min(K.onY.length-1.001,Math.
+max(0,(y-K.onY[0])/.05)),i=Math.floor(fx),j=Math.floor(fy),a=fx-i,b=fy-j,z=(O[j][i]*(1-a)+O[j][i+1]*a)*(1-b)+(O[j+1][i]*(1-a)+O[j+1][i+1]*a)*b,g=K.gogus;return z+(B?.gogusKab??0)*Math.exp(-((Math.abs(
+x)-g.x)**2+(y-g.y)**2)/(2*g.r**2))},birak(){for(const a of aglar.values())a.mesh.material.dispose(),karakterBirak(a.ad,a.parca);aglar.clear(),iskelet.dispose()}}}function karakterBedeni(beden,kas=0,kilo=0,kadin=!1){
+const T={ince:[.9,.92,.86,.88,.92,.94,.88,.9,.94,.95],orta:[1,1,1,1,1,1,1,1,1,1],iri:[1.13,1.1,1.16,1.14,1.12,1.1,1.15,1.13,1.1,1.07]}[beden]??[1,1,1,1,1,1,1,1,1,1],k=Math.max(0,Math.min(5,Number(kas)||
+0)),w=Math.max(-1,Math.min(1,(Number(kilo)||0)/100)),c=kadin?[.93,.95,.87,.9,1.04,1.02,.87,.95,.88,.92]:[1,1,1,1,1,1,1,1,1,1],o=(i,a,b)=>T[i]*c[i]*(1+a*k)*(1+b*w),v=(x,z)=>({x,y:1,z});return{gogus:v(o(
+0,.045,.09),o(1,.035,.1)),bel:v(o(2,.008,.2),o(3,.004,.34)),kalca:v(o(4,.01,.13),o(5,.01,.15)),kol:o(6,.065,.09),onkol:1+(o(6,.05,.06)-1)*.8,uyluk:o(7,.032,.12),baldir:1+(o(7,.03,.06)-1)*.8,boyun:v(o(
+8,.03,.08),o(8,.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-24-2b0388b5-ffdd68c2");
