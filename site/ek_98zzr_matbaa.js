@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-0ed6ed75-12ef17c4 (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-24-7ae24c7b-a6393eaa (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/matbaa",{async ac(kap){let n=null,b=null,kapandi=!1,ayr="",okunuyor=!1,ilkCizim=!0,kapak=null,bekliyor=!1,odakX=[-1,1];const yr=YerRehberi.durum(),tanisti=yerTanisti("matbaa");yerTanis(
 "matbaa");let ilkHaber=null,haberDegisti=!1;const makaleler=new Map;async function yukle(){[n,b]=await Promise.all([Sunucu.cagir("news_feed",{p_mode:"recent",p_limit:20}).catch(()=>({articles:[]})),Sunucu.
 cagir("morning_bulletin").catch(()=>null)]),makaleler.clear();for(const a of n?.articles??[])makaleler.set(a.article_id,a)}const veri=()=>matbaaVerisi(n,b),bultenSatirlari=()=>{const l=gundemBultenSatirlari(
@@ -63,4 +63,4 @@ bgl-bagla")}catch(e){if(console.warn("3B matbaa a\xE7\u0131lamad\u0131:",e),kapa
 $("#matbaa-sahne",kap)!==kutu&&sahneBagla(veri())}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{(olay==="news.artic\
 le_published"||/^(issue|gov)\./.test(olay))&&tazele()}),b2=Gorunum.dinle(()=>{!n||!kapak||(Gorunum.uc()?etkin3b()||sahneBagla(veri()):(birak(),kapak.durum("hata")))}),saat=setInterval(()=>{document.hidden||
 tazele()},3e5);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),birak(),okunuyor&&Seslendirme.dur(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98zzr_matbaa",
-"2026-12-24-0ed6ed75-12ef17c4");
+"2026-12-24-7ae24c7b-a6393eaa");

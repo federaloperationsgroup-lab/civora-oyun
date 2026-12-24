@@ -8219,8 +8219,11 @@ svg.kiv .vinc2b-toz { animation: vinc2b-toz 0.55s ease-out 0.14s; }
 /* ---------- Anıtkabir: saygı yazısı ve saygı duruşu (D-324; 95b_anit.js) ---------- */
 .anit-ortu { position: fixed; inset: 0; z-index: 125; display: grid; place-items: center; overflow: auto;
   padding: max(18px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
-  background: radial-gradient(120% 90% at 50% 40%, rgba(22, 20, 17, 0.9), rgba(8, 9, 11, 0.96)); color: #F4ECDD;
-  animation: anit-karar 1.2s ease both; transition: background 2.4s ease, opacity 0.45s ease; }
+  color: #F4ECDD; animation: anit-karar 1.2s ease both; transition: opacity 0.45s ease; }
+/* Karanlık perde ayrı katman: saygı duruşunda yavaşça açılır (altından görüntü çıkar), bitince yavaşça kapanır */
+.anit-ortu::before { content: ""; position: fixed; inset: 0; z-index: -1; opacity: 1; transition: opacity 1.8s ease;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(22, 20, 17, 0.92), rgba(8, 9, 11, 0.97)); }
+.anit-ortu.anit-sessiz::before { opacity: 0; }
 .anit-ortu.anit-kapaniyor { opacity: 0; }
 .anit-icerik { width: min(640px, 100%); display: grid; gap: clamp(8px, 1.6vh, 14px); text-align: center; }
 .anit-ust { margin: 0 0 4px; font-family: var(--f-baslik); font-size: 0.8125rem; letter-spacing: 0.32em; text-transform: uppercase; color: #CDB27A; }
@@ -8239,8 +8242,11 @@ svg.kiv .vinc2b-toz { animation: vinc2b-toz 0.55s ease-out 0.14s; }
 /* Saygı duruşu: perde açılır (görüntü Anıtkabir'e dönmüştür), yalnız ince süre çizgisi; oyunun düğmeleri ve göstergeleri gizli */
 body.saygi-modu :is(.oyun-ust, .oyun-gorev, .oyun-sag, .oyun-kol-alan, .oyun-eylem, .konusma-dugme, .meydan-eylemler, .meydan-arac, .meydan-etiketler, .meydan-kopya-yer, .surum-bant) {
   opacity: 0 !important; pointer-events: none !important; transition: opacity 1.2s ease; }
-.anit-ortu.anit-sessiz { background: linear-gradient(-180deg, rgba(8, 9, 11, 0) 40%, rgba(8, 9, 11, 0.55) 100%); place-items: end center; }
-.anit-sessiz .anit-icerik { gap: 8px; padding-bottom: clamp(8px, 3vh, 28px); }
+.anit-ortu.anit-sessiz { background: linear-gradient(-180deg, rgba(8, 9, 11, 0) 58%, rgba(8, 9, 11, 0.7) 100%); place-items: end center; }
+.anit-sessiz .anit-icerik { gap: 6px; padding-bottom: clamp(0px, 1.5vh, 20px); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.6); }
+.anit-sessiz .anit-ust { margin: 0; color: #F0DDB0; }
+.anit-sessiz .anit-dugmeler { margin-top: 2px; }
+.anit-sessiz .anit-dugmeler .dugme { min-width: 132px; background: rgba(8, 9, 11, 0.42); color: #F4ECDD; border: 1px solid rgba(244, 236, 221, 0.42); box-shadow: none; }
 .anit-sure { margin: 0; }
 .anit-sure-cizgi { display: block; width: min(320px, 70vw); height: 3px; margin: 0 auto; background: rgba(244, 236, 221, 0.22); border-radius: 2px; overflow: hidden; }
 .anit-sure-dolu { display: block; height: 100%; background: #E9D29E; transform-origin: right center; transform: scaleX(0); }
@@ -8248,7 +8254,8 @@ body.saygi-modu :is(.oyun-ust, .oyun-gorev, .oyun-sag, .oyun-kol-alan, .oyun-eyl
 @keyframes anit-karar { from { opacity: 0; } to { opacity: 1; } }
 @keyframes anit-belir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .anit-ortu { animation: none; transition: none; }
+  .anit-ortu { animation: none; }
+  .anit-ortu, .anit-ortu::before { transition: none; }
   .anit-satir { animation: none; opacity: 1; }
 }
 /* Yatay telefon: satırlar sığsın (kısa ekranda gecikme ve boşluk azalır) */
