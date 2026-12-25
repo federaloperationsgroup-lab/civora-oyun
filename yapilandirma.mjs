@@ -2,7 +2,8 @@
 // betiği çalıştırır. Cloudflare Pages ayarı: derleme komutu "node yapilandirma.mjs", çıktı klasörü "site".
 //
 // Ortam değişkenleri:
-//   SUPABASE_URL      https://<proje>.supabase.co (Supabase → Project Settings → Data API → Project URL)
+//   SUPABASE_URL      https://<proje>.supabase.co (Supabase → Project Settings → Data API → Project URL) ya da kendi sunucumuzun adresi
+//                     (D-429; yalnız sayfanın içerik güvenlik politikası o adrese izin veriyorsa: oyun önce o sürümle yayımlanmış olmalı)
 //   SUPABASE_ANAHTAR  herkese açık anahtar (Supabase → Project Settings → API Keys → Publishable key, sb_publishable_…).
 //                     Gizli anahtar (sb_secret_…) ve eski türün service_role anahtarı reddedilir.
 //   SITE_ADRESI       (isteğe bağlı) sitenin herkese açık adresi, ör. https://civora.com. Bağlantı paylaşılınca görünen
@@ -24,7 +25,10 @@ const site = String(process.env.SITE_ADRESI ?? "").trim().replace(/\/+$/, "");
 if (!url) hata("SUPABASE_URL tanımlı değil.");
 if (!anahtar) hata("SUPABASE_ANAHTAR tanımlı değil.");
 if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) {
-  hata("SUPABASE_URL https://….supabase.co biçiminde olmalı (sonunda /rest/v1 gibi bir ek olmadan).");
+  // Kendi sunucumuz (D-429): tam adres sayfanın bağlantı izinlerinde (connect-src) yazmalı; yoksa oyun açılır ama sunucuya bağlanamaz
+  const izinler = /connect-src ([^;"]*)/.exec(readFileSync("site/index.html", "utf8"))?.[1].split(/\s+/) ?? [];
+  if (!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(url)) hata("SUPABASE_URL https://….supabase.co ya da kendi sunucumuzun https:// adresi olmalı (sonunda /rest/v1 gibi bir ek olmadan).");
+  if (!izinler.includes(url) || !izinler.includes(url.replace(/^https/, "wss"))) hata(`Yayındaki sayfa ${url} adresine bağlanamaz (içerik güvenlik politikasında yok). Önce oyun bu adrese izin veren sürümle yayımlanmalı.`);
 }
 if (anahtar.startsWith("sb_secret_")) {
   hata("Bu GİZLİ anahtar! Siteye yalnız herkese açık (publishable) anahtar konur. Değişkeni hemen sil ve Supabase'te gizli anahtarı yenile.");

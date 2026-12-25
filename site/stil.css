@@ -9744,6 +9744,105 @@ body:has(.ks-ortu) .tostlar.tostlar { top: calc(env(safe-area-inset-top, 0px) + 
 .yapim-kod { margin-top: 10px; }
 #yapim-kod-ac { justify-self: start; }
 
+/* ---------- Devletin yolu (D-431; 27b_devlet_yolu.js) ----------
+   Geceden şafağa dönen bir yol: beş durak yolun üstünde (oyunun modellerinden küçük sahneler), oyuncunun yüzü bugünün yerinde. Geri sayım çevirmeli saat gibi.
+   Altta seçilen durağın paneli: oyunun koyu ahşap paneli ve tek altın düğme. */
+.dy-ortu { position: fixed; inset: 0; z-index: 92; color: #FFF6E4; background: var(--dy-yer, #0B1626); animation: dy-gelir 0.26s ease both; font-family: var(--f-govde); }
+.dy-ortu ~ .perde { z-index: 93; }
+body:has(.dy-ortu) .tostlar { visibility: hidden; }   /* yol açıkken bildirim durağın sözüne binmez; sayfa kapanınca görünür */
+.dy-ortu.dy-kapaniyor { opacity: 0; transition: opacity 0.22s ease; pointer-events: none; }
+@keyframes dy-gelir { from { opacity: 0; } }
+.dy-ic { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.dy-bos { grid-row: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; }
+.dy-bos .ik { width: 34px; height: 34px; color: #F5C553; }
+.dy-sahne { position: relative; min-height: 0; overflow: hidden; }
+.dy-manzara { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.dy-manzara .dy-pencere { fill: #FFD37A; }
+.dy-yol, .dy-yol-cizgi, .dy-yol-isik { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.dy-yol { stroke: #B79A6B; stroke-width: 15px; opacity: 0.55; }
+.dy-yol-cizgi { stroke: #FFF3D6; stroke-width: 1.5px; stroke-dasharray: 8 10; opacity: 0.5; }
+.dy-yol-isik { stroke: url(#dy-isik); stroke-width: 8px; filter: drop-shadow(0 0 7px rgba(255, 200, 96, 0.85)); }
+.dy-kapat { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 10px); left: calc(env(safe-area-inset-left, 0px) + 10px); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid rgba(255, 236, 205, 0.4); background: rgba(24, 16, 10, 0.82); color: #FBEBCB; cursor: pointer; }
+.dy-kapat .ik { width: 22px; height: 22px; }
+.dy-ortu button:focus-visible, .dy-kart:focus-visible { outline: 3px solid #F5C553; outline-offset: 2px; }
+.dy-bant { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 8px); left: calc(env(safe-area-inset-left, 0px) + 67px); right: calc(env(safe-area-inset-right, 0px) + 67px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start; gap: 10px; pointer-events: none; }
+.dy-bas { min-width: 0; text-shadow: 0 1px 6px rgba(6, 12, 22, 0.75); }
+.dy-bas p { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; color: #F7D58A; }
+.dy-bas h2 { margin: 1px 0 0; font-family: var(--f-baslik); font-weight: 800; font-size: clamp(20px, 2.9vw, 34px); line-height: 1.08; text-wrap: balance; }
+.dy-sayac { display: grid; justify-items: center; gap: 4px; padding: 5px 12px 6px; border-radius: 15px;
+  background: rgba(20, 14, 9, 0.74); border: 1px solid rgba(245, 197, 83, 0.5); box-shadow: 0 6px 18px rgba(4, 8, 16, 0.4); }
+.dy-sayac p { margin: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.03em; color: #FFE7B3; white-space: nowrap; }
+.dy-sayac > div { display: flex; gap: 9px; }
+.dy-sayac > div:empty { display: none; }
+.dy-hane { display: flex; align-items: baseline; gap: 4px; }
+.dy-hane b { display: flex; gap: 2px; }
+.dy-hane i { position: relative; font-style: normal; font-family: var(--f-govde); font-weight: 800; font-size: 1.4375rem; line-height: 31px; min-width: 21px; text-align: center; border-radius: 5px; color: #241604; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #FFF3D2 0 49%, #C9A96A 49% 51%, #F2D9A0 51%); box-shadow: 0 2px 0 #7B5A25; }
+.dy-hane small { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.04em; color: #EAD6AE; }
+.dy-duraklar { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 2; }
+.dy-duraklar li { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.dy-durak { position: absolute; left: 0; top: 0; transform: translate(-50%, 0); width: clamp(92px, 15.6vw, 190px); margin-top: calc(clamp(92px, 15.6vw, 190px) * -0.54); padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; justify-items: center;
+  text-shadow: 0 1px 5px rgba(5, 10, 18, 0.95), 0 0 2px rgba(5, 10, 18, 0.9); }
+.dy-resim { position: relative; display: grid; place-items: center; width: 74%; aspect-ratio: 6 / 5; transition: transform 0.18s ease; }
+.dy-resim img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(5, 10, 18, 0.5)); }
+.dy-durak b { max-width: 100%; margin-top: 1px; padding: 1px 9px; border-radius: 9px; font-size: 0.84375rem; font-weight: 800; line-height: 1.3; }
+.dy-durak small { max-width: 100%; font-size: 0.71875rem; font-weight: 600; line-height: 1.25; color: #F2E4C6; }
+.dy-durak[aria-pressed="true"] .dy-resim { transform: scale(1.13) translateY(-3px); }
+.dy-durak[aria-pressed="true"] b { background: #F5C553; color: #2B1E05; text-shadow: none; }
+.dy-durak[data-hal="sirada"] img { filter: drop-shadow(0 6px 8px rgba(5, 10, 18, 0.5)) saturate(0.6) brightness(0.74); }
+.dy-durak[data-hal="kapandi"] img { filter: grayscale(0.85) brightness(0.62); }
+.dy-durak[data-hal="simdi"] img { animation: dy-parla 2.2s ease-in-out infinite; }
+@keyframes dy-parla { 0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 214, 120, 0.55)); } 50% { filter: drop-shadow(0 0 16px rgba(255, 220, 130, 1)); } }
+.dy-resim em { position: absolute; right: 2%; top: 4%; width: 23px; height: 23px; border-radius: 50%; display: grid; place-items: center; background: #6A6254; color: #FFF6E4; border: 2px solid #FFF6E4; }
+.dy-resim em .ik { width: 13px; height: 13px; stroke-width: 3; }
+.dy-durak[data-hal="bitti"] em { background: #2E8B62; }
+.dy-durak[data-hal="simdi"] em { background: #F5C553; color: #2B1E05; }
+.dy-ben { position: absolute; z-index: 3; left: var(--x); top: var(--y); width: 36px; height: 36px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; animation: dy-ben 2.6s ease-in-out infinite;
+  box-shadow: 0 0 0 3px #F5C553, 0 0 16px 4px rgba(255, 206, 105, 0.75); }
+.dy-ben .avatar, .dy-ben > * { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; display: block; }
+@keyframes dy-ben { 50% { margin-top: -5px; } }
+.dy-panel { position: relative; z-index: 4; margin: 0 max(12px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 10px) max(12px, env(safe-area-inset-left, 0px)); padding: 9px 14px; border-radius: 18px; border: 3px solid var(--op-kenar);
+  background: radial-gradient(130% 90% at 12% 0%, rgba(255, 214, 160, 0.15), transparent 55%), linear-gradient(180deg, var(--op-zemin-2), var(--op-zemin)); box-shadow: inset 0 1px 0 rgba(255, 228, 190, 0.2), inset 0 0 0 1px var(--op-kenar-ic), 0 -8px 26px rgba(5, 10, 18, 0.45); }
+.dy-panel-ic { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 92px; }
+.dy-buyuk { width: 122px; height: auto; margin: -30px 0 -4px; filter: drop-shadow(0 8px 10px rgba(5, 10, 18, 0.55)); }
+.dy-soz { min-width: 0; display: grid; gap: 2px; }
+.dy-ust-satir { display: flex; align-items: center; gap: 4px 12px; min-block-size: 28px; min-width: 0; }
+.dy-ust { flex: none; margin: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; color: var(--op-altin); }
+.dy-soz h3 { margin: 0; font-family: var(--f-baslik); font-weight: 700; font-size: 1.25rem; line-height: 1.16; color: var(--op-yazi); text-wrap: balance; overflow-wrap: anywhere; }
+.dy-metin { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--op-yazi-2); }
+.dy-eylem { min-height: 50px; padding-inline: 18px; font-size: 1rem; white-space: nowrap; }
+.dy-cipler, .dy-koltuklar { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; }
+.dy-fazla { font-size: 0.78125rem; color: #F5C553; }
+.dy-sayac[hidden] { display: none; }
+.dy-cip { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 10px 2px 7px; border-radius: 999px; font-size: 0.78125rem; font-weight: 600; background: rgba(255, 240, 220, 0.1); border: 1px solid rgba(255, 236, 210, 0.2); }
+.dy-cip i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.dy-koltuk { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed rgba(245, 197, 83, 0.65); color: #F5C553; overflow: hidden; }
+.dy-koltuk .ik { width: 15px; height: 15px; }
+.dy-koltuk.dolu { border: 2px solid #F5C553; }
+.dy-koltuk.dolu > * { width: 100%; height: 100%; display: block; }
+.dy-ara { width: 1px; height: 20px; background: rgba(255, 236, 210, 0.3); }
+:root[dir="rtl"] .dy-manzara { transform: scaleX(-1); }
+@media (max-height: 372px) { .dy-panel { padding: 6px 12px; } .dy-panel-ic { min-height: 80px; } .dy-buyuk { width: 104px; } .dy-soz h3 { font-size: 1.125rem; } .dy-metin { font-size: 0.8125rem; line-height: 1.32; } .dy-durak b { font-size: 0.78125rem; } .dy-durak small { font-size: 0.6875rem; } }
+@media (max-width: 700px) { .dy-buyuk { width: 92px; margin-top: -14px; } .dy-panel-ic { gap: 10px; } .dy-eylem { padding-inline: 13px; font-size: 0.9375rem; } .dy-hane i { font-size: 1.1875rem; line-height: 27px; min-width: 18px; } .dy-sayac { padding-inline: 9px; } .dy-sayac > div { gap: 6px; } .dy-bas p { font-size: 0.6875rem; } .dy-bas h2 { font-size: 1.125rem; } }
+@media (min-width: 1100px) { .dy-panel-ic { min-height: 132px; } .dy-buyuk { width: 190px; } .dy-soz h3 { font-size: 1.6875rem; } .dy-metin { font-size: 1.0625rem; max-width: 74ch; } .dy-durak b { font-size: 1.0625rem; } .dy-durak small { font-size: 0.875rem; } .dy-hane i { font-size: 2.125rem; line-height: 45px; min-width: 31px; } .dy-ben, .dy-ben > * { width: 48px; height: 48px; } }
+/* Kart: seçim ekranında ve telefonun Gündem'inde */
+.dy-kart { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 8px 12px 8px 8px; border-radius: 16px; border: 2px solid rgba(245, 197, 83, 0.6); color: #FFF6E4; text-align: left; font: inherit; cursor: pointer;
+  background: linear-gradient(100deg, #14263B, #2C4A66 55%, #8A6350); box-shadow: 0 4px 12px rgba(5, 10, 18, 0.3); }
+.dy-kart-tel { width: calc(100% - 20px); margin: 10px; }
+.dy-kart-resim img { width: 74px; height: auto; display: block; }
+.dy-kart-resim .ik { width: 34px; height: 34px; margin: 6px; }
+.dy-kart-yazi { display: grid; gap: 3px; min-width: 0; }
+.dy-kart-yazi small { font-size: 0.75rem; font-weight: 700; color: #F7D58A; }
+.dy-kart-yazi strong { font-family: var(--f-baslik); font-size: 1.0625rem; line-height: 1.16; }
+.dy-kart-iz { display: flex; gap: 5px; margin-top: 2px; }
+.dy-kart-iz i { flex: 1; max-width: 34px; height: 6px; border-radius: 3px; background: rgba(255, 246, 228, 0.25); }
+.dy-kart-iz i[data-hal="bitti"] { background: #4FBF8E; }
+.dy-kart-iz i[data-hal="simdi"] { background: #F5C553; }
+.dy-kart > .ik { width: 20px; height: 20px; color: #F7D58A; }
+@media (prefers-reduced-motion: reduce) { .dy-ben, .dy-durak[data-hal="simdi"] img { animation: none; } }
+
 /* Telefonun içindeki eski ekranlar (D-291): dar ekranın kuralları, .tel-eski önekiyle (tools/istemci/tel_dar.ts) */
 .tel-eski .dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tel-eski .uc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -10146,3 +10245,11 @@ body:has(.ks-ortu) .tostlar.tostlar { top: calc(env(safe-area-inset-top, 0px) + 
 .tel-eski .ks-sekmeler button { padding-left: 4px; padding-right: 4px; }
 .tel-eski .klip-cizelge button span { visibility: hidden; }
 .tel-eski .klip-cizelge button.simdi span { visibility: visible; overflow: visible; }
+.tel-eski .dy-buyuk { width: 92px; margin-top: -14px; }
+.tel-eski .dy-panel-ic { gap: 10px; }
+.tel-eski .dy-eylem { padding-inline: 13px; font-size: 0.9375rem; }
+.tel-eski .dy-hane i { font-size: 1.1875rem; line-height: 27px; min-width: 18px; }
+.tel-eski .dy-sayac { padding-inline: 9px; }
+.tel-eski .dy-sayac > div { gap: 6px; }
+.tel-eski .dy-bas p { font-size: 0.6875rem; }
+.tel-eski .dy-bas h2 { font-size: 1.125rem; }

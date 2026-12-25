@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-59639eaa-236a39d0 (uc_56_santiye3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-9afaa370-749d3371 (uc_56_santiye3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function santiye3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,170);let w=1,h=1,kirli=!0,ciz=!1,d={anahtar:"",
 tur:"rail",durum:"building",ilerleme:0,malzeme:{},isci:0,ben:!1,savas:!1,bakimsiz:!1,ulkeA:null,ulkeB:null,oynat:!1};const azHareket=()=>matchMedia("(prefers-reduced-motion: reduce)").matches,M=(renk,ek={})=>new THREE.
 MeshStandardMaterial({color:renk,roughness:.85,...ek}),kutu=(gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(gx,gy,gz),mat);return m.position.set(x,y+gy/2,z),m.castShadow=!0,m.
@@ -52,4 +52,4 @@ i*1.4,halat.position.y=-.6-i*.7,yuk.position.y=-1.32-i*1.4,s>2.4&&(anim=0,sonKar
 kamera.aspect=w/h;const n=[[-6.2,0,2.6],[6.2,0,2.6],[-6.2,0,-2.4],[6.2,0,-2.4],[0,3.6,-1.4],[-3,1.2,0],[3,1.2,0]].map(([x,y,z])=>new THREE.Vector3(x,y,z));kameraSigdir(THREE,kamera,n,YON,{x:.96,ust:.92,
 alt:-.95}),kirli=!0}return{etiket:\u00E7("Ortak hat \u015Fantiyesi (3B): ilerleme, malzeme ve i\u015F\xE7iler"),sahne,kamera,get kareMs(){return anim?50:1e3},durumYaz(y){d={...d,...y},yaz()},acikHava:!0,
 kalite(k){gunes.castShadow=k!=="dusuk";for(const y of Object.values(dogalar))y.kalite(k);kirli=!0},boyut(gen,yuk2){w=gen,h=yuk2,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(){canlandir(performance.
-now()),ciz=kirli,kirli=!1},cizilmeli(){return ciz}}}Parcalar.tamam("uc_56_santiye3b","2026-12-25-59639eaa-236a39d0");
+now()),ciz=kirli,kirli=!1},cizilmeli(){return ciz}}}Parcalar.tamam("uc_56_santiye3b","2026-12-25-9afaa370-749d3371");

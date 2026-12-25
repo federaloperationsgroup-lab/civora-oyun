@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-59639eaa-236a39d0 (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-9afaa370-749d3371 (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/isbirligi",{async ac(kap){let v=null,sekme="ortaklar";const akisKart=AkisKarti.ac();akisKart.dinle("sec",async(ad,ulke)=>{ad!=="ortak"||!ulke||(sekme="ortaklar",await tazele(),$(`[d\
 ata-is-ortak="${CSS.escape(ulke)}"]`,kap)?.scrollIntoView({behavior:"smooth",block:"center"}))});let akisVeri=null,akisAn=0,hatId=null,hat=null,sirketler=[],kanal=null,kanalVeri=null,elcilikSec=null,sonMesaj=0,
 kapandi=!1,durdur=()=>{},santiyeMod=Gorunum.uc()?"3b":"2b",santiyeHata=!1,elcilikKapak=null,elcilikBekliyor=!1,santiyeOynat=!1;const form={ulke:null,maddeler:new Set(["embassy","trade"]),yardimUlke:null,
@@ -385,4 +385,4 @@ kanal)?tazele():sekme==="ortaklar"&&elcilik3bOrnek?.durumYaz?.(elcilikDurumu());
 if(s!==santiyeMod){santiyeMod=s,ciz();return}elcilikKapak&&(Gorunum.uc()?elcilikEtkin()||elcilikBagla():(elcilikBirak(),elcilikKapak.durum("hata")))}),akisSaat=setInterval(async()=>{if(!(kapandi||sekme!==
 "akis"||document.hidden||!akisKart.el.isConnected||Date.now()-akisAn<55e3)){akisAn=Date.now();try{akisVeri=await Sunucu.cagir("coop_flow"),akisKart.yaz({biz:biz(),status:v.d,akis:akisVeri})}catch{}}},
 15e3);return()=>{kapandi=!0,durdur(),clearInterval(akisSaat),b1(),b2(),b3(),b4(),b5(),elcilikBirak(),santiyeBirak(),akisKart.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_54_isbirligi","2026-12-2\
-5-59639eaa-236a39d0");
+5-9afaa370-749d3371");

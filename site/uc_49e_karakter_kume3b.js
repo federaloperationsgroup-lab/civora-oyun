@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-59639eaa-236a39d0 (uc_49e_karakter_kume3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-9afaa370-749d3371 (uc_49e_karakter_kume3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KUME_EN=66,KUME_KARE=32,KUME_YAKIN=6,KUME_GECIS=.28,KUME_KLIP=new Map;let kumeKumanda=null;const kumeOturAyak=(A,one=0)=>{const yer=KARAKTER_VERI.iskelet.ayakSol[1]-A,fazla=A-.11,e=Math.min(.34,
 Math.max(0,fazla/.35)),z=fazla<0?.36-fazla*1.5:.36*Math.sqrt(1-e*e),y=Math.max(yer,fazla<0?yer:.062-.35*e);return{ayak:[[-.135,y,z+one],[.14,y,z+.02+one*.4]],ayakDon:Math.min(.3,(y-yer)*2.5)}},KUME_DURUS={
 bekle:{sure:5.2,poz:p=>({nefes:Math.sin(p*2)*.012,egim:.012,yat:Math.sin(p)*.018,bas:[.03*Math.sin(p*2),.2*Math.sin(p),0],kolS:[.03*Math.sin(p)-.02,-.13],kolD:[-.03*Math.sin(p)-.02,.13],bacS:[0,-.035],
@@ -87,4 +87,4 @@ indexOf("bas")},...ad==="sac"?{K_SAC:""}:{}},m.onBeforeCompile=g=>{g.uniforms.uK
 `+KARAKTER_GLSL.kume).replace("#include <skinning_vertex>",`kIs = kumeKemik(); transformed = (kIs * vec4(transformed * ${O}, 1.0)).xyz;
 #ifdef K_SAC
   if (kK(62).x < 90.0) transformed = vec3(0.0);
-#endif`)},m.customProgramCacheKey=()=>"karakter-golge-"+ad,m}Parcalar.tamam("uc_49e_karakter_kume3b","2026-12-25-59639eaa-236a39d0");
+#endif`)},m.customProgramCacheKey=()=>"karakter-golge-"+ad,m}Parcalar.tamam("uc_49e_karakter_kume3b","2026-12-25-9afaa370-749d3371");
