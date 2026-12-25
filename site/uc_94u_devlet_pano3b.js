@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-4adcb9c2-62d8f064 (uc_94u_devlet_pano3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-7efac5fb-c0f4702e (uc_94u_devlet_pano3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const YOL_PANO={en:8.3,boy:2.1,gen:1186,yuk:300},YOL_PANO_YAZI={700:b=>`700 ${b}px "Figtree", "Civora Arap", system-ui, sans-serif`,800:b=>`800 ${b}px "Figtree", "Civora Arap", system-ui, sans-serif`};
 function devletPanosuCiz(g,W,H,p){const kar=(a,b,o)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return`rgb(${A.map((x,i)=>Math.round(x+(B[i]-x)*o)).join(",")})`},yaz=(metin,x,y,boy,renk,{
 en=W-90,kalin=800,hiza="center"}={})=>{let b=boy;g.textAlign=hiza,g.textBaseline="middle",g.fillStyle=renk;do g.font=YOL_PANO_YAZI[kalin](b);while(g.measureText(metin).width>en&&(b-=2)>20);return g.fillText(
@@ -19,4 +19,4 @@ ahsap}){const{en,boy,gen,yuk}=YOL_PANO,grup=new THREE.Group,y=ust-boy/2;grup.vis
 yuz);function ciz(){const p=DevletYolu.pano(yol,Date.now()),k=JSON.stringify([p,DIL.kod]);return k===anahtar?!1:(anahtar=k,doku||(doku=tuvalDoku(gen,yuk),mat=new THREE.MeshStandardMaterial({map:doku.t,
 emissiveMap:doku.t,emissive:"#FFFFFF",emissiveIntensity:.3,roughness:.8}),yuz.material=mat),devletPanosuCiz(doku.g,gen,yuk,p),doku.t.needsUpdate=!0,!0)}return{grup,engeller:grup.children.filter(x=>x.isMesh),
 yaz(v){yol=v??null,grup.visible=!!yol,dakika=-1,yol&&ciz()},gece(g){mat&&(mat.emissiveIntensity=.3+.55*g)},kare(){if(!grup.visible)return!1;const d=Math.floor(Date.now()/6e4);return d===dakika?!1:(dakika=
-d,ciz())}}}Parcalar.tamam("uc_94u_devlet_pano3b","2026-12-25-4adcb9c2-62d8f064");
+d,ciz())}}}Parcalar.tamam("uc_94u_devlet_pano3b","2026-12-25-7efac5fb-c0f4702e");
