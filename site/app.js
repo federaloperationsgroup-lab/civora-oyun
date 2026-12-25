@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-9afaa370-749d3371 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-4adcb9c2-62d8f064 (app.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const DUNYA={ulkeler:{AFG:{ad:"Afganistan",en:"Afghanistan",baskent:"AFG-01",tz:"Asia/Kabul",renk:"#7F9FCB",iso2:"AF"},DEU:{ad:"Almanya",en:"Germany",baskent:"DEU-01",tz:"Europe/Berlin",renk:"#D9A441",
 iso2:"DE"},USA:{ad:"Amerika Birle\u015Fik Devletleri",en:"United States of America",baskent:"USA-01",tz:"America/New_York",renk:"#79A86F",iso2:"US"},AGO:{ad:"Angola",baskent:"AGO-01",tz:"Africa/Luanda",
 renk:"#79A86F",iso2:"AO"},ARG:{ad:"Arjantin",en:"Argentina",baskent:"ARG-01",tz:"America/Argentina/Buenos_Aires",renk:"#7F9FCB",iso2:"AR"},ALB:{ad:"Arnavutluk",en:"Albania",baskent:"ALB-01",tz:"Europe\
@@ -2574,7 +2574,7 @@ test(olay)&&rehberTaze()}),b4=Durum.dinle("ulke-olay",({olay})=>{/^(office\.|ele
 ad:\u00E7("Sa\u011F kanat"),agirlik:3}},DURUS={assault:{ad:\u00E7("Taarruz"),yener:\u00E7("Mevziyi yener")},hold:{ad:\u00E7("Mevzi"),yener:\u00E7("Yan manevray\u0131 yener")},flank:{ad:\u00E7("Yan man\
 evra"),yener:\u00E7("Taarruzu yener")}},payYuzde=ppm=>{const pay=Number(ppm)/1e4;return \u00E7("%{n}",{n:pay.toLocaleString(DIL.yerel,{maximumFractionDigits:Math.abs(pay-50)<.01?7:2})})},CEPHE_IZLE="i\
 zle:";Kabuk.gecikmeli("ulke/cephe","ek_22_cephe");const GB_TUR={bug:\u00E7("Hata"),balance:\u00E7("Denge"),idea:\u00E7("\xD6neri"),other:\u00E7("Di\u011Fer")},GB_TUR_AD={...GB_TUR,question:\u00E7("Sor\
-u")},SURUM="2026-12-25-9afaa370-749d3371";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
+u")},SURUM="2026-12-25-4adcb9c2-62d8f064";Kabuk.gecikmeli("hayat/ayarlar","ek_23_ayarlar"),Kabuk.gecikmeli("hayat/egitim","ek_24_egitim");const BECERI={military:{ad:\u00E7("Askerlik"),ik:"shield"},production:{
 ad:\u00E7("\xDCretim"),ik:"hammer"},logistics:{ad:\u00E7("Lojistik"),ik:"truck"},management:{ad:\u00E7("Y\xF6netim"),ik:"briefcase-business"},music:{ad:\u00E7("M\xFCzik"),ik:"guitar"},content:{ad:\u00E7(
 "\u0130\xE7erik \xFCretimi"),ik:"clapperboard"},medicine:{ad:\u00E7("T\u0131p"),ik:"stethoscope"}},beceriAdi=b=>BECERI[b]?.ad??String(b??""),IS_YERLERI=[{id:"is",ad:\u00E7("Tezg\xE2h\u0131n"),is:\u00E7(
 "\xC7al\u0131\u015F"),model:"ors",ik:"hammer",panel:"#is-kart",odak:"#sistem-is"},{id:"isletme",ad:\u00E7("\u0130\u015Fletmen"),is:\u00E7("\xDCret, i\u015F\xE7i \xE7al\u0131\u015Ft\u0131r"),model:"cal\
@@ -12824,22 +12824,28 @@ bell-ring")}${\u00E7("Bu cihazda a\xE7")}</button>`}</div>`:`<p class="aciklama"
     </section>`;const yenile=()=>bildirimKarti(yer);$("#bildirim-ac",yer)?.addEventListener("click",async e=>{e.target.disabled=!0;try{await cihazdaAc(s),tost(\u00E7("Telefon bildirimi bu cihazda a\xE7\u0131l\
 d\u0131."),"bell-ring")}catch(err){tost(err?.kod?hataMetni(err):String(err?.message??err),"circle-alert")}yenile()}),$("#bildirim-kapat",yer)?.addEventListener("click",async()=>{try{await cihazdaKapat(),
 tost(\u00E7("Telefon bildirimi bu cihazda kapand\u0131."),"bell-off")}catch(err){tost(hataMetni(err),"circle-alert")}yenile()}),$("#bildirim-dene",yer)?.addEventListener("click",async()=>{try{await Sunucu.
-yap("push_test"),tost(\u00E7("Deneme bildirimi yola \xE7\u0131kt\u0131; bir dakika i\xE7inde gelir."),"send")}catch(err){tost(hataMetni(err),"circle-alert")}}),$("#bildirim-kat",yer).addEventListener(
-"change",async e=>{try{await Sunucu.yap("push_prefs_set",{p_cats:{[e.target.value]:e.target.checked}}),tost(\u00E7("Bildirim tercihi kaydedildi."),"bell")}catch(err){e.target.checked=!e.target.checked,
-tost(hataMetni(err),"circle-alert")}});const sessizKaydet=async()=>{const acik=$("#sessiz-acik",yer).checked;$("#sessiz-saatler",yer).hidden=!acik;const quiet=acik?{from:Number($("#sessiz-bas",yer).value),
-to:Number($("#sessiz-bit",yer).value)}:{from:0,to:0};try{await Sunucu.yap("push_prefs_set",{p_quiet:quiet}),tost(\u00E7("Sessiz saatler kaydedildi."),"moon")}catch(err){tost(hataMetni(err),"circle-ale\
-rt")}};$("#sessiz-acik",yer).addEventListener("change",sessizKaydet),$("#sessiz-bas",yer).addEventListener("change",sessizKaydet),$("#sessiz-bit",yer).addEventListener("change",sessizKaydet)}return"se\
-rviceWorker"in navigator&&navigator.serviceWorker.addEventListener("message",e=>{e.data?.tur==="bildirim-ac"&&e.data.url&&(location.hash=String(e.data.url).replace(/^#/,""))}),{acilis,ozetGoster,tatilKarti,
-bildirimKarti,hosGeldin}})();let ekonomi3bOrnek=null;const EKONOMI_AKIS=[["sales",\u00E7("Sat\u0131\u015F vergisi")],["wage",\u00E7("Maa\u015F vergisi")],["customs",\u00E7("G\xFCmr\xFCk ve cezalar")],
-["stock",\u00E7("Kamu sto\u011Fu sat\u0131\u015F\u0131")],["other",\u00E7("\xD6teki giri\u015Fler")]],VERGI_TURLERI=["sales","wage","customs"],HAZINE_KALEM={sales:\u00E7("Sat\u0131\u015F vergisi"),wage:\u00E7(
-"Maa\u015F vergisi"),security:\u00E7("G\xFCmr\xFCk ve kolluk"),regions:\u00E7("B\xF6lgeler"),procurement:\u00E7("Kamu sipari\u015Fi ve stok"),foreign:\u00E7("Yard\u0131m ve i\u015Fbirli\u011Fi"),municipal:\u00E7(
-"Belediye"),army:\u00E7("Ordu"),other:\u00E7("\xD6teki")};function ekonomiVerisi(b,gece){const ak=(z,hesap,turler)=>turler.reduce((s,t)=>s+Number(b?.flows?.[z]?.[`${hesap}:${t}`]??0),0),saatH=ak("hour",
-"treasury",VERGI_TURLERI),saatB=ak("hour","municipality",VERGI_TURLERI);return{ulke:b?.country_id??null,baskent:b?.capital_region_id??null,alisveris:Number(b?.trades?.count??0),hacim:Number(b?.trades?.
-volume_cr??0),sonSaat:Number(b?.trades?.last_hour_count??0),enCok:b?.top??[],son:b?.recent??[],hazine:Number(b?.treasury_cr??0),belediye:Number(b?.municipality_cr??0),vergiGun:{hazine:ak("day","treasu\
-ry",VERGI_TURLERI),belediye:ak("day","municipality",VERGI_TURLERI)},vergiSaat:{hazine:saatH,belediye:saatB},kamyonHazine:ekonomiKamyon(saatH,4),kamyonBelediye:ekonomiKamyon(saatB,2),ithalat:Number(b?.
-cargo?.imports_in_transit??0),ihracat:Number(b?.cargo?.exports_in_transit??0),ortaklar:b?.cargo?.partners??[],siparis:(b?.procurements??[]).length,stok:b?.stock??[],gece:gece??0}}function ekonomi2b(d){
-const g0=Math.round((d.gece??0)*20)/20,karis=(a,b,t)=>"#"+[0,2,4].map(i=>Math.round(parseInt(a.slice(1+i,3+i),16)*(1-t)+parseInt(b.slice(1+i,3+i),16)*t).toString(16).padStart(2,"0")).join(""),kamyon=(x,y,govde,kasaR,yuk,bayrak)=>`\
-<g transform="translate(${x} ${y})"><rect x="-22" y="-16" width="14" height="13" fill="${govde}"/><rect x="-8" y="-20" width="26" height="17" fill="${kasaR}"/>
+yap("push_test"),tost(\u00E7("Deneme bildirimi yola \xE7\u0131kt\u0131; bir dakika i\xE7inde gelir."),"send")}catch(err){tost(hataMetni(err),"circle-alert")}});const kart=$("#bildirim-kart",yer),bas=$(
+"#sessiz-bas",yer),bit=$("#sessiz-bit",yer),acik=$("#sessiz-acik",yer);let istenen={kat:{},saat:{}},yaziyor=!1;const ciz=()=>{for(const c of s.categories){const k=[...yer.querySelectorAll("#bildirim-k\
+at input")].find(x=>x.value===c.id);k&&(k.checked=istenen.kat[c.id]??!!c.on)}const v={...s.quiet??{from:23,to:8},...istenen.saat},kapali=Number(v.from)===Number(v.to);acik.checked=!kapali,$("#sessiz-s\
+aatler",yer).hidden=kapali,kapali||(bas.value=String(v.from),bit.value=String(v.to));for(const[e,oteki]of[[bas,bit],[bit,bas]])for(const o of e.options)o.disabled=o.value===oteki.value},oku=async()=>{
+try{const y=await Sunucu.cagir("push_status");yaziyor||(s=y,ciz())}catch{}},yaz=async()=>{if(ciz(),yaziyor)return;yaziyor=!0,kart.setAttribute("aria-busy","true");let ileti=null;try{for(;Object.keys(istenen.
+kat).length||Object.keys(istenen.saat).length;){const{kat,saat:saat2}=istenen,p={};istenen={kat:{},saat:{}},Object.keys(kat).length&&(p.p_cats=kat,ileti=[\u00E7("Bildirim tercihi kaydedildi."),"bell"]),
+Object.keys(saat2).length&&(p.p_quiet=saat2,ileti=[\u00E7("Sessiz saatler kaydedildi."),"moon"]),s=await Sunucu.yap("push_prefs_set",p),ciz()}}catch(err){istenen={kat:{},saat:{}},ciz(),ileti=[hataMetni(
+err),"circle-alert"]}yaziyor=!1,kart.removeAttribute("aria-busy"),ileti&&tost(...ileti),ileti?.[1]==="circle-alert"&&oku()};$("#bildirim-kat",yer).addEventListener("change",e=>{istenen.kat[e.target.value]=
+e.target.checked,yaz()}),acik.addEventListener("change",()=>{istenen.saat=acik.checked?{from:Number(bas.value),to:Number(bit.value)}:{from:0,to:0},yaz()}),bas.addEventListener("change",()=>{istenen.saat.
+from=Number(bas.value),yaz()}),bit.addEventListener("change",()=>{istenen.saat.to=Number(bit.value),yaz()}),ciz();const don=()=>{kart.isConnected?!document.hidden&&!yaziyor&&oku():document.removeEventListener(
+"visibilitychange",don)};document.addEventListener("visibilitychange",don)}return"serviceWorker"in navigator&&navigator.serviceWorker.addEventListener("message",e=>{e.data?.tur==="bildirim-ac"&&e.data.
+url&&(location.hash=String(e.data.url).replace(/^#/,""))}),{acilis,ozetGoster,tatilKarti,bildirimKarti,hosGeldin}})();let ekonomi3bOrnek=null;const EKONOMI_AKIS=[["sales",\u00E7("Sat\u0131\u015F vergisi")],
+["wage",\u00E7("Maa\u015F vergisi")],["customs",\u00E7("G\xFCmr\xFCk ve cezalar")],["stock",\u00E7("Kamu sto\u011Fu sat\u0131\u015F\u0131")],["other",\u00E7("\xD6teki giri\u015Fler")]],VERGI_TURLERI=[
+"sales","wage","customs"],HAZINE_KALEM={sales:\u00E7("Sat\u0131\u015F vergisi"),wage:\u00E7("Maa\u015F vergisi"),security:\u00E7("G\xFCmr\xFCk ve kolluk"),regions:\u00E7("B\xF6lgeler"),procurement:\u00E7(
+"Kamu sipari\u015Fi ve stok"),foreign:\u00E7("Yard\u0131m ve i\u015Fbirli\u011Fi"),municipal:\u00E7("Belediye"),army:\u00E7("Ordu"),other:\u00E7("\xD6teki")};function ekonomiVerisi(b,gece){const ak=(z,hesap,turler)=>turler.
+reduce((s,t)=>s+Number(b?.flows?.[z]?.[`${hesap}:${t}`]??0),0),saatH=ak("hour","treasury",VERGI_TURLERI),saatB=ak("hour","municipality",VERGI_TURLERI);return{ulke:b?.country_id??null,baskent:b?.capital_region_id??
+null,alisveris:Number(b?.trades?.count??0),hacim:Number(b?.trades?.volume_cr??0),sonSaat:Number(b?.trades?.last_hour_count??0),enCok:b?.top??[],son:b?.recent??[],hazine:Number(b?.treasury_cr??0),belediye:Number(
+b?.municipality_cr??0),vergiGun:{hazine:ak("day","treasury",VERGI_TURLERI),belediye:ak("day","municipality",VERGI_TURLERI)},vergiSaat:{hazine:saatH,belediye:saatB},kamyonHazine:ekonomiKamyon(saatH,4),
+kamyonBelediye:ekonomiKamyon(saatB,2),ithalat:Number(b?.cargo?.imports_in_transit??0),ihracat:Number(b?.cargo?.exports_in_transit??0),ortaklar:b?.cargo?.partners??[],siparis:(b?.procurements??[]).length,
+stok:b?.stock??[],gece:gece??0}}function ekonomi2b(d){const g0=Math.round((d.gece??0)*20)/20,karis=(a,b,t)=>"#"+[0,2,4].map(i=>Math.round(parseInt(a.slice(1+i,3+i),16)*(1-t)+parseInt(b.slice(1+i,3+i),
+16)*t).toString(16).padStart(2,"0")).join(""),kamyon=(x,y,govde,kasaR,yuk,bayrak)=>`<g transform="translate(${x} ${y})"><rect x="-22" y="-16" width="14" height="13" fill="${govde}"/><rect x="-8" y="-2\
+0" width="26" height="17" fill="${kasaR}"/>
     <circle cx="-15" cy="-1" r="4" fill="#2E2A26"/><circle cx="11" cy="-1" r="4" fill="#2E2A26"/>${yuk?`<rect x="-2" y="-28" width="12" height="8" fill="${yuk}"/>`:""}
     ${bayrak?`<rect x="14" y="-38" width="2" height="18" fill="#5B6168"/><rect x="16" y="-38" width="14" height="9" fill="${bayrak}"/>`:""}</g>`,tezgahlar=[0,1,2].map(i=>{const u=d.enCok[i]??null,x=24+
 i*60,n=u?Math.min(4,1+Math.floor(Math.log2(Math.max(1,Number(u.qty)))/2)):0,urun=u?u.asset.split("@")[0]:null;return`<g data-ekonomi-sec="pazar" class="carsi2b-tik"><path d="M${x} 168 h52 l-6 -14 h-40\
@@ -17742,4 +17748,4 @@ ene ba\u011Fl\u0131 de\u011Fildir.")}</p>
       <button class="dugme ikincil kucuk-d" data-git="sehir/spor">${ikon("dumbbell")}${\u00E7("Spor salonu")}</button>
       <button class="dugme sade kucuk-d" data-git="hayat/ayarlar">${ikon("settings")}${\u00E7("G\xF6r\xFCn\xFC\u015F\xFCm sabit kals\u0131n")}</button>
     </div>
-  </section>`}Parcalar.tamam("app","2026-12-25-9afaa370-749d3371");
+  </section>`}Parcalar.tamam("app","2026-12-25-4adcb9c2-62d8f064");

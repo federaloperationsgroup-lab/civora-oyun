@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-9afaa370-749d3371 (uc_94s_kisa3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-4adcb9c2-62d8f064 (uc_94s_kisa3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KISA_KISI_EN=3;function kisaPozla(fp,D,t){fp.dinlen();const P=fp.parcalar;if(!P)return;P.kok.position.set(D.x,D.y,D.z),P.kok.rotation.y=D.don,P.ust.rotation.set(...D.govde),P.bas.rotation.set(...D.
 bas);const c=Math.cos(-D.don),s=Math.sin(-D.don),dx=D.x*c+D.z*s,dz=-D.x*s+D.z*c,ayak=(a,k)=>[a[0]-dx,.1706+a[1]+.13*Math.sin(k)-D.y,a[2]-dz+.05*k];P.hareket={ad:"kisa",t,e:1,buk:0,elGovde:[D.elSol,D.elSag],
 ayak:[ayak(D.ayakSol,D.topuk[0]),ayak(D.ayakSag,D.topuk[1])],ayakDon:[D.topuk[0]*.9,D.topuk[1]*.9],kutup:D.kutup??{Sol:[-.9,-.55,-.35],Sag:[.9,-.55,-.35]}},P.etek&&(P.etek.position.y=P.ust.position.y,
@@ -21,4 +21,4 @@ kadraj.y===.5?kamera.clearViewOffset():kamera.setViewOffset(G,Y,kadraj.x*G-w/2,k
 now();for(;!f()&&performance.now()-t0<s*1e3;)await new Promise(r=>setTimeout(r,40));return f()},l=kisiler.slice(0,n).map(k=>k.fp);await bekle(()=>l.every(f=>f.karakter&&f.karakter!=="bekliyor"),sn);for(let i=0;i<
 14;i++)cizer.render(sahne,kamera);return await bekle(()=>l.every(f=>f.karakter!=="uzak"||(f.kr?.px??0)<KARAKTER_YAKIN_PX),sn/2),l.every(f=>f.karakter&&f.karakter!=="bekliyor")}return{tuval,boyut,kisiVer,
 isikVer,uzaklik,ciz,hazir,get kisiler(){return kisiler.slice(0,n).map(k=>k.fp)},birak(){for(const k of kisiler)k.fp.kr?.birak?.();lekeDoku.dispose(),cizer.dispose(),cizer.forceContextLoss?.()}}}Parcalar.
-tamam("uc_94s_kisa3b","2026-12-25-9afaa370-749d3371");
+tamam("uc_94s_kisa3b","2026-12-25-4adcb9c2-62d8f064");

@@ -9228,8 +9228,13 @@ svg.zil .gucolcer2b-parilti { animation: gucolcer2b-parla 0.8s ease-out 0.54s; }
   /* Beyaz zeminli satır, seçenek ve giriş alanları koyu panelde */
   body.yer-modu .tam-sahne-paneller :is(.ulke-secili, .ulke-satir, .tb-kesim, .tb-durus, .pazar-urun, .radyo, .antlasma, .futbol-aday, .birlik-tur) { background: var(--kagit-3); color: var(--op-yazi); border-color: var(--cizgi-2); }
   body.yer-modu .tam-sahne-paneller .birlik-tur.secili, body.yer-modu .tam-sahne-paneller .radyo:has(input:checked) { border-color: var(--op-altin); }
-  body.yer-modu .tam-sahne-paneller :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) { background-color: #1E150E; color: #FBF3E4; border-color: rgba(255, 236, 210, 0.32); }
-  body.yer-modu .tam-sahne-paneller :is(input, textarea)::placeholder { color: #C9B592; opacity: 1; }
+  /* Yazı kutusu koyu panellerin hepsinde koyu (D-437; Ana Plan 0.1). Kural yalnız tam ekran sahnenin panelinde yazılıydı: Pazar'da satış, iş ilanı ve parti
+     bağışında krem yazı beyaz kutuda kalıyordu (karşıtlık 1,1). Kendi zemini olanlar (sayı adımı, ekibe soru, meclisin sözü) dışında. */
+  body.yer-modu :is(.yer-paneller, .tam-sahne-paneller, .gorunum-yer-ekran, .magaza-yer-ekran, .mekan-yer-ekran)
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea):not(.op-adim *, .rs-form *, .mb-soz-form *) {
+    background-color: #1E150E; color: #FBF3E4; border-color: rgba(255, 236, 210, 0.32); color-scheme: dark; }
+  body.yer-modu :is(.yer-paneller, .tam-sahne-paneller, .gorunum-yer-ekran, .magaza-yer-ekran, .mekan-yer-ekran) :is(input, select, textarea)[aria-invalid="true"]:not(.op-adim *, .rs-form *) { border-color: #FFB5A3; }
+  body.yer-modu :is(.yer-paneller, .tam-sahne-paneller, .gorunum-yer-ekran, .magaza-yer-ekran, .mekan-yer-ekran) :is(input, textarea)::placeholder { color: #C9B592; opacity: 1; }
   body.yer-modu .tam-sahne-paneller .rapor-ozet .rapor-cikis-y { color: #FFB5A3; }
   body.yer-modu .tam-sahne-paneller .etkinlik-kursu-yer:is([data-yer="1"], [data-yer="2"], [data-yer="3"]), body.yer-modu .tam-sahne-paneller .etkinlik-kursu-yer:is([data-yer="1"], [data-yer="2"], [data-yer="3"]) small { color: #2B1D0E; }
   body.yer-modu .tam-sahne-paneller .arac-desen .alet-cip[aria-pressed="true"] small { color: var(--op-altin); }
