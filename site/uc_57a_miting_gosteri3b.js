@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-d61528c6-f8732f5d (uc_57a_miting_gosteri3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-006971f9-028dba58 (uc_57a_miting_gosteri3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const MITING_GECE={fener:.92,fisek:.62,dron:.7,isik:.55,isikli:.35},MITING_HATIP_BOY=.62;function mitingGosterisi3b(THREE,cizici,{KZ=-2.5,kirlet=()=>{},kalite="orta"}={}){const kok=new THREE.Group,az=kalite===
 "dusuk";kok.name="miting-gosterisi",kok.visible=!1;const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.78,...ek}),Y=(renk,ek={})=>new THREE.MeshBasicMaterial({color:renk,toneMapped:!1,
 ...ek}),ekle=(g,geo,mat,x=0,y=0,z=0,golge=!0)=>{const m=new THREE.Mesh(geo,mat);return m.position.set(x,y,z),m.castShadow=golge,m.receiveShadow=!0,g.add(m),m},kutu=(g,gx,gy,gz,mat,x=0,y=0,z=0,golge=!0)=>ekle(
@@ -157,5 +157,5 @@ G.guncelle(t,an,gece),halkYaz(D.show.crowd,eller,t,sakin?0:an.cosku);for(const[g
 .25)),kap.fog=null,r.shadowMap.autoUpdate=!1,r.setRenderTarget(hedef),r.render(kap,yakinK),r.setRenderTarget(eskiH),r.shadowMap.autoUpdate=eskiG,kap.background=arka,kap.fog=sis)}return an}const arkaRenk=new THREE.
 Color;return{grup:kok,yaz,guncelle,isikKatman:kap=>kap.traverse(o=>{o.isLight&&o.layers.enable(3)}),get acik(){return!!D},get gece(){return D?Math.max(0,MITING_GECE[D.show.stage]??0,MITING_GECE[D.show.
 opener]??0,MITING_GECE[D.show.crowd]??0):0},get cepheAcik(){return!!S?.acik},get kadraj(){const E=S?.ekran;return E?{ust:E.y+E.en*EK[1]/EK[0]/2+.12,yari:Math.max(1.75,E.en/2+.1)}:{ust:3.2,yari:2.2}},get sahne(){
-return sahneAd},get hatip(){return fp},get hatipYeri(){return S?.hatip??[0,.5,KZ]},get hazir(){return!!fp.karakter&&fp.karakter!=="bekliyor"}}}Parcalar.tamam("uc_57a_miting_gosteri3b","2026-12-25-d615\
-28c6-f8732f5d");
+return sahneAd},get hatip(){return fp},get hatipYeri(){return S?.hatip??[0,.5,KZ]},get hazir(){return!!fp.karakter&&fp.karakter!=="bekliyor"}}}Parcalar.tamam("uc_57a_miting_gosteri3b","2026-12-25-0069\
+71f9-028dba58");

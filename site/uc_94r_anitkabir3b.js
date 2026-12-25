@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-d61528c6-f8732f5d (uc_94r_anitkabir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-006971f9-028dba58 (uc_94r_anitkabir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const ANIT={yuk:4,merdiven:{ust:318,basamak:26,bas:.4,gen:22},kule:{en:8.8,boy:10.85,yuk:7.2},yol:{bas:304,son:42.1,gen:12.8,aslan:6},meydan:{en:129,boy:84.25,yuk:.9},kaide:{on:-78.5,boy:72,en:52,yuk:8,
 basamak:42},galeri:{boy:57.35,en:41.65,sutun:1.5,yuk:14.4},revak:{yuk:6.4,derin:6,bolme:25}},ANIT_KULELER=[["istiklal",17,309],["hurriyet",-17,309],["mehmetcik",17.4,47.5],["mudafaa",-17.4,47.5],["zaf\
 er",68.9,47.5],["baris",68.9,-47.5],["inkilap",-68.9,-47.5],["cumhuriyet",-68.9,47.5],["nisan23",21.6,-47.5],["misakimilli",-21.6,-47.5]],ANIT_RENK={sari:"#F0CC94",bej:"#F6E8D2",rih:"#BDA47E",koyu:"#D\
@@ -116,4 +116,4 @@ _konum.set(0,0,128-s):kivrim.getPointAt(Math.min(1,(s-DUZ)/(TOPLAM-DUZ)),_konum)
 y=y,_bak.set(_konum.x-Math.sin(aci)*40,y+1.2+3.5*d2,_konum.z-Math.cos(aci)*40),g.updateWorldMatrix(!0,!1),{konum:_konum.applyMatrix4(g.matrixWorld),bak:_bak.applyMatrix4(g.matrixWorld),fov:44-8*d2}}const sicak=new THREE.
 Color("#FFC678");return Object.assign(g.userData,{malzemeler,yurunen,guncelle,gezi,esyaGrup,aslanlar,agaclar:agac,lahit,karsiRevak,sutunlar:sutun,api,hedef:new THREE.Vector3(on+6,ky+8,0),gece(gc){for(const m of malzemeler)
 m.emissive.copy(sicak).multiplyScalar((m===tasMat||m===yaziMat?.78:m===cimenMat?.05:.28)*gc)},birak(){for(const x of geolar)x.dispose();for(const x of Object.values(doku))x.dispose();for(const m of malzemeler)
-m.dispose();for(const o of esyaGrup.children)o.dispose?.()}}),g}Parcalar.tamam("uc_94r_anitkabir3b","2026-12-25-d61528c6-f8732f5d");
+m.dispose();for(const o of esyaGrup.children)o.dispose?.()}}),g}Parcalar.tamam("uc_94r_anitkabir3b","2026-12-25-006971f9-028dba58");

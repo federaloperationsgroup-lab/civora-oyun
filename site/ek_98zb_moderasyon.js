@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-d61528c6-f8732f5d (ek_98zb_moderasyon.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-006971f9-028dba58 (ek_98zb_moderasyon.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/moderasyon",{async ac(kap){const roller=Durum.v.ozet?.character?.staff??[],moderator=roller.some(r=>r==="moderator"||r==="admin"),teknik=roller.some(r=>["admin","release","support"].
 includes(r)),yayincili=roller.includes("admin")&&typeof Yayinci=="object",v={genel:null,sekme:moderator?"rapor":"sunucu",tur:null,kuyruk:null,bekleyen:null,arama:"",sonuc:null,kayit:null,kayitSonu:!1,
 sunucu:null,isler:!1,guven:null,guvenTur:null};try{const s=sessionStorage.getItem("civora.moderasyon");(moderator&&["rapor","bekleyen","inceleme","oyuncu","kayit"].includes(s)||teknik&&["sunucu","sayi\
@@ -138,4 +138,4 @@ onayAd:\u00E7("Kald\u0131r"),onayIkon:"undo-2",is:async g=>{await Sunucu.yap("mo
 yuncu]",kap))b.onclick=()=>modOyuncuAc(b.dataset.modOyuncu,sonra);$("#ops-isler-ac",kap)?.addEventListener("click",()=>{v.isler=!v.isler,ciz()}),$("#mod-kayit-daha",kap)?.addEventListener("click",async()=>{
 const son=(v.kayit??[]).at(-1);try{const x=await Sunucu.cagir("mod_log",{p_before:son?Number(son.id):null,p_limit:50});v.kayit=[...v.kayit??[],...x],v.kayitSonu=x.length<50,ciz()}catch(err){tost(hataMetni(
 err),"circle-alert")}})}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const saat=setInterval(()=>{!document.hidden&&kap.isConnected&&!document.querySelector(".perde")&&tazele()},
-6e4);return()=>clearInterval(saat)}}),Parcalar.tamam("ek_98zb_moderasyon","2026-12-25-d61528c6-f8732f5d");
+6e4);return()=>clearInterval(saat)}}),Parcalar.tamam("ek_98zb_moderasyon","2026-12-25-006971f9-028dba58");

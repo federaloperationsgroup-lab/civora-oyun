@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-d61528c6-f8732f5d (ek_98zv_butik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-006971f9-028dba58 (ek_98zv_butik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/butik",{async ac(kap){let v=null,w=null,moda=null,kapsam="world",model=null,kapandi=!1,gorunus,deneme=null;try{kapsam=sessionStorage.getItem("civora.butik.kapsam")==="city"?"city":
 "world",model=sessionStorage.getItem("civora.butik.model")||null}catch{}model&&!GIYSI_MODELLER.includes(model)&&!BUTIK_YUVA_SUZGEC[model]&&(model=null);const ben=()=>Durum.v.ozet?.character??{},sahne=ButikSahnesi.
 ac(),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function denemeKadraji(){const cubuk=$(".butik-deneme-ic",kap);sahne.deneme(deneme&&yerModu()&&
@@ -60,14 +60,15 @@ rafDene;b.classList.toggle("deneniyor",ac),b.setAttribute("aria-pressed",String(
 "click",e=>denemeyiAl(!0,e.currentTarget)),$("#butik-al-yalniz",kap)?.addEventListener("click",e=>denemeyiAl(!1,e.currentTarget)),$("#butik-cikar",kap)?.addEventListener("click",()=>dene(null)),denemeKadraji()}
 function dene(x){if(deneme=x,sahneYaz(),denemeCiz(),x){if(typeof Ses=="object"&&Ses.efekt("kiyafet"),yerModu())return;const kart=sahne.el,cubuk=$("#butik-deneme",kap);if(cubuk){const ust=innerWidth>760?
 130:72,alt=innerWidth>760?96:150,sigar=cubuk.getBoundingClientRect().bottom-kart.getBoundingClientRect().top<=innerHeight-ust-alt;(sigar?kart:cubuk).scrollIntoView({behavior:hareketAzalt?"auto":"smoot\
-h",block:sigar?"start":"nearest"})}}}async function denemeyiAl(giy,dugme){const x=deneme;if(!(!x||dugme?.disabled||giy&&!gorunus)){for(const b of $$("#butik-deneme button",kap))b.disabled=!0;await isle(
-null,async()=>{let giyildi=!1;if(x.tur==="raf"){const r=await Sunucu.yap("boutique_house_buy",{p_item:x.id,p_expected_price:x.fiyat,p_wear:giy});giyildi=!!r?.worn,r?.look?.look&&(gorunus=r.look.look)}else{
-const r=await Sunucu.yap("boutique_buy",{p_garment:x.id,p_expected_price:x.fiyat});if(giy&&r?.bought)try{const w2=await Sunucu.yap("garment_wear",{p_garment:r.bought,...giysiYuvasi(x.model)?{p_slot:giysiYuvasi(
-x.model)}:{}});w2?.look?.look&&(gorunus=w2.look.look),giyildi=!0}catch(e){e instanceof SunucuHatasi&&e.kod==="LOOK_NOT_SAVED"||tost(hataMetni(e),"circle-alert")}}deneme=null,giyildi&&typeof Titresim==
-"object"&&Titresim.titret("alim"),tost(giyildi?\u00E7("{model} senin; \xFCst\xFCnde!",{model:giysiModelAdi(x.model)}):giy?\u00E7("{model} ald\u0131n; gard\u0131robunda. Giymek i\xE7in \xF6nce G\xF6r\xFCn\xFCm'de g\xF6r\xFCn\xFCm\xFCn\xFC ka\
-ydet.",{model:giysiModelAdi(x.model)}):\u00E7("{model} ald\u0131n ({kr} kredi): gard\u0131robunda.",{model:giysiModelAdi(x.model),kr:kr(x.fiyat)}),"shirt",giyildi?"ayna_parilti":"odul"),Durum.ozet().catch(
-()=>{}),await tazele()}),deneme&&denemeCiz()}}function butigimHtml(){if(!w)return"";const ilanlar=(w.garments??[]).filter(x=>x.listing),sat=w.sales??[],bk=B();return`<section class="kart" id="butik-be\
-nim" style="margin-top:20px"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Senin buti\u011Fin")}</p>
+h",block:sigar?"start":"nearest"})}}}function giyildiYaz(l){l?.look&&(gorunus=l.look,l.character_id&&Gorunus.yaz(l.character_id,{character_id:l.character_id,look:l.look,country_id:l.country_id,rank:l.
+rank}))}async function denemeyiAl(giy,dugme){const x=deneme;if(!(!x||dugme?.disabled||giy&&!gorunus)){for(const b of $$("#butik-deneme button",kap))b.disabled=!0;await isle(null,async()=>{let giyildi=!1;
+if(x.tur==="raf"){const r=await Sunucu.yap("boutique_house_buy",{p_item:x.id,p_expected_price:x.fiyat,p_wear:giy});giyildi=!!r?.worn,giyildiYaz(r?.look)}else{const r=await Sunucu.yap("boutique_buy",{p_garment:x.
+id,p_expected_price:x.fiyat});if(giy&&r?.bought)try{const w2=await Sunucu.yap("garment_wear",{p_garment:r.bought,...giysiYuvasi(x.model)?{p_slot:giysiYuvasi(x.model)}:{}});giyildiYaz(w2?.look),giyildi=
+!0}catch(e){e instanceof SunucuHatasi&&e.kod==="LOOK_NOT_SAVED"||tost(hataMetni(e),"circle-alert")}}deneme=null,giyildi&&typeof Titresim=="object"&&Titresim.titret("alim"),tost(giyildi?\u00E7("{model}\
+ senin; \xFCst\xFCnde!",{model:giysiModelAdi(x.model)}):giy?\u00E7("{model} ald\u0131n; gard\u0131robunda. Giymek i\xE7in \xF6nce G\xF6r\xFCn\xFCm'de g\xF6r\xFCn\xFCm\xFCn\xFC kaydet.",{model:giysiModelAdi(
+x.model)}):\u00E7("{model} ald\u0131n ({kr} kredi): gard\u0131robunda.",{model:giysiModelAdi(x.model),kr:kr(x.fiyat)}),"shirt",giyildi?"ayna_parilti":"odul"),Durum.ozet().catch(()=>{}),await tazele()}),
+deneme&&denemeCiz()}}function butigimHtml(){if(!w)return"";const ilanlar=(w.garments??[]).filter(x=>x.listing),sat=w.sales??[],bk=B();return`<section class="kart" id="butik-benim" style="margin-top:20\
+px"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Senin buti\u011Fin")}</p>
           <h2 class="b2">${\u00E7("{n} / {m} giysi sat\u0131\u015Fta",{n:sayi(ilanlar.length),m:sayi(bk.listingsMax??6)})}</h2></div>
           <button class="dugme sade kucuk-d" data-git="hayat/gorunum">${ikon("shirt")}${\u00E7("Gard\u0131robum")}</button></div>
         <div class="bilgi-izgara">
@@ -178,4 +179,4 @@ x&&dene(ilanDenemesi(x))};for(const b of $$("[data-raf-dene]",kap))b.onclick=()=
 "[data-butik-cek]",kap))b.onclick=()=>isle(b,async()=>{await Sunucu.yap("boutique_unlist",{p_garment:b.dataset.butikCek}),tost(\u00E7("Sat\u0131\u015Ftan \xE7ekildi; giysi gard\u0131robunda."),"undo-2"),
 await tazele()})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Durum.kurallar().catch(()=>null),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(boutique\.|hobby\.completed|garment\.gift|travel\.arrived)/.
 test(olay)&&tazele()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),
-sahne.kapat()}}}),Parcalar.tamam("ek_98zv_butik","2026-12-25-d61528c6-f8732f5d");
+sahne.kapat()}}}),Parcalar.tamam("ek_98zv_butik","2026-12-25-006971f9-028dba58");
