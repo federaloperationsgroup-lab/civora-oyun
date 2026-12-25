@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-16cae063-8bbff567 (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-59639eaa-236a39d0 (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ozet",{async ac(kap){let o=null,g=null,isb=null,hk=null,cs=null,yv=null,ek=null;const baskent=BaskentSahnesi.ac();baskent.dinle("sec",ad=>{const rota={meclis:"ulke/meclis",kisla:"ul\
 ke/cephe",depo:"sehir/is",hazine:"ulke/ekonomi"}[ad];rota&&Kabuk.git(rota)});async function yukle(){[o,g,isb,hk,cs,ek,yv]=await Promise.all([Sunucu.cagir("country_overview"),Sunucu.cagir("customs").catch(
 ()=>null),Sunucu.cagir("coop_status").catch(()=>null),Sunucu.cagir("movement_status").catch(()=>null),Sunucu.cagir("capital_scene").catch(()=>null),Sunucu.cagir("seizure_status").catch(()=>null),Sunucu.
@@ -181,20 +181,21 @@ anlar"))}
           <p class="kucuk">${\u00E7("D\xF6nem i\xE7inde ba\u015Fkanl\u0131k bo\u015Fal\u0131r ya da bir meclis koltu\u011Fu listeden dolmazsa ara se\xE7im a\xE7\u0131l\u0131r: {c} saat adayl\u0131k, {o} saat oylama; kazanan d\xF6nemin kalan\u0131n\u0131 tamamlar. D\
 \xF6nemin bitimine {g} g\xFCnden az kald\u0131ysa a\xE7\u0131lmaz; \xFClkede {b} g\xFCnde bir.",{c:sayi(b.rule.candidacyH),o:sayi(b.rule.votingH),g:sayi(b.rule.minRemainingDays),b:sayi(b.rule.cooldownDays)})}\
 </p></section>`}const oylama=Date.parse(e.voting_start)<=simdi&&Date.parse(e.voting_end)>simdi,adaylik=!oylama&&Date.parse(e.voting_start)>simdi,yarislar=[...e.president?["president"]:[],...e.seats>0?
-["parliament"]:[]],secmen=!b.voter_code,neden={NOT_CITIZEN:\u00E7("Bu \xFClkenin vatanda\u015F\u0131 de\u011Filsin."),ACCOUNT_AGE:\u00E7("Hesab\u0131n yeterince eski de\u011Fil."),CITIZENSHIP_AGE:\u00E7(
-"Vatanda\u015Fl\u0131\u011F\u0131n yeterince eski de\u011Fil."),TUTORIAL:\u00E7("\xD6nce vatanda\u015Fl\u0131k \xF6\u011Freticisini bitirmelisin.")}[b.voter_code]??"",pusula=y=>{const adaylar=(e.candidates??
-[]).filter(x=>x.race===y),ust=y==="president"?1:Number(e.seats);if((e.voted??[]).includes(y))return`<div class="pusula"><p class="ust-yazi">${esc(YARIS[y])}</p><div class="bilgi-kutusu">${ikon("check")}\
-<span>${\u00E7("Oyunu kulland\u0131n. Oy gizlidir; kime verdi\u011Fin g\xF6sterilmez.")}</span></div></div>`;if(!adaylar.length)return`<div class="pusula"><p class="ust-yazi">${esc(YARIS[y])}</p><p cl\
-ass="bos">${\u00E7("Bu yar\u0131\u015Fta aday yok.")}</p></div>`;const tip=ust===1?"radio":"checkbox";return`<fieldset class="pusula" data-ara-yaris="${y}" data-ust="${ust}"><legend><p class="ust-yazi\
-">${esc(YARIS[y])}</p><span class="kucuk">${ust===1?\u00E7("Bir aday se\xE7."):\u00E7("En \xE7ok {n} aday se\xE7.",{n:ust})}</span></legend>
+["parliament"]:[]],secmen=!b.voter_code,secmenSaati=Math.max(Number(b.voter_hours?.accountAgeH??168),Number(b.voter_hours?.citizenshipH??168)),neden={NOT_CITIZEN:\u00E7("Bu \xFClkenin vatanda\u015F\u0131 de\u011Filsin."),
+ACCOUNT_AGE:\u00E7("Hesab\u0131n yeterince eski de\u011Fil."),CITIZENSHIP_AGE:\u00E7("Vatanda\u015Fl\u0131\u011F\u0131n yeterince eski de\u011Fil."),TUTORIAL:\u00E7("\xD6nce vatanda\u015Fl\u0131k \xF6\u011Freticisini biti\
+rmelisin.")}[b.voter_code]??"",pusula=y=>{const adaylar=(e.candidates??[]).filter(x=>x.race===y),ust=y==="president"?1:Number(e.seats);if((e.voted??[]).includes(y))return`<div class="pusula"><p class=\
+"ust-yazi">${esc(YARIS[y])}</p><div class="bilgi-kutusu">${ikon("check")}<span>${\u00E7("Oyunu kulland\u0131n. Oy gizlidir; kime verdi\u011Fin g\xF6sterilmez.")}</span></div></div>`;if(!adaylar.length)
+return`<div class="pusula"><p class="ust-yazi">${esc(YARIS[y])}</p><p class="bos">${\u00E7("Bu yar\u0131\u015Fta aday yok.")}</p></div>`;const tip=ust===1?"radio":"checkbox";return`<fieldset class="pu\
+sula" data-ara-yaris="${y}" data-ust="${ust}"><legend><p class="ust-yazi">${esc(YARIS[y])}</p><span class="kucuk">${ust===1?\u00E7("Bir aday se\xE7."):\u00E7("En \xE7ok {n} aday se\xE7.",{n:ust})}</sp\
+an></legend>
           ${adaylar.map(x=>`<label class="aday-sec"><input type="${tip}" name="ara-${y}" value="${esc(x.character_id)}" ${araIsaret[y].has(x.character_id)?"checked":""}>
             ${avatarKutu(x.name,x.character_id)}<span><b>${esc(x.name)}</b><span class="kucuk">${esc(x.party??\u00E7("Ba\u011F\u0131ms\u0131z"))}</span></span></label>`).join("")}
           <button class="dugme altin" type="button" data-ara-oy-ver="${y}">${ikon("vote")}${\u00E7("Oyunu ver")}</button></fieldset>`},bg=OyunDili.bilgi(`<p>${oylama?\u00E7("Oylama {zaman} biter.",{zaman:esc(
 saatYaz(e.voting_end))}):\u00E7("Adayl\u0131k {zaman} biter; sonra {saat} saat oylama.",{zaman:esc(saatYaz(e.voting_start)),saat:sayi(b.rule.votingH)})}
           ${\u00E7("Kazanan d\xF6nemin kalan\u0131n\u0131 tamamlar ({zaman} kadar).",{zaman:esc(saatYaz(e.term_end))})}</p>
-        <p>${\u00E7("Se\xE7men: ola\u011Fan se\xE7imin \u015Fartlar\u0131n\u0131 o an sa\u011Flayan vatanda\u015Flar. En \xE7ok oy alan kazan\u0131r; e\u015Fitlikte kura. Oy gizlidir.")}</p>`),adayDugmeleri=adaylik&&
-secmen&&!b.in_office?yarislar.filter(y=>!(e.my_candidacies??[]).includes(y)):[];return`<section class="op secim-ara" id="ara-secim" data-ara-secim="${oylama?"voting":adaylik?"candidacy":"scheduled"}" \
-data-ara-secim-id="${esc(e.election_id)}">
+        <p>${\u00E7("Se\xE7men ve aday: hesab\u0131 ve vatanda\u015Fl\u0131\u011F\u0131 en az {n} saatlik olan, vatanda\u015Fl\u0131k \xF6\u011Freticisini bitirmi\u015F vatanda\u015Flar. En \xE7ok oy alan kazan\u0131r; e\u015Fitlikte kura. Oy gizlidir.",
+{n:secmenSaati})}</p>`),adayDugmeleri=adaylik&&secmen&&!b.in_office?yarislar.filter(y=>!(e.my_candidacies??[]).includes(y)):[];return`<section class="op secim-ara" id="ara-secim" data-ara-secim="${oylama?
+"voting":adaylik?"candidacy":"scheduled"}" data-ara-secim-id="${esc(e.election_id)}">
         ${opBas("ara","vote",`${\u00E7("Ara se\xE7im")} \xB7 ${yarislar.map(y=>y==="president"?\u00E7("ba\u015Fkanl\u0131k"):\u00E7("{n} meclis koltu\u011Fu",{n:Number(e.seats)})).join(" + ")}`,oylama?
 \u00E7("Oylama s\xFCr\xFCyor"):adaylik?\u00E7("Adayl\u0131k s\xFCr\xFCyor"):\u00E7("Ara se\xE7im"),bg.dugme)}${bg.kutu}
         <p class="op-cip op-sure">${ikon("clock")}<b data-bitis="${esc(oylama?e.voting_end:e.voting_start)}"></b> ${\u00E7("kald\u0131")}</p>
@@ -711,4 +712,4 @@ swords",govde:`<p class="aciklama">${\u00E7("Sald\u0131r\u0131 <b>{koken}</b> b\
 yap("campaign_declare",{p_authorization:yetki,p_target_region:hedef,p_origin_region:koken});tost(\u00E7("Sava\u015F ilan edildi. \u0130lk tur: {zaman}.",{zaman:saatYaz(s.first_round_at)}),"swords"),Durum.
 askerlik().catch(()=>{}),await tazele()}})}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{olay==="parliament.motion_voted"&&
 salon.oy(yuk?.data),/^(parliament\.|office\.|tax\.|citizenship\.policy|country\.war_)/.test(olay)&&tazele()});return()=>{durdur(),b1(),salon.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_27_ulke","2026-12-25-16cae063-8bbff567");
+Parcalar.tamam("ek_27_ulke","2026-12-25-59639eaa-236a39d0");

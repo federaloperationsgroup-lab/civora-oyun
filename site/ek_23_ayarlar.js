@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-16cae063-8bbff567 (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-59639eaa-236a39d0 (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/ayarlar",{async ac(kap){const[liste,silme,dog,guven]=await Promise.all([Sunucu.cagir("my_feedback").catch(()=>null),Sunucu.cagir("account_deletion_status").catch(()=>null),Sunucu.cagir(
 "verification_status").catch(()=>null),Sunucu.cagir("trust_status").catch(()=>null)]),email=Sunucu.Giris.kullanici?.email??"",misafir=Sunucu.Giris.misafirMi,gbler=Array.isArray(liste)?liste:liste?.items??
 [],bekleyenSilme=silme?.status==="pending",baslangicKarti=()=>{const o=Durum.v.ozet?.onboarding;if(!o||typeof Rehber!="object")return"";const rol=o.role?Rehber.ROL[o.role]:null;return`<section class="\
@@ -93,8 +93,8 @@ e (yolculuk, e\u011Fitim, bedeller) serbest. Bu, bir ki\u015Finin \xE7ok hesap a
             ${GeriBildirim.pilotVar()?`<button class="dugme ikincil" type="button" data-git-pilot>${ikon("flag")}${\u00E7("Test\xE7i rehberi")}</button>`:""}
           </form>
           ${gbler.length?`<hr class="ayrac"><div class="ayar-listesi">${gbler.slice(0,10).map(g=>`<div class="geri-bildirim-satir">
-            <b>${esc(GB_TUR[g.kind]??g.kind)}</b> \xB7 ${esc(new Date(g.created_at).toLocaleString(DIL.yerel))} \xB7 ${esc(g.status==="closed"?\u00E7("kapand\u0131"):g.status==="seen"?\u00E7("g\xF6r\xFCld\xFC"):
-\u00E7("yeni"))}
+            <b>${esc(GB_TUR_AD[g.kind]??g.kind)}</b> \xB7 ${esc(new Date(g.created_at).toLocaleString(DIL.yerel))} \xB7 ${esc(g.status==="closed"?\u00E7("kapand\u0131"):g.status==="seen"?\u00E7("g\xF6r\xFCl\
+d\xFC"):\u00E7("yeni"))}
             <span class="kucuk">${esc(String(g.body??"").slice(0,160))}</span>
             ${g.reply?`<span class="kucuk"><b>${\u00E7("Yan\u0131t:")}</b> ${esc(g.reply)}</span>`:""}</div>`).join("")}</div>`:""}
         </section>
@@ -255,4 +255,4 @@ count_deletion_cancel"),tost(\u00E7("Hesap silme talebin iptal edildi."),"check"
 {ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Silme talebini g\xF6nder"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("account_deletion_request",{p_confirm:onay}),tost(\u00E7("Silme talebin al\u0131nd\u0131."),
 "circle-alert"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){if(err.kod==="REAUTH_REQUIRED"){tost(\u00E7("G\xFCvenlik i\xE7in \xE7\u0131k\u0131\u015F yap\u0131p yeniden giri\u015F yap, sonra tekrar dene."),
 "lock");return}tost(hataMetni(err),"circle-alert")}}}]}),document.getElementById("silme-onay")?.addEventListener("input",e=>{onay=e.target.value})});const b1=Durum.dinle("ozet",()=>{const k=$("#baslan\
-gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-25-16cae063-8bbff567");
+gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-25-59639eaa-236a39d0");

@@ -6909,6 +6909,39 @@ svg.salla .penalti2b-file { animation: penalti-file 0.5s ease-out; }
 .tel-yollar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .tel-yollar .dugme { min-height: 44px; }
 .tel-yollar .dugme.ikincil { background: rgba(255, 255, 255, 0.1); color: var(--op-yazi); border-color: rgba(255, 236, 210, 0.26); }
+/* Rehbere sor (D-427): balonda cevap, "Oraya git", başka sorular; konuşmanın sonunda örnek sorular, hata ve fikir; altta yalnız yazı alanı */
+.rs-konusma { grid-template-rows: auto auto 1fr auto; padding-bottom: 0; }
+.rs-konusma .tel-balonlar { align-content: start; }
+.rs-konusma .tel-balon p { margin: 0; }
+.rs-konusma .tel-balon b { display: block; margin-bottom: 2px; }
+.rs-konusma .tel-balon small { display: block; margin-bottom: 3px; font-size: 0.75rem; color: var(--op-yazi-2); }
+.rs-konusma .tel-balon .dugme { min-height: 44px; margin-top: 8px; }
+.rs-konusma .tel-balon .dugme.ikincil { background: rgba(255, 255, 255, 0.12); color: var(--op-yazi); border-color: rgba(255, 236, 210, 0.3); }
+.rs-konusma .baglanti { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.8125rem; color: var(--op-yazi-2); }
+.rs-belki { display: grid; gap: 6px; margin-top: 10px; }
+.rs-soru { justify-self: start; min-height: 44px; padding: 8px 13px; border-radius: 14px; border: 1.5px solid rgba(245, 197, 83, 0.6); background: rgba(245, 197, 83, 0.1); color: var(--op-yazi);
+  font: inherit; font-size: 0.84375rem; font-weight: 700; line-height: 1.25; text-align: start; cursor: pointer; }
+.rs-soru:active { background: rgba(245, 197, 83, 0.24); }
+.rs-son { display: grid; align-content: start; gap: 6px; padding-bottom: 8px; }
+.rs-oneri, .rs-bildir { display: flex; flex-wrap: wrap; gap: 6px; }
+.rs-is { display: inline-flex; align-items: center; gap: 7px; border-color: rgba(255, 236, 210, 0.24); background: transparent; color: var(--op-yazi-2); font-weight: 600; }
+.rs-is .ik { width: 17px; height: 17px; margin: 0; }
+.rs-alt { position: sticky; bottom: 0; margin: 0 -12px; padding: 7px 12px; background: var(--tel-zemin); border-top: 1px solid rgba(255, 236, 210, 0.1); }
+.rs-form { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 8px; }
+.rs-form input { min-height: 46px; padding: 0 14px; border-radius: 14px; border: 1.5px solid rgba(255, 236, 210, 0.26); background: rgba(255, 255, 255, 0.08); color: var(--op-yazi); font: inherit; font-size: 1rem; }
+.rs-form input::placeholder { color: var(--op-yazi-2); opacity: 1; }
+.rs-form input:focus-visible { outline: 3px solid var(--op-altin); outline-offset: -2px; }
+.rs-form .dugme { min-height: 46px; padding: 0; justify-content: center; }
+.rs-form .dugme .ik { margin: 0; }
+@media (max-height: 520px) { .rs-konusma { grid-template-rows: auto 1fr auto; } .rs-konusma .tel-konusma-bas { display: none; } }   /* yatay telefon: adı üst çubukta */
+/* Ekibin sayfası (Moderasyon → Sorular) */
+.rs-ekip { margin-top: 12px; }
+.rs-kayit { padding: 12px 0; border-top: 1px solid var(--cizgi); }
+.rs-kayit .ust-yazi { display: flex; align-items: center; gap: 6px; }
+.rs-metin { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.96875rem; }
+.rs-yanit { display: flex; gap: 6px; margin: 8px 0; color: var(--orman); overflow-wrap: anywhere; }
+.rs-yanitla { display: grid; gap: 8px; margin-top: 8px; }
+.rs-yanitla .alan textarea { width: 100%; min-height: 72px; }
 /* Banka */
 .tel-banka { display: grid; gap: 2px; padding: 12px; }
 .tel-banka-bas { gap: 12px; }
