@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-006971f9-028dba58 (ek_31_sehir.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-03eee8f4-4363a3e1 (ek_31_sehir.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/ev",{async ac(kap){let v=null,odaKapat=null,zy=null;const partiEl=document.createElement("div");partiEl.id="parti-yer",partiEl.style.marginTop="20px";const partiKapat=EvPartisiKart.
 ac(partiEl);let evIs=typeof Uyku=="object"&&Uyku.durum?"uyku":"ev",kilerYemek=null,kilerOkunuyor=!1,yiyen=null,uykuV=null,uykuIsliyor=!1,sabahDendi=!1,dolapZaman=null;async function yukle(){const[ev,kurallar,
 ,oda,harita,kariyer]=await Promise.all([Sunucu.cagir("my_home"),Durum.kurallar(),Durum.ozet(),Sunucu.cagir("home_layout"),Durum.harita().catch(()=>null),Sunucu.cagir("media_career").catch(()=>null)]),
@@ -9,12 +9,13 @@ const kilerVeri=()=>({erzak:Number(Durum.v.ozet?.balances?.find(x=>x.asset==="er
 0),yemekler:kilerYemek,yiyen}),evGece=()=>v?.oda?.region_id&&typeof bolgeGecesi=="function"?bolgeGecesi(v.oda.region_id)>.5:!1;function kilerYaz(){const y=$("#ev-kiler-yer",kap);!y||!v||(y.innerHTML=evKilerHtml(
 v.oda.items,kilerVeri()),evPanelBagla(y))}function uykuYaz(){const y=$("#ev-uyku-yer",kap);if(!y||!v)return;y.innerHTML=evUykuHtml(v.oda.items,uykuV,evGece()),evPanelBagla(y),typeof Uyku=="object"&&Uyku.
 durum&&!sabahDendi&&Uyku.dakika()>=Uyku.enAz()&&(sabahDendi=!0,tost(\u00E7("G\xFCnayd\u0131n! \u0130yi uyudun; kalk\u0131nca keyfin artar."),"sun"))}function evIsSec(is,{yuru=!0}={}){typeof Uyku=="obj\
-ect"&&Uyku.durum&&is!=="uyku"&&is!=="ev"&&(tost(\u00E7("Uyuyorsun; \xF6nce kalk."),"moon"),is="uyku"),evIs=evIs===is&&yuru&&is!=="ev"?"ev":is,clearTimeout(dolapZaman);const p=$(".ev-paneller",kap);if(p){
-p.dataset.evIs=evIs;for(const b of $$("[data-ev-is]",p))b.setAttribute("aria-pressed",String(b.dataset.evIs===evIs));p.scrollTo?.({top:0,behavior:"auto"});const el=evIs==="ev"?null:$(`[data-ev-panel~=\
-"${evIs}"]`,p);el&&!hareketAzalt&&(el.classList.remove("ev-panel-gir"),el.offsetWidth,el.classList.add("ev-panel-gir")),!document.body.classList.contains("yer-modu")&&el&&el.scrollIntoView({block:"nea\
-rest",behavior:hareketAzalt?"auto":"smooth"})}evIs!=="ev"&&(yuru&&(odaKapat?.isineGit?.(evIs),typeof Ses=="object"&&Ses.efekt(EV_IS_SES[evIs]??"dokunus",{guc:.7})),evIs==="kiler"&&kilerYemek===null&&kilerYukle(),
-evIs==="uyku"&&uykuYukle(),evIs==="dolap"&&document.body.classList.contains("yer-modu")&&(dolapZaman=setTimeout(()=>{kap.isConnected&&evIs==="dolap"&&dolabiAc()},hareketAzalt?150:1100)))}function dolabiAc(){
-typeof GiyinmeKosesi=="object"&&(GiyinmeKosesi.evden=!0),Kabuk.git("hayat/gorunum")}function evPanelBagla(el){for(const b of $$("[data-ev-kapat]",el))b.onclick=()=>evIsSec("ev",{yuru:!1});for(const b of $$(
+ect"&&Uyku.durum&&is!=="uyku"&&is!=="ev"&&(tost(\u00E7("Uyuyorsun; \xF6nce kalk."),"moon"),is="uyku"),evIs=evIs===is&&yuru&&is!=="ev"?"ev":is,clearTimeout(dolapZaman),dolapZaman=null,evIs==="dolap"&&document.
+body.classList.contains("yer-modu")&&(dolapZaman=setTimeout(()=>{dolapZaman=null,kap.isConnected&&evIs==="dolap"&&dolabiAc(!0)},hareketAzalt?150:1100));const p=$(".ev-paneller",kap);if(p){p.dataset.evIs=
+evIs;const d=$('[data-ev-panel="dolap"]',p);d&&v&&(d.innerHTML=evDolapHtml(v.oda.items,!!dolapZaman),evPanelBagla(d));for(const b of $$("[data-ev-is]",p))b.setAttribute("aria-pressed",String(b.dataset.
+evIs===evIs));p.scrollTo?.({top:0,behavior:"auto"});const el=evIs==="ev"?null:$(`[data-ev-panel~="${evIs}"]`,p);el&&!hareketAzalt&&(el.classList.remove("ev-panel-gir"),el.offsetWidth,el.classList.add(
+"ev-panel-gir")),!document.body.classList.contains("yer-modu")&&el&&el.scrollIntoView({block:"nearest",behavior:hareketAzalt?"auto":"smooth"})}evIs!=="ev"&&(yuru&&(odaKapat?.isineGit?.(evIs),typeof Ses==
+"object"&&Ses.efekt(EV_IS_SES[evIs]??"dokunus",{guc:.7})),evIs==="kiler"&&kilerYemek===null&&kilerYukle(),evIs==="uyku"&&uykuYukle())}function dolabiAc(kendiliginden=!1){typeof GiyinmeKosesi=="object"&&
+(GiyinmeKosesi.evden=!0);const is=Kabuk.git("hayat/gorunum");kendiliginden&&dokunusBeklet(is)}function evPanelBagla(el){for(const b of $$("[data-ev-kapat]",el))b.onclick=()=>evIsSec("ev",{yuru:!1});for(const b of $$(
 "[data-ev-dolap]",el))b.onclick=()=>dolabiAc();for(const b of $$("[data-git]",el))b.onclick=()=>Kabuk.git(b.dataset.git);const ye=$("#ev-erzak-ye",el);ye&&(ye.onclick=()=>erzakYe(ye));for(const b of $$(
 "[data-ev-ye]",el))b.onclick=()=>yemekYe(b);const yat=$("#ev-yat",el);yat&&(yat.onclick=()=>uyu(yat));const kalk=$("#ev-kalk",el);kalk&&(kalk.onclick=()=>uyan(kalk))}async function erzakYe(b){if(!yiyen){
 yiyen="erzak",kilerYaz();try{const r=await Sunucu.yap("war_eat");tost(\u00E7("Erzak yedin: enerji {e}. \xC7antada {n} erzak kald\u0131.",{e:Number(r.energy),n:Number(r.food_left)}),"croissant"),oda3bOrnek&&
@@ -119,7 +120,7 @@ _pansiyon",\u00E7("Ba\u015Flang\u0131\xE7 odas\u0131 \xB7 i\xE7eriden"),\u00E7("
         <div id="oda-yer"></div>
         <div class="yer-paneller ev-paneller" data-ev-is="${esc(evIs)}">
           ${evIslerHtml(evIs,v.oda.items)}
-          <div data-ev-panel="dolap">${evDolapHtml(v.oda.items)}</div>
+          <div data-ev-panel="dolap">${evDolapHtml(v.oda.items,!!dolapZaman)}</div>
           <div data-ev-panel="kiler" id="ev-kiler-yer"></div>
           <div data-ev-panel="uyku" id="ev-uyku-yer"></div>
           <div data-ev-panel="masa"><div id="parti-tutucu"></div></div>
@@ -148,4 +149,4 @@ yap(fn,args),tost(mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await taz
 zy.gir();const b1=Durum.dinle("olay",({olay})=>{/^(house\.|travel\.)/.test(olay)&&tazele()}),b2=typeof Uyku=="object"?Uyku.dinle(()=>{!Uyku.durum&&evIs==="uyku"&&(sabahDendi=!1),uykuYaz()}):()=>{},b3=Durum.
 dinle("ozet",()=>{evIs==="kiler"&&!yiyen&&kilerYaz()}),b4=Durum.dinle("askerlik",()=>{evIs==="kiler"&&!yiyen&&kilerYaz()}),sayac=setInterval(()=>{!document.hidden&&typeof Uyku=="object"&&Uyku.durum&&uykuYaz()},
 6e4);return()=>{b1(),b2(),b3(),b4(),clearInterval(sayac),clearTimeout(dolapZaman),odaKapat?.(),partiKapat(),zy.kapat()}}}),Kabuk.kaydet("sehir/yol",{ac:kap=>yolYerEkrani(kap)}),Parcalar.tamam("ek_31_s\
-ehir","2026-12-25-006971f9-028dba58");
+ehir","2026-12-25-03eee8f4-4363a3e1");

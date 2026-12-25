@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-006971f9-028dba58 (ek_25_calis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-03eee8f4-4363a3e1 (ek_25_calis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/is",{async ac(kap){let durdur=()=>{},birimler=1,depoAdet=1;const atolye=AtolyeSahnesi.ac(),isletmeKart=IsletmeSahnesi.ac({calisan:!0});let veri=null,nabiz=null,gorunus,isletme=null;
 async function yukle(){const[is,ilan,depo,kurallar,hatlar,nb,bak,,onarim,sirketler,insaat]=await Promise.all([Sunucu.cagir("my_work"),Sunucu.cagir("job_offers"),Sunucu.cagir("depot_status"),Durum.kurallar(),
 Sunucu.cagir("coop_map").catch(()=>null),Sunucu.cagir("city_pulse").catch(()=>null),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Durum.askerlik(),Sunucu.cagir("repair_status").catch(()=>null),
@@ -123,4 +123,4 @@ ekonomi");$("#depo-al",kap)?.addEventListener("click",()=>islem("depot_buy",{p_q
 "button",kap))b.disabled=!0;try{await Sunucu.yap(fn,args),tost(mesaj,ik),await Promise.all([Durum.ozet(),askerlik?Durum.askerlik():null])}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}async function tazele(){
 try{ciz(await yukle())}catch(e){tost(hataMetni(e),"circle-alert")}}ciz(await yukle());const b1=Durum.dinle("olay",({olay})=>{/^(job\.|repair\.|construction\.)/.test(olay)&&tazele()}),nabizZaman=setInterval(
 async()=>{if(document.visibilityState!=="visible")return;const nb=await Sunucu.cagir("city_pulse").catch(()=>null);nb&&(nabiz=nb,atolyeYaz())},6e4);return()=>{durdur(),b1(),clearInterval(nabizZaman),removeEventListener(
-"resize",boyutDinle),atolye.kapat(),isletmeKart.kapat()}}}),Parcalar.tamam("ek_25_calis","2026-12-25-006971f9-028dba58");
+"resize",boyutDinle),atolye.kapat(),isletmeKart.kapat()}}}),Parcalar.tamam("ek_25_calis","2026-12-25-03eee8f4-4363a3e1");

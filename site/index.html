@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <!-- İçerik güvenlik politikası (D-098): derlemede yazılır (tools/istemci/build.ts); satır içi betiklerin özetleri dahil -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-WLOwKMvao8DrH08upfT7Xn1tMLylbxtOCYLnunpmKAM=' 'sha256-CscW54iAQdr04UgHUohO8wCLxN6ud2q2kYURU70CPj8=' 'sha256-023iIi9cLssz4An4ee3lsV+9viZ4jHPUaJJe6bAm5yU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co wss://civora-oda-768582.fly.dev; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-WLOwKMvao8DrH08upfT7Xn1tMLylbxtOCYLnunpmKAM=' 'sha256-CscW54iAQdr04UgHUohO8wCLxN6ud2q2kYURU70CPj8=' 'sha256-amI9euDjFhXPNT1Yx8RnE5uCc3vD1aedfSGmySIgAMY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co wss://civora-oda-768582.fly.dev; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Civora</title>
 <meta name="description" content="Civora: gerçek dünya haritasında, ülkeleri oyuncuların yönettiği strateji oyunu.">
@@ -100,7 +100,7 @@
 </script>
 <!-- Biçem dosyaları perdenin ardında: tarayıcı bunlar inerken perdeyi (logoyu) hemen çizer (head'de olsalar ilk çizimi bekletirlerdi) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
-<link rel="stylesheet" id="stil" href="stil.css?v=2026-12-25-006971f9-028dba58">
+<link rel="stylesheet" id="stil" href="stil.css?v=2026-12-25-03eee8f4-4363a3e1">
 <div id="uygulama" aria-live="polite">
   <div class="baslangic" id="baslangic">
     <img src="img/amblem.png" alt="" width="72" height="72">
@@ -122,7 +122,7 @@
       if (o !== null && !oturumlu) localStorage.removeItem("civora.oturum");
     } catch (e) { /* depolama kapalı veya oturum bozuk: yalnız açılış */ }
     // Dil: 00_dil.js ile aynı kural (bu cihazda seçilen; yoksa cihazın dil listesindeki ilk bilinen; yoksa İngilizce). Tablo derlemede yazılır.
-    var D = {"diller":{"tr":["Civora açılıyor…","Civora açılıyor… bağlantın yavaş görünüyor.",0],"en":["Loading Civora…","Loading Civora… your connection seems slow.",0],"es":["Cargando Civora…","Cargando Civora… tu conexión parece lenta.",0],"pt":["Carregando Civora…","Carregando Civora… sua conexão parece lenta.",0],"de":["Civora wird geladen…","Civora wird geladen… deine Verbindung scheint langsam zu sein.",0],"fr":["Chargement de Civora…","Chargement de Civora… la connexion semble lente.",0],"it":["Caricamento di Civora…","Caricamento di Civora… la connessione sembra lenta.",0],"nl":["Civora laden…","Civora laden… je verbinding lijkt traag.",0],"pl":["Civora się ładuje…","Civora się ładuje… twoje połączenie wydaje się wolne.",0],"ro":["Se încarcă Civora…","Se încarcă Civora… conexiunea pare lentă.",0],"hu":["Civora betöltése…","Civora betöltése… úgy tűnik, lassú a kapcsolatod.",0],"cs":["Civora se načítá…","Civora se načítá… tvé připojení vypadá pomalé.",0],"hr":["Civora se učitava…","Civora se učitava… veza se čini sporom.",0],"sr":["Civora se učitava…","Civora se učitava… veza deluje sporo.",0],"bg":["Civora се зарежда…","Civora се зарежда… връзката ти изглежда бавна.",0],"el":["Το Civora φορτώνει…","Το Civora φορτώνει… η σύνδεσή σου φαίνεται αργή.",0],"ru":["Загрузка Civora…","Загрузка Civora… соединение, похоже, медленное.",0],"uk":["Civora завантажується…","Civora завантажується… зв’язок, здається, повільний.",0],"sv":["Civora laddas…","Civora laddas… din anslutning verkar långsam.",0],"da":["Civora indlæses…","Civora indlæses… din forbindelse virker langsom.",0],"no":["Laster Civora…","Laster Civora… forbindelsen din virker treg.",0],"fi":["Civora latautuu…","Civora latautuu… yhteytesi vaikuttaa hitaalta.",0],"ar":["جارٍ تحميل Civora…","جارٍ تحميل Civora… يبدو أن اتصالك بطيء.",1],"ja":["Civoraを読み込み中…","Civoraを読み込み中…接続が遅いようです。",0],"ko":["Civora 불러오는 중…","Civora 불러오는 중… 연결이 느린 것 같아요.",0]},"yakin":{"nb":"no","nn":"no","bs":"hr","cnr":"sr","sh":"sr","me":"sr","mo":"ro","be":"ru","ca":"es","gl":"es","eu":"es"}};
+    var D = {"diller":{"tr":["Civora açılıyor…","Civora açılıyor… bağlantın yavaş görünüyor.",0,"Bağlantı kurulamadı; yeniden deneniyor…","Yeniden dene"],"en":["Loading Civora…","Loading Civora… your connection seems slow.",0,"Could not connect. Trying again…","Try again"],"es":["Cargando Civora…","Cargando Civora… tu conexión parece lenta.",0,"No se pudo conectar. Reintentando…","Reintentar"],"pt":["Carregando Civora…","Carregando Civora… sua conexão parece lenta.",0,"Não foi possível conectar. Tentando de novo…","Tentar de novo"],"de":["Civora wird geladen…","Civora wird geladen… deine Verbindung scheint langsam zu sein.",0,"Keine Verbindung. Neuer Versuch…","Erneut versuchen"],"fr":["Chargement de Civora…","Chargement de Civora… la connexion semble lente.",0,"Connexion impossible. Nouvel essai…","Réessayer"],"it":["Caricamento di Civora…","Caricamento di Civora… la connessione sembra lenta.",0,"Connessione non riuscita. Nuovo tentativo…","Riprova"],"nl":["Civora laden…","Civora laden… je verbinding lijkt traag.",0,"Geen verbinding. Nieuwe poging…","Opnieuw proberen"],"pl":["Civora się ładuje…","Civora się ładuje… twoje połączenie wydaje się wolne.",0,"Brak połączenia. Kolejna próba…","Spróbuj ponownie"],"ro":["Se încarcă Civora…","Se încarcă Civora… conexiunea pare lentă.",0,"Conexiunea nu a reușit. Se încearcă din nou…","Încearcă din nou"],"hu":["Civora betöltése…","Civora betöltése… úgy tűnik, lassú a kapcsolatod.",0,"Nem sikerült csatlakozni. Újrapróbálkozás…","Újra"],"cs":["Civora se načítá…","Civora se načítá… tvé připojení vypadá pomalé.",0,"Nepodařilo se připojit. Zkouším to znovu…","Zkusit znovu"],"hr":["Civora se učitava…","Civora se učitava… veza se čini sporom.",0,"Povezivanje nije uspjelo. Pokušavam ponovno…","Pokušaj ponovno"],"sr":["Civora se učitava…","Civora se učitava… veza deluje sporo.",0,"Povezivanje nije uspelo. Pokušavam ponovo…","Probaj ponovo"],"bg":["Civora се зарежда…","Civora се зарежда… връзката ти изглежда бавна.",0,"Няма връзка. Нов опит…","Опитай пак"],"el":["Το Civora φορτώνει…","Το Civora φορτώνει… η σύνδεσή σου φαίνεται αργή.",0,"Δεν έγινε σύνδεση. Νέα προσπάθεια…","Δοκίμασε ξανά"],"ru":["Загрузка Civora…","Загрузка Civora… соединение, похоже, медленное.",0,"Нет соединения. Пробуем ещё раз…","Повторить"],"uk":["Civora завантажується…","Civora завантажується… зв’язок, здається, повільний.",0,"Немає з’єднання. Пробуємо ще раз…","Спробувати ще"],"sv":["Civora laddas…","Civora laddas… din anslutning verkar långsam.",0,"Kunde inte ansluta. Försöker igen…","Försök igen"],"da":["Civora indlæses…","Civora indlæses… din forbindelse virker langsom.",0,"Kunne ikke oprette forbindelse. Prøver igen…","Prøv igen"],"no":["Laster Civora…","Laster Civora… forbindelsen din virker treg.",0,"Kunne ikke koble til. Prøver igjen…","Prøv igjen"],"fi":["Civora latautuu…","Civora latautuu… yhteytesi vaikuttaa hitaalta.",0,"Yhteyttä ei saatu. Yritetään uudelleen…","Yritä uudelleen"],"ar":["جارٍ تحميل Civora…","جارٍ تحميل Civora… يبدو أن اتصالك بطيء.",1,"تعذّر الاتصال. جارٍ المحاولة مجددًا…","إعادة المحاولة"],"ja":["Civoraを読み込み中…","Civoraを読み込み中…接続が遅いようです。",0,"接続できませんでした。もう一度試しています…","もう一度試す"],"ko":["Civora 불러오는 중…","Civora 불러오는 중… 연결이 느린 것 같아요.",0,"연결하지 못했어요. 다시 시도하는 중…","다시 시도"]},"yakin":{"nb":"no","nn":"no","bs":"hr","cnr":"sr","sh":"sr","me":"sr","mo":"ro","be":"ru","ca":"es","gl":"es","eu":"es"}};
     var bilinen = function (x) { var k = String(x || "").toLowerCase().split(/[-_]/)[0]; k = D.yakin[k] || k; return D.diller[k] ? k : null; };
     var cihaz = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]), dil = s && D.diller[s] ? s : null;
     for (var c = 0; !dil && c < cihaz.length; c++) dil = bilinen(cihaz[c]);
@@ -139,26 +139,52 @@
       var onYukle = dil !== "tr" ? ["dil/" + dil + ".js", "app.js"] : ["app.js"];
       for (var j = 0; j < onYukle.length; j++) {
         var l = document.createElement("link");
-        l.rel = "preload"; l.as = "script"; l.href = onYukle[j] + "?v=2026-12-25-006971f9-028dba58";
+        l.rel = "preload"; l.as = "script"; l.href = onYukle[j] + "?v=2026-12-25-03eee8f4-4363a3e1";
         document.head.appendChild(l);
       }
     }
     var parcalar = dil !== "tr" ? [["dil/" + dil + "_acilis.js", "dil_acilis"], ["acilis.js", "acilis"]]
                                 : [["acilis.js", "acilis"]];
-    for (var i = 0; i < parcalar.length; i++) {
+    // Açılış parçası gelmezse (kopan bağlantı, geçici sunucu hatası) yeniden istenir: ağ gelince hemen, yoksa 1,5 saniyeden 30 saniyeye uzayan aralıkla
+    // (D-424; denetimin F24'ü: bağlantı dönse de sayfa elle yenilenene dek "açılıyor"da kalıyordu). Düğme sayfayı baştan açar.
+    var yazi = function (n) {
+      for (var a = ["baslangic-yazi", "perde-yazi"], k = 0; k < a.length; k++) { var y = document.getElementById(a[k]); if (y) y.textContent = D.diller[dil][n]; }
+    };
+    var ekle = function (p, n) {
       var b = document.createElement("script");
-      b.src = parcalar[i][0] + "?v=2026-12-25-006971f9-028dba58";
+      b.src = p[0] + "?v=2026-12-25-03eee8f4-4363a3e1" + (n ? "&d=" + n : "");
       b.async = false;
-      b.setAttribute("data-parca", parcalar[i][1]);
-      b.onerror = function () { this.setAttribute("data-parca-durum", "hata"); };
+      b.setAttribute("data-parca", p[1]);
+      b.onerror = function () { b.setAttribute("data-parca-durum", "hata"); if (p[1] === "acilis") yeniden(n + 1); };
+      b.onload = function () { var d = document.getElementById("acilis-yeniden"); if (d && p[1] === "acilis") d.parentNode.removeChild(d); };
       document.head.appendChild(b);
-    }
+    };
+    var yeniden = function (n) {
+      var bitti = false, zaman = setTimeout(dene, Math.min(30000, 750 * Math.pow(2, n)));
+      function dene() {
+        if (bitti) return;
+        bitti = true;
+        clearTimeout(zaman);
+        window.removeEventListener("online", dene);
+        var st = document.getElementById("stil");
+        if (st && !st.sheet) st.href = st.href.split("&d=")[0] + "&d=" + n;   // biçem de gelmediyse
+        for (var k = 0; k < parcalar.length; k++) {
+          var e = document.querySelector('script[data-parca="' + parcalar[k][1] + '"][data-parca-durum="hata"]');
+          if (e) { e.parentNode.removeChild(e); ekle(parcalar[k], n); }
+        }
+      }
+      window.addEventListener("online", dene);
+      yazi(3);
+      if (document.getElementById("acilis-yeniden")) return;
+      var d = document.createElement("button");
+      d.id = "acilis-yeniden"; d.type = "button"; d.className = "dugme altin"; d.textContent = D.diller[dil][4];
+      d.style.cssText = "min-height:48px;padding:0 24px;margin:14px auto 0;font-size:16px;font-weight:700;justify-self:center";
+      d.addEventListener("click", function () { location.reload(); });
+      (document.querySelector("#perde .perde-ic") || document.getElementById("baslangic") || document.body).appendChild(d);
+    };
+    for (var i = 0; i < parcalar.length; i++) ekle(parcalar[i], 0);
     // Yavaş bağlantı (D-246; TEK-12): açılış parçası 10 saniyede gelmediyse yazı söyler (oyun dosyasının ilerlemesini açılış gösterir)
-    setTimeout(function () {
-      var y = document.getElementById("baslangic-yazi");
-      if (y && typeof Parcalar === "undefined") y.textContent = D.diller[dil][1];
-      if ((y = document.getElementById("perde-yazi")) && typeof Parcalar === "undefined") y.textContent = D.diller[dil][1];
-    }, 10000);
+    setTimeout(function () { if (typeof Parcalar === "undefined" && !document.getElementById("acilis-yeniden")) yazi(1); }, 10000);
   })();
 </script>
 <div class="tostlar" id="tostlar" role="status" aria-live="polite"></div>

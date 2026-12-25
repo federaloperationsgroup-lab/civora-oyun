@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-006971f9-028dba58 (uc_94j_meydan_bahce3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-03eee8f4-4363a3e1 (uc_94j_meydan_bahce3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydanBahceKur(THREE,Y,meydanYuva,meydanModeli){const turler={cinar:{boy:[5.4,6,3.8],kabuk:"#987456",renk:["#39622e","#618739","#8fab47","#b4c963"]},ihlamur:{boy:[4.6,5.6,3.7],kabuk:"#765337",
 renk:["#28573c","#438049","#70a647","#b5c758"]},servi:{boy:[2.3,5.8,2.3],kabuk:"#755234",renk:["#164039","#275f49","#427d54","#77a963"]},zeytin:{boy:[4.6,4.5,3],kabuk:"#846752",renk:["#435b43","#69866\
 1","#95a765","#bdca8e"]}};function turSec(d,i){const b=d.bolge??"";return/^(TUR-(EGE|AKD)|GRC-(01|03))$/.test(b)?["zeytin","servi","cinar","zeytin"][i]:b.startsWith("GRC-")||!b&&/^GRC$/.test(d.ulke)?[
@@ -69,4 +69,4 @@ basR+r()*.2,y:bas,son:son2,yuk:yuk+r()*.18,boy:.024+r()*.024})}}jet(dusuk?4:7,te
 new THREE.Sphere(new THREE.Vector3(0,2.3,0),3.6),serpinti={im,izler},guncelle(zaman.value),grup.add(im),bordur(grup,R,dusuk,model,tepe)}function cesme(grup,model){const{ekle,dal,bitir}=derle(),bas=model?
 .86:.72,son2=model?.54:.31,z=model?.295:.28;let onceki=new THREE.Vector3(0,bas,z);for(let i=1;i<=8;i++){const u=i/8,p=new THREE.Vector3(0,bas-u*u*(bas-son2),z+u*.072);dal(i<4?"#a9eeff":"#70ced8",onceki,
 p,.029,0),onceki=p}ekle(kutu,"#50bec5",0,son2,z,.86,.014,.212),ekle(kucuk,"#dcfdf8",0,son2+.014,z+.072,.066,.046,.043);const su=new THREE.Mesh(bitir(),akinti);su.position.set(Y.cesme.x,.02,Y.cesme.z),
-su.rotation.y=Y.cesme.yon,grup.add(su)}return{agac,havuz,cesme,guncelle}}Parcalar.tamam("uc_94j_meydan_bahce3b","2026-12-25-006971f9-028dba58");
+su.rotation.y=Y.cesme.yon,grup.add(su)}return{agac,havuz,cesme,guncelle}}Parcalar.tamam("uc_94j_meydan_bahce3b","2026-12-25-03eee8f4-4363a3e1");
