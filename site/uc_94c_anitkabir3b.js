@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-03eee8f4-4363a3e1 (uc_94c_anitkabir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-16cae063-8bbff567 (uc_94c_anitkabir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const COL_PIRAMITLERI=[{ad:"buyuk",x:-640,z:-110,taban:236,boy:162,altin:.11},{ad:"basamakli",x:-500,z:250,taban:168,boy:92,basamak:6},{ad:"ak",x:-455,z:-390,taban:104,boy:82,ak:!0}],COL_DIKILITAS={x:30,
 z:[-88,-32],taban:4.4,boy:38},COL_PLATO={x:-470,z:-60,rx:600,rz:620,boy:1.6};function piramitlerKur(THREE){const grup=new THREE.Group,malzemeler=[],M=o=>{const m=new THREE.MeshStandardMaterial({roughness:1,
 ...o});return m.userData.berrak=.55,malzemeler.push(m),m},N=256,tuval=document.createElement("canvas");tuval.width=tuval.height=N;const c=tuval.getContext("2d");let t=20261224;const r=()=>(t=t*1664525+
@@ -81,4 +81,4 @@ find(y=>y.id===id)?.veri;if(!v?.boy)return enAz;const u=Math.max(1,Math.hypot(v.
 .5,oran))*D))},birak=()=>{anit&&anit.removeFromParent(),grup.traverse(o=>{o.isMesh&&!o.userData.modelParca&&o.geometry?.dispose()});for(const m of malzemeler)m.alphaMap?.dispose(),m.dispose();grup.traverse(
 o=>{o.isInstancedMesh&&o.dispose()});for(const s of simgeler)s.nesne.userData.birak?.()},hareketli=simgeler.filter(s=>s.nesne.userData.guncelle);return{grup,simgeler,yurunen,pus,hedef,aci,birak,guncelle:ms=>{
 for(const s of hareketli)s.nesne.userData.guncelle(ms);return hareketli.length>0},yakinla:kamera=>!!anitG?.userData.guncelle(kamera),gezi:(id,k)=>id==="anitkabir"&&anitG?anitG.userData.gezi(k):null}}Parcalar.
-tamam("uc_94c_anitkabir3b","2026-12-25-03eee8f4-4363a3e1");
+tamam("uc_94c_anitkabir3b","2026-12-25-16cae063-8bbff567");

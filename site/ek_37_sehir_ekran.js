@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-03eee8f4-4363a3e1 (ek_37_sehir_ekran.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-16cae063-8bbff567 (ek_37_sehir_ekran.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/sehir",{async ac(kap){let v=null,mod=null,hata3b=!1,kapandi=!1,secili=null,havaOnizle=null,tumIsletmeler=!1;const yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia(
 "(orientation: landscape)").matches;async function yukle(tam){const o=tam||!Durum.v.ozet?await Durum.ozet():Durum.v.ozet,bolge=o.character.location,kapali=e=>{if(e.kod==="RULE_NOT_ACTIVE")return null;
 throw e},[sh,ic,harita,kurallar,un,dedikodu,ek]=await Promise.all([Sunucu.cagir("city",{p_region:bolge}),Sunucu.cagir("city_companies",{p_region:bolge}),Durum.harita().catch(()=>Durum.v.harita),Durum.
@@ -361,4 +361,4 @@ el_up"&&tost(\u00E7("{sehir} b\xFCy\xFCd\xFC: art\u0131k {seviye}!",{sehir:bolge
 Canli.dinle("public:company",(olay,yuk)=>{olay==="company.founded"&&v&&yuk?.data?.region_id===v.bolge&&yenile()}),b4=Durum.dinle("ulke-olay",({olay})=>{/^(parliament\.motion_(opened|closed)|country\.war_|municipal\.|mayor\.|construction\.)/.
 test(olay)&&yenile()}),b5=Sunucu.Canli.dinle("public:region",(olay,yuk)=>{v&&yuk?.data?.region_id===v.bolge&&/^(occupation|resistance|damage)\./.test(olay)&&yenile()}),zamanlayici=setInterval(()=>{document.
 hidden||yenile()},6e4);return()=>{kapandi=!0,clearInterval(zamanlayici),b0(),b1(),b2(),b3(),b4(),b5(),savasSay(),gozlem.disconnect(),sehir3bOrnek&&Uc.cizici?.birak(sehir3bOrnek)}}}),Parcalar.tamam("ek\
-_37_sehir_ekran","2026-12-25-03eee8f4-4363a3e1");
+_37_sehir_ekran","2026-12-25-16cae063-8bbff567");

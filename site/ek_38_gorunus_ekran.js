@@ -1,18 +1,18 @@
-// Civora istemcisi 2026-12-25-03eee8f4-4363a3e1 (ek_38_gorunus_ekran.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
-"use strict";Kabuk.kaydet("hayat/gorunum",{async ac(kap){const evden=GiyinmeKosesi.evden;GiyinmeKosesi.evden=!1;let v=null,secim=null,kapandi=!1,gonderiliyor=!1,kapak=null,bekliyor=!1,rutbeSayisi=12,sekme=evden?"d\
-olap":"karakter";const SEKMELER=[["karakter","user-round",\u00E7("Karakter")],["yuz","face-slightly-smiling",\u00E7("Y\xFCz")],["sac","scissors",\u00E7("Sa\xE7")],["kiyafet","shirt",\u00E7("K\u0131yafet")],
-["dolap","package",\u00E7("Dolap")],["profil","id-card",\u00E7("Profil")]];let magaza=null,gardirop=null;async function yukle(){const[l,kurallar,m,w]=await Promise.all([Sunucu.cagir("my_look"),Durum.kurallar(),
-Sunucu.cagir("store_view").catch(()=>null),Sunucu.cagir("wardrobe").catch(()=>null)]);v=l,magaza=m,gardirop=w,rutbeSayisi=kurallar?.data?.combat?.war2?.ranks?.length??12,secim=gorunusYeni(gorunusTaslak?.
-kimlik===v.character_id?{...gorunusTaslak.look}:{...kayitli()}),giysiEsle()}function giysiEsle(){for(const alan of["giysi","takilar"]){const gy=v?.look?.[alan];if(gy)secim={...secim,[alan]:gy};else if(secim&&
-alan in secim){const{[alan]:_x,...kalan}=secim;secim=kalan}gorunusTaslak?.look&&(gy?gorunusTaslak.look[alan]=gy:delete gorunusTaslak.look[alan])}}const kayitli=()=>gorunusYeni(v.look??varsayilanGorunus(
-v.name)),ALANLAR=["ten","sacRenk","sac","sakal","yuz","beden","kiyafet","renk","zemin"],yuvalar=g=>Object.fromEntries(Object.entries(g?.urunler??{}).filter(([,x])=>typeof x=="string").sort()),degisti=()=>ALANLAR.
-some(k=>secim[k]!==kayitli()[k])||JSON.stringify(yuvalar(secim))!==JSON.stringify(yuvalar(kayitli()))||(secim.forma?.k??null)!==(kayitli().forma?.k??null)||(secim.hayran?.k??null)!==(kayitli().hayran?.
-k??null),sahipler=yuva=>(magaza?.products??[]).filter(p=>p.owned&&p.kind===MAGAZA_YUVALAR[yuva]),ek=()=>({ulke:v.country_id,rutbe:v.rank});kap.innerHTML=`<div class="sayfa yer-ekran gorunum-yer-ekran"\
- id="gorunum-ekran" data-gor-sekme="${sekme}">
+// Civora istemcisi 2026-12-25-16cae063-8bbff567 (ek_38_gorunus_ekran.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";Kabuk.kaydet("hayat/gorunum",{async ac(kap){const evden=GiyinmeKosesi.evden;GiyinmeKosesi.evden=!1;const denenecek=MagazaGiris.dene;MagazaGiris.dene=null;let v=null,secim=null,kapandi=!1,gonderiliyor=!1,
+kapak=null,bekliyor=!1,rutbeSayisi=12,sekme=evden?"dolap":"karakter";const SEKMELER=[["karakter","user-round",\u00E7("Karakter")],["yuz","face-slightly-smiling",\u00E7("Y\xFCz")],["sac","scissors",\u00E7(
+"Sa\xE7")],["kiyafet","shirt",\u00E7("K\u0131yafet")],["dolap","package",\u00E7("Dolap")],["profil","id-card",\u00E7("Profil")]];let ilkYuk=!0,magaza=null,gardirop=null;async function yukle(){const[l,
+kurallar,m,w]=await Promise.all([Sunucu.cagir("my_look"),Durum.kurallar(),Sunucu.cagir("store_view").catch(()=>null),Sunucu.cagir("wardrobe").catch(()=>null)]);v=l,magaza=m,KarakterHaklari.yaz(m),gardirop=
+w,rutbeSayisi=kurallar?.data?.combat?.war2?.ranks?.length??12,secim=gorunusYeni(gorunusTaslak?.kimlik===v.character_id?{...gorunusTaslak.look}:{...kayitli()}),giysiEsle(),denenecek&&ilkYuk&&(secim=tipGorunusu(
+secim,denenecek)??secim),ilkYuk=!1}function giysiEsle(){for(const alan of["giysi","takilar"]){const gy=v?.look?.[alan];if(gy)secim={...secim,[alan]:gy};else if(secim&&alan in secim){const{[alan]:_x,...kalan}=secim;
+secim=kalan}gorunusTaslak?.look&&(gy?gorunusTaslak.look[alan]=gy:delete gorunusTaslak.look[alan])}}const kayitli=()=>gorunusYeni(v.look??varsayilanGorunus(v.name)),ALANLAR=["ten","sacRenk","sac","saka\
+l","yuz","beden","kiyafet","renk","zemin"],yuvalar=g=>Object.fromEntries(Object.entries(g?.urunler??{}).filter(([,x])=>typeof x=="string").sort()),degisti=()=>ALANLAR.some(k=>secim[k]!==kayitli()[k])||
+JSON.stringify(yuvalar(secim))!==JSON.stringify(yuvalar(kayitli()))||(secim.forma?.k??null)!==(kayitli().forma?.k??null)||(secim.hayran?.k??null)!==(kayitli().hayran?.k??null),sahipler=yuva=>(magaza?.
+products??[]).filter(p=>p.owned&&p.kind===MAGAZA_YUVALAR[yuva]),ek=()=>({ulke:v.country_id,rutbe:v.rank});kap.innerHTML=`<div class="sayfa yer-ekran gorunum-yer-ekran" id="gorunum-ekran" data-gor-sekm\
+e="${sekme}">
       ${typeof yerUstHtml=="function"?yerUstHtml({ust:evden?\u00E7("Dolab\u0131n"):\u00E7("Hayat\u0131m"),ad:\u00E7("Giyinme k\xF6\u015Fesi"),kapi:evden?"ev":""}):""}
       <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><h1 class="b1">${\u00E7("G\xF6r\xFCn\xFCm")}</h1>
-        <p class="aciklama">${\u00E7("Fig\xFCr\xFCn ve profil resmin. G\xF6r\xFCn\xFCm s\xFCst\xFCr: g\xFC\xE7, gelir ya da oy vermez; pilotta b\xFCt\xFCn se\xE7enekler \xFCcretsiz.")}</p></div></div>\
-
+        <p class="aciklama">${\u00E7("Fig\xFCr\xFCn ve profil resmin. G\xF6r\xFCn\xFCm s\xFCst\xFCr: sava\u015F g\xFCc\xFC ya da oy vermez.")}</p></div></div>
       <div class="gorunus-izgara">
         <section class="kart gorunus-figur-kart">
           <div class="sahne3b figur-sahne" id="figur-sahne" data-mod="3b">${SahneKapak.html("figur",\u00E7("Fig\xFCr haz\u0131rlan\u0131yor\u2026"))}</div>
@@ -20,9 +20,11 @@ k??null),sahipler=yuva=>(magaza?.products??[]).filter(p=>p.owned&&p.kind===MAGAZ
           <div class="figur-eylemler" id="figur-eylemler" hidden>
             <button type="button" class="figur-eylem-ac" id="figur-eylem-ac" aria-expanded="false">${ikon("person-standing")}<span>${\u00E7("Hareketler")}</span>${ikon("chevron-down")}</button>
             <p class="ust-yazi">${\u00E7("Hareketler")}</p>
-            <div class="secim-sec" role="group" aria-label="${\u00E7("Hareketler")}">${FIGUR_EYLEMLERI.map(x=>`<button type="button" class="secim-cip" data-eylem="${x.id}" aria-pressed="false">${ikon(
+            <div class="secim-sec" role="group" aria-label="${\u00E7("Hareketler")}">${Object.values(KARAKTER_HAREKET).map(x=>`<button type="button" class="secim-cip" data-eylem="${x.eylem}" data-kara\
+ktere-ozel hidden aria-pressed="false">${ikon(x.ik)}${esc(x.ad)}</button>`).join("")}${FIGUR_EYLEMLERI.map(x=>`<button type="button" class="secim-cip" data-eylem="${x.id}" aria-pressed="false">${ikon(
 x.ik)}${esc(x.ad)}</button>`).join("")}</div>
           </div>
+          <button type="button" class="dugme altin kucuk-d figur-ozel" id="figur-ozel" hidden></button>
         </section>
         <section class="kart gorunus-secenekler" id="gorunus-secenekler"></section>
       </div>
@@ -31,7 +33,7 @@ x.ik)}${esc(x.ad)}</button>`).join("")}</div>
     </div>`;const sahneEl=$("#figur-sahne",kap);$("#yer-don",kap)?.addEventListener("click",()=>{evden?Kabuk.git("sehir/ev"):typeof OyunModu=="object"?OyunModu.don():Kabuk.git("meydan/meydan")});function sekmeAc(ad){
 if(SEKMELER.some(([x])=>x===ad)){sekme=ad,$("#gorunum-ekran",kap).dataset.gorSekme=ad;for(const b of $$("[data-gor-sekme-ac]",kap))b.setAttribute("aria-selected",String(b.dataset.gorSekmeAc===ad));for(const b of $$(
 "[data-gor-bolum]",kap))b.hidden=b.dataset.gorBolum!==ad;$("#gorunus-secenekler",kap)?.scrollIntoView({block:"start"})}}function seceneklerCiz(){const K=gorunusKurali(),uniforma=secim.kiyafet==="unifo\
-rma",renkler=(alan,dizi,ad,kapali=!1)=>`<div class="gorunus-grup"><p class="ust-yazi">${esc(ad)}</p>
+rma",eksik=karakterEksigi(secim),renkler=(alan,dizi,ad,kapali=!1)=>`<div class="gorunus-grup"><p class="ust-yazi">${esc(ad)}</p>
         <div class="renk-sec" role="group" aria-label="${esc(ad)}">${dizi.map((r,i)=>`<button type="button" class="renk-kutu" data-gorunus="${alan}" data-deger="${i}"
           style="--renk:${r}" aria-label="${esc(ad)} ${i+1}" aria-pressed="${secim[alan]===i}" ${kapali?"disabled":""}></button>`).join("")}</div></div>`,cipler=(alan,liste,ad)=>`<div class="gorunus-g\
 rup"><p class="ust-yazi">${esc(ad)}</p>
@@ -50,12 +52,13 @@ r-sekme-ac="${ad}"
           ${yeni?"":cipler("yuz",K.faces,\u00E7("Y\xFCz"))}
           ${renkler("ten",K.skin,\u00E7("Ten"))}
           ${yeni&&gorunusYuzu(secim).kadin?"":cipler("sakal",K.beards,\u00E7("Sakal"))}`)}
-        ${bolum("sac",`${cipler("sac",K.hairStyles,\u00E7("Sa\xE7"))}
+        ${bolum("sac",`${cipler("sac",gorunusAcik(K.hairStyles,secim.sac),\u00E7("Sa\xE7"))}
           ${renkler("sacRenk",K.hairColor,\u00E7("Sa\xE7 rengi"))}`)}
-        ${bolum("kiyafet",`${cipler("kiyafet",K.outfits,\u00E7("K\u0131yafet"))}
+        ${bolum("kiyafet",`${cipler("kiyafet",gorunusAcik(K.outfits,secim.kiyafet),\u00E7("K\u0131yafet"))}
         ${secim.giysi&&giysiCizimi(secim.giysi)?`<div class="bilgi-kutusu" id="gorunus-giysi-not">${ikon("shirt")}<span>${esc(\u00E7("\u015Eu an {model} giyiyorsun; k\u0131yafet ve rengi giysiyi \xE7\u0131kar\u0131nca g\xF6r\xFCn\
 \xFCr.",{model:giysiModelAdi(secim.giysi.model)}))}</span><button type="button" class="dugme sade kucuk-d" data-giysi-cikar>${\u00E7("\xC7\u0131kar")}</button></div>`:""}
-        ${renkler("renk",K.outfitColors,\u00E7("K\u0131yafet rengi"),uniforma)}
+        ${renkler("renk",K.outfitColors,\u00E7("K\u0131yafet rengi"),uniforma||kiyafetSabit(secim.kiyafet))}
+        ${kiyafetSabit(secim.kiyafet)?`<p class="kucuk">${\u00E7("Bu k\u0131yafet kendi rengindedir.")}</p>`:""}
         ${(()=>{const kitler=Durum.v.ozet?.kits??[];return kitler.length?`<div class="gorunus-grup" id="gorunus-forma"><p class="ust-yazi">${\u00E7("Kul\xFCp formas\u0131")}</p>
             <div class="secim-sec" role="group" aria-label="${esc(\u00E7("Kul\xFCp formas\u0131"))}">
               <button type="button" class="secim-cip" data-gorunus-forma="" aria-pressed="${!secim.forma}">${\u00E7("Formas\u0131z")}</button>
@@ -83,33 +86,35 @@ tton>`).join("")}
               </div></div>`}).join(""):`<p class="kucuk">${\u00E7("Hen\xFCz \xFCr\xFCn\xFCn yok.")}</p>`}
           <p class="kucuk"><a href="#hayat/magaza">${\u00E7("Ma\u011Faza: hediye, \u015Feref puan\u0131 ve sezon kart\u0131 \xF6d\xFClleri")}</a></p></div>`:"")}
         <div class="satir gorunus-dugmeler${degisti()||!v.look?"":" kayitli"}">
-          <span class="kucuk" id="gorunus-durum">${degisti()?\u00E7("Kaydedilmemi\u015F de\u011Fi\u015Fiklik var."):v.look?\u00E7("Kay\u0131tl\u0131 g\xF6r\xFCn\xFCm\xFCn."):\u00E7("Hen\xFCz kaydetmedin:\
- ad\u0131ndan t\xFCretilen g\xF6r\xFCn\xFCm.")}</span>
+          <span class="kucuk" id="gorunus-durum">${eksik?\u00E7("Deniyorsun: kaydetmek i\xE7in karakteri almal\u0131s\u0131n."):degisti()?\u00E7("Kaydedilmemi\u015F de\u011Fi\u015Fiklik var."):v.look?
+\u00E7("Kay\u0131tl\u0131 g\xF6r\xFCn\xFCm\xFCn."):\u00E7("Hen\xFCz kaydetmedin: ad\u0131ndan t\xFCretilen g\xF6r\xFCn\xFCm.")}</span>
           <button type="button" class="dugme sade kucuk-d" id="gorunus-vazgec" ${degisti()?"":"disabled"}>${\u00E7("Vazge\xE7")}</button>
-          <button type="button" class="dugme altin kucuk-d" id="gorunus-kaydet" ${(degisti()||!v.look)&&!gonderiliyor?"":"disabled"}>${ikon("check")}${\u00E7("Kaydet")}</button>
+          ${eksik?`<button type="button" class="dugme altin kucuk-d" id="gorunus-karakter-al">${ikon("store")}${\u00E7("Ma\u011Fazada g\xF6r")}</button>`:`<button type="button" class="dugme altin kucu\
+k-d" id="gorunus-kaydet" ${(degisti()||!v.look)&&!gonderiliyor?"":"disabled"}>${ikon("check")}${\u00E7("Kaydet")}</button>`}
         </div>`;const serit=$(".gor-sekmeler",kap);serit&&kayma&&(serit.scrollLeft=kayma);for(const b of $$("[data-gor-sekme-ac]",kap))b.onclick=()=>sekmeAc(b.dataset.gorSekmeAc);for(const b of $$("[d\
 ata-gorunus]",kap))b.onclick=()=>{const alan=b.dataset.gorunus;secim={...secim,[alan]:["ten","sacRenk","renk","zemin"].includes(alan)?Number(b.dataset.deger):b.dataset.deger},degistir()};karakterSecimBagla(
-kap,()=>secim,(g,tur)=>{secim=g,degistir(),tur==="tip"&&figur3bOrnek?.elSalla()});for(const b of $$("[data-gorunus-forma]",kap))b.onclick=()=>{const k=(Durum.v.ozet?.kits??[]).find(x=>x.club_id===b.dataset.
-gorunusForma),benim=Durum.v.ozet?.club;if(k){const{hayran,...g}=secim;secim={...g,forma:{k:k.club_id,c1:Number(k.color1),c2:Number(k.color2),n:benim?.id===k.club_id?benim.number??null:null}}}else{const{
-forma,...kalan}=secim;secim=kalan}degistir()};for(const b of $$("[data-gorunus-hayran]",kap))b.onclick=()=>{const t=(Durum.v.ozet?.creator?.shirts??[]).find(x=>x.code===b.dataset.gorunusHayran),{hayran,
-...g}=secim;if(t){const{forma,...kalan}=g;secim={...kalan,hayran:{k:t.code,c1:Number(t.c1),c2:Number(t.c2)}}}else secim=g;degistir()};for(const b of $$("[data-gorunus-yuva]",kap))b.onclick=()=>{const u={
-...secim.urunler??{}};b.dataset.deger?u[b.dataset.gorunusYuva]=b.dataset.deger:delete u[b.dataset.gorunusYuva],secim={...secim,urunler:u},degistir()};$("#gorunus-rastgele",kap).onclick=()=>{const r=rastgele(
-(Date.now()^Math.floor(Math.random()*1e9))>>>0),i=n=>Math.floor(r()*n),kiyafetler=K.outfits.filter(x=>!x.uniform||v.uniform_allowed),bedenler=K.bodies??GORUNUS_VARSAYILAN_KURAL.bodies;secim={ten:i(K.skin.
-length),sacRenk:i(K.hairColor.length),...gorunusRastgele(r,K),beden:bedenler[i(bedenler.length)].id,kiyafet:kiyafetler[i(kiyafetler.length)].id,renk:i(K.outfitColors.length),zemin:i(K.backgrounds.length),
-...secim.urunler?{urunler:secim.urunler}:{},...secim.giysi?{giysi:secim.giysi}:{},...secim.takilar?{takilar:secim.takilar}:{},...secim.forma?{forma:secim.forma}:{},...secim.hayran?{hayran:secim.hayran}:
-{}},degistir(),figur3bOrnek?.elSalla()},$("#gorunus-vazgec",kap).onclick=()=>{secim={...kayitli()},gorunusTaslak=null,degistir()},$("#gorunus-kaydet",kap).onclick=kaydet,$("[data-giysi-cikar]",kap)?.addEventListener(
-"click",e=>isle(e.currentTarget,()=>giy(null)))}function gardiropCiz(){const el=$("#gorunus-gardirop",kap);if(!el||(el.hidden=!gardirop,!gardirop))return;const R=gardirop.rule??{},T=R.tailoring??terzilikKurali(),
-B=R.boutique??butikKurali(),liste=gardirop.garments??[],sinir=Number(T.wardrobeMax??30),ilanSayi=Number(gardirop.listings??0),hediyeKalan=Math.max(0,Number(T.giftsPerDay??3)-Number(gardirop.gifts_today??
-0)),kart=x=>{const satista=!!x.listing,giyili=!!x.worn,benim=x.source==="sewn",yuva=x.slot??giysiYuvasi(x.model),kimden=benim?\u00E7("Sen diktin"):x.source==="gift"?x.maker_name&&x.gift_from_name?\u00E7(
-"{ad} dikti \xB7 {kim} hediye etti",{ad:x.maker_name,kim:x.gift_from_name}):x.maker_name?\u00E7("{ad} dikti \xB7 hediye geldi",{ad:x.maker_name}):\u00E7("Hediye geldi"):x.maker_name?\u00E7("{ad} dikti\
- \xB7 butikten ald\u0131n",{ad:x.maker_name}):\u00E7("Butikten ald\u0131n"),d=[];return satista||d.push(giyili?`<button type="button" class="dugme ikincil kucuk-d" data-giysi-giy="" data-yuva="${esc(x.
-worn_slot??"govde")}">${ikon("undo-2")}${\u00E7("\xC7\u0131kar")}</button>`:`<button type="button" class="dugme altin kucuk-d" data-giysi-giy="${esc(x.garment_id)}">${ikon("shirt")}${\u00E7("Giy")}</b\
-utton>`),!satista&&!giyili&&!x.busy&&d.push(`<button type="button" class="dugme ikincil kucuk-d" data-giysi-sat="${esc(x.garment_id)}" ${ilanSayi>=Number(B.listingsMax??6)?"disabled":""}>${ikon("shopp\
-ing-bag")}${\u00E7("Buti\u011Fe koy")}</button>`),satista&&d.push(`<button type="button" class="dugme ikincil kucuk-d" data-giysi-cek="${esc(x.garment_id)}">${ikon("undo-2")}${\u00E7("Sat\u0131\u015Ftan \xE7ek")}\
-</button>`),!satista&&!x.busy&&d.push(`<button type="button" class="dugme ikincil kucuk-d" data-giysi-hediye="${esc(x.garment_id)}" ${hediyeKalan<=0?"disabled":""}>${ikon("gift")}${\u00E7("Hediye et")}\
-</button>`),!satista&&!giyili&&d.push(`<button type="button" class="dugme sade kucuk-d" data-giysi-at="${esc(x.garment_id)}">${ikon("trash")}${\u00E7("At")}</button>`),`<article class="giysi-kart${giyili?
-" giyili":""}" data-giysi="${esc(x.garment_id)}" data-model="${esc(x.model)}" data-giyili="${giyili?1:0}" data-satista="${satista?1:0}" data-yuva="${esc(yuva??"govde")}" data-kaynak="${esc(x.source)}"\
->
+kap,()=>secim,(g,tur)=>{secim=g,degistir(),tur==="tip"&&figur3bOrnek?.elSalla(),tur==="tip"&&karakterEksigi(g)&&tost(\u00E7("Deniyorsun: kaydetmek i\xE7in karakteri almal\u0131s\u0131n."),"eye")});for(const b of $$(
+"[data-gorunus-forma]",kap))b.onclick=()=>{const k=(Durum.v.ozet?.kits??[]).find(x=>x.club_id===b.dataset.gorunusForma),benim=Durum.v.ozet?.club;if(k){const{hayran,...g}=secim;secim={...g,forma:{k:k.club_id,
+c1:Number(k.color1),c2:Number(k.color2),n:benim?.id===k.club_id?benim.number??null:null}}}else{const{forma,...kalan}=secim;secim=kalan}degistir()};for(const b of $$("[data-gorunus-hayran]",kap))b.onclick=
+()=>{const t=(Durum.v.ozet?.creator?.shirts??[]).find(x=>x.code===b.dataset.gorunusHayran),{hayran,...g}=secim;if(t){const{forma,...kalan}=g;secim={...kalan,hayran:{k:t.code,c1:Number(t.c1),c2:Number(
+t.c2)}}}else secim=g;degistir()};for(const b of $$("[data-gorunus-yuva]",kap))b.onclick=()=>{const u={...secim.urunler??{}};b.dataset.deger?u[b.dataset.gorunusYuva]=b.dataset.deger:delete u[b.dataset.
+gorunusYuva],secim={...secim,urunler:u},degistir()};$("#gorunus-rastgele",kap).onclick=()=>{const r=rastgele((Date.now()^Math.floor(Math.random()*1e9))>>>0),i=n=>Math.floor(r()*n),kiyafetler=K.outfits.
+filter(x=>(!x.uniform||v.uniform_allowed)&&!x.product),sade=karakterUrunsuz(secim),bedenler=K.bodies??GORUNUS_VARSAYILAN_KURAL.bodies;secim={ten:i(K.skin.length),sacRenk:i(K.hairColor.length),...gorunusRastgele(
+r,K),beden:bedenler[i(bedenler.length)].id,kiyafet:kiyafetler[i(kiyafetler.length)].id,renk:i(K.outfitColors.length),zemin:i(K.backgrounds.length),...sade.urunler?{urunler:sade.urunler}:{},...secim.giysi?
+{giysi:secim.giysi}:{},...secim.takilar?{takilar:secim.takilar}:{},...secim.forma?{forma:secim.forma}:{},...secim.hayran?{hayran:secim.hayran}:{}},degistir(),figur3bOrnek?.elSalla()},$("#gorunus-vazge\
+c",kap).onclick=()=>{secim={...kayitli()},gorunusTaslak=null,degistir()},eksik?$("#gorunus-karakter-al",kap).onclick=()=>{MagazaGiris.hedef=eksik,Kabuk.git("hayat/magaza")}:$("#gorunus-kaydet",kap).onclick=
+kaydet,$("[data-giysi-cikar]",kap)?.addEventListener("click",e=>isle(e.currentTarget,()=>giy(null)))}function gardiropCiz(){const el=$("#gorunus-gardirop",kap);if(!el||(el.hidden=!gardirop,!gardirop))
+return;const R=gardirop.rule??{},T=R.tailoring??terzilikKurali(),B=R.boutique??butikKurali(),liste=gardirop.garments??[],sinir=Number(T.wardrobeMax??30),ilanSayi=Number(gardirop.listings??0),hediyeKalan=Math.
+max(0,Number(T.giftsPerDay??3)-Number(gardirop.gifts_today??0)),kart=x=>{const satista=!!x.listing,giyili=!!x.worn,benim=x.source==="sewn",yuva=x.slot??giysiYuvasi(x.model),kimden=benim?\u00E7("Sen di\
+ktin"):x.source==="gift"?x.maker_name&&x.gift_from_name?\u00E7("{ad} dikti \xB7 {kim} hediye etti",{ad:x.maker_name,kim:x.gift_from_name}):x.maker_name?\u00E7("{ad} dikti \xB7 hediye geldi",{ad:x.maker_name}):
+\u00E7("Hediye geldi"):x.maker_name?\u00E7("{ad} dikti \xB7 butikten ald\u0131n",{ad:x.maker_name}):\u00E7("Butikten ald\u0131n"),d=[];return satista||d.push(giyili?`<button type="button" class="dugme\
+ ikincil kucuk-d" data-giysi-giy="" data-yuva="${esc(x.worn_slot??"govde")}">${ikon("undo-2")}${\u00E7("\xC7\u0131kar")}</button>`:`<button type="button" class="dugme altin kucuk-d" data-giysi-giy="${esc(
+x.garment_id)}">${ikon("shirt")}${\u00E7("Giy")}</button>`),!satista&&!giyili&&!x.busy&&d.push(`<button type="button" class="dugme ikincil kucuk-d" data-giysi-sat="${esc(x.garment_id)}" ${ilanSayi>=Number(
+B.listingsMax??6)?"disabled":""}>${ikon("shopping-bag")}${\u00E7("Buti\u011Fe koy")}</button>`),satista&&d.push(`<button type="button" class="dugme ikincil kucuk-d" data-giysi-cek="${esc(x.garment_id)}\
+">${ikon("undo-2")}${\u00E7("Sat\u0131\u015Ftan \xE7ek")}</button>`),!satista&&!x.busy&&d.push(`<button type="button" class="dugme ikincil kucuk-d" data-giysi-hediye="${esc(x.garment_id)}" ${hediyeKalan<=
+0?"disabled":""}>${ikon("gift")}${\u00E7("Hediye et")}</button>`),!satista&&!giyili&&d.push(`<button type="button" class="dugme sade kucuk-d" data-giysi-at="${esc(x.garment_id)}">${ikon("trash")}${\u00E7(
+"At")}</button>`),`<article class="giysi-kart${giyili?" giyili":""}" data-giysi="${esc(x.garment_id)}" data-model="${esc(x.model)}" data-giyili="${giyili?1:0}" data-satista="${satista?1:0}" data-yuva=\
+"${esc(yuva??"govde")}" data-kaynak="${esc(x.source)}">
           <span class="giysi-resim">${giysiSvg(x.model,x.color1,x.color2,x.quality,{etiket:giysiModelAdi(x.model),desen:x.pattern})}</span>
           <div class="giysi-bilgi"><b>${esc(giysiModelAdi(x.model))}</b>
             <span class="kucuk">${esc(giysiKumasYazisi(x.color1,x.color2,x.pattern))}</span>
@@ -189,20 +194,22 @@ ss="ust-yazi">${\u00E7("Profil resmin")}</p><h2 class="b2">${\u00E7("Ba\u015Fkal
         <div class="gorunus-onizleme"><span class="avatar gorunus-buyuk">${resim}</span><span class="avatar gorunus-orta">${resim}</span><span class="avatar">${resim}</span>
           <p class="kucuk">${\u00E7("Meclis ve aday listelerinde, Meydan'da, sohbette ve profil penceresinde bu resim g\xF6r\xFCn\xFCr. Kaydedince herkeste de\u011Fi\u015Fir.")}</p></div>`}const durum3b=()=>({
 anahtar:v.character_id,ad:v.name,gorunus:secim,ulke:v.country_id,rutbe:{sira:v.rank??0,sayi:rutbeSayisi},uniformaAcik:!!v.uniform_allowed}),dene=id=>{secim.kiyafet!==id&&(secim={...secim,kiyafet:id},degistir())};
-function degistir(){gorunusTaslak=degisti()?{kimlik:v.character_id,look:{...secim}}:null,seceneklerCiz(),onizlemeCiz(),etkin3b()&&figur3bOrnek.durumYaz(durum3b())}async function kaydet(){if(!gonderiliyor){
-gonderiliyor=!0,seceneklerCiz();try{v=await Sunucu.yap("look_save",{p_look:secim}),secim={...v.look},gorunusTaslak=null,Gorunus.yaz(v.character_id,{character_id:v.character_id,look:v.look,country_id:v.
-country_id,rank:v.rank}),tost(\u00E7("G\xF6r\xFCn\xFCm\xFCn kaydedildi."),"check"),figur3bOrnek?.elSalla()}catch(e){tost(hataMetni(e),"circle-alert")}finally{gonderiliyor=!1}kapandi||degistir()}}function eylemCiz(){
-const kutu=$("#figur-eylemler",kap);if(!kutu)return;kutu.hidden=!etkin3b();const calan=etkin3b()?figur3bOrnek?.oynayan:null;for(const b of $$("[data-eylem]",kutu))b.setAttribute("aria-pressed",String(
-b.dataset.eylem===calan))}$("#figur-eylem-ac",kap)?.addEventListener("click",e=>{const kutu=e.currentTarget.closest("#figur-eylemler"),acik=!kutu.classList.contains("acik");kutu.classList.toggle("acik",
-acik),e.currentTarget.setAttribute("aria-expanded",String(acik))}),$("#figur-eylemler",kap).addEventListener("click",e=>{const b=e.target.closest("[data-eylem]");!b||!etkin3b()||(figur3bOrnek.eylem(b.
-dataset.eylem),eylemCiz())});function ipucuCiz(){eylemCiz(),$("#figur-ipucu",kap).textContent=etkin3b()?\u00E7("S\xFCr\xFCkle: d\xF6nd\xFCr \xB7 dokun: el sallar \xB7 ask\u0131daki k\u0131yafete dokun: dene"):
-""}const etkin3b=()=>!!figur3bOrnek&&Uc.cizici?.etkin===figur3bOrnek&&!!kapak?.benim(figur3bOrnek);function sahneBirak(){figur3bOrnek&&kapak?.benim(figur3bOrnek)&&Uc.cizici?.etkin===figur3bOrnek&&Uc.cizici.
-birak(figur3bOrnek),kapak?.sahnedenAyir(figur3bOrnek)}async function sahneBagla(){const k=kapak;if(!(!k||kapandi||bekliyor)){if(k.telefonda()){k.durum("telefon"),ipucuCiz();return}if(!Gorunum.uc()){k.
-durum("hata"),ipucuCiz();return}bekliyor=!0,k.durumu!=="hazir"&&k.durum("bekliyor");try{const{THREE,cizici}=await Uc.yukle("38_gorunus_ekran.js");if(kapandi)return;figur3bOrnek??=figur3bKur(THREE,cizici,
-{oda:!0});const a=figur3bOrnek;if(k.sahneyeBagla(a),a.kapBagla(sahneEl),a.dinle("eylemBitti",()=>{kapandi||eylemCiz()}),a.dinle("kiyafet",id=>{kapandi||dene(id)}),a.dinle("kilit",()=>tost(\u00E7("\xDCnif\
-orma, temel asker\xEE e\u011Fitimi bitirenlere a\xE7\u0131k."),"lock")),a.durumYaz(durum3b()),!cizici.bagla(a,sahneEl))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B fig\xFCr a\xE7\u0131lamad\u0131:",
-e),kapandi)return;sahneBirak(),k.durum("hata")}finally{bekliyor=!1,kapandi||ipucuCiz()}}}await yukle(),seceneklerCiz(),onizlemeCiz(),gardiropCiz(),kapak=SahneKapak.bagla(sahneEl,{anahtar:"figur",ad:\u00E7(
-"Giyinme k\xF6\u015Fesi"),acilis:\u00E7("Fig\xFCr haz\u0131rlan\u0131yor\u2026"),dene:()=>sahneBagla()}),await sahneBagla();const b0=Gorunum.dinle(()=>{kapandi||(Gorunum.uc()?etkin3b()||sahneBagla():(sahneBirak(),
-kapak.durum("hata"),ipucuCiz()))}),b1=Durum.dinle("olay",({olay})=>{if(/^(boutique\.|hobby\.completed|garment\.gift)/.test(olay)){Sunucu.cagir("wardrobe").then(w=>{kapandi||!w||(gardirop=w,gardiropCiz())}).
-catch(()=>{});return}/^(war\.|progress\.)/.test(olay)&&Sunucu.cagir("my_look").then(l=>{kapandi||(v=l,giysiEsle(),degistir())}).catch(()=>{})});return()=>{kapandi=!0,b0(),b1();for(const x of["eylemBit\
-ti","kiyafet","kilit"])figur3bOrnek?.dinle(x,null);sahneBirak()}}}),Parcalar.tamam("ek_38_gorunus_ekran","2026-12-25-03eee8f4-4363a3e1");
+function degistir(){gorunusTaslak=degisti()&&!karakterEksigi(secim)?{kimlik:v.character_id,look:{...secim}}:null,seceneklerCiz(),onizlemeCiz(),etkin3b()&&figur3bOrnek.durumYaz(durum3b())}async function kaydet(){
+if(!gonderiliyor){gonderiliyor=!0,seceneklerCiz();try{v=await Sunucu.yap("look_save",{p_look:secim}),secim={...v.look},gorunusTaslak=null,Gorunus.yaz(v.character_id,{character_id:v.character_id,look:v.
+look,country_id:v.country_id,rank:v.rank}),tost(\u00E7("G\xF6r\xFCn\xFCm\xFCn kaydedildi."),"check"),figur3bOrnek?.elSalla()}catch(e){tost(hataMetni(e),"circle-alert")}finally{gonderiliyor=!1}kapandi||
+degistir()}}function eylemCiz(){const kutu=$("#figur-eylemler",kap);if(!kutu)return;kutu.hidden=!etkin3b();const calan=etkin3b()?figur3bOrnek?.oynayan:null;for(const b of $$("[data-eylem]",kutu))b.setAttribute(
+"aria-pressed",String(b.dataset.eylem===calan));const h=karakterHareketi(secim),ozel=$("#figur-ozel",kap);for(const b of $$("[data-karaktere-ozel]",kutu))b.hidden=b.dataset.eylem!==h?.eylem;ozel.hidden=
+kutu.hidden||!h,h&&ozel.dataset.h!==h.eylem&&(ozel.dataset.h=h.eylem,ozel.innerHTML=`${ikon(h.ik)}${esc(h.ad)}`)}$("#figur-eylem-ac",kap)?.addEventListener("click",e=>{const kutu=e.currentTarget.closest(
+"#figur-eylemler"),acik=!kutu.classList.contains("acik");kutu.classList.toggle("acik",acik),e.currentTarget.setAttribute("aria-expanded",String(acik))}),$("#figur-ozel",kap).onclick=e=>{etkin3b()&&(figur3bOrnek.
+eylem(e.currentTarget.dataset.h),eylemCiz())},$("#figur-eylemler",kap).addEventListener("click",e=>{const b=e.target.closest("[data-eylem]");!b||!etkin3b()||(figur3bOrnek.eylem(b.dataset.eylem),eylemCiz())});
+function ipucuCiz(){eylemCiz(),$("#figur-ipucu",kap).textContent=etkin3b()?\u00E7("S\xFCr\xFCkle: d\xF6nd\xFCr \xB7 dokun: el sallar \xB7 ask\u0131daki k\u0131yafete dokun: dene"):""}const etkin3b=()=>!!figur3bOrnek&&
+Uc.cizici?.etkin===figur3bOrnek&&!!kapak?.benim(figur3bOrnek);function sahneBirak(){figur3bOrnek&&kapak?.benim(figur3bOrnek)&&Uc.cizici?.etkin===figur3bOrnek&&Uc.cizici.birak(figur3bOrnek),kapak?.sahnedenAyir(
+figur3bOrnek)}async function sahneBagla(){const k=kapak;if(!(!k||kapandi||bekliyor)){if(k.telefonda()){k.durum("telefon"),ipucuCiz();return}if(!Gorunum.uc()){k.durum("hata"),ipucuCiz();return}bekliyor=
+!0,k.durumu!=="hazir"&&k.durum("bekliyor");try{const{THREE,cizici}=await Uc.yukle("38_gorunus_ekran.js");if(kapandi)return;figur3bOrnek??=figur3bKur(THREE,cizici,{oda:!0});const a=figur3bOrnek;if(k.sahneyeBagla(
+a),a.kapBagla(sahneEl),a.dinle("eylemBitti",()=>{kapandi||eylemCiz()}),a.dinle("kiyafet",id=>{kapandi||dene(id)}),a.dinle("kilit",()=>tost(\u00E7("\xDCniforma, temel asker\xEE e\u011Fitimi bitirenlere a\xE7\u0131k."),
+"lock")),a.durumYaz(durum3b()),!cizici.bagla(a,sahneEl))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B fig\xFCr a\xE7\u0131lamad\u0131:",e),kapandi)return;sahneBirak(),k.durum("hata")}finally{
+bekliyor=!1,kapandi||ipucuCiz()}}}await yukle(),seceneklerCiz(),onizlemeCiz(),gardiropCiz(),kapak=SahneKapak.bagla(sahneEl,{anahtar:"figur",ad:\u00E7("Giyinme k\xF6\u015Fesi"),acilis:\u00E7("Fig\xFCr haz\
+\u0131rlan\u0131yor\u2026"),dene:()=>sahneBagla()}),await sahneBagla();const b0=Gorunum.dinle(()=>{kapandi||(Gorunum.uc()?etkin3b()||sahneBagla():(sahneBirak(),kapak.durum("hata"),ipucuCiz()))}),b1=Durum.
+dinle("olay",({olay})=>{if(/^(boutique\.|hobby\.completed|garment\.gift)/.test(olay)){Sunucu.cagir("wardrobe").then(w=>{kapandi||!w||(gardirop=w,gardiropCiz())}).catch(()=>{});return}/^(war\.|progress\.)/.
+test(olay)&&Sunucu.cagir("my_look").then(l=>{kapandi||(v=l,giysiEsle(),degistir())}).catch(()=>{})});return()=>{kapandi=!0,b0(),b1();for(const x of["eylemBitti","kiyafet","kilit"])figur3bOrnek?.dinle(
+x,null);sahneBirak()}}}),Parcalar.tamam("ek_38_gorunus_ekran","2026-12-25-16cae063-8bbff567");

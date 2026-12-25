@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-03eee8f4-4363a3e1 (ek_98w_parti.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-16cae063-8bbff567 (ek_98w_parti.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/parti",{async ac(kap){let v=null,durdur=()=>{},uyeGoster=50,istekGoster=30,bagisTaslak="",bagisOdak=!1;const merkez=PartiMerkezi.ac(),liderIsaret={e:null,id:null};let ittifakSira=null,
 ittifakSiraAnahtar=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("parti");yerTanis("parti");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;async function yukle(){const[p,liste,kurallar,,g,r]=await Promise.
 all([Sunucu.cagir("my_party"),Sunucu.cagir("parties").catch(()=>null),Durum.kurallar(),Durum.ozet(),Sunucu.cagir("alliances").catch(()=>null),Sunucu.cagir("rallies").catch(()=>null),partiRenkleriYukle()]);
@@ -196,4 +196,4 @@ $("#parti-ayril",kap)?.addEventListener("click",()=>pencere({ust:\u00E7("Parti")
 {ad:\u00E7("Ayr\u0131l"),sinif:"mercan",is:()=>islem("party_leave",{},\u00E7("Partiden ayr\u0131ld\u0131n."),"door-open")}]}))}async function islem(fn,args,mesaj,ik){try{await Sunucu.yap(fn,args),tost(
 mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("parti-olay",()=>tazele()),b2=Durum.
 dinle("olay",({olay})=>{/^party\./.test(olay)&&tazele()}),b3=Durum.dinle("ulke-olay",({olay})=>{/^(party\.|election\.(alliance|candidacy_opened|voting_opened))/.test(olay)&&tazele()});return()=>{durdur(),
-b1(),b2(),b3(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),merkez.kapat()}}}),Parcalar.tamam("ek_98w_parti","2026-12-25-03eee8f4-4363a3e1");
+b1(),b2(),b3(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),merkez.kapat()}}}),Parcalar.tamam("ek_98w_parti","2026-12-25-16cae063-8bbff567");

@@ -1,9 +1,10 @@
-// Civora istemcisi 2026-12-25-03eee8f4-4363a3e1 (uc_49d_karakter_gorunus3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
-"use strict";const KARAKTER_TURU={giysi:"giysiler",sac:"saclar",sakal:"sakallar",sapka:"sapkalar",boyunluk:"boyunluklar"};function karakterGorunusu(THREE,x){const K=KARAKTER_VERI,o=karakterTarifi({...x,var_:(tur,ad)=>!!K[KARAKTER_TURU[tur]]?.[ad]});
-if(!o||!K.yuzler[o.yuz])return null;const doku=d=>d?figurDesenDokusu(THREE,d.renk,d.desen):null,t=o.takilar,S=o.sapka;if(o.desen=doku(o.desen),o.boyun&&(o.boyun.desen=doku(o.boyun.desen)),o.forma&&(o.
-forma={doku:figurFormaDokusu(THREE,o.forma.renk,o.forma.renk2,o.forma.desen),yer:[.93,.53],omuz:o.forma.omuz,ikiye:o.forma.ikiye,renk2:o.forma.renk2}),o.numara&&(o.numara={doku:figurNumaraDokusu(THREE,
-o.numara.no,o.numara.renk,o.numara.kenar),yer:[0,1.2,.2,.2]}),o.yazi&&(o.yazi={...o.yazi,doku:karakterYaziDokusu(THREE,o.yazi),yer:KARAKTER_YAZI_YER}),S?.model)S.desen=doku(S.desen);else if(S){const tac=S.
-tur==="tac",y=tac?.185:.105,egim=tac?.2:.16;t.bant={tur:S.tur,renk1:S.renk1,renk2:S.renk2,y,egim},o.sapka={bant:[K.basOrta[1]+y,egim]}}return o}const KARAKTER_BANT=new Map;function karakterBantGeo(THREE,y,egim,boy,kal,tac){
+// Civora istemcisi 2026-12-25-16cae063-8bbff567 (uc_49d_karakter_gorunus3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";const KARAKTER_TURU={giysi:"giysiler",sac:"saclar",sakal:"sakallar",sapka:"sapkalar",boyunluk:"boyunluklar"},KARAKTER_SAC_TEPE={yok:2,kisa:2.116,yan:2.153,daginik:2.125,kivircik:2.101,uzun:2.093,topuz:2.06,
+atkuyrugu:2.073,kut:2.091,asi:2.084,yildiz:2.13};function karakterGorunusu(THREE,x){const K=KARAKTER_VERI,o=karakterTarifi({...x,var_:(tur,ad)=>!!K[KARAKTER_TURU[tur]]?.[ad]});if(!o||!K.yuzler[o.yuz])
+return null;const doku=d=>d?figurDesenDokusu(THREE,d.renk,d.desen):null,t=o.takilar,S=o.sapka;if(o.desen=doku(o.desen),o.boyun&&(o.boyun.desen=doku(o.boyun.desen)),o.forma&&(o.forma={doku:figurFormaDokusu(
+THREE,o.forma.renk,o.forma.renk2,o.forma.desen),yer:[.93,.53],omuz:o.forma.omuz,ikiye:o.forma.ikiye,renk2:o.forma.renk2}),o.numara&&(o.numara={doku:figurNumaraDokusu(THREE,o.numara.no,o.numara.renk,o.
+numara.kenar),yer:[0,1.2,.2,.2]}),o.yazi&&(o.yazi={...o.yazi,doku:karakterYaziDokusu(THREE,o.yazi),yer:KARAKTER_YAZI_YER}),S?.model)S.desen=doku(S.desen);else if(S){const tac=S.tur==="tac",y=tac?.185:
+.105,egim=tac?.2:.16;t.bant={tur:S.tur,renk1:S.renk1,renk2:S.renk2,y,egim},o.sapka={bant:[K.basOrta[1]+y,egim]}}return o}const KARAKTER_BANT=new Map;function karakterBantGeo(THREE,y,egim,boy,kal,tac){
 const k=[y,egim,boy,kal,tac?1:0].join("|");if(KARAKTER_BANT.has(k))return KARAKTER_BANT.get(k);const H=KARAKTER_VERI.kafaHalka,orta=KARAKTER_VERI.basOrta,N=48,konum=[],ix=[],profil=tac?[[-boy/2,0],[boy/
 2,kal]]:[[-boy/2,.001],[-boy*.42,kal*.8],[0,kal],[boy*.42,kal*.8],[boy/2,.001]],r=(a,h)=>{const u=(a/(2*Math.PI)+.5)*H.yon%H.yon,i=Math.floor(u),f=u-i,v=Math.min(H.r.length-1.001,Math.max(0,(h-H.y0)/H.
 adim)),j=Math.floor(v),b=v-j,al=s=>H.r[s][i%H.yon]*(1-f)+H.r[s][(i+1)%H.yon]*f;return al(j)*(1-b)+al(j+1)*b};for(let i=0;i<=N;i++){const a=i/N*2*Math.PI-Math.PI,s=Math.sin(a),c=Math.cos(a);for(const[dy,
@@ -30,15 +31,20 @@ add(parca(G.serit,sirma,0,.006,.06-k*.045));for(let k=0;k<T.rutbe.yildiz;k++){co
 defne;k++){const df=parca(G.defne,sirma,0,.006,-.075);df.rotation.x=-Math.PI/2,df.rotation.z=k?Math.PI:0,a.add(df)}koy("gogus",a)}}if(T.arma){const A=new THREE.Vector3(...J.ustkolSol),D=new THREE.Vector3(
 ...J.onkolSol).sub(A),n=new THREE.Vector3(D.y,-D.x,0).normalize();n.x>0&&n.negate();const m=parca(G.arma,renkMat(T.arma,{side:THREE.DoubleSide}),0,0,0,.72);m.position.copy(A).addScaledVector(D,.5).addScaledVector(
 n,.064),m.up.copy(D).negate().normalize(),m.lookAt(m.position.clone().add(n)),koy("ustkolSol",m)}if(T.kepRozet&&g.sapka?.model==="kep"){const r=K.sapkalar.kep.rozet,m=parca(T.kepRozet.yildiz?karakterYildizGeo(
-THREE):G.dugme,renkMat(T.kepRozet.renk,{roughness:.3,metalness:.7}),0,0,0,1.1);r&&(m.position.set(0,r[0]+.012,r[1]+.004),m.rotation.x=-.12,koy("bas",m))}if(T.gozluk){const Y=K.yuzler[g.yuz],o=Y.gozluk,
-S=T.gozluk,kare=S.shape==="square",av=S.shape==="aviator",gz=new THREE.Group,cer=renkMat(S.color??"#2B2724",{roughness:.35,metalness:av||(S.color??"").toUpperCase()==="#FFD166"?.7:.2}),cam=S.lens?renkMat(
-S.lens,{roughness:.2,transparent:!0,opacity:.85}):renkMat("#FFFFFF",{roughness:.1,transparent:!0,opacity:.16}),x0=(Math.abs(Y.goz[0].x)+Math.abs(Y.goz[1].x))/2,z0=Math.max(o.kopru,o.goz)+.012,y0=o.y-.004,
-b=.7;for(const yan of[-1,1]){const h=parca(kare?G.gozlukKare:G.gozlukYuvarlak,cer,yan*x0,y0,z0,av?[b*1.05,b*1.16,b]:b),c=parca(G.gozlukCam,cam,yan*x0,y0,z0-.003,av?[b,b*1.12,b]:b);kare&&(h.rotation.z=
-Math.PI/4),h.castShadow=c.castShadow=!1;const p=new THREE.Vector3(yan*(x0+.062),y0+.012,z0-.004),q=new THREE.Vector3(yan*(o.sakak+.012),y0+.016,o.kulak+.012),s=parca(G.kutu,cer,0,0,0,[.009,.01,p.distanceTo(
-q)]);s.position.copy(p).add(q).multiplyScalar(.5),s.lookAt(q),s.castShadow=!1,gz.add(h,c,s)}gz.add(parca(G.kutu,cer,0,y0+.01,z0+.003,[Math.max(.03,2*x0-.128),.01,.01])),koy("bas",gz)}if(T.bant){const b=T.
-bant,h=new THREE.Group;if(b.tur==="tac"){const altin=renkMat(b.renk1,{roughness:.3,metalness:.7,side:THREE.DoubleSide}),yer=karakterBantGeo(THREE,b.y,b.egim,.075,.004,!0);h.add(parca(yer,altin));const P=yer.
-attributes.position;for(let i=0;i<8;i++){const v=new THREE.Vector3().fromBufferAttribute(P,(i*6+24)%48*2+1),d=parca(G.tacDis,altin,v.x,v.y+.035,v.z,.45);h.add(d),i%2===0&&h.add(parca(G.tacTas,renkMat(
-"#C8286F",{roughness:.3}),v.x*1.02,v.y-.035,v.z+(v.z-KARAKTER_VERI.basOrta[2])*.02,.5))}}else{const mat=renkMat(b.renk1,{roughness:.8,side:THREE.DoubleSide}),bandana=b.tur==="bandana";if(h.add(parca(karakterBantGeo(
-THREE,b.y,b.egim,bandana?.075:.058,bandana?.012:.016),mat)),bandana){const y=KARAKTER_VERI.basOrta[1]+b.y-.06,z=-.285;h.add(parca(G.bandanaDugum,mat,.02,y,z,.42));for(const yan of[-1,1]){const u=parca(
-G.kutu,mat,.02+yan*.024,y-.062,z-.006,[.034,.11,.008]);u.rotation.set(-.12,0,yan*.24),h.add(u)}}else h.add(parca(karakterBantGeo(THREE,b.y,b.egim,.014,.019),renkMat(b.renk2,{roughness:.8,side:THREE.DoubleSide})))}
-koy("bas",h)}return l}Parcalar.tamam("uc_49d_karakter_gorunus3b","2026-12-25-03eee8f4-4363a3e1");
+THREE):G.dugme,renkMat(T.kepRozet.renk,{roughness:.3,metalness:.7}),0,0,0,1.1);r&&(m.position.set(0,r[0]+.012,r[1]+.004),m.rotation.x=-.12,koy("bas",m))}if(T.gozluk?.shape==="ustte"){if(!g.sapka&&!T.bant){
+const S=T.gozluk,o=K.yuzler[g.yuz].gozluk,gz=new THREE.Group,cat=new THREE.Group,tepe=KARAKTER_SAC_TEPE[g.sac]??KARAKTER_SAC_TEPE.yok,cer=renkMat(S.color??"#F3EFE6",{roughness:.32,metalness:.05}),cam=renkMat(
+S.lens??"#33343B",{roughness:.16,metalness:.2});cat.position.set(0,tepe+.052,.215),cat.rotation.x=-.52;for(const yan of[-1,1]){const h=parca(G.gozlukYuvarlak,cer,yan*.13,0,0,[1.22,.98,1.5]),c=parca(G.
+gozlukCam,cam,yan*.13,0,.002,[1.22,.98,1]);h.castShadow=c.castShadow=!1,cat.add(h,c);const p=new THREE.Vector3(yan*.24,.02,-.004).applyEuler(cat.rotation).add(cat.position),q=new THREE.Vector3(yan*(o.
+sakak+.016),o.y+.13,o.kulak+.02),s=parca(G.kutu,cer,0,0,0,[.013,.02,p.distanceTo(q)]);s.position.copy(p).add(q).multiplyScalar(.5),s.lookAt(q),s.castShadow=!1,gz.add(s)}cat.add(parca(G.kutu,cer,0,.012,
+.004,[.05,.018,.014])),gz.add(cat),koy("bas",gz)}}else if(T.gozluk){const Y=K.yuzler[g.yuz],o=Y.gozluk,S=T.gozluk,kare=S.shape==="square",av=S.shape==="aviator",gz=new THREE.Group,cer=renkMat(S.color??
+"#2B2724",{roughness:.35,metalness:av||(S.color??"").toUpperCase()==="#FFD166"?.7:.2}),cam=S.lens?renkMat(S.lens,{roughness:.2,transparent:!0,opacity:.85}):renkMat("#FFFFFF",{roughness:.1,transparent:!0,
+opacity:.16}),x0=(Math.abs(Y.goz[0].x)+Math.abs(Y.goz[1].x))/2,z0=Math.max(o.kopru,o.goz)+.012,y0=o.y-.004,b=.7;for(const yan of[-1,1]){const h=parca(kare?G.gozlukKare:G.gozlukYuvarlak,cer,yan*x0,y0,z0,
+av?[b*1.05,b*1.16,b]:b),c=parca(G.gozlukCam,cam,yan*x0,y0,z0-.003,av?[b,b*1.12,b]:b);kare&&(h.rotation.z=Math.PI/4),h.castShadow=c.castShadow=!1;const p=new THREE.Vector3(yan*(x0+.062),y0+.012,z0-.004),
+q=new THREE.Vector3(yan*(o.sakak+.012),y0+.016,o.kulak+.012),s=parca(G.kutu,cer,0,0,0,[.009,.01,p.distanceTo(q)]);s.position.copy(p).add(q).multiplyScalar(.5),s.lookAt(q),s.castShadow=!1,gz.add(h,c,s)}
+gz.add(parca(G.kutu,cer,0,y0+.01,z0+.003,[Math.max(.03,2*x0-.128),.01,.01])),koy("bas",gz)}if(T.bant){const b=T.bant,h=new THREE.Group;if(b.tur==="tac"){const altin=renkMat(b.renk1,{roughness:.3,metalness:.7,
+side:THREE.DoubleSide}),yer=karakterBantGeo(THREE,b.y,b.egim,.075,.004,!0);h.add(parca(yer,altin));const P=yer.attributes.position;for(let i=0;i<8;i++){const v=new THREE.Vector3().fromBufferAttribute(
+P,(i*6+24)%48*2+1),d=parca(G.tacDis,altin,v.x,v.y+.035,v.z,.45);h.add(d),i%2===0&&h.add(parca(G.tacTas,renkMat("#C8286F",{roughness:.3}),v.x*1.02,v.y-.035,v.z+(v.z-KARAKTER_VERI.basOrta[2])*.02,.5))}}else{
+const mat=renkMat(b.renk1,{roughness:.8,side:THREE.DoubleSide}),bandana=b.tur==="bandana";if(h.add(parca(karakterBantGeo(THREE,b.y,b.egim,bandana?.075:.058,bandana?.012:.016),mat)),bandana){const y=KARAKTER_VERI.
+basOrta[1]+b.y-.06,z=-.285;h.add(parca(G.bandanaDugum,mat,.02,y,z,.42));for(const yan of[-1,1]){const u=parca(G.kutu,mat,.02+yan*.024,y-.062,z-.006,[.034,.11,.008]);u.rotation.set(-.12,0,yan*.24),h.add(
+u)}}else h.add(parca(karakterBantGeo(THREE,b.y,b.egim,.014,.019),renkMat(b.renk2,{roughness:.8,side:THREE.DoubleSide})))}koy("bas",h)}return l}Parcalar.tamam("uc_49d_karakter_gorunus3b","2026-12-25-16\
+cae063-8bbff567");
