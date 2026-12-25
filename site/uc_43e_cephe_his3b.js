@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-b5d95104-4f16cd0f (uc_43e_cephe_his3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-d61528c6-f8732f5d (uc_43e_cephe_his3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function cepheHis3b(THREE,sahne,kamera,birlestir,serit){const renk=new THREE.Color,matris=new THREE.Matrix4,nokta=new THREE.Vector3,aci=new THREE.Euler,donus=new THREE.Quaternion,boy=new THREE.Vector3,
 kanatlar=Object.keys(serit),say={seri:0,sarsinti:0,sarsintiMs:0,final:0,isik:0,parcacik:0},sancak={},aglar=[];function ornek(g,m,n){const ag2=new THREE.InstancedMesh(g,m,n);return ag2.instanceMatrix.setUsage(
 THREE.DynamicDrawUsage),ag2.frustumCulled=!1,aglar.push(ag2),sahne.add(ag2),ag2}const direk=ornek(birlestir([new THREE.CylinderGeometry(.035,.052,2.1,7).translate(0,1.05,0),new THREE.SphereGeometry(.092,
@@ -31,4 +31,4 @@ DynamicDrawUsage),aglar.set(k,a),sahne.add(a),a}function guncelle(dt){if(!fx.gun
 for(const a of aglar.values())a.count=0;kaynak.updateMatrixWorld(),kaynak.traverseVisible(m=>{if(!m.isMesh)return;const a=ornek(m),c=m.material.color;a.setMatrixAt(a.count,m.matrixWorld),a.geometry.attributes.
 color.setXYZW(a.count++,c.r,c.g,c.b,m.material.opacity)});for(const a of aglar.values())a.count&&(a.geometry.attributes.color.needsUpdate=a.instanceMatrix.needsUpdate=!0);return!0}function temizle(){fx.
 temizle();for(const a of aglar.values())a.removeFromParent(),a.geometry.dispose(),a.material.dispose(),a.dispose();aglar.clear()}return{patlat:fx.patlat,guncelle,temizle}}Parcalar.tamam("uc_43e_cephe_\
-his3b","2026-12-24-b5d95104-4f16cd0f");
+his3b","2026-12-25-d61528c6-f8732f5d");

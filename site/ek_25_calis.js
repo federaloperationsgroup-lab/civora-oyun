@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-b5d95104-4f16cd0f (ek_25_calis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-d61528c6-f8732f5d (ek_25_calis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/is",{async ac(kap){let durdur=()=>{},birimler=1,depoAdet=1;const atolye=AtolyeSahnesi.ac(),isletmeKart=IsletmeSahnesi.ac({calisan:!0});let veri=null,nabiz=null,gorunus,isletme=null;
 async function yukle(){const[is,ilan,depo,kurallar,hatlar,nb,bak,,onarim,sirketler,insaat]=await Promise.all([Sunucu.cagir("my_work"),Sunucu.cagir("job_offers"),Sunucu.cagir("depot_status"),Durum.kurallar(),
 Sunucu.cagir("coop_map").catch(()=>null),Sunucu.cagir("city_pulse").catch(()=>null),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Durum.askerlik(),Sunucu.cagir("repair_status").catch(()=>null),
@@ -18,11 +18,11 @@ biter, \xFCcretin hesab\u0131na ge\xE7er.")}</p>
 r.",{n:Number(ak.work_units),dk:ak.work_units*birimDk,kr:kr(ak.pay_net??ak.wage_net)})}
             ${Number(ak.bonus)>0?\u00E7("\xC7eki\xE7teki iyi oyunun primi ({kr} kredi) bu \xFCcrete dahil.",{kr:kr(Number(ak.pay_net??0)-Number(ak.wage_net??0))}):""}
             ${ak.output_asset?\u00E7("\u0130\u015Fletme {n} {urun} \xFCretecek.",{n:Number(ak.output_qty),urun:esc(varlikAdi(ak.output_asset))}):""}</p>`:kalanBirim<=0?`<p>${\u00E7("Bug\xFCnk\xFC i\u015F hakk\u0131n\u0131\
- doldurdun. Yar\u0131n yeniden \xE7al\u0131\u015Fabilirsin.")}</p>`:`<p>${\u00E7("\xDClkenin sistem i\u015Fi her zaman a\xE7\u0131k: birim ba\u015F\u0131na <b>{kr} kredi</b> (vergiden sonra).",{kr:kr(
-net)})}
+ doldurdun. Yar\u0131n yeniden \xE7al\u0131\u015Fabilirsin.")}</p>`:`<p>${\u00E7("Devlet at\xF6lyesinde i\u015F her zaman var: birim ba\u015F\u0131na <b>{kr} kredi</b> (vergiden sonra).",{kr:kr(net)})}\
+
             ${\u00E7("Bir vardiyada en \xE7ok {n} birim se\xE7ebilirsin.",{n:kalanBirim})}
-            ${ilan.system_job.budget_left!=null?\u00E7("Bug\xFCn sistem i\u015Finin kalan b\xFCt\xE7esi {kr} kredi.",{kr:kr(ilan.system_job.budget_left)}):""}</p>`}
-        ${is.ration_left!=null?`<p>${\u00E7("Kalan tay\u0131n\u0131n {n} koli. Sistem i\u015Fi \xF6nce bu hakk\u0131, bitince \xE7antandaki erza\u011F\u0131 kullan\u0131r.",{n:Number(is.ration_left)})}\
+            ${ilan.system_job.budget_left!=null?\u00E7("At\xF6lyenin bug\xFCn kalan \xFCcret b\xFCt\xE7esi {kr} kredi.",{kr:kr(ilan.system_job.budget_left)}):""}</p>`}
+        ${is.ration_left!=null?`<p>${\u00E7("Kalan tay\u0131n\u0131n {n} koli. At\xF6lye i\u015Fi \xF6nce bu hakk\u0131, bitince \xE7antandaki erza\u011F\u0131 kullan\u0131r.",{n:Number(is.ration_left)})}\
 </p>`:""}`,{etiket:\u00E7("\u0130\u015Fin ayr\u0131nt\u0131s\u0131")}),birimHalka=k=>halka(k,{ic:`${sayi(bugun)}<i>/${sayi(sinir)}</i>`,alt:\u00E7("birim bug\xFCn"),etiket:\u00E7("Bug\xFCn {n} / {en} bir\
 im \xE7al\u0131\u015Ft\u0131n",{n:sayi(bugun),en:sayi(sinir)})});let govde;if(ak){const odeme=Number(ak.pay_net??ak.wage_net??0),prim=Number(ak.bonus)>0?Number(ak.pay_net??0)-Number(ak.wage_net??0):0;
 govde=`<div class="op-govde">
@@ -45,12 +45,12 @@ e="${birimler}" inputmode="numeric" aria-label="${\u00E7("Birim")}">
               <span class="op-ozet" id="b-bilgi">${\u00E7("{dk} dakika \xB7 {kr} kredi",{dk:vardiyaDkYaz(vardiyaDk(birimler,birimDk,oran)),kr:kr(birimler*net)})}</span>
             </div>
           </div>
-          <button class="dugme altin op-cta cagir" id="sistem-is">${ikon("hammer")}${\u00E7("Sistem i\u015Fine ba\u015Fla")}</button>
+          <button class="dugme altin op-cta cagir" id="sistem-is">${ikon("hammer")}${\u00E7("\u0130\u015Fe ba\u015Fla")}</button>
           ${sporIsOrani()>0?`<p class="op-cip" id="is-spor">${ikon("dumbbell")}${esc(\u00E7("Atletik seviyenle {o} k\u0131sa",{o:ppmYuzde(sporIsOrani())}))}</p>`:""}`;const isPanel=`<section class="op\
  op-is" id="is-kart">
-          <div class="op-bas">${esya("ors",{ik:"hammer"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("Sistem i\u015Fi")}</p>
-            <h2>${ak?sistem?\u00E7("Sistem i\u015Finde \xE7al\u0131\u015F\u0131yorsun"):\u00E7("\u0130\u015Fletmede \xE7al\u0131\u015F\u0131yorsun"):kalanBirim<=0?\u00E7("Bug\xFCnk\xFC hakk\u0131n doldu"):
-\u00E7("Sistem i\u015Fine haz\u0131rs\u0131n")}</h2></div>${isBilgi.dugme}</div>
+          <div class="op-bas">${esya("ors",{ik:"hammer"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("At\xF6lye i\u015Fi")}</p>
+            <h2>${ak?sistem?\u00E7("At\xF6lyede \xE7al\u0131\u015F\u0131yorsun"):\u00E7("\u0130\u015Fletmede \xE7al\u0131\u015F\u0131yorsun"):kalanBirim<=0?\u00E7("Bug\xFCnk\xFC hakk\u0131n doldu"):\u00E7(
+"\xC7al\u0131\u015Fmaya haz\u0131rs\u0131n")}</h2></div>${isBilgi.dugme}</div>
           ${isBilgi.kutu}${govde}
         </section>`,ilanPanel=!ak&&ilan.offers.length?`<section class="op op-ilan" id="is-ilanlar" style="--bolum:#D9A548">
           <div class="op-bas">${esya("ors",{ik:"factory",sinif:"kucuk"})}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("\u0130\u015F ilanlar\u0131 \xB7 {yer}",{yer:esc(bolgeAdi(ilan.region_id))})}\
@@ -123,4 +123,4 @@ ekonomi");$("#depo-al",kap)?.addEventListener("click",()=>islem("depot_buy",{p_q
 "button",kap))b.disabled=!0;try{await Sunucu.yap(fn,args),tost(mesaj,ik),await Promise.all([Durum.ozet(),askerlik?Durum.askerlik():null])}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}async function tazele(){
 try{ciz(await yukle())}catch(e){tost(hataMetni(e),"circle-alert")}}ciz(await yukle());const b1=Durum.dinle("olay",({olay})=>{/^(job\.|repair\.|construction\.)/.test(olay)&&tazele()}),nabizZaman=setInterval(
 async()=>{if(document.visibilityState!=="visible")return;const nb=await Sunucu.cagir("city_pulse").catch(()=>null);nb&&(nabiz=nb,atolyeYaz())},6e4);return()=>{durdur(),b1(),clearInterval(nabizZaman),removeEventListener(
-"resize",boyutDinle),atolye.kapat(),isletmeKart.kapat()}}}),Parcalar.tamam("ek_25_calis","2026-12-24-b5d95104-4f16cd0f");
+"resize",boyutDinle),atolye.kapat(),isletmeKart.kapat()}}}),Parcalar.tamam("ek_25_calis","2026-12-25-d61528c6-f8732f5d");

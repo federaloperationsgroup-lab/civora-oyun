@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-24-b5d95104-4f16cd0f (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-25-d61528c6-f8732f5d (ek_29_uretim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/uretim",{async ac(kap){let v=null,gorunus,ilkCizim=!0,secTarif=null;const yr=YerRehberi.durum(),tanisti=yerTanisti("isletme");yerTanis("isletme");let ilkIpucu=null,ipucuDegisti=!1;
 const sahneKart=IsletmeSahnesi.ac();sahneKart.dinle("git",({ne,id})=>{const co=v?.isletmeler.find(x=>x.company_id===id);co&&(ne==="girdi"?aktar(id,"in","girdi"):ne==="cikti"?co.balances.some(b=>b.asset!==
 "CR"&&b.amount-b.held>0)?aktar(id,"out","mal"):tost(\u00E7("Depoda \xE7ekilecek \xFCr\xFCn yok."),"package"):ne==="kasa"?aktar(id,"in","CR"):ne==="ilan"&&ilanAc(id))}),sahneKart.dinle("sec",()=>secimYaz());
@@ -130,7 +130,7 @@ R"?krediAlt(d.get("miktar")):adetAl(d.get("miktar"));if(!(miktar>0))throw new Er
 sistem=v.ek.production.systemJobWageCr*r.work;pencereForm({ust:co.name,baslik:\u00E7("\u0130\u015F ilan\u0131 a\xE7"),onayAd:\u00E7("\u0130lan\u0131 a\xE7"),onayIkon:"megaphone",govde:`<p class="acikl\
 ama">${\u00E7("Bir i\u015F {n} birim \xE7al\u0131\u015Fmad\u0131r ({dk} dakika). \xDCcret kabul an\u0131nda kasandan ayr\u0131l\u0131r; maa\u015F vergisi ({oran}) \xE7al\u0131\u015Fan\u0131n \xFCcretinden kesilir.",
 {n:Number(r.work),dk:Number(r.work*v.ek.workUnitMinutes),oran:ppmYuzde(vergiPpm)})}
-            ${\u00E7("Kar\u015F\u0131la\u015Ft\u0131rma: devletin sistem i\u015Fi ayn\u0131 s\xFCreye {kr} kredi \xF6der.",{kr:kr(sistem)})}</p>
+            ${\u00E7("Kar\u015F\u0131la\u015Ft\u0131rma: devlet at\xF6lyesi ayn\u0131 s\xFCreye {kr} kredi \xF6der.",{kr:kr(sistem)})}</p>
           <div class="izgara" style="grid-template-columns:1fr 1fr;gap:12px">
             <label class="alan"><span>${\u00E7("\u0130\u015F ba\u015F\u0131 \xFCcret (kredi)")}</span><input name="ucret" inputmode="decimal" required value="${kr(Math.round(sistem*1.1))}"></label>
             <label class="alan"><span>${\u00E7("Ka\xE7 ki\u015Fi")}</span><input name="yer" inputmode="numeric" required value="2"></label>
@@ -142,4 +142,4 @@ $("input[name=ucret]",f).value),yer=adetAl($("input[name=yer]",f).value),cr=kasa
 gerek} kredi gerekir (\u015Fu an {var}).",{net:kr(ucret-Math.floor(ucret*vergiPpm/1e6)),n:yer,gerek:kr(ucret*yer),var:kr(cr.amount-cr.held)}):""};for(const g of $$(".perde input"))g.addEventListener("\
 input",ozetYaz);ozetYaz()}async function islem(fn,args,mesaj){try{await Sunucu.yap(fn,args),tost(mesaj,"factory")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{
 await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^job\./.test(olay)&&tazele()});return()=>{b1(),sahneKart.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),
-Parcalar.tamam("ek_29_uretim","2026-12-24-b5d95104-4f16cd0f");
+Parcalar.tamam("ek_29_uretim","2026-12-25-d61528c6-f8732f5d");
