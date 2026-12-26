@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/ayarlar",{async ac(kap){const[liste,silme,dog,guven]=await Promise.all([Sunucu.cagir("my_feedback").catch(()=>null),Sunucu.cagir("account_deletion_status").catch(()=>null),Sunucu.cagir(
 "verification_status").catch(()=>null),Sunucu.cagir("trust_status").catch(()=>null)]),email=Sunucu.Giris.kullanici?.email??"",misafir=Sunucu.Giris.misafirMi,gbler=Array.isArray(liste)?liste:liste?.items??
 [],bekleyenSilme=silme?.status==="pending",baslangicKarti=()=>{const o=Durum.v.ozet?.onboarding;if(!o||typeof Rehber!="object")return"";const rol=o.role?Rehber.ROL[o.role]:null;return`<section class="\
@@ -276,4 +276,4 @@ v.ozet?.character?.name??"";let onay="";pencere({ust:\u00E7("Hesab\u0131 sil"),b
 {ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Silme talebini g\xF6nder"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("account_deletion_request",{p_confirm:onay}),tost(Durum.olaySozu("account.deletion_requ\
 ested",{}),"circle-alert"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){if(err.kod==="REAUTH_REQUIRED"){tost(\u00E7("G\xFCvenlik i\xE7in \xE7\u0131k\u0131\u015F yap\u0131p yeniden giri\u015F yap, sonra tekrar dene."),
 "lock");return}tost(hataMetni(err),"circle-alert")}}}]}),document.getElementById("silme-onay")?.addEventListener("input",e=>{onay=e.target.value})});const b1=Durum.dinle("ozet",()=>{const k=$("#baslan\
-gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-26-3bea499b-3898e3c7");
+gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-26-26c9ffb6-fe2fc7f8");

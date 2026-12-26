@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_39_golge.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_39_golge.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/golge",{async ac(kap){let v=null,k=null,p=null,vg=null,sc=null,sekme="kacak";try{const s=sessionStorage.getItem("civora.golge");["kara","kolluk","vurgun","sicil"].includes(s)&&(sekme=
 s)}catch{}let durdur=()=>{},varisDeneme=0,kapandi=!1,vgBekleT=0,scBekleT=0;const scSayac={n:0},davadaGorulen=new Set,vgSayac={n:0},yoldaGorulen=new Set,planlandaGorulen=new Set,oynanan=new Set;let nabiz=null,
 sokakSaat=0;const sokak=SokakSahnesi.ac();sokak.dinle("sec",id=>{const el=$(`[data-kb-ilan="${CSS.escape(id)}"]`,kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.
@@ -7,18 +7,20 @@ all([Sunucu.cagir("shadow_status"),Sunucu.cagir("black_market").catch(kapali),Su
 kapali),Sunucu.cagir("city_pulse").catch(()=>null),Durum.ozet()]);v=s,k=b,p=kl,vg=hv,sc=sr,nb&&(nabiz=nb),(sekme==="kara"&&!k||sekme==="kolluk"&&!p||sekme==="vurgun"&&!vg||sekme==="sicil"&&!sc)&&(sekme=
 "kacak")}const uygunDegil=()=>Date.parse(v.eligible_at)>Date.now(),deneyimsiz=()=>Number(v.work_units??0)<Number(v.rule.min_work_units??0);function durumKarti(){const r=v.rule;return`<section class="k\
 art">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Durumun")}</p><h2 class="b2">${esc(bolgeAdi(v.location))}</h2></div><span class="ik-kutu">${ikon("moon-star")}</span></div>
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Durumun")}</p><h2 class="b2">${esc(bolgeAdi(v.location))}</h2></div><span class="ik-kutu">${ikon("moon-star")}</span></di\
+v>
         ${uygunDegil()?`<div class="yasa-bant uyari">${ikon("clock")}<span>${\u00E7("Ka\xE7ak\xE7\u0131l\u0131k i\xE7in hesab\u0131n en az {n} saatlik olmal\u0131. A\xE7\u0131l\u0131\u015F: <b>{zaman}</b>.",
 {n:Number(r.min_account_age_h),zaman:esc(saatYaz(v.eligible_at))})}</span></div>`:""}
-        ${deneyimsiz()?`<div class="yasa-bant uyari">${ikon("hammer")}<span>${\u00E7("Ka\xE7ak\xE7\u0131l\u0131k i\xE7in \xF6nce d\xFCr\xFCst i\u015Fte deneyim kazanmal\u0131s\u0131n: <b>{n}/{gerek}</b> i\u015F birimi tamamlad\u0131n (\u015Eehrim \u2192 \xC7al\u0131\u015F).",
-{n:sayi(v.work_units),gerek:sayi(r.min_work_units)})}</span></div>`:""}
+        ${deneyimsiz()?`<div class="yasa-bant uyari">${ikon("hammer")}<span>${azSoz(\u00E7("Ka\xE7ak\xE7\u0131l\u0131k i\xE7in \xF6nce d\xFCr\xFCst i\u015Fte deneyim kazanmal\u0131s\u0131n: <b>{n}/{gerek}</b> i\u015F birimi tamamlad\u0131n (\u015Eehrim \u2192 \xC7al\
+\u0131\u015F).",{n:sayi(v.work_units),gerek:sayi(r.min_work_units)}),\u00E7("\xD6nce d\xFCr\xFCst i\u015Fte \xE7al\u0131\u015F: <b>{n}/{gerek}</b>",{n:sayi(v.work_units),gerek:sayi(r.min_work_units)}))}\
+</span></div>`:""}
         <div class="bilgi-izgara">
           <div><small>${\u00E7("Lojistik becerin")}</small><b>${sayi(v.logistics_skill)}</b></div>
           <div><small>${\u00E7("Bug\xFCn ta\u015F\u0131d\u0131\u011F\u0131n")}</small><b>${\u00E7("{a} / {b} kr",{a:kr(v.today_used_cr),b:kr(r.daily_per_character_cr)})}</b></div>
           <div><small>${\u00E7("Bir sevkiyatta en \xE7ok")}</small><b>${\u00E7("{kr} kredi",{kr:kr(r.max_run_cr)})}</b></div>
           <div><small>${\u00E7("Sicilin")}</small><b>${Number(v.records)?\u00E7("{n} kay\u0131t",{n:Number(v.records)}):\u00E7("temiz")}</b></div>
         </div>
-        <p class="kucuk">${\u00E7("Lojistik becerin y\xFCkseldik\xE7e yakalanma ihtimalin azal\u0131r.")}</p>
+        <p class="kucuk" data-az="i">${\u00E7("Lojistik becerin y\xFCkseldik\xE7e yakalanma ihtimalin azal\u0131r.")}</p>
       </section>`}function gozaltiKarti(d){return`<section class="kart" id="gozalti-kart">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("G\xF6zalt\u0131ndas\u0131n")}</p><h2 class="b2">${esc(ulkeAdi(d.country_id))}</h2></div><span class="ik-kutu">${ikon("lock")}</span></d\
 iv>
@@ -63,8 +65,8 @@ ornek:()=>sinir3bOrnek,kur:(THREE,cizici)=>sinir3bOrnek??=sinir3bKur(THREE,cizic
 birak()}function sinirBagla(){const s=sinirSevkiyat();if(!s){sinirBirak();return}s.status==="en_route"&&yoldaGorulen.add(s.run_id),sinirSahnesi.bagla()}function bolgelerKarti(){const engel=v.detention?
 \u00E7("G\xF6zalt\u0131ndayken yola \xE7\u0131kamazs\u0131n."):v.run?\u00E7("\xD6nce s\xFCren sevkiyat\u0131n bitsin."):uygunDegil()?\u00E7("Hesab\u0131n hen\xFCz yeni."):deneyimsiz()?\u00E7("\xD6nce d\xFCr\
 \xFCst i\u015Fte deneyim kazanmal\u0131s\u0131n."):"";return`<section class="kart">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Kara al\u0131c\u0131 nerede?")}</p><h2 class="b2">${\u00E7("Sava\u015F b\xF6lgeleri")}</h2></div><span class="ik-kutu">${ikon("map-pin")}\
-</span></div>
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Kara al\u0131c\u0131 nerede?")}</p><h2 class="b2">${\u00E7("Sava\u015F b\xF6lgeleri")}</h2></div><span class="ik-kutu">${ikon(
+"map-pin")}</span></div>
         <p class="kucuk">${\u00E7("Kara al\u0131c\u0131 yaln\u0131z s\xFCren ya da haz\u0131rlanan bir sava\u015F\u0131n hedef b\xF6lgesinde ve ona kom\u015Fu b\xF6lgelerde bulunur. Y\xFCk s\u0131n\u0131rdan ge\xE7meli: var\u0131\u015F b\xF6lgesi bulundu\u011Fun b\xF6lgeden ba\u015Fka \
 bir \xFClkenin olmal\u0131.")}</p>
         ${v.zones.length?`<div class="liste" style="margin-top:10px">${v.zones.map(z=>`<div class="liste-satir">
@@ -75,10 +77,11 @@ bir \xFClkenin olmal\u0131.")}</p>
                 ${v.rule.demand_per_hit_cr!=null?`<span>${ikon("swords")}${\u00E7("bug\xFCn {n} vuru\u015F",{n:sayi(z.hits_today??0)})}</span>`:""}
                 ${z.budget_paid_cr?`<span>${ikon("shield")}${\u00E7("G\xFCmr\xFCk b\xFCt\xE7esi bug\xFCn {kr} kr",{kr:kr(z.budget_paid_cr)})}</span>`:""}</div></div>
             <button class="dugme ikincil kucuk-d" data-gotur="${esc(z.region_id)}" ${engel||z.region_id===v.location?"disabled":""}>${ikon("package")}${\u00E7("Mal g\xF6t\xFCr")}</button>
-          </div>`).join("")}</div>${engel?`<p class="kucuk" style="margin-top:8px">${esc(engel)}</p>`:""}`:`<p class="bos">${\u00E7("\u015Eu an hi\xE7bir yerde sava\u015F yok; kara al\u0131c\u0131 yaln\u0131z sava\u015F b\xF6lgelerinde \
-bulunur.")}</p>`}
+          </div>`).join("")}</div>${engel?`<p class="kucuk" style="margin-top:8px">${esc(engel)}</p>`:""}`:`<p class="bos">${azSoz(\u00E7("\u015Eu an hi\xE7bir yerde sava\u015F yok; kara al\u0131c\u0131 yaln\u0131z sava\u015F b\xF6lgele\
+rinde bulunur."),\u00E7("\u015Eu an sava\u015F yok."))}</p>`}
       </section>`}function gecmisKarti(){return`<section class="kart">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Defter")}</p><h2 class="b2">${\u00E7("Son sevkiyatlar")}</h2></div><span class="ik-kutu">${ikon("scroll-text")}</span></div>
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Defter")}</p><h2 class="b2">${\u00E7("Son sevkiyatlar")}</h2></div><span class="ik-kutu">${ikon("scroll-text")}</span></d\
+iv>
         ${v.recent.length?`<div class="liste">${v.recent.map(s=>`<div class="liste-satir">
             <span class="liste-ikon ${s.status==="sold"?"yesil":s.status==="caught"?"mercan":""}">${ikon(s.status==="sold"?"coins":s.status==="caught"?"lock":"undo-2")}</span>
             <div><span class="tur">${esc(SEVKIYAT_DURUM[s.status]??s.status)} \xB7 ${esc(saatYaz(s.resolved_at??s.started_at))}</span>
@@ -88,8 +91,8 @@ ulke:esc(ulkeAdi(s.customs_country_id))}):\u00E7("Y\xFCk sende kald\u0131")}
                 ${s.roll_ppm!=null?" \xB7 "+\u00E7("zar {zar}, ihtimal {ihtimal}",{zar:esc(ppmYuzde(s.roll_ppm)),ihtimal:esc(ppmYuzde(s.catch_ppm))}):""}</div></div><span></span></div>`).join("")}</di\
 v>`:`<p class="bos">${\u00E7("Hen\xFCz ka\xE7ak sevkiyat yapmad\u0131n.")}</p>`}
       </section>`}function kuralKarti(){const r=v.rule,c=r.catch;return`<section class="kart">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Nas\u0131l i\u015Fler?")}</p><h2 class="b2">${\u00E7("Ka\xE7ak\xE7\u0131l\u0131\u011F\u0131n kurallar\u0131")}</h2></div><span class="i\
-k-kutu">${ikon("scale")}</span></div>
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Nas\u0131l i\u015Fler?")}</p><h2 class="b2">${\u00E7("Ka\xE7ak\xE7\u0131l\u0131\u011F\u0131n kurallar\u0131")}</h2></div>\
+<span class="ik-kutu">${ikon("scale")}</span></div>
         <div class="yigin" style="gap:8px">
           ${r.demand_per_hit_cr!=null?`<p class="aciklama">${\u00E7("Kara al\u0131c\u0131n\u0131n paras\u0131 sava\u015Ftaki vuru\u015Fla a\xE7\u0131l\u0131r: o g\xFCn at\u0131lan her vuru\u015F i\xE7in {v} kredi, bir sava\u015F i\xE7in g\xFCnde en \xE7ok {kr} kredi. Sen g\
 \xFCnde en \xE7ok {gun} kredilik, bir seferde en \xE7ok {tek} kredilik y\xFCk ta\u015F\u0131rs\u0131n.",{v:kr(r.demand_per_hit_cr),kr:kr(r.daily_per_campaign_cr),gun:kr(r.daily_per_character_cr),tek:kr(
@@ -818,4 +821,4 @@ tost(hataMetni(e),"circle-alert")}await tazele()}async function varis(){if(!(!v.
 OT_DUE"&&e.kod!=="NOT_TRAVELING"&&tost(hataMetni(e),"circle-alert")}await tazele()}}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(shadow\.|detention\.|travel\.|black_market\.|police\.|heist\.|appeal\.)/.
 test(olay)&&(varisDeneme=0,tazele())}),b2=Gorunum.dinle(()=>{if(v)for(const x of[sinirSahnesi,karakolSahnesi,masaSahnesi,mahkemeSahnesi])x.gorunum()});return sokakSaat=setInterval(()=>{document.hidden||
 sekme!=="kara"||!k||Sunucu.cagir("city_pulse").then(x=>{kapandi||!x||(nabiz=x,sokak.yaz({k,nabiz,run:v.run}))}).catch(()=>{})},6e4),()=>{kapandi=!0,durdur(),b1(),b2(),clearInterval(sokakSaat),clearTimeout(
-vgBekleT),clearTimeout(scBekleT),sinirBirak(),karakolBirak(),masaBirak(),mahkemeBirak(),sokak.kapat()}}}),Parcalar.tamam("ek_39_golge","2026-12-26-3bea499b-3898e3c7");
+vgBekleT),clearTimeout(scBekleT),sinirBirak(),karakolBirak(),masaBirak(),mahkemeBirak(),sokak.kapat()}}}),Parcalar.tamam("ek_39_golge","2026-12-26-26c9ffb6-fe2fc7f8");

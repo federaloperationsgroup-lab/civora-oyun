@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_58_hareket.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_58_hareket.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/hareket",{async ac(kap){let s=null,es=null,kapandi=!1,durdur=()=>{};const ek=ElKoyma.ekran({kap,tazele:()=>tazele(),ciz:()=>{!kapandi&&s&&ciz()},kapandi:()=>kapandi});let mod=Gorunum.
 uc()?"3b":"2b",hata3b=!1;const form={sebep:"economy",metin:"",yanit:""};async function yukle(){[s,es]=await Promise.all([Sunucu.cagir("movement_status"),Sunucu.cagir("seizure_status").catch(()=>null),
 Durum.ozet()]),ek.durumYaz(es)}const r=()=>s.rules,p=()=>s.petition,acik=()=>p()?.status==="open";function mitingDurumu(){const x=p(),durum=x?x.status==="open"?"acik":x.status==="succeeded"?"basarili":
@@ -16,9 +16,9 @@ l\u0131k da\u011F\u0131ld\u0131.",{n:sayi(m.imza),esik:sayi(m.esik)});return`<se
           <div class="miting-2b" id="miting-2b"${mod==="3b"?" hidden":""}>${mod==="2b"?miting2b(m):""}</div>
         </div>
         <p class="kucuk" style="margin-top:8px" aria-live="polite">${yazi}</p>
-      </section>`}function engelHtml(b){return b?`<div class="hata-kutusu" data-hareket-engel="${esc(b.code)}">${ikon("circle-alert")}<span>${esc(sunucuIletisi(b.code,b.hint))}${b.until?" "+\u00E7("A\xE7\
-\u0131l\u0131\u015F: {zaman}.",{zaman:esc(saatYaz(b.until))})+` <b data-bitis="${esc(b.until)}"></b>`:""}</span></div>`:""}function yanitHtml(x){return x.response?`<div class="hareket-yanit" data-hare\
-ket-yanit><span class="liste-ikon lacivert">${ikon("scroll-text")}</span>
+      </section>`}function engelHtml(b){return b?`<div class="hata-kutusu" data-hareket-engel="${esc(b.code)}">${ikon("circle-alert")}<span>${b.until?azSoz(esc(sunucuIletisi(b.code,b.hint)),"")+" "+\u00E7(
+"A\xE7\u0131l\u0131\u015F: {zaman}.",{zaman:esc(saatYaz(b.until))})+` <b data-bitis="${esc(b.until)}"></b>`:esc(sunucuIletisi(b.code,b.hint))}</span></div>`:""}function yanitHtml(x){return x.response?
+`<div class="hareket-yanit" data-hareket-yanit><span class="liste-ikon lacivert">${ikon("scroll-text")}</span>
           <div><span class="tur">${\u00E7("H\xFCk\xFCmetin resm\xEE yan\u0131t\u0131 \xB7 {ad} \xB7 {zaman}",{ad:esc(x.response.by??""),zaman:esc(saatYaz(x.response.at))})}</span>
             <p class="hareket-metin">${esc(x.response.body)}</p></div></div>`:s.is_head?`<form class="form" id="yanit-form" novalidate>
         <label class="alan"><span>${\u00E7("H\xFCk\xFCmetin resm\xEE yan\u0131t\u0131")}</span>
@@ -69,8 +69,8 @@ engelHtml(b):s.is_voter?`<form class="form" id="kampanya-form" novalidate>
             <div class="satir"><button class="dugme altin" type="submit">${ikon("megaphone")}${\u00E7("Kampanyay\u0131 ba\u015Flat")}</button></div>
           </form>`:`<p class="aciklama">${\u00E7("Kampanya ba\u015Flatmak i\xE7in oy hakk\u0131n olmal\u0131: hesab\u0131n ve vatanda\u015Fl\u0131\u011F\u0131n en az {n} saatlik olmal\u0131 ve vatanda\u015Fl\u0131k \xF6\u011Freticisini bitirmelisin.",
 {n:Number(r().normal.accountAgeH)})}</p>`;return`<section class="kart" id="kampanya-kart">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("\u0130mza kampanyas\u0131")}</p><h2 class="b2">${\u00E7("Erken se\xE7im i\xE7in imza topla")}</h2></div><span class="ik-kutu">${ikon("m\
-egaphone")}</span></div>
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("\u0130mza kampanyas\u0131")}</p><h2 class="b2">${\u00E7("Erken se\xE7im i\xE7in imza topla")}</h2></div><span class="ik-k\
+utu">${ikon("megaphone")}</span></div>
         ${kapanan}${kapanan?'<hr class="ayrac">':""}${baslat}
       </section>`}function guvensizlikKarti(){const m=s.no_confidence;if(m)return`<section class="kart" id="guvensizlik-kart">
           <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Meclis")}</p><h2 class="b2">${\u00E7("G\xFCvensizlik oyu s\xFCr\xFCyor")}</h2></div><span class="ik-kutu">${ikon("gavel")}</span></di\
@@ -81,7 +81,8 @@ n>
             <span class="cip">${ikon("clock")}<b data-bitis="${esc(m.closes_at)}"></b></span></div>
           ${s.is_member?`<div class="satir" style="margin-top:10px"><button class="dugme ikincil kucuk-d" data-git="ulke/meclis">${ikon("gavel")}${\u00E7("Meclise git, oy ver")}</button></div>`:""}
         </section>`;const b=s.blocker_no_confidence;return`<section class="kart" id="guvensizlik-kart">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Meclis")}</p><h2 class="b2">${\u00E7("G\xFCvensizlik oyu")}</h2></div><span class="ik-kutu">${ikon("gavel")}</span></div>
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Meclis")}</p><h2 class="b2">${\u00E7("G\xFCvensizlik oyu")}</h2></div><span class="ik-kutu">${ikon("gavel")}</span></div>\
+
         <p class="aciklama">${\u00E7("Milletvekilleri h\xFCk\xFCmete g\xFCvensizlik \xF6nergesi verebilir. Dolu sandalyelerin \xFC\xE7te ikisi ve en az {n} evet kabul ederse ola\u011Fan\xFCst\xFC se\xE7im olur: ba\u015Fkan ve meclisin ta\
 mam\u0131 yeniden se\xE7ilir.",{n:sayi(r().no_confidence.minYes)})}</p>
         ${s.is_member?b?engelHtml(b):`<div class="satir" style="margin-top:10px"><button class="dugme mercan" id="guvensizlik-ver">${ikon("gavel")}${\u00E7("G\xFCvensizlik \xF6nergesi ver")}</button><\
@@ -111,7 +112,8 @@ aat oylama; kazananlar tam d\xF6nem g\xF6rev yapar.",{aday:sayi(k.early.candidac
 nra {bekleme} g\xFCn beklenir. Ayn\u0131 anda tek hareket olur; ola\u011Fan se\xE7im yak\u0131nsa hareket ba\u015Flamaz; uyuyan \xFClkede hareket yoktur.",{gun:sayi(k.term_grace_days),bekleme:sayi(k.cooldown_days)})],
 ["swords",\u00E7("\xDClke sava\u015Ftaysa se\xE7imin ba\u015Flang\u0131c\u0131 sava\u015F bitene kadar, en \xE7ok {gun} g\xFCn ertelenir.",{gun:sayi(k.war_hold_max_days)})],["eye-off",\u00E7("\u0130mzalaya\
 nlar kimseye g\xF6sterilmez; kampanya kapand\u0131ktan {gun} g\xFCn sonra kimlikleri silinir, say\u0131 kal\u0131r.",{gun:sayi(k.petition.signerRetentionDays)})]];return`<section class="kart"><div cla\
-ss="kart-bas"><div><p class="ust-yazi">${\u00E7("Kurallar")}</p><h2 class="b2">${\u00E7("Halk hareketi nas\u0131l i\u015Fler?")}</h2></div><span class="ik-kutu">${ikon("scroll-text")}</span></div>
+ss="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Kurallar")}</p><h2 class="b2">${\u00E7("Halk hareketi nas\u0131l i\u015Fler?")}</h2></div><span class="ik-kutu">${ikon("scroll-text")}</s\
+pan></div>
         <div class="liste">${maddeler.map(([ik,m])=>`<div class="liste-satir"><span class="liste-ikon">${ikon(ik)}</span><div><div class="alt" style="margin:0">${esc(m)}</div></div><span></span></div>`).
 join("")}</div>
       </section>`}function gecmisKarti(){const h=s.history??[];return h.length?`<section class="kart"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Ge\xE7mi\u015F")}</p><h2 class="b2">${\u00E7(
@@ -171,4 +173,4 @@ try{await Sunucu.yap("motion_propose_no_confidence",{}),tost(\u00E7("G\xFCvensiz
 const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{if(olay==="seizure.live"){ek.canli(yuk?.data);return}/^(movement\.|parliament\.motion_|election\.|office\.installed|country\.(war_|awoke|dormant)|seizure\.)/.
 test(olay)&&tazele()}),b3=Durum.dinle("olay",({olay})=>{/^seizure\./.test(olay)&&tazele()}),ulke=Durum.v.ozet?.character?.citizenship;let katildi=!1;const b4=ulke?Sunucu.Canli.dinle("movement:"+ulke,olay=>{
 /^movement\./.test(olay)&&tazele()},{katilinca:()=>{katildi&&tazele(),katildi=!0}}):()=>{},b2=Gorunum.dinle(()=>{const m=Gorunum.uc()&&!hata3b?"3b":"2b";m!==mod&&s&&(mod=m,ciz())});return()=>{kapandi=
-!0,durdur(),b1(),b2(),b3(),b4(),ek.birak(),mitingBirak(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_58_hareket","2026-12-26-3bea499b-3898e3c7");
+!0,durdur(),b1(),b2(),b3(),b4(),ek.birak(),mitingBirak(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_58_hareket","2026-12-26-26c9ffb6-fe2fc7f8");

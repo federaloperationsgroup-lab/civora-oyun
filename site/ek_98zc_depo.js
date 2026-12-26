@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98zc_depo.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zc_depo.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/depo",{async ac(kap){let v=null,harita=null,teklif=null,teklifNo=0,teklifSaat=null,durdur=()=>{},geriZaman=null,yoldaAnahtar="";const bekleme={n:0},form={kaynak:"bag",varlik:null,hedef:null,
 miktar:"1",yol:"kargo"};try{const x=JSON.parse(sessionStorage.getItem("civora.depo")??"null");sessionStorage.removeItem("civora.depo"),x?.kaynak&&Object.assign(form,x,{yol:"kargo"})}catch{}async function yukle(){
 [v,harita]=await Promise.all([Sunucu.cagir("logistics_me"),Durum.harita(),Durum.ozet()]);const a=(v.in_transit??[]).map(s=>s.shipment_id).join(",");a!==yoldaAnahtar&&(yoldaAnahtar=a,bekleme.n=0)}const depoBul=id=>(v.
@@ -14,16 +14,18 @@ open_countries??[],...(v.warehouses??[]).map(w=>w.country_id)])].filter(Boolean)
 filter(k=>!ayniYer(form.kaynak,k))}function ayniYer(a,b){return a===b?!0:a.startsWith("w:")&&b.startsWith("u:")?depoBul(a.slice(2))?.country_id===b.slice(2):!1}function formDuzelt(){kaynaklar().includes(
 form.kaynak)||(form.kaynak="bag");const mallar=kaynakMallari(form.kaynak);mallar.some(b=>b.asset===form.varlik)||(form.varlik=mallar[0]?.asset??null);const h=hedefler(),yabanci=k=>k.startsWith("u:")&&
 k.slice(2)!==v.country_id,deposuVar=k=>(v.warehouses??[]).some(w=>w.country_id===k.slice(2));h.includes(form.hedef)||(form.hedef=h.find(k=>yabanci(k)&&deposuVar(k))??h.find(yabanci)??h.find(k=>k!=="ba\
-g")??h[0]??null)}const satir=(b,dugmeler)=>`<div class="ilk-adim depo-mal" data-mal="${esc(b.asset)}"><img src="${varlikResim(b.asset)}" alt="" width="40" height="40" style="border-radius:10px">
-      <span><b>${esc(varlikAdi(b.asset))} \xB7 ${sayi(b.spendable)}</b>${Number(b.held)>0?`<span class="kucuk">${\u00E7("{n} ilanda, yolda ya da ayr\u0131lm\u0131\u015F",{n:sayi(b.held)})}</span>`:""}\
-</span>
+g")??h[0]??null)}const satir=(b,dugmeler)=>`<div class="ilk-adim depo-mal" data-ustunde-yer data-mal="${esc(b.asset)}"><img src="${varlikResim(b.asset)}" alt="" width="40" height="40" style="border-ra\
+dius:10px">
+      <span><b>${esc(varlikAdi(b.asset))} \xB7 ${sayi(b.spendable)}</b>${Number(b.held)>0?`<span class="kucuk" data-az="ust">${\u00E7("{n} ilanda, yolda ya da ayr\u0131lm\u0131\u015F",{n:sayi(b.held)})}\
+</span>`:""}</span>
       <span class="oneri-dugmeler">${dugmeler}</span></div>`;function cantaKarti(){const l=cantam();return`<section class="kart" id="depo-canta">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("\xC7antan")}</p><h2 class="b2">${esc(bolgeAdi(v.location))}</h2></div><span class="ik-kutu">${ikon("package")}</span></div>
         <p class="kucuk" style="margin:0 0 10px"><span class="ulke-nokta" style="background:${ulkeRenk(v.country_id)}"></span> ${\u00E7("\xC7anta seninle gider; i\xE7indeki mal bulundu\u011Fun \xFClkede ({ulke}) sa\
 y\u0131l\u0131r.",{ulke:esc(ulkeAdi(v.country_id))})}</p>
-        ${l.length?`<div class="yigin">${l.map(b=>satir(b,Number(b.spendable)>0?`<button class="dugme ikincil kucuk-d" data-gonder="bag" data-varlik="${esc(b.asset)}">${ikon("send")}${\u00E7("G\xF6nder")}\
-</button>
-          <button class="dugme sade kucuk-d" data-sat="" data-varlik="${esc(b.asset)}">${\u00E7("Sat")}</button>`:"")).join("")}</div>`:`<p class="bos">${\u00E7("\xC7antan bo\u015F.")}</p>`}
+        ${l.length?`<div class="yigin">${l.map(b=>satir(b,Number(b.spendable)>0?`<button class="dugme ikincil kucuk-d" data-az="simge" data-gonder="bag" data-varlik="${esc(b.asset)}">${ikon("send")}${\u00E7(
+"G\xF6nder")}</button>
+          <button class="dugme sade kucuk-d" data-az="simge" data-az-ik="store" data-sat="" data-varlik="${esc(b.asset)}">${\u00E7("Sat")}</button>`:"")).join("")}</div>`:`<p class="bos">${\u00E7("\xC7an\
+tan bo\u015F.")}</p>`}
       </section>`}function depoKarti(w){const l=(w.balances??[]).filter(b=>Number(b.amount)>0||Number(b.held)>0);return`<section class="kart depo-kart" data-depo="${esc(w.warehouse_id)}" data-depo-ulk\
 e="${esc(w.country_id)}">
         <div class="kart-bas"><div><p class="ust-yazi"><span class="ulke-nokta" style="background:${ulkeRenk(w.country_id)}"></span> ${\u00E7("{ulke} deposu",{ulke:esc(ulkeAdi(w.country_id))})}</p>
@@ -32,13 +34,14 @@ e="${esc(w.country_id)}">
         ${Number(w.open_orders)>0?`<p class="kucuk" style="margin:0 0 8px">${\u00E7("{n} a\xE7\u0131k ilan bu depodan.",{n:sayi(w.open_orders)})}</p>`:""}
         ${l.length?`<div class="yigin">${l.map(b=>satir(b,Number(b.spendable)>0?`${w.here?`<button class="dugme altin kucuk-d" data-cantaya="${esc(w.warehouse_id)}" data-varlik="${esc(b.asset)}" data-\
 n="${Number(b.spendable)}">${ikon("package")}${\u00E7("\xC7antana al")}</button>`:""}
-          <button class="dugme ikincil kucuk-d" data-gonder="w:${esc(w.warehouse_id)}" data-varlik="${esc(b.asset)}">${ikon("send")}${\u00E7("G\xF6nder")}</button>
-          <button class="dugme sade kucuk-d" data-sat="${esc(w.warehouse_id)}" data-varlik="${esc(b.asset)}">${\u00E7("Sat")}</button>`:"")).join("")}</div>`:`<p class="bos">${\u00E7("Depo bo\u015F.")}\
-</p>`}
+          <button class="dugme ikincil kucuk-d" data-az="simge" data-gonder="w:${esc(w.warehouse_id)}" data-varlik="${esc(b.asset)}">${ikon("send")}${\u00E7("G\xF6nder")}</button>
+          <button class="dugme sade kucuk-d" data-az="simge" data-az-ik="store" data-sat="${esc(w.warehouse_id)}" data-varlik="${esc(b.asset)}">${\u00E7("Sat")}</button>`:"")).join("")}</div>`:`<p cla\
+ss="bos">${\u00E7("Depo bo\u015F.")}</p>`}
         <p class="kucuk" style="margin-top:8px">${w.here?\u00E7("Bu \xFClkedesin: depodaki mal hemen \xE7antana al\u0131n\u0131r, ilana konur ya da kamu sipari\u015Fine ve \xF6zel sipari\u015Fe teslim edilir."):
 \u00E7("Bu \xFClkede de\u011Filsin: mal\u0131 kargoyla g\xF6nderebilir ya da buradan ilana koyabilirsin (ilan deponun yerinde a\xE7\u0131l\u0131r).")}</p>
       </section>`}function gonderKarti(){formDuzelt();const mallar=kaynakMallari(form.kaynak),sinir=v.rules?.shipment??{};return`<section class="kart" id="depo-gonder">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Mal g\xF6nder")}</p><h2 class="b2">${\u00E7("Nereden nereye")}</h2></div><span class="ik-kutu">${ikon("truck")}</span></div>
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Mal g\xF6nder")}</p><h2 class="b2">${\u00E7("Nereden nereye")}</h2></div><span class="ik-kutu">${ikon("truck")}</span></d\
+iv>
         <form class="form" id="gonder-form" novalidate>
           <label class="alan"><span>${\u00E7("Nereden")}</span><select name="kaynak">${kaynaklar().map(k=>`<option value="${esc(k)}" ${k===form.kaynak?"selected":""}>${esc(ucAdi(k))}</option>`).join("")}\
 </select></label>
@@ -83,10 +86,10 @@ utusu">${ikon("truck")}<span>${\u00E7("Kargoyla {dk} dakika ({kenar} kenar); nav
         ${t.trade_discount?" "+\u00E7("Ticaret anla\u015Fmas\u0131yla navlun yar\u0131."):""}${(t.lines??[]).length?" "+\u00E7("Yol ortak hattan ge\xE7iyor; s\xFCre k\u0131sal\u0131r."):""}${t.military?
 " "+\u00E7("U\xE7lardan biri cephe: i\u015Fbirli\u011Fi indirimi yok."):""}</span></div>${aracSecenekleri(t)}`):`<p class="kucuk">${\u00E7("Yer se\xE7ince s\xFCre ve navlun burada g\xF6r\xFCn\xFCr.")}\
 </p>`}function yolKarti(){const l=v.in_transit??[];return`<section class="kart" id="depo-yolda">
-        <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Kargolar")}</p><h2 class="b2">${l.length?\u00E7("{n} kargo yolda",{n:sayi(l.length)}):\u00E7("Yolda kargon yok")}</h2></div><span class\
-="ik-kutu">${ikon("route")}</span></div>
-        ${l.length?`<div class="yigin">${l.map(kargoSatiri).join("")}</div>`:`<p class="bos">${\u00E7('Ba\u015Fka \xFClkeye g\xF6nderdi\u011Fin ya da pazardan "bana g\xF6nder" diye ald\u0131\u011F\u0131n mal burada yolda g\xF6r\xFCn\xFCr.')}\
-</p>`}
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Kargolar")}</p><h2 class="b2">${l.length?\u00E7("{n} kargo yolda",{n:sayi(l.length)}):\u00E7("Yolda kargon yok")}</h2></d\
+iv><span class="ik-kutu">${ikon("route")}</span></div>
+        ${l.length?`<div class="yigin">${l.map(kargoSatiri).join("")}</div>`:`<p class="bos" data-az="i">${\u00E7('Ba\u015Fka \xFClkeye g\xF6nderdi\u011Fin ya da pazardan "bana g\xF6nder" diye ald\u0131\u011F\u0131n mal burada yolda g\
+\xF6r\xFCn\xFCr.')}</p>`}
       </section>`}function gecmisKarti(){const l=(v.recent??[]).slice(0,10);return l.length?`<section class="kart" id="depo-gecmis">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Defter")}</p><h2 class="b2">${\u00E7("Son kargolar")}</h2></div><span class="ik-kutu">${ikon("scroll-text")}</span></div>
         <div class="yigin">${l.map(kargoSatiri).join("")}</div>
@@ -126,4 +129,4 @@ form.kaynak,!1),p_to:ucJson(form.hedef,!0),p_asset:form.varlik,p_qty:m,p_expecte
 form.varlik),yer:ucAdi(form.hedef)}),"package"):tost(\u00E7("Kargo yola \xE7\u0131kt\u0131: {n} {urun}, {dk} dakikada var\u0131r.",{n:sayi(m),urun:varlikAdi(form.varlik),dk:sayi(r?.minutes??t.minutes)}),
 "truck"),form.miktar="1",await tazele()}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,dugme.disabled=!1,teklifIste()}finally{formSerbest(
 f)}}))}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(shipment\.|market\.|contract\.|job\.|vehicle\.)/.test(olay)&&tazele()});return()=>{
-b1(),durdur(),clearTimeout(teklifSaat),clearTimeout(geriZaman)}}}),Parcalar.tamam("ek_98zc_depo","2026-12-26-3bea499b-3898e3c7");
+b1(),durdur(),clearTimeout(teklifSaat),clearTimeout(geriZaman)}}}),Parcalar.tamam("ek_98zc_depo","2026-12-26-26c9ffb6-fe2fc7f8");

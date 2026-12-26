@@ -9880,7 +9880,7 @@ body.sil { --sil-w: min(100vw, calc(100vh * 16 / 9)); --sag-pay: max(0px, calc((
   --op-zemin: #1B3463; --op-zemin-2: #274683; --op-kenar: #3F66AC; --op-kenar-ic: #0E1D3F; --op-yazi: #FFFBF2; --op-yazi-2: #CCD6EA; --op-altin: #FFC65C; }
 :root:lang(ar) body.sil { --f-sil: "Civora Siluet", "Civora Arap", system-ui, sans-serif; }
 :root:is(:lang(ja), :lang(ko)) body.sil { --f-sil: var(--f-govde); }
-body.sil .op { box-shadow: inset 0 1px 0 rgba(214, 228, 255, 0.16), inset 0 0 0 1px var(--op-kenar-ic), 0 14px 30px rgba(5, 11, 28, 0.36); }
+body.sil .op:not(.yer-rehber) { box-shadow: inset 0 1px 0 rgba(214, 228, 255, 0.16), inset 0 0 0 1px var(--op-kenar-ic), 0 14px 30px rgba(5, 11, 28, 0.36); }
 body.sil :is(.yer-ad, .yer-deger) { background: rgba(24, 46, 90, 0.94); border-color: rgba(63, 102, 172, 0.95); }
 /* Pencereler ve düğmeler: evin sıvası, kapının ışığı */
 body.sil .pencere { border-radius: calc(40 * var(--u)); padding: calc(34 * var(--u)) calc(38 * var(--u)) calc(32 * var(--u)); }
@@ -10464,10 +10464,14 @@ body.sil .yapim-dugmeler #yapim-ileri { flex: 1; max-width: 62%; margin-inline-s
 body.sil .oda-sec { display: inline-flex; gap: calc(8 * var(--u)); align-self: center; }
 /* Az yazı (Ana Plan 1.4): açıklama başlıktaki "i" düğmesinde; üstüne gelince kutuda, basınca kartın içinde (95a3_az_yazi.js) */
 .sil-az-i { display: none; }
-body.sil .sil-az-i { display: inline-grid; place-items: center; width: calc(34 * var(--u)); height: calc(34 * var(--u)); min-width: 24px; min-height: 24px; margin: 0 0 0 calc(4 * var(--u)); padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; vertical-align: middle; cursor: pointer; opacity: 0.62; transition: opacity 0.15s ease; }
+body.sil .sil-az-i { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: 0 0 0 4px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; vertical-align: middle; cursor: pointer; opacity: 0.62; transition: opacity 0.15s ease; }
 body.sil .sil-az-i:is(:hover, :focus-visible, [aria-expanded="true"]) { opacity: 1; }
 body.sil .sil-az-i .sil-ik { width: 86%; height: 86%; }
-body.sil [data-az="gizli"] { display: none !important; }
+body.sil :is([data-az="gizli"], [data-az="yok"], [data-az="i"], [data-az="ust"]) { display: none !important; }
+body.sil [data-az-kisa]:has(+ [data-az="acik"]) { display: none; }   /* uzunu açılınca kısası yinelenmez */
+/* Simgesi yeten düğme: adı üstüne gelince */
+body.sil .dugme[data-az="simge"] { gap: 0; font-size: 0; min-width: 40px; padding-inline: 10px; }   /* sayfa ve kart zaten ekranın boyuna göre büyür (zoom: --olc) */
+body.sil .dugme[data-az="simge"] svg { width: 18px; height: 18px; }
 .sil-az-kutu { position: fixed; z-index: 4000; width: max-content; max-width: min(calc(560 * var(--u)), 80vw); box-sizing: border-box; padding: calc(16 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: #12203A; color: #FFFBF2; font: 500 max(15px, calc(20 * var(--u) * var(--yb, 1))) / 1.4 var(--f-sil); box-shadow: 0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(5, 11, 28, 0.4); pointer-events: none; }
 .sil-az-kutu p { margin: 0; } .sil-az-kutu p + p { margin-top: calc(10 * var(--u)); }
 

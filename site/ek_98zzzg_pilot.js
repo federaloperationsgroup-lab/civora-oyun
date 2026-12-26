@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98zzzg_pilot.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zzzg_pilot.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/pilot",{async ac(kap){let p;try{p=await Sunucu.cagir("pilot_info")}catch(e){kap.innerHTML=`<div class="sayfa sayfa-dar"><div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(
 hataMetni(e))}</span></div></div>`;return}const gunler=Number(p.days??14),gun=p.day==null?null:Number(p.day),TAKVIM={start:\u00E7("A\xE7\u0131l\u0131\u015F: kay\u0131t, karakter ve tatbikatla temel e\u011Fitim. \u0130ki \xFClke a\xE7\u0131l\u0131r; \
 Kurucu Meclis'in takvimi ba\u015Flar."),economy:\u00E7("\xDCretim, i\u015F, pazar ve e\u011Fitim; parti kurma ve adayl\u0131k."),government:\u00E7("\u0130lk meclis ve ba\u015Fkan g\xF6reve ba\u015Flar; sava\u015F yetkisi oy\
@@ -14,26 +14,26 @@ an ve sohbet"),ne:\u00E7("Test\xE7ilerle konu\u015F; sorunu ba\u015Fkas\u0131 da
       ${p.pilot?"":`<div class="bilgi-kutusu">${ikon("info")}<span>${\u00E7("Deneme bitti: d\xFCnya herkese a\xE7\u0131k. Sorunlar\u0131 yine Sorun bildir ile yazabilirsin.")}</span></div>`}
       <div class="yigin">
         ${p.pilot?`<section class="kart" id="pilot-nedir">
-          <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Deneme nedir?")}</p><h2 class="b2">${\u00E7("Civora daha \xE7\u0131kmad\u0131; ilk oynayanlardans\u0131n")}</h2></div><span class="ik\
--kutu">${ikon("flag")}</span></div>
+          <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Deneme nedir?")}</p><h2 class="b2">${\u00E7("Civora daha \xE7\u0131kmad\u0131; ilk oynayanlardans\u0131n")}</h2></div><\
+span class="ik-kutu">${ikon("flag")}</span></div>
           <p class="aciklama">${\u00E7("Bu bir deneme s\xFCr\xFCm\xFC. Amac\u0131m\u0131z hatalar\u0131 bulmak ve dengeyi \xF6l\xE7mek; sen oynad\u0131k\xE7a oyun d\xFCzelir.")}</p>
           <p class="kucuk">${\u00E7("Deneme \xFCcretsizdir; sat\u0131n alma yoktur. Deneme bitince d\xFCnya s\u0131f\u0131rdan a\xE7\u0131l\u0131r: karakterin, paran ve e\u015Fyalar\u0131n yeni d\xFCnyaya ta\u015F\u0131nmaz.")}\
 </p>
         </section>`:""}
         ${takvim.length?`<section class="kart" id="pilot-takvim">
-          <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Takvim")}</p><h2 class="b2">${\u00E7("\xDClkenin ilk iki haftas\u0131")}</h2></div><span class="ik-kutu">${ikon("calendar-days")}</sp\
-an></div>
+          <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Takvim")}</p><h2 class="b2">${\u00E7("\xDClkenin ilk iki haftas\u0131")}</h2></div><span class="ik-kutu">${ikon("calend\
+ar-days")}</span></div>
           <ol class="pilot-takvim">${takvim.map(x=>`<li class="${bugun(x)?"bugun":""}" data-takvim="${esc(x.key)}">
             <span class="gun">${esc(gunYazi(x))}</span><span>${esc(TAKVIM[x.key])}</span></li>`).join("")}</ol>
           <p class="kucuk">${\u00E7("G\xFCn, \xFClkenin a\xE7\u0131ld\u0131\u011F\u0131 g\xFCnden say\u0131l\u0131r; oyun g\xFCn\xFC T\xFCrkiye saatiyle 03.00'te de\u011Fi\u015Fir. De\u011Fi\u015Fiklik olursa Meydan'da duyurulur.")}\
 </p>
         </section>`:""}
         <section class="kart" id="pilot-her-gun">
-          <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Her g\xFCn")}</p><h2 class="b2">${\u00E7("G\xFCnde 10\u201315 dakika yeter")}</h2></div><span class="ik-kutu">${ikon("list-checks")}<\
-/span></div>
+          <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Her g\xFCn")}</p><h2 class="b2">${\u00E7("G\xFCnde 10\u201315 dakika yeter")}</h2></div><span class="ik-kutu">${ikon("l\
+ist-checks")}</span></div>
           <ol class="ilk-adimlar">${HER_GUN.map(x=>`<li class="ilk-adim">
             <span class="ozet-ikon" style="background:var(--orman-acik);color:var(--orman)">${ikon(x.ik)}</span>
-            <span><b>${esc(x.ad)}</b><span class="kucuk">${esc(x.ne)}</span></span>
+            <span><b>${esc(x.ad)}</b><span class="kucuk" data-az="ust">${esc(x.ne)}</span></span>
             <button class="dugme kucuk-d" type="button" data-pilot-git="${esc(x.git)}">${\u00E7("Git")}</button></li>`).join("")}</ol>
         </section>
         <section class="kart" id="pilot-bildir">
@@ -58,4 +58,4 @@ div>
           <a class="dugme ikincil kucuk-d" href="gizlilik.html" target="_blank" rel="noopener">${ikon("shield-check")}${\u00E7("Gizlilik metni")}</a>
         </section>
       </div></div>`;for(const b of kap.querySelectorAll("[data-pilot-git]"))b.onclick=()=>Kabuk.git(b.dataset.pilotGit);$("#pilot-sorun",kap).onclick=()=>GeriBildirim.ac({ekran:"hayat/pilot"})}}),Parcalar.
-tamam("ek_98zzzg_pilot","2026-12-26-3bea499b-3898e3c7");
+tamam("ek_98zzzg_pilot","2026-12-26-26c9ffb6-fe2fc7f8");

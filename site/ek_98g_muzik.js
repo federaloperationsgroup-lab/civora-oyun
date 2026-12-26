@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/muzik",{async ac(kap){let v=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},oda=ProvaOdasi.ac();oda.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&
 profilAc(id,()=>tazele());return}if(ad==="calgi"){sahneRolu();return}const el=$({afis:"#muzik-ayar",gosterge:"#muzik-provalar",pano:"#muzik-repertuvar"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?
 "auto":"smooth",block:"start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.m?.rule??Durum.v.kurallar?.data?.culture??
@@ -194,9 +194,9 @@ c.status==="locked"),biten=l.filter(c=>!(c.status==="reserved"||c.status==="lock
 </button>`:`<span class="ik-kutu">${ikon("mic-vocal")}</span>`}</div>
         ${yetki("rehearse")&&b.pay&&!b.pay.fresh?`<div class="bilgi-kutusu" style="margin-bottom:10px">${ikon("circle-alert")}<span>${\u00E7("Konser ay\u0131rmak i\xE7in pay plan\u0131 bug\xFCnk\xFC \xFCyelerle yap\u0131lm\u0131\u015F ol\
 mal\u0131: y\xF6netici yeni plan\u0131 \xF6nersin, herkes kabul etsin.")}</span></div>`:""}
-        ${bekleyen2.length?`<div class="konser-satirlar">${bekleyen2.map(c=>konserSatiri(c,{git:!0,iptal:yetki("rehearse")})+benimYerim(c)).join("")}</div>`:`<p class="bos">${yetki("rehearse")?\u00E7(
-"Repertuvardan en az {n} \u015Fark\u0131yla bir \u015Fehrin mek\xE2n\u0131na konser ay\u0131r. Kira ve sahne malzemesi grubun kasas\u0131ndan ayr\u0131l\u0131r.",{n:Number(K.setlist?.min??3)}):\u00E7(
-"Y\xF6netici ya da vekil konser ay\u0131r\u0131nca burada g\xF6r\xFCrs\xFCn.")}</p>`}
+        ${bekleyen2.length?`<div class="konser-satirlar">${bekleyen2.map(c=>konserSatiri(c,{git:!0,iptal:yetki("rehearse")})+benimYerim(c)).join("")}</div>`:`<p class="bos" data-az="i">${yetki("rehear\
+se")?\u00E7("Repertuvardan en az {n} \u015Fark\u0131yla bir \u015Fehrin mek\xE2n\u0131na konser ay\u0131r. Kira ve sahne malzemesi grubun kasas\u0131ndan ayr\u0131l\u0131r.",{n:Number(K.setlist?.min??
+3)}):\u00E7("Y\xF6netici ya da vekil konser ay\u0131r\u0131nca burada g\xF6r\xFCrs\xFCn.")}</p>`}
         ${biten.length?`<details class="birlik-ac" data-ac="konserler"><summary>${\u00E7("Son konserler \xB7 {n}",{n:biten.length})}</summary>
           <div class="konser-satirlar" style="margin-top:10px">${biten.map(c=>konserSatiri(c,{git:!0})).join("")}</div></details>`:""}
         <p class="kucuk" style="margin-top:8px">${\u00E7("Konser saatinde konserin \u015Fehrinde bulunan (yolda ve g\xF6zalt\u0131nda olmayan) kadro sahneye \xE7\u0131kar; \xE7evrimi\xE7i olmak gerekmez. Ba\u015Flang\u0131\xE7tan {dk} dakik\
@@ -534,4 +534,4 @@ tost(\u00E7("Kasadan {ulke} hazinesine {kr} kredi ba\u011F\u0131\u015Fland\u0131
 kapandi||ciz()});await yukle(),ciz();const ayir=KonserHedef.ayirAl();ayir&&(B()&&yetki("rehearse")?konserAyir(ayir.bolge):tost(B()?\u00E7("Konseri y\xF6netici ya da vekil ay\u0131r\u0131r."):\u00E7("K\
 onser vermek i\xE7in \xF6nce bir gruba kat\u0131l ya da grup kur."),"circle-alert"));const b1=Durum.dinle("olay",({olay})=>{/^band\./.test(olay)?(yakinda(),konusmaTazele()):/^(concert\.|instrument\.|contest\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),
-kanalBirak=null,kanal=null,oda.kapat(),TamSahne.birak(kap),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-26-3bea499b-3898e3c7");
+kanalBirak=null,kanal=null,oda.kapat(),TamSahne.birak(kap),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-26-26c9ffb6-fe2fc7f8");

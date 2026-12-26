@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98j_medya.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98j_medya.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/medya",{async ac(kap){let v={m:null,sirketler:[],kurallar:null,kariyer:null,okunmamis:0};const kareler=new Map;async function yukle(){const[m,kurallar,kariyer,kartpostallar]=await Promise.
 all([Sunucu.cagir("media_overview"),Durum.kurallar(),Sunucu.cagir("media_career").catch(()=>null),Sunucu.cagir("postcards",{p_limit:1})]);v.m=m,v.kurallar=kurallar,v.kariyer=kariyer,v.okunmamis=Number(
 kartpostallar.unread??0),v.sirketler=await Promise.all((m.companies??[]).map(c=>Sunucu.cagir("company_sponsorships",{p_company:c.company_id}).catch(()=>({company_id:c.company_id,company:c.name,offers:[]})))),
@@ -12,10 +12,10 @@ m,t=m.tier??{},s=v.kurallar.data.media?.sponsorship??{},basamak=MEDYA_BASAMAK[t.
         <section class="kart medya-basamak" data-basamak="${esc(t.tier_id??"")}">
           <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Fenomen basama\u011F\u0131n")}</p><h2 class="b2">${esc(basamak)}</h2></div><span class="ik-kutu">${ikon(t.tier>=3?"star":t.tier>=2?"s\
 parkles":t.tier>=1?"trending-up":"user-round")}</span></div>
-          ${t.fans!=null?`<p class="medya-hayran">${ikon("heart")}<b>${esc(\u00E7("{n} hayran",{n:sayi(t.fans)}))}</b><span class="kucuk">${esc(\u00E7("Her takip\xE7in oyunun d\xFCnyas\u0131nda {n} hayran demekt\
-ir.",{n:Number(unluKurali()?.perFollower??100)}))}</span></p>`:""}
-          <p>${\u00E7("{n} etkin takip\xE7i ({t} takip\xE7i) \xB7 \xFClkende {m} etkin oyuncu \xB7 {k} takip",{n:Number(t.active_followers??0),t:Number(t.followers??0),m:Number(t.active_players??0),k:Number(
-m.following??0)})}</p>
+          ${t.fans!=null?`<p class="medya-hayran">${ikon("heart")}<b>${esc(\u00E7("{n} hayran",{n:sayi(t.fans)}))}</b><span class="kucuk" data-az="i">${esc(\u00E7("Her takip\xE7in oyunun d\xFCnyas\u0131nda {n} h\
+ayran demektir.",{n:Number(unluKurali()?.perFollower??100)}))}</span></p>`:""}
+          <p>${azSoz(\u00E7("{n} etkin takip\xE7i ({t} takip\xE7i) \xB7 \xFClkende {m} etkin oyuncu \xB7 {k} takip",{n:Number(t.active_followers??0),t:Number(t.followers??0),m:Number(t.active_players??
+0),k:Number(m.following??0)}),\u00E7("{t} takip\xE7i \xB7 {k} takip",{t:Number(t.followers??0),k:Number(m.following??0)}))}</p>
           ${t.next?`<p class="kucuk">${\u00E7("{basamak} i\xE7in {n} etkin takip\xE7i gerek (son {g} g\xFCnde oyunu a\xE7an takip\xE7iler).",{basamak:esc(MEDYA_BASAMAK[t.next.tier_id]??t.next.tier_id),
 n:Number(t.next.need_followers),g:Number(v.kurallar.data.media?.activeDays??7)})}</p>`:`<p class="kucuk">${\u00E7("En \xFCst basamaktas\u0131n.")}</p>`}
           <p class="kucuk">${\u00E7("{n} Kare \xB7 {a} alk\u0131\u015F \xB7 {g} g\xF6r\xFCnt\xFClenme",{n:Number(m.photos?.count??0),a:Number(m.photos?.applause??0),g:Number(m.photos?.views??0)})}${m.
@@ -107,4 +107,4 @@ for(const b of $$("[data-teklif-iptal]",kap))b.onclick=async()=>{try{await Sunuc
 "undo-2")}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()};for(const b of $$("[data-teklif-icerik]",kap))b.onclick=()=>{const[tur,id]=b.dataset.teklifIcerik.split(":");tur==="article"?makaleAc(
 id,tazele):tur==="video"?videoAc(id,tazele):kareAc(id,tazele)}}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{(/^media\./.test(olay)||
 olay==="news.article_published")&&tazele()}),b2=Durum.dinle("ulke-olay",({olay})=>{(olay==="media.offer_opened"||olay==="media.stream_started"||olay==="media.stream_ended")&&tazele()});return()=>{b1(),
-b2(),geriDurdur()}}}),Parcalar.tamam("ek_98j_medya","2026-12-26-3bea499b-3898e3c7");
+b2(),geriDurdur()}}}),Parcalar.tamam("ek_98j_medya","2026-12-26-26c9ffb6-fe2fc7f8");

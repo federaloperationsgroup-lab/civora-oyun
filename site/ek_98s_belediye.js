@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/belediye",{async ac(kap){let s=null,bolge=bldBakilan;bldBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac(),oda=BelediyeOdasi.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti(
 "belediye");yerTanis("belediye");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;const sira=sahneSirasiKur();let saatFarki=0;sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#bld-adaylar",kap):$("#bld-oy",kap)??
 $("#bld-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"},duzen={tur:"maraton",gun:"",saat:"15:00",
@@ -10,8 +10,8 @@ e.candidacy_start)}):"",bg=OyunDili.bilgi(`${m?"":`<p>${\u00E7("G\xF6revde beled
 </p>`}
         <p>${\u00E7("Gelir: ba\u015Fkentte toplanan sat\u0131\u015F ve maa\u015F vergisinin belediye pay\u0131, konser ve st\xFCdyo kiralar\u0131. Gider: projelerin kurulu\u015Fu ve g\xFCnl\xFCk bak\u0131m\u0131 ({kr} kr/g\xFCn), ba\u015Fkan\u0131n \xF6demeleri.",
 {kr:kr(s.upkeep_per_day_cr??0)})}</p>`);return`<section class="op bld-op" id="bld-kart" data-bld-durum="${m?"mayor":"none"}">
-        ${opBasHtml("belediye","landmark",`${\u00E7("Belediye")} \xB7 ${esc(bolgeAdi(s.region_id))}`,m?\u00E7("Belediye Ba\u015Fkan\u0131 {ad}",{ad:esc(m.name)}):\u00E7("Ge\xE7ici sistem y\xF6netimi"),
-bg.dugme)}${bg.kutu}
+        ${opBasHtml("belediye","landmark",bilgisayar()?\u00E7("Belediye"):`${\u00E7("Belediye")} \xB7 ${esc(bolgeAdi(s.region_id))}`,m?\u00E7("Belediye Ba\u015Fkan\u0131 {ad}",{ad:esc(m.name)}):\u00E7(
+"Ge\xE7ici sistem y\xF6netimi"),bg.dugme)}${bg.kutu}
         ${m?`<div class="satir" style="margin-top:4px">${avatarKutu(m.name,m.character_id)}<div><button type="button" class="baglanti" data-bld-profil="${esc(m.character_id)}"><b>${esc(m.name)}</b></b\
 utton>
             <div class="kucuk">${\u00E7("G\xF6reve {a} ba\u015Flad\u0131; d\xF6nemi {b} biter.",{a:esc(saatYaz(m.term_start)),b:esc(saatYaz(m.term_end))})} <b data-bitis="${esc(m.term_end)}"></b></div\
@@ -19,7 +19,7 @@ utton>
         <div class="ozk-butce" data-bld-butce="${esc(String(s.budget_cr??0))}"><span>${\u00E7("Belediye b\xFCt\xE7esi")}</span><b>${\u00E7("{kr} kr",{kr:kr(s.budget_cr??0)})}</b></div>
         ${Durum.v.kurallar?.data?.ops?.economyPlace?`<div class="satir" style="margin-top:8px"><button class="dugme ikincil kucuk-d" type="button" id="bld-para-akisi">${ikon("coins")}${\u00E7("\u015Eehrin \
 para ak\u0131\u015F\u0131")}</button></div>`:""}
-        ${yeniSecim?`<p class="kucuk">${esc(yeniSecim)}</p>`:""}
+        ${yeniSecim?`<p class="kucuk"${Date.parse(e.candidacy_start)<=simdi()?' data-az="yok"':""}>${esc(yeniSecim)}</p>`:""}
         ${s.me_mayor?`<div class="satir" style="margin-top:8px"><button class="dugme sade kucuk-d" id="bld-istifa">${ikon("door-open")}${\u00E7("Belediye ba\u015Fkanl\u0131\u011F\u0131ndan istifa et")}\
 </button></div>`:""}
         ${s.me_president?`<p class="kucuk" data-bld-cumhurbaskani>${\u00E7("Cumhurba\u015Fkan\u0131s\u0131n: ayn\u0131 anda belediye ba\u015Fkan\u0131 olamazs\u0131n.")}</p>`:""}
@@ -69,16 +69,16 @@ eler">
         <p class="kucuk">${\u00E7("Kurulu\u015F bedeli b\xFCt\xE7eden yak\u0131l\u0131r; proje {g} g\xFCn i\xE7inde haz\u0131r olur. Bak\u0131m\u0131 her g\xFCn b\xFCt\xE7eden \xF6denir; {n} g\xFCn \xF6denemezse proje ask\u0131ya al\u0131n\u0131r, b\xFCt\xE7e gelince kendili\u011Finden\
  a\xE7\u0131l\u0131r. Etkisi yaln\u0131z bu \u015Fehirde ge\xE7er; 4. seviye i\xE7in 1, 5. seviye i\xE7in 2 \xE7al\u0131\u015Fan proje gerekir.",{g:sayi(Math.max(...liste.map(p=>Number(p.buildDays??1)),
 1)),n:sayi(k.suspendAfterUnpaidDays??3)})}</p>
-        <div class="yigin" style="gap:8px;margin-top:8px">${liste.map(p=>{const q=p.project,durum=q?.status??null,yeter=butce>=Number(p.costCr??0);return`<div class="liste-satir" data-bld-proje="${esc(
-p.id)}" data-bld-proje-durum="${esc(durum??"none")}">
+        <div class="yigin" style="gap:8px;margin-top:8px">${liste.map(p=>{const q=p.project,durum=q?.status??null,yeter=butce>=Number(p.costCr??0);return`<div class="liste-satir" data-ustunde-yer data\
+-bld-proje="${esc(p.id)}" data-bld-proje-durum="${esc(durum??"none")}">
             <span class="liste-ikon ${durum==="active"?"yesil":durum==="suspended"?"mercan":durum==="building"||durum==="contract"||durum==="tender"?"altin":""}">${ikon(BLD_PROJE_IKON[p.id]??"hammer")}\
 </span>
             <div><span class="tur">${durum?esc(BLD_DURUM[durum]??durum):\u00E7("Kurulmad\u0131")}${durum==="building"&&q?.ready_at?` \xB7 ${\u00E7("haz\u0131r: {zaman}",{zaman:esc(saatYaz(q.ready_at))})}`:
 ""}${durum==="suspended"?` \xB7 ${\u00E7("{n} g\xFCn \xF6denmedi",{n:sayi(q?.unpaid_days??0)})}`:""}${q?.job&&(durum==="tender"||durum==="contract")?` \xB7 <span data-bld-is-durum>${esc(insaatDurumYazi(
 q.job))}</span>`:""}</span>
               <b>${esc(\u00E7v(p.name))}</b>
-              <div class="alt">${esc(bldEtki(p))} ${\u00E7("Kurulu\u015F {kr} kr, bak\u0131m {b} kr/g\xFCn, yap\u0131m {g} g\xFCn.",{kr:kr(p.costCr??0),b:kr(p.upkeepCrPerDay??0),g:sayi(p.buildDays??1)})}${q?.
-started_by_name?" "+\u00E7("Ba\u015Flatan: {ad}.",{ad:esc(q.started_by_name)}):""}</div></div>
+              <div class="alt" data-az="ust">${esc(bldEtki(p))} ${\u00E7("Kurulu\u015F {kr} kr, bak\u0131m {b} kr/g\xFCn, yap\u0131m {g} g\xFCn.",{kr:kr(p.costCr??0),b:kr(p.upkeepCrPerDay??0),g:sayi(p.
+buildDays??1)})}${q?.started_by_name?" "+\u00E7("Ba\u015Flatan: {ad}.",{ad:esc(q.started_by_name)}):""}</div></div>
             ${q?.job&&(durum==="tender"||durum==="contract")?`<span class="satir" style="gap:6px">${s.me_mayor&&durum==="tender"?`<button class="dugme sade kucuk-d" data-bld-iptal="${esc(p.id)}">${ikon(
 "x")}${\u00E7("\u0130ptal")}</button>`:""}
                 <button class="dugme ikincil kucuk-d" data-bld-insaat="${esc(q.job.id)}">${ikon(durum==="tender"?"gavel":"hard-hat")}${durum==="tender"?\u00E7("\u0130hale"):\u00E7("\u015Eantiye")}</bu\
@@ -288,4 +288,4 @@ kr:kr(alt),amac:esc(ozkAmac(odeme.amac))})}</p>`,ad:\u00E7("\xD6de"),ik:"hand-co
 tutar="",odeme.q="",odeme.secilen=null,odeme.sonuc=null,tost(\u00E7("\xD6deme yap\u0131ld\u0131; resm\xEE kayda girdi."),"hand-coins")}})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});
 await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{/^(mayor\.|municipal\.|cityevent\.|construction\.)/.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||document.visibilityState!=="vi\
 sible"||(sandik.el.isConnected?tazele():s?.municipality&&oda.el.isConnected&&(s.projects??[]).some(p=>p.project?.status==="building")&&oda.yaz(s,saatFarki))},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(
-saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-26-3bea499b-3898e3c7");
+saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-26-26c9ffb6-fe2fc7f8");

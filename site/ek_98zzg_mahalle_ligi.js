@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98zzg_mahalle_ligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zzg_mahalle_ligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/lig",{async ac(kap){let v=null,hata=null,kapandi=!1,mesgul=!1,bolge=null,zaman=null;const R=()=>v?.rule??futbolKurali()?.neighborhood??{},T=()=>v?.my_team??null;async function yukle(){
 try{v=await Sunucu.cagir("football_neighborhood",bolge?{p_region:bolge}:{}),hata=null}catch(e){hata=e}}async function yap(fn,p,mesaj,ik="badge-check"){if(!mesgul){mesgul=!0;try{await Sunucu.yap(fn,p),
 mesaj&&tost(mesaj,ik),Durum.ozet().catch(()=>{})}catch(e){tost(hataMetni(e),"circle-alert")}finally{mesgul=!1,await yukle(),kapandi||ciz()}}}const gunAdi=iso=>new Date(iso).toLocaleDateString(DIL.yerel,
@@ -21,10 +21,10 @@ ehrin liginde oynar.",{n:sayi(r.team?.maxMembers??8)}))}</p>
           ${v.here?`<button class="dugme altin" id="lig-kur" style="margin-top:8px" ${mesgul?"disabled":""}>${ikon("flag")}${\u00E7("Tak\u0131m kur")}</button>`:`<div class="bilgi-kutusu uyari-kutusu"\
  style="margin-top:8px">${ikon("route")}<span>${esc(\u00E7("Yoldas\u0131n; vard\u0131\u011F\u0131n \u015Fehirde tak\u0131m kurabilirsin."))}</span></div>`}
         </section>`;const ben=(t.members??[]).find(m=>m.me),uyeler=(t.members??[]).map(m=>{const ad=m.me?\u00E7("Sen"):m.name??\u00E7("Ad\u0131n\u0131 gizleyen biri"),alt=[futbolPosAdi(m.pos),m.captain?
-\u00E7("kaptan"):null,Number(m.played)?\u00E7("ligde {n} ma\xE7",{n:sayi(m.played)}):null,m.me?m.auto?\u00E7("kendili\u011Finden oynar"):\u00E7("kendili\u011Finden oynamaz"):null].filter(Boolean).join(
-" \xB7 "),ic=`<span class="futbol-forma" style="--forma:${esc(yaziZemini(t.color))}">${esc(FUTBOL_POS_KISA[m.pos]??"")}</span><div><b>${esc(ad)}</b><div class="alt">${esc(alt)}</div></div>`,islemler=t.
-captain&&!m.me&&m.character_id?`<div class="oneri-dugmeler"><button class="dugme sade kucuk-d" data-lig-kaptan="${esc(m.character_id)}" data-ad="${esc(m.name??"")}" ${mesgul?"disabled":""}>${ikon("cro\
-wn")}${\u00E7("Kaptan yap")}</button>
+\u00E7("kaptan"):null,Number(m.played)?\u00E7("ligde {n} ma\xE7",{n:sayi(m.played)}):null,m.me&&!bilgisayar()?m.auto?\u00E7("kendili\u011Finden oynar"):\u00E7("kendili\u011Finden oynamaz"):null].filter(
+Boolean).join(" \xB7 "),ic=`<span class="futbol-forma" aria-hidden="true" style="--forma:${esc(yaziZemini(t.color))}">${esc(FUTBOL_POS_KISA[m.pos]??"")}</span><div><b>${esc(ad)}</b><div class="alt">${esc(
+alt)}</div></div>`,islemler=t.captain&&!m.me&&m.character_id?`<div class="oneri-dugmeler"><button class="dugme sade kucuk-d" data-lig-kaptan="${esc(m.character_id)}" data-ad="${esc(m.name??"")}" ${mesgul?
+"disabled":""}>${ikon("crown")}${\u00E7("Kaptan yap")}</button>
           <button class="dugme sade kucuk-d" data-lig-cikar="${esc(m.character_id)}" data-ad="${esc(m.name??"")}" ${mesgul?"disabled":""}>${ikon("user-round-minus")}${\u00E7("\xC7\u0131kar")}</button>\
 </div>`:"<span></span>";return`<div class="liste-satir" data-lig-uye="${m.me?"ben":esc(m.character_id??"")}">${m.character_id&&!m.me?`<button type="button" class="lig-kisi" data-lig-kisi="${esc(m.character_id)}\
 ">${ic}</button>`:`<div class="lig-kisi">${ic}</div>`}${islemler}</div>`}).join(""),davetler=t.captain&&(t.invites??[]).length?`<p class="ust-yazi" style="margin-top:12px">${\u00E7("Yan\u0131t bekleyen dav\
@@ -32,7 +32,7 @@ etler")}</p>
         <div class="liste">${t.invites.map(i=>`<div class="liste-satir"><span class="liste-ikon">${ikon("hourglass")}</span><div><b>${esc(i.name??"")}</b>
           <div class="alt">${esc(\u00E7("son g\xFCn {t}",{t:saatYaz(i.expires_at)}))}</div></div><span></span></div>`).join("")}</div>`:"",sayi_=Number(t.size??(t.members??[]).length)+(t.captain?(t.invites??
 []).length:0);return`<section class="kart" id="lig-takim" data-lig-takim="${esc(t.id)}">
-        <div class="kart-bas"><div><p class="ust-yazi">${esc([bolgeAdi(t.region_id),t.captain?\u00E7("kaptans\u0131n"):null].filter(Boolean).join(" \xB7 "))}</p>
+        <div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${esc([bolgeAdi(t.region_id),t.captain?\u00E7("kaptans\u0131n"):null].filter(Boolean).join(" \xB7 "))}</p>
           <h2 class="b2">${mahalleArma(t,30)} ${esc(mahalleTakimAdi(t))}</h2></div>
           <span class="cip ${Number(t.titles)?"altin":""}" data-lig-sampiyonluk="${sayi(t.titles??0)}">${ikon("trophy")}${esc(\u00E7("{n} \u015Fampiyonluk",{n:sayi(t.titles??0)}))}</span></div>
         ${t.name_reset?`<div class="bilgi-kutusu uyari-kutusu" data-lig-adsiz>${ikon("id-card")}<span>${esc(t.captain?\u00E7("Tak\u0131m\u0131n ad\u0131 topluluk kurallar\u0131na uymad\u0131\u011F\u0131 i\xE7in kald\u0131r\u0131ld\u0131; yeni ad ver."):
@@ -40,18 +40,18 @@ etler")}</p>
         <p class="kucuk">${esc(\u00E7("Taktik: {t}. {n}/{m} ki\u015Fi.",{t:futbolTaktikAdi(t.tactic),n:sayi((t.members??[]).length),m:sayi(r.team?.maxMembers??8)}))}</p>
         <div class="liste lig-uyeler">${uyeler}</div>
         ${davetler}
-        ${ben?`<p class="ust-yazi" style="margin-top:12px">${\u00E7("Senin se\xE7imlerin")}</p>
+        ${ben?`<p class="ust-yazi" style="margin-top:12px" data-az="yok">${\u00E7("Senin se\xE7imlerin")}</p>
           <div class="lig-ben">
             <label class="alan"><span>${\u00E7("Mevkin")}</span><select id="lig-mevki">${MAHALLE_POS.map(p=>`<option value="${p}" ${p===ben.pos?"selected":""}>${esc(futbolPosAdi(p))}</option>`).join("")}\
 </select></label>
-            <label class="onay"><input type="checkbox" id="lig-oto" ${ben.auto?"checked":""}><span>${esc(\u00E7("Lig ma\xE7lar\u0131nda kendili\u011Finden oyna (ma\xE7tan 2 dakika \xF6nce \u015Fehirdeysen kadroya girersin)"))}\
-</span></label>
+            <label class="onay"><input type="checkbox" id="lig-oto" ${ben.auto?"checked":""}><span>${azSoz(esc(\u00E7("Lig ma\xE7lar\u0131nda kendili\u011Finden oyna (ma\xE7tan 2 dakika \xF6nce \u015Fehirdeysen kadroya girer\
+sin)")),esc(\u00E7("Kendili\u011Finden oyna")))}</span></label>
             <button class="dugme ikincil kucuk-d" id="lig-ben-kaydet" ${mesgul?"disabled":""}>${ikon("check")}${\u00E7("Kaydet")}</button>
           </div>`:""}
         <div class="oneri-dugmeler" style="margin-top:12px">
           ${t.captain?`<button class="dugme ikincil" id="lig-davet-et" ${mesgul||sayi_>=Number(r.team?.maxMembers??8)?"disabled":""}>${ikon("user-round-plus")}${\u00E7("Davet et")}</button>
             <button class="dugme ikincil" id="lig-duzenle" ${mesgul?"disabled":""}>${ikon("pencil")}${\u00E7("Tak\u0131m\u0131 d\xFCzenle")}</button>`:""}
-          <button class="dugme sade" id="lig-ayril" ${mesgul?"disabled":""}>${ikon("door-open")}${\u00E7("Tak\u0131mdan ayr\u0131l")}</button>
+          <button class="dugme sade" id="lig-ayril" data-az="simge" ${mesgul?"disabled":""}>${ikon("door-open")}${\u00E7("Tak\u0131mdan ayr\u0131l")}</button>
         </div>
       </section>`}function kayitHtml(){const t=T(),r=R(),n=v.next;if(!n)return"";const g=t?.registration,benim=!!t&&t.region_id===v.region,takimlar=n.teams??[],bedel=Number(r.league?.entryCr??1e3);let dugme="";
 benim&&g&&t.captain&&(dugme=g.registered?`<button class="dugme sade" id="lig-geri" ${mesgul?"disabled":""}>${ikon("undo-2")}${\u00E7("Kayd\u0131 geri al")}</button>`:`<button class="dugme altin" id="l\
@@ -60,11 +60,11 @@ ig-yaz" ${mesgul||takimlar.length>=Number(n.max??8)?"disabled":""}>${ikon("clipb
 2)?\u00E7("Yaz\u0131lmak i\xE7in tak\u0131mda en az {n} ki\u015Fi olmal\u0131.",{n:sayi(g?.min_members??r.team?.minMembers??2)}):\u00E7("Tak\u0131m\u0131n\u0131 yazarsan bedel ({kr} kredi) hesab\u0131nda ayr\u0131l\u0131r; kay\u0131t k\
 apanana dek geri alabilirsin.",{kr:kr(bedel)}):\u00E7("Tak\u0131m\u0131n\u0131 lige kaptan yazar."):\u00E7("Tak\u0131m\u0131n ba\u015Fka \u015Fehirde ({sehir}); bu \u015Fehrin ligine yaz\u0131lamaz.",
 {sehir:bolgeAdi(t.region_id)}):\u00E7("Tak\u0131m\u0131n yok: tak\u0131m kurunca kaptan olarak yazabilirsin.");return`<section class="kart" id="lig-kayit" data-lig-yazili="${g?.registered?"1":"0"}">
-        <div class="kart-bas"><div><p class="ust-yazi">${esc(\u00E7("{gun} ba\u015Flar \xB7 kay\u0131t {t} kapan\u0131r",{gun:gunAdi(n.deadline),t:saatYaz(n.deadline)}))}</p><h2 class="b2">${\u00E7("G\
-elecek haftan\u0131n ligi")}</h2></div>
+        <div class="kart-bas"><div><p class="ust-yazi">${azSoz(esc(\u00E7("{gun} ba\u015Flar \xB7 kay\u0131t {t} kapan\u0131r",{gun:gunAdi(n.deadline),t:saatYaz(n.deadline)})),esc(\u00E7("Son kay\u0131t {t\
+}",{t:saatYaz(n.deadline)})))}</p><h2 class="b2">${\u00E7("Gelecek haftan\u0131n ligi")}</h2></div>
           <span class="cip">${esc(\u00E7("{n}/{m} tak\u0131m",{n:sayi(takimlar.length),m:sayi(n.max??8)}))}</span></div>
-        ${takimlar.length?`<div class="cip-satir">${takimlar.map(x=>`<span class="cip kucuk-cip">${takimYazi(x)}</span>`).join("")}</div>`:`<p class="bos">${esc(\u00E7("Hen\xFCz yaz\u0131lan tak\u0131m yok."))}\
-</p>`}
+        ${takimlar.length?`<div class="cip-satir">${takimlar.map(x=>`<span class="cip kucuk-cip">${takimYazi(x)}</span>`).join("")}</div>`:`<p class="bos" data-az="yok">${esc(\u00E7("Hen\xFCz yaz\u0131lan tak\
+\u0131m yok."))}</p>`}
         <p class="kucuk" style="margin-top:8px">${esc(durum)}</p>
         ${dugme?`<div class="oneri-dugmeler" style="margin-top:8px">${dugme}</div>`:""}
       </section>`}function tabloHtml(l){const mine=l.mine;return`<div class="kulup-tablo-kap"><table class="kulup-tablo lig-tablo"><thead><tr><th>#</th><th>${\u00E7("Tak\u0131m")}</th><th title="${esc(
@@ -96,10 +96,10 @@ status==="played"?"goal":f.status==="forfeit"?"flag":f.postponed_from?"calendar-
                 <div class="alt">${esc([f.postponed_from?gunAdi(f.starts_at)+" "+saatKisa(f.starts_at):saatKisa(f.starts_at),f.pitch?\u00E7("saha {n}",{n:sayi(f.pitch)}):null,durum,f.postponed_from?\u00E7(
 "ertelendi (\xF6nceki: {zaman})",{zaman:saatYaz(f.postponed_from)}):null].filter(Boolean).join(" \xB7 "))}</div>${oneri}</div>
               ${sag}</div>`}).join("")}</div>`}).join("")}function ligHtml(){const l=v.league;return!l||l.status==="registration"?`<section class="kart" id="lig-bu-hafta"><div class="kart-bas"><div><p\
- class="ust-yazi">${esc(v.region?bolgeAdi(v.region):"")}</p><h2 class="b2">${\u00E7("Bu haftan\u0131n ligi")}</h2></div><span class="ik-kutu">${ikon("trophy")}</span></div>
-          <p class="bos">${esc(\u00E7("Bu hafta bu \u015Fehirde lig yok. Gelecek haftan\u0131n ligine en az {n} tak\u0131m yaz\u0131l\u0131rsa lig Pazartesi kurulur.",{n:sayi(R().league?.minTeams??2)}))}\
-</p></section>`:l.status==="cancelled"?`<section class="kart" id="lig-bu-hafta"><div class="kart-bas"><div><p class="ust-yazi">${esc(bolgeAdi(l.region_id))}</p><h2 class="b2">${\u00E7("Bu haftan\u0131n lig\
-i")}</h2></div><span class="cip">${\u00E7("Kurulmad\u0131")}</span></div>
+ class="ust-yazi" data-az="yok">${esc(v.region?bolgeAdi(v.region):"")}</p><h2 class="b2">${\u00E7("Bu haftan\u0131n ligi")}</h2></div><span class="ik-kutu">${ikon("trophy")}</span></div>
+          <p class="bos">${azSoz(esc(\u00E7("Bu hafta bu \u015Fehirde lig yok. Gelecek haftan\u0131n ligine en az {n} tak\u0131m yaz\u0131l\u0131rsa lig Pazartesi kurulur.",{n:sayi(R().league?.minTeams??
+2)})),esc(\u00E7("Bu hafta lig yok.")))}</p></section>`:l.status==="cancelled"?`<section class="kart" id="lig-bu-hafta"><div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${esc(bolgeAdi(l.region_id))}\
+</p><h2 class="b2">${\u00E7("Bu haftan\u0131n ligi")}</h2></div><span class="cip">${\u00E7("Kurulmad\u0131")}</span></div>
           <p class="kucuk">${esc(\u00E7("Yeterli tak\u0131m yaz\u0131lmad\u0131\u011F\u0131 i\xE7in bu hafta lig kurulmad\u0131; kat\u0131l\u0131m bedelleri d\xF6nd\xFC."))}</p></section>`:`<section c\
 lass="kart" id="lig-bu-hafta" data-lig-durum="${esc(l.status)}">
         <div class="kart-bas"><div><p class="ust-yazi">${esc(\u00E7("{sehir} \xB7 {gun} haftas\u0131",{sehir:bolgeAdi(l.region_id),gun:gunAdi(l.week_start)}))}</p><h2 class="b2">${\u00E7("Bu haftan\u0131n \
@@ -112,8 +112,8 @@ l.champion)}):\u00E7("Lig bitti; \u015Fampiyon \xE7\u0131kmad\u0131 (hi\xE7 puan
       </section>`}function gecenHtml(){const l=v.last;return l?`<section class="kart" id="lig-gecen"><div class="kart-bas"><div><p class="ust-yazi">${esc(\u00E7("{gun} haftas\u0131",{gun:gunAdi(l.week_start)}))}\
 </p><h2 class="b2">${\u00E7("Ge\xE7en haftan\u0131n \u015Fampiyonu")}</h2></div><span class="ik-kutu">${ikon("trophy")}</span></div>
         <p>${l.champion?`<b>${takimYazi(l.champion)}</b>`:esc(\u00E7("\u015Eampiyon \xE7\u0131kmad\u0131."))}</p>
-        ${tabloHtml(l)}</section>`:""}function takimlarHtml(){const l=v.teams??[],benim=T()?.id;return`<section class="kart" id="lig-takimlar"><div class="kart-bas"><div><p class="ust-yazi">${esc(v.region?
-bolgeAdi(v.region):"")}</p><h2 class="b2">${\u00E7("\u015Eehrin tak\u0131mlar\u0131")}</h2></div><span class="ik-kutu">${ikon("users-round")}</span></div>
+        ${tabloHtml(l)}</section>`:""}function takimlarHtml(){const l=v.teams??[],benim=T()?.id;return`<section class="kart" id="lig-takimlar"><div class="kart-bas"><div><p class="ust-yazi" data-az="y\
+ok">${esc(v.region?bolgeAdi(v.region):"")}</p><h2 class="b2">${\u00E7("\u015Eehrin tak\u0131mlar\u0131")}</h2></div><span class="ik-kutu">${ikon("users-round")}</span></div>
         ${l.length?`<div class="liste">${l.map(x=>`<div class="liste-satir" data-lig-sehir-takim="${esc(x.id)}"><span class="liste-ikon">${mahalleArma(x,28)}</span>
           <div><b>${esc(mahalleTakimAdi(x))}</b><div class="alt">${esc([\u00E7("{n} \xFCye",{n:sayi(x.members??0)}),Number(x.titles)?\u00E7("{n} \u015Fampiyonluk",{n:sayi(x.titles)}):null,x.registered?
 \u00E7("gelecek haftan\u0131n liginde"):null].filter(Boolean).join(" \xB7 "))}</div></div>
@@ -133,8 +133,8 @@ r.crest?["shield",\u00E7("Tak\u0131m\u0131n armas\u0131n\u0131 kaptan se\xE7er (
 null,r.postpone?["calendar-clock",\u00E7("Ma\xE7\u0131 erteleme: ma\xE7\u0131n tak\u0131mlar\u0131ndan birinin kaptan\u0131 ligin kalan g\xFCnlerinden birine ({h}.00) erteleme \xF6nerir (ma\xE7tan en az {a} dakika \xF6nce); \xF6b\xFCr tak\u0131m\u0131n kaptan\
 \u0131 ma\xE7tan {b} dakika \xF6ncesine dek kabul eder ya da geri \xE7evirir. Bir ma\xE7 bir kez ertelenir; tak\u0131m ligde bir ma\xE7\u0131n\u0131 erteler ve en \xE7ok {n} \xF6neri yapar.",{h:sayi(r.
 postpone.hour??21),a:sayi(r.postpone.minLeadMinutes??60),b:sayi(r.postpone.answerLeadMinutes??30),n:sayi(r.postpone.requestsPerTeam??2)})]:null].filter(Boolean);return`<section class="kart" id="lig-ku\
-rallar"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Kurallar")}</p><h2 class="b2">${\u00E7("Mahalle ligi nas\u0131l i\u015Fler?")}</h2></div><span class="ik-kutu">${ikon("book-open")}</sp\
-an></div>
+rallar"><div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Kurallar")}</p><h2 class="b2">${\u00E7("Mahalle ligi nas\u0131l i\u015Fler?")}</h2></div><span class="ik-kutu">${ikon("bo\
+ok-open")}</span></div>
         <div class="liste">${maddeler.map(([ik,x])=>`<div class="liste-satir"><span class="liste-ikon">${ikon(ik)}</span><div><div class="alt" style="margin:0">${esc(x)}</div></div><span></span></div>`).
 join("")}</div>
       </section>`}const renkSecimi=secili=>`<fieldset class="alan"><legend>${\u00E7("Tak\u0131m\u0131n rengi")}</legend><div class="renk-sec">${(R().colors??KULUP_RENK_VARSAYILAN).map((c,i)=>`<label c\
@@ -226,4 +226,4 @@ ball_league_postpone_cancel",{p_request:b.dataset.ligErteleGeri},\u00E7("Ertelem
 {p_register:!0},\u00E7("Tak\u0131m\u0131n gelecek haftan\u0131n ligine yaz\u0131ld\u0131; bedel hesab\u0131nda ayr\u0131ld\u0131."),"clipboard-check"));const gr=$("#lig-geri",kap);gr&&(gr.onclick=()=>yap(
 "football_league_register",{p_register:!1},\u00E7("Kay\u0131t geri al\u0131nd\u0131; bedel serbest."),"undo-2"))}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&!document.querySelector(
 ".perde")&&ciz()});if(await yukle(),!kap.isConnected)return()=>{};ciz(),zaman=setInterval(()=>{document.hidden||tazele()},6e4);const b1=Durum.dinle("olay",({olay})=>{/^football\./.test(olay)&&tazele()});
-return()=>{kapandi=!0,clearInterval(zaman),b1()}}}),Parcalar.tamam("ek_98zzg_mahalle_ligi","2026-12-26-3bea499b-3898e3c7");
+return()=>{kapandi=!0,clearInterval(zaman),b1()}}}),Parcalar.tamam("ek_98zzg_mahalle_ligi","2026-12-26-26c9ffb6-fe2fc7f8");

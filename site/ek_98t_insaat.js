@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98t_insaat.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98t_insaat.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/insaat",{async ac(kap){let v=null,kapandi=!1;const onde=insaatOnde;insaatOnde=null;const form={},f=id=>form[id]??={sirket:null,bedel:"",gun:3,adet:1,birim:1};async function yukle(){
 [v]=await Promise.all([Sunucu.cagir("construction_board",{}),Durum.ozet(),Durum.kurallar()])}const kural=()=>v?.rule??{};function ilerleme(etiket,a,b){const oran=b>0?Math.min(100,Math.round(a/b*100)):
 0;return`<div class="ins-ilerleme"><span>${esc(etiket)}</span><span class="cubuk"><i style="width:${oran}%"></i></span>
@@ -80,8 +80,8 @@ pan></div>
 ik\xE7e hakedi\u015Fi al\u0131r.")}</p></div></div>
         <div class="yigin">
         <section class="kart" id="ins-sirketlerim">
-          <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("\u0130n\u015Faat \u015Firketlerim")}</p><h2 class="b2">${sirketler.length?sayi(sirketler.length):\u00E7("Yok")}</h2></div><span class\
-="ik-kutu">${ikon("factory")}</span></div>
+          <div class="kart-bas"><div><p class="ust-yazi"${sirketler.length?"":' data-az="yok"'}>${\u00E7("\u0130n\u015Faat \u015Firketlerim")}</p><h2 class="b2">${sirketler.length?sayi(sirketler.length):
+bilgisayar()?\u00E7("\u0130n\u015Faat \u015Firketin yok"):\u00E7("Yok")}</h2></div><span class="ik-kutu">${ikon("factory")}</span></div>
           ${sirketler.length?`<div class="liste">${sirketler.map(c=>`<div class="liste-satir"><span class="liste-ikon">${ikon("hard-hat")}</span>
               <div><b>${esc(c.name)}</b><div class="alt">${\u00E7("{sehir} \xB7 kasada {kr} kr \xB7 depoda {n} malzeme",{sehir:esc(bolgeAdi(c.region_id)),kr:kr(c.credit_cr??0),n:sayi(c.materials??0)})}\
 </div></div><span></span></div>`).join("")}</div>`:`<p class="kucuk">${\u00E7("\u0130n\u015Faat \u015Firketi kurmak i\xE7in \xDCretim'de in\u015Faat malzemesi tarifiyle i\u015Fletme kur; ihalelere teklif verirsin.")}\
@@ -140,4 +140,4 @@ fm=f(j.id);el.addEventListener("change",()=>{fm.birim=Number(new FormData(el).ge
 Durum.ozet().catch(()=>{}),tazele()}))&&yaz(el,async()=>{const r=await Sunucu.yap("construction_work",{p_job:j.id,p_units:fm.birim,p_expected_wage_cr:fm.birim*Number(j.wage_cr??0)});tost(\u00E7("\u015Eanti\
 yede \xE7al\u0131\u015F\u0131yorsun: {n} birim, {kr} kredi hesab\u0131na ge\xE7ti. Biti\u015F {zaman}.",{n:sayi(r.shift?.units??fm.birim),kr:kr(r.shift?.wage_cr??0),zaman:saatYaz(r.shift?.ends_at)}),"\
 hammer")})})}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{/^(construction\.|municipal\.)/.test(olay)&&tazele()}),saat=setInterval(
-()=>{!kapandi&&document.visibilityState==="visible"&&tazele()},6e4);return()=>{kapandi=!0,b1(),clearInterval(saat)}}}),Parcalar.tamam("ek_98t_insaat","2026-12-26-3bea499b-3898e3c7");
+()=>{!kapandi&&document.visibilityState==="visible"&&tazele()},6e4);return()=>{kapandi=!0,b1(),clearInterval(saat)}}}),Parcalar.tamam("ek_98t_insaat","2026-12-26-26c9ffb6-fe2fc7f8");

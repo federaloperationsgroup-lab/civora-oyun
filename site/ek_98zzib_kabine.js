@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zzib_kabine.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/kabine",{async ac(kap){let k=null,durdur=()=>{},kapandi=!1,secili=null,adaylar=null,arama={q:"",sonuc:null},vurgu=null,acikSatir=null,defterSuz="",defterTum=!1;const sahne=KabineSahne.
 ac(),yr=YerRehberi.durum(),tanisti=yerTanisti("kabine");yerTanis("kabine");let ilkCizim=!0,ilkIpucu=null,ipucuDegisti=!1;async function yukle(){[k]=await Promise.all([Sunucu.cagir("cabinet_view"),Durum.
 ozet()]),secili&&(!k.enabled||k.role!=="president"||(k.ministries??[]).some(x=>x.ministry===secili&&(x.minister||x.offer)))&&(secili=null,arama={q:"",sonuc:null})}function rizaSozu(){const ic=kabineRizaSozu(
@@ -20,12 +20,12 @@ const b=KABINE_BAKANLIK[f.ministry]??{};return`<section class="op kabine-teklif"
 ministry,simge=(ozellik,ik,ad)=>`<button class="op-kucuk-dugme kabine-simge" type="button" ${ozellik} aria-label="${esc(`${ad}: ${b.tam}`)}" title="${esc(ad)}">${ikon(ik)}</button>`;let alt,dugme="";bakan?
 (alt=`<small class="kabine-bakan">${esc(bakan.name??\u00E7("Silinmi\u015F hesap"))}</small>`,ben?dugme=simge(`data-kabine-gorevden="${esc(x.ministry)}"`,"user-round-minus",\u00E7("G\xF6revden al")):bakan.
 me&&(dugme=simge('id="kabine-istifa"',"door-open",\u00E7("G\xF6revden ayr\u0131l")))):x.offer?(alt=`<small>${x.offer.name?\u00E7("Teklif: {ad} \xB7 yan\u0131t bekleniyor",{ad:esc(x.offer.name)}):esc(\u00E7(
-"Teklif bekliyor"))}</small>`,ben&&(dugme=simge(`data-kabine-geri="${esc(x.offer.offer_id)}"`,"undo-2",\u00E7("Geri al")))):(alt=`<small>${esc(\u00E7("Bo\u015F \xB7 i\u015Fini ba\u015Fkan yapar"))}</s\
-mall>`,ben&&(dugme=`<button class="dugme kucuk-d" type="button" data-kabine-teklif="${esc(x.ministry)}">${ikon("user-round-plus")}${\u00E7("Teklif et")}</button>`));const g=bakan?(k.censures??[]).find(
-c=>c.ministry===x.ministry):null,gensoru=g?`<small class="kabine-gensoru" data-gensoru="${esc(g.motion_id)}">${ikon("gavel")}<span>${esc(\u00E7("Gensoru oylan\u0131yor: {e} evet, {h} hay\u0131r; kabul i\xE7in {n} \
-evet",{e:Number(g.yes??0),h:Number(g.no??0),n:Number(g.required_yes??0)}))}</span></small>`:"",cipler=bakan?`${partiCip(bakan.party)}${bakan.from_parliament?` <span class="cip kucuk-cip">${esc(\u00E7(
-"milletvekiliydi"))}</span>`:""}`.trim():"";return`<div class="op-liste-satir kabine-satir${ac?" acik":""}${vurgu===x.ministry?" vurgu-yan":""}" data-bakanlik="${esc(x.ministry)}" data-dolu="${bakan?"\
-1":"0"}" data-teklif="${x.offer?"1":"0"}"${g?' data-gensoru="1"':""} style="--renk:${b.renk}">
+"Teklif bekliyor"))}</small>`,ben&&(dugme=simge(`data-kabine-geri="${esc(x.offer.offer_id)}"`,"undo-2",\u00E7("Geri al")))):(alt=`<small>${esc(bilgisayar()?\u00E7("Bo\u015F"):\u00E7("Bo\u015F \xB7 i\u015Fini ba\u015Fka\
+n yapar"))}</small>`,ben&&(dugme=`<button class="dugme kucuk-d" type="button" data-kabine-teklif="${esc(x.ministry)}">${ikon("user-round-plus")}${\u00E7("Teklif et")}</button>`));const g=bakan?(k.censures??
+[]).find(c=>c.ministry===x.ministry):null,gensoru=g?`<small class="kabine-gensoru" data-gensoru="${esc(g.motion_id)}">${ikon("gavel")}<span>${esc(\u00E7("Gensoru oylan\u0131yor: {e} evet, {h} hay\u0131r; kabul \
+i\xE7in {n} evet",{e:Number(g.yes??0),h:Number(g.no??0),n:Number(g.required_yes??0)}))}</span></small>`:"",cipler=bakan?`${partiCip(bakan.party)}${bakan.from_parliament?` <span class="cip kucuk-cip">${esc(
+\u00E7("milletvekiliydi"))}</span>`:""}`.trim():"";return`<div class="op-liste-satir kabine-satir${ac?" acik":""}${vurgu===x.ministry?" vurgu-yan":""}" data-bakanlik="${esc(x.ministry)}" data-dolu="${bakan?
+"1":"0"}" data-teklif="${x.offer?"1":"0"}"${g?' data-gensoru="1"':""} style="--renk:${b.renk}">
         <button type="button" class="kabine-ac" data-kabine-ac="${esc(x.ministry)}" aria-expanded="${ac}" aria-controls="kabine-ayrinti-${esc(x.ministry)}">
           <span class="liste-ikon kabine-ik">${ikon(b.ik)}</span>
           <span class="kabine-yazi"><b>${esc(b.tam)}</b>${alt}</span></button>
@@ -148,4 +148,4 @@ kayma)}yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza.eylem)
 ()=>setTimeout(tazele,1500))}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay,yuk})=>{(/^cabinet\./.test(olay)||/^office\.(ended|installed)$/.
 test(olay)||/^parliament\.motion_(opened|voted|closed)$/.test(olay)&&(yuk?.data?.kind==="censure"||(k?.censures??[]).some(g=>g.motion_id===yuk?.data?.motion_id)))&&tazele()}),b2=Durum.dinle("olay",({olay})=>{
 /^cabinet\./.test(olay)&&tazele()});return()=>{kapandi=!0,durdur(),b1(),b2(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),sahne.kapat()}}}),Parcalar.tamam("ek_98zzib_kabine","2026-12-\
-26-3bea499b-3898e3c7");
+26-26c9ffb6-fe2fc7f8");

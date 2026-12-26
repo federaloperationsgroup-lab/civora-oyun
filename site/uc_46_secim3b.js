@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (uc_46_secim3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (uc_46_secim3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function secim3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(30,1,.1,200);let w=1,h=1,kirli=!0,ciz=!1,kaliteAdi="orta",
 kap=null,etiketKap=null,d={anahtar:"",cubuklar:[],ulkeRenk:"#87938C"};const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.8,...ek}),kutu=(gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.
 Mesh(new THREE.BoxGeometry(gx,gy,gz),mat);return m.position.set(x,y+gy/2,z),m.castShadow=!0,m.receiveShadow=!0,m},H_EN=3.1,TABAN=.55,CZ=-1.2,MASA_Y=.42,SANDIK_H=.74,SANDIK_G=1.3,SANDIK_D=.95,SANDIK=new THREE.
@@ -61,5 +61,5 @@ e*3)*.35,y,p.z),q.setFromAxisAngle(v2.set(1,.4,.2).normalize(),p.don*e),konfeti.
 d.ulkeRenk&&(seritMat.color.set(y.ulkeRenk),muhur.material.color.set(y.ulkeRenk)),d={...d,...y},y.anahtar!==anahtar&&(anahtar=y.anahtar,cubuklariKur(),y.oynat?oynat():bitir()),kirli=!0},oynat,get oynuyor(){
 return oynuyor},kalite(k){kaliteAdi=k,gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},odak(x0=-1,x1=1,y0=-1,y1=1){const x=[Math.max(-1,x0),Math.min(1,x1)],y=[Math.max(-1,
 y0),Math.min(1,y1)];x[0]===odakX[0]&&x[1]===odakX[1]&&y[0]===odakY[0]&&y[1]===odakY[1]||(odakX=x,odakY=y,kameraKur())},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=
-cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt){oynuyor&&adim(dt),ciz=oynuyor||kirli,kirli=!1},cizilmeli(){return ciz}}}Parcalar.tamam("uc_46_secim3b","2026-12-26-3bea4\
-99b-3898e3c7");
+cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt){oynuyor&&adim(dt),ciz=oynuyor||kirli,kirli=!1},cizilmeli(){return ciz}}}Parcalar.tamam("uc_46_secim3b","2026-12-26-26c9f\
+fb6-fe2fc7f8");

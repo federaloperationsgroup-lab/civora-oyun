@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98zc_rehber.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zc_rehber.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/gorevler",{async ac(kap){let g=null,sira=0;const aliniyor=new Set,yukle=async()=>{const n=++sira,sonuc=await Sunucu.cagir("missions");n===sira&&(g=sonuc)};await yukle();const ciz=()=>{
 const rol=g.role?Rehber.ROL[g.role]:null;kap.innerHTML=`<div class="sayfa sayfa-dar">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><div class="baslik-satir"><h1 class="b1">${\u00E7("G\xFCn\xFCn g\xF6revleri")}</h1>${yenileDugmesi("gorev-yenile")}\
@@ -9,10 +9,10 @@ const rol=g.role?Rehber.ROL[g.role]:null;kap.innerHTML=`<div class="sayfa sayfa-
         <p class="kucuk" id="gorev-ozet">${\u00E7("Bug\xFCn al\u0131nan: {n}/{m}",{n:Number(g.claimed_today??0),m:(g.missions??[]).length})} \xB7 ${\u00E7("toplam {n} g\xF6rev",{n:Number(g.claimed_total??
 0)})} \xB7 ${g.day?esc(new Date(g.day+"T12:00:00Z").toLocaleDateString(DIL.yerel,{day:"numeric",month:"long",timeZone:"UTC"})):""} <span class="soluk">${\u00E7("(oyun g\xFCn\xFC UTC'ye g\xF6re biter)")}\
 </span></p>
-        <section class="kart"><div class="yigin" id="gorev-liste">${(g.missions??[]).map(m=>`<div class="gorev-satir ${m.claimed_at?"alindi":m.done?"bitti":""}${!m.claimed_at&&(m.done||Rehber.GOREV_YER[m.
-key])?" dokunulur":""}" data-gorev="${esc(m.key)}">
+        <section class="kart"><div class="yigin" id="gorev-liste">${(g.missions??[]).map(m=>`<div data-ustunde-yer class="gorev-satir ${m.claimed_at?"alindi":m.done?"bitti":""}${!m.claimed_at&&(m.done||
+Rehber.GOREV_YER[m.key])?" dokunulur":""}" data-gorev="${esc(m.key)}">
             <span class="ozet-ikon" style="background:var(--orman-acik);color:var(--orman)">${ikon(m.claimed_at?"badge-check":m.done?"check":"list-checks")}</span>
-            <span><b>${esc(\u00E7v(m.title))}</b><span class="kucuk">${esc(\u00E7v(m.how))}</span>
+            <span><b>${esc(\u00E7v(m.title))}</b><span class="kucuk" data-az="ust">${esc(\u00E7v(m.how))}</span>
               <span class="cubuk" style="margin-top:6px"><i style="display:block;height:100%;width:${Math.round(Math.min(1,Number(m.progress)/Math.max(1,Number(m.target)))*100)}%;background:var(--alti\
 n)"></i></span>
               <span class="kucuk">${\u00E7("{p}/{t}",{p:Number(m.progress),t:Number(m.target)})}${m.role!=="general"?" \xB7 "+esc(Rehber.ROL[m.role]?.ad??m.role):""}</span></span>
@@ -27,4 +27,4 @@ day&&r.missions.claimed_today>=g.claimed_today?(sira++,g=r.missions):await yukle
 if(e.kod!=="MISSION_CLAIMED"&&e.kod!=="23505"){tost(hataMetni(e),"circle-alert");return}try{await yukle()}catch(hata){tost(hataMetni(hata),"circle-alert");return}if(gun!==g.day||!g.missions.some(m=>m.
 key===key&&m.claimed_at)){tost(hataMetni(e),"circle-alert");return}tost(\u00E7("Bu g\xF6revin \xF6d\xFCl\xFC zaten al\u0131nd\u0131."),"badge-check")}finally{aliniyor.delete(key),ciz()}typeof Hamle=="\
 object"&&Hamle.islemSonrasi(key),Durum.askerlik().catch(()=>{})}}};ciz();const b1=Durum.dinle("olay",({olay})=>{(olay==="mission.claimed"||olay==="progress.level_up")&&yukle().then(ciz).catch(()=>{})});
-return()=>b1()}}),Parcalar.tamam("ek_98zc_rehber","2026-12-26-3bea499b-3898e3c7");
+return()=>b1()}}),Parcalar.tamam("ek_98zc_rehber","2026-12-26-26c9ffb6-fe2fc7f8");
