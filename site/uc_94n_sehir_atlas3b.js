@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-7efac5fb-c0f4702e (uc_94n_sehir_atlas3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (uc_94n_sehir_atlas3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirAtlasKur(THREE,sahne){const sayfalar=new Set,yuvalar=new Map,kopyalar=new Map,sahip=new WeakMap;let kare=0;function sayfa(renkli,boy){const c=document.createElement("canvas");c.width=c.height=
 boy;const ctx=c.getContext("2d"),doku=new THREE.CanvasTexture(c);doku.flipY=!1,doku.anisotropy=4,doku.colorSpace=renkli?THREE.SRGBColorSpace:THREE.NoColorSpace;const bos=[{x:0,y:0,n:boy===1536?1024:boy}];
 if(boy===1536){for(const y of[0,512,1024])bos.push({x:1024,y,n:512});for(const x of[0,512])bos.push({x,y:1024,n:512})}const s={ctx,doku,renkli,boy,bos,dolu:0};return sayfalar.add(s),s}function al(t){if(yuvalar.
@@ -31,7 +31,8 @@ geometry instanceof THREE.IcosahedronGeometry||o.geometry instanceof THREE.ConeG
 !m.alphaTest&&!m.alphaHash&&m.side===THREE.FrontSide&&(m.isMeshStandardMaterial&&(o.geometry.attributes.kil||m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile)||m.isMeshBasicMaterial&&!m.transparent&&
 m.vertexColors&&m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile)){duzYaz(o,m);continue}if(!m?.isMeshStandardMaterial||m.transparent)continue;let p=kopyalar.get(m);if(p&&p.kaynak!==m.map&&
 (kaldir(m,p),p=null),!p){const hazir=m.map?.isCanvasTexture&&!m.map.flipY&&m.side===THREE.DoubleSide,tuval=!!m.map?.isCanvasTexture&&o.isInstancedMesh&&!!o.instanceColor&&!m.vertexColors&&!m.emissiveMap&&
-m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile;if(!hazir&&!tuval&&!uygun(m.map)){o.material=m;continue}p=kopyala(m,tuval)}p.son=kare,o.material=p.k}for(const[m,p]of kopyalar)p.son!==kare&&
-kaldir(m,p);for(const havuz of[duz,ornek])for(const[m,p]of havuz)p.son!==kare&&(p.k.dispose(),havuz.delete(m))}function hazirla(fn){return(...args)=>{for(const[o,m]of geri)o.material=m;geri.clear(),fn(
-...args),yaz()}}sahne.hazirla=hazirla(sahne.hazirla),sahne.onBeforeRender=hazirla(sahne.onBeforeRender);const birakProgram=sahne.programlariBirak;sahne.programlariBirak=()=>{birakProgram();for(const p of kopyalar.
-values())p.k.dispose();for(const p of duz.values())p.k.dispose();for(const p of ornek.values())p.k.dispose();beyaz.dispose()}}Parcalar.tamam("uc_94n_sehir_atlas3b","2026-12-25-7efac5fb-c0f4702e");
+m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile;if(!hazir&&!tuval&&!uygun(m.map)){o.material=m;continue}p=kopyala(m,tuval)}p.son=kare,p.k.alphaToCoverage=m.alphaToCoverage,o.material=p.k}
+for(const[m,p]of kopyalar)p.son!==kare&&kaldir(m,p);for(const havuz of[duz,ornek])for(const[m,p]of havuz)p.son!==kare&&(p.k.dispose(),havuz.delete(m))}function hazirla(fn){return(...args)=>{for(const[
+o,m]of geri)o.material=m;geri.clear(),fn(...args),yaz()}}sahne.hazirla=hazirla(sahne.hazirla),sahne.onBeforeRender=hazirla(sahne.onBeforeRender);const birakProgram=sahne.programlariBirak;sahne.programlariBirak=
+()=>{birakProgram();for(const p of kopyalar.values())p.k.dispose();for(const p of duz.values())p.k.dispose();for(const p of ornek.values())p.k.dispose();beyaz.dispose()}}Parcalar.tamam("uc_94n_sehir_a\
+tlas3b","2026-12-26-60b9fbe5-33e72a23");

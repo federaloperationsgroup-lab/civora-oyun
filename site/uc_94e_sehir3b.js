@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-7efac5fb-c0f4702e (uc_94e_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (uc_94e_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirYuru3bKur(THREE,modeller,yenile){const grup=new THREE.Group;grup.name="yurunen_sehir";const kendi={geo:new Set,mat:new Set,doku:new Set},M=(renk,ek={})=>{const m=new THREE.MeshStandardMaterial(
 {color:renk,roughness:.9,...ek});return kendi.mat.add(m),m},G=g=>(kendi.geo.add(g),g);let plan=null,katman=null,ANA_UZAK=60,ORTA_UZAK=110,GORUS=240;const UFUK_UZAK=155,VITRIN_SAYI=40,VITRIN_UZAK=70,VITRINLI=/dukkan|kahve|is_hani|kulup|pansiyon/,
 _m=new THREE.Matrix4,_q=new THREE.Quaternion,_v=new THREE.Vector3,_s=new THREE.Vector3,_y=new THREE.Vector3(0,1,0),_c=new THREE.Color,SIFIR=new THREE.Matrix4().makeScale(0,0,0),SEHIR_TONLAR=["#FFFFFF",
@@ -65,10 +65,10 @@ yon),fz=Math.cos(e.yon),tx=e.x+fx*(e.gz/2-.8),tz=e.z+fz*(e.gz/2-.8);kazik.setMat
 const E=katman?.evler;if(!E)return null;const{origin:a,direction:v}=isin.ray;let i=Math.floor(a.x/24),j=Math.floor(a.z/24);const adim=u=>u===0?1/0:Math.abs(24/u),ilk=(k,x,u)=>u===0?1/0:((k+(u>0?1:0))*
 24-x)/u;let tx=ilk(i,a.x,v.x),tz=ilk(j,a.z,v.z),en=Math.min(isin.far,v.y<0?-a.y/v.y:640,640),vur=null;for(let t=0;t<en;){for(const e of E.kovalar.get(i+64*j)??[]){if(yerel.copy(isin.ray).applyMatrix4(
 e.ters),!yerel.intersectBox(e.kutu,temas))continue;const u=yerel.origin.distanceTo(temas);u>=isin.near&&u<en&&(en=u,vur=e)}tx<tz?(t=tx,i+=Math.sign(v.x),tx+=adim(v.x)):(t=tz,j+=Math.sign(v.z),tz+=adim(
-v.z))}return vur&&{tur:vur.tur,id:vur.id,bina:vur.bina,distance:en}}const EK={ana:"",uzak:"_uzak",cokuzak:"_cokuzak",ufuk:"_cokuzak"},YEDEK={ana:["uzak","cokuzak"],uzak:["cokuzak","ana"],cokuzak:["uza\
-k","ana"],ufuk:["cokuzak","uzak","ana"]};function katmanAl(k,surum,yukle=!0){if(k[surum])return k[surum];const ad=k.model+EK[surum],model=yukle?modeller.al(ad,()=>{plan&&(katman.son=null,yenile())}):modeller.
-hazir(ad);return model?(k[surum]=ornekModel(model,k.yerler.reduce((n,b)=>n+Math.min(3,b.yuzler.length),0),surum==="ana",ad,surum==="ufuk"?17:0),k[surum]):null}function katmanSec(k,surum){const sira=[surum,
-...YEDEK[surum]],istenen=sira.find(x=>modeller.var(k.model+EK[x]));return istenen?katmanAl(k,istenen)??sira.filter(x=>x!==istenen).map(x=>katmanAl(k,x,!1)).find(Boolean)??null:null}function guncelle(kamera,kus=!1,zorla=!1,uzak=!1){
+v.z))}return vur&&{tur:vur.tur,id:vur.id,bina:vur.bina,distance:en,yer:vur}}const EK={ana:"",uzak:"_uzak",cokuzak:"_cokuzak",ufuk:"_cokuzak"},YEDEK={ana:["uzak","cokuzak"],uzak:["cokuzak","ana"],cokuzak:[
+"uzak","ana"],ufuk:["cokuzak","uzak","ana"]};function katmanAl(k,surum,yukle=!0){if(k[surum])return k[surum];const ad=k.model+EK[surum],model=yukle?modeller.al(ad,()=>{plan&&(katman.son=null,yenile())}):
+modeller.hazir(ad);return model?(k[surum]=ornekModel(model,k.yerler.reduce((n,b)=>n+Math.min(3,b.yuzler.length),0),surum==="ana",ad,surum==="ufuk"?17:0),k[surum]):null}function katmanSec(k,surum){const sira=[
+surum,...YEDEK[surum]],istenen=sira.find(x=>modeller.var(k.model+EK[x]));return istenen?katmanAl(k,istenen)??sira.filter(x=>x!==istenen).map(x=>katmanAl(k,x,!1)).find(Boolean)??null:null}function guncelle(kamera,kus=!1,zorla=!1,uzak=!1){
 if(!plan||!katman)return!1;const K=katman,kam=kamera.isCamera?kamera.position:kamera;let ileri=null;kamera.isCamera&&(kamera.updateMatrixWorld(),kamera.getWorldDirection(_ileri),ileri=[_ileri.x,_ileri.
 y,_ileri.z]);const dondu=!!ileri&&(!K.sonIleri||ileri[0]*K.sonIleri[0]+ileri[1]*K.sonIleri[1]+ileri[2]*K.sonIleri[2]<DONUS_COS),engel=K.esya.engel(kam,kus?null:ileri);if(!zorla&&!dondu&&!engel&&K.son&&
 K.sonMod===kus&&K.sonUzak===uzak&&Math.abs((kamera.fov??0)-K.sonFov)<2&&Math.hypot(kam.x-K.son.x,kam.z-K.son.z)<5&&Math.abs(kam.y-K.son.y)<5)return!1;K.son={x:kam.x,y:kam.y,z:kam.z},K.sonMod=kus,K.sonUzak=
@@ -103,4 +103,4 @@ o.dispose(),grup.remove(o);for(const g of kendi.geo)g.dispose();for(const m of k
 {},plan=null,katman=null}return{grup,kur,guncelle,gece,birak,evVur,trafik,bakisYuksekligi,get plan(){return plan},get kesilen(){return katman?.kesilen??0},trafikYerlestir(x,z,geri,tur=null){const D=katman?.
 trafikD;if(!D)return null;const i=D.araclar.findIndex(a=>tur?a.tur===tur:a.tur!=="otobus");return i>=0?sehirTrafikYerlestir(D,i,x,z,geri):null},get trafikDurum(){const D=katman?.trafikD;return D?{...katman.
 trafik.sayi,modeller:katman.trafik.modeller,yeniden:D.yeniden,hareketsiz:D.hareketsiz,araclar:D.araclar}:null},get evYerleri(){return katman?.evler?.liste??[]},get kapilar(){return katman?.evler?.kapilar}}}
-Parcalar.tamam("uc_94e_sehir3b","2026-12-25-7efac5fb-c0f4702e");
+Parcalar.tamam("uc_94e_sehir3b","2026-12-26-60b9fbe5-33e72a23");

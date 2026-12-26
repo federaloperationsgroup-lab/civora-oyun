@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-7efac5fb-c0f4702e (ek_42_harita.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (ek_42_harita.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("dunya/harita",{async ac(kap){const[veriTam]=await Promise.all([haritaVerisi(),Durum.ozet(),Durum.kurallar()]),istekBolge=typeof haritaIstekAl=="function"?haritaIstekAl():null;istekBolge&&
 DUNYA.bolgeler?.[istekBolge]&&haritaAcilan.add(DUNYA.bolgeler[istekBolge].ulke);let harita=await Durum.harita(!0);Devletler.haritaya(veriTam);let yolDurum=await Sunucu.cagir("travel_status").catch(()=>null),
 isb=await Sunucu.cagir("coop_map").catch(()=>null),trafik=await Sunucu.cagir("world_pulse").catch(()=>null);const filmIstek=HaritaFilm.bekleyen;HaritaFilm.bekleyen=null;let filmVeri=filmIstek?.veri??null;
@@ -283,9 +283,9 @@ disconnect(),mod="3b",sahneEl.dataset.mod="3b",yuk.classList.add("bitti"),ipucuY
 amad\u0131; hafif g\xF6r\xFCn\xFCm g\xF6steriliyor."),"layers")}}if(kapandi)return;harita3bOrnek&&Uc.cizici?.birak(harita3bOrnek);const tuval=Uc.cizici?.renderer?.domElement;tuval?.parentElement===sahneEl&&
 tuval.remove(),$("#harita-etiketler",kap).replaceChildren(),mod="2b",sahneEl.dataset.mod="2b",iki.hidden=!1,g2??=baslangic2b(),ciz2b(),gozlem2b??=new ResizeObserver(()=>gorunumUygula()),gozlem2b.observe(
 iki),yuk.classList.add("bitti"),ipucuYaz()}function ipucuYaz(){$("#harita-ipucu",kap).innerHTML=kip==="kaynak"?`${ikon("wheat")}${\u00E7("Kaynak g\xF6r\xFCn\xFCm\xFC: renk b\xF6lgenin kayna\u011F\u0131 (tah\u0131l, cevher, lif); k\
-oyu renk zengin, soluk renk orta ve fakir b\xF6lge. Ayr\u0131nt\u0131 i\xE7in b\xF6lgeye t\u0131kla.")}`:mod==="3b"?`${ikon("mouse-pointer-click")}${\u00E7("S\xFCr\xFCkle: kayd\u0131r \xB7 Sa\u011F t\u0131k: d\xF6nd\xFCr \xB7 Tekerle\
-k: yak\u0131nla\u015F \xB7 B\xF6lgeye iki kez t\u0131kla: yak\u0131ndan bak \xB7 Gece ve g\xFCnd\xFCz ger\xE7ek saate g\xF6re")}`:`${ikon("mouse-pointer-click")}${\u00E7("Hafif g\xF6r\xFCn\xFCm \xB7 S\xFCr\xFCkle: kayd\
-\u0131r \xB7 Tekerlek ya da iki parmak: yak\u0131nla\u015F")}`;const b=$("#harita-mod",kap);b.setAttribute("aria-label",mod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")),
+oyu renk zengin, soluk renk orta ve fakir b\xF6lge. Ayr\u0131nt\u0131 i\xE7in b\xF6lgeye dokun.")}`:mod==="3b"?`${ikon("mouse-pointer-click")}${\u00E7("S\xFCr\xFCkle: kayd\u0131r \xB7 Sa\u011F t\u0131k: d\xF6nd\xFCr \xB7 Tekerlek: ya\
+k\u0131nla\u015F \xB7 B\xF6lgeye iki kez t\u0131kla: yak\u0131ndan bak \xB7 Gece ve g\xFCnd\xFCz ger\xE7ek saate g\xF6re")}`:`${ikon("mouse-pointer-click")}${\u00E7("Hafif g\xF6r\xFCn\xFCm \xB7 S\xFCr\xFCkle: kayd\u0131r \xB7 \
+Tekerlek ya da iki parmak: yak\u0131nla\u015F")}`;const b=$("#harita-mod",kap);b.setAttribute("aria-label",mod==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7("3B g\xF6r\xFCn\xFCme ge\xE7")),
 b.title=b.getAttribute("aria-label")}let filmSaat=null;const FILM_HIZ=[1,2,4];function filmCiz(zorla=!1){if(!film)return;const an=film.o.an(film.sn),degisti=zorla||an.anahtar!==film.an?.anahtar;film.an=
 an,bantYaz(),degisti&&(mod==="3b"?harita3bOrnek?.durumYaz(durumNesnesi()):mod==="2b"&&ciz2b())}function bantYaz(){const el=$("#film-bant",kap);if(!el||!film?.an)return;const a=film.an,bitti=film.sn>=film.
 o.uzunluk,tarih=new Date(a.t).toLocaleDateString(DIL.yerel,{day:"numeric",month:"long"});$("#film-tarih",el).textContent=`${\u00E7("{h}. hafta",{h:String(a.hafta)})} \xB7 ${tarih}`;const cubuk=$("#fil\
@@ -352,4 +352,4 @@ yenile()},olay==="coop.line_progress"?4e3:300))}),zamanlayici=setInterval(()=>{d
 "")){el.dataset.yolArac=kendi?.tur??"",$(".arac2b-govde",el)?.setAttribute("style",kendi?`fill:${aracRengi(kendi.renk)}`:"");const ik=$(".arac2b-ikon",el);ik&&(ik.setAttribute("style",kendi?`fill:${aracKarsit(
 kendi.renk)};stroke:${aracKarsit(kendi.renk)}`:""),ik.innerHTML=aracMini2b(kendi?.tur??""))}gorunumUygula()},5e3),trafikSaat=setInterval(()=>{mod!=="2b"||!trafik2b.length||document.hidden||(trafik2bYerlestir(),
 gorunumUygula())},1500);return()=>{kapandi=!0,clearInterval(zamanlayici),clearInterval(aracSaat),clearInterval(trafikSaat),clearInterval(filmSaat),birakGorunum(),b1(),b2(),b3(),b4(),b5(),clearTimeout(
-hatSaat),YerRehberi.birak(yr),gozlem2b?.disconnect(),harita3bOrnek&&Uc.cizici?.birak(harita3bOrnek)}}}),Parcalar.tamam("ek_42_harita","2026-12-25-7efac5fb-c0f4702e");
+hatSaat),YerRehberi.birak(yr),gozlem2b?.disconnect(),harita3bOrnek&&Uc.cizici?.birak(harita3bOrnek)}}}),Parcalar.tamam("ek_42_harita","2026-12-26-60b9fbe5-33e72a23");

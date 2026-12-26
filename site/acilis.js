@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-7efac5fb-c0f4702e (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (acilis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const IKON={accessibility:'<path d="M13.76 17.5a5 5 0 0 0-6.88-6" /> <path d="M18 19v-5.78a1 1 0 0 0-1.196-.98L13 13" /> <path d="M4.24 14.5a5 5 0 0 0 6.88 6" /> <path d="m5 8 2.527-2.527a1 1 0 0 1 1.\
 091-.215l4.802 2a.5.5 0 0 1 .215.753L11.14 11.5" /> <circle cx="16" cy="4" r="1" fill="currentColor" />',activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25\
 .25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />',"align-end-horizontal":'<rect width="6" height="16" x="4" y="2" rx="2" /> <rect width="6" height="9" x="14" y="9" rx="2" /> <path d="M22 22H2" />',anchor:'\
@@ -147,282 +147,285 @@ v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path 
 828 0L6 21" />',inbox:'<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />',
 info:'<circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" />',"key-round":'<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 \
 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />',"keyboard-music":'<rect width="20" height="16" x="2" y="4"\
- rx="2" /> <path d="M6 8h4" /> <path d="M14 8h.01" /> <path d="M18 8h.01" /> <path d="M2 12h20" /> <path d="M6 12v4" /> <path d="M10 12v4" /> <path d="M14 12v4" /> <path d="M18 12v4" />',lamp:'<path d\
-="M12 12v6" /> <path d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z" /> <path d="M8 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 \
-0 0 1-1-1z" />',"land-plot":'<path d="m12 8 6-3-6-3v10" /> <path d="m8 11.99-5.5 3.14a1 1 0 0 0 0 1.74l8.5 4.86a2 2 0 0 0 2 0l8.5-4.86a1 1 0 0 0 0-1.74L16 12" /> <path d="m6.49 12.85 11.02 6.3" /> <pa\
-th d="M17.51 12.85 6.5 19.15" />',landmark:'<path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M1\
-8 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" />',languages:'<path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14\
- 18h6" />',layers:'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8\
-.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />',"layout-grid":'<rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" heig\
-ht="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" />',leaf:'<path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1\
- 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /> <path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" />',library:'<path d="m16 6 4 14" /> <path d="M12 6v14" /> <path \
-d="M8 8v12" /> <path d="M4 4v16" />',lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4\
-" />',"list-checks":'<path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" />',"list-ordered":'<path d="M11 5h10" /> <path d="M11 12h10" />\
- <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" />',"loader-circle":'<path d="M21 12a9 9 0 1 1-6.219-8.56" />',"loc\
-ate-fixed":'<line x1="2" x2="5" y1="12" y2="12" /> <line x1="19" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="5" /> <line x1="12" x2="12" y1="19" y2="22" /> <circle cx="12" cy="12" r="7\
-" /> <circle cx="12" cy="12" r="3" />',"lock-open":'<rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" />',lock:'<rect width="18" height="11" x="3" y="11" rx=\
-"2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" />',"log-in":'<path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />',"log-out":'<path d="m16 17 5-5-\
-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />',"mail-open":'<path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 \
-2.4 0l8 6Z" /> <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" />',"map-pin-house":'<path d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z\
-" /> <path d="M18 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 .601.2" /> <path d="M18 22v-3" /> <circle cx="10" cy="10" r="3" />',"map-pin":'<path d="M20 10c0 4.993-5.539 10.193-7.39\
-9 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" />',"maximize-2":'<path d="M15 3h6v6" /> <path d="m21 3-7 7" /> <path d="m3 21 7-7" /> <path d="M\
-9 21H3v-6" />',medal:'<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /> <path d="M11 12 5.12 2.2" /> <path d="m13 12 5.88-9\
-.8" /> <path d="M8 7h8" /> <circle cx="12" cy="17" r="5" /> <path d="M12 18v-2h-.5" />',megaphone:'<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-\
-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" />',"message-circle":'<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0\
- 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />',"message-square-text":'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2\
--2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" />',"mic-vocal":'<path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12" /> <path d\
-="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5" /> <circle cx="16" cy="7" r="5" />',mic:'<path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" />\
- <rect x="9" y="2" width="6" height="13" rx="3" />',minus:'<path d="M5 12h14" />',"moon-star":'<path d="M18 5h4" /> <path d="M20 3v4" /> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.\
-402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />',moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />',motorbike:'\
-<path d="m18 14-1-3" /> <path d="m3 9 6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81" /> <path d="M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0 17 5" /> <circle cx="19" cy="17" r="3" /> <c\
-ircle cx="5" cy="17" r="3" />',mountain:'<path d="m8 3 4 8 5-5 5 15H2L8 3z" />',"mouse-pointer-click":'<path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8\
- 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />',"move-horizontal":'<path d="m18 8 4 4-4 4" /> <path\
- d="M2 12h20" /> <path d="m6 8-4 4 4 4" />',move:'<path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" />',
-"music-2":'<path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" /> <circle cx="9" cy="18" r="4" />',"music-4":'<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <path d="M21 6 9 9.5" /> <ci\
-rcle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" />',navigation:'<polygon points="3 11 22 2 13 21 11 13 3 11" />',network:'<rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="1\
-6" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" />',newspaper:'<path d="M15 18h-5" /> <path\
- d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" />',"notebook-pen":'<path d="M1\
-3.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5\
-.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />',package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 \
-0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" />',palette:'<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-\
-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="1\
-2.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />',"party-popper":'<path d="M5.8 11.3 2 22l10.7-3.79" /> <path d="M4 3h.01" /> <path d="M22 8h.01" /> <path d="\
-M15 2h.01" /> <path d="M22 20h.01" /> <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" /> <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.\
-11.7-.72 1.22-1.43 1.22H17" /> <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" /> <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3\
-.07.07 5 2Z" />',pause:'<rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" />',"paw-print":'<circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" \
-/> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />',pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.84\
-2 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />',percent:'<line x1="19" x2="5" y1="5" y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /\
-> <circle cx="17.5" cy="17.5" r="2.5" />',"person-standing":'<circle cx="12" cy="5" r="1" /> <path d="m9 20 3-6 3 6" /> <path d="m6 8 6 2 6-2" /> <path d="M12 10v4" />',piano:'<path d="M10 13v4" /> <p\
-ath d="M14 13v4" /> <path d="M18 13v4" /> <path d="M2 13h20" /> <path d="M22 11.5A3.5 3.5 0 0018.5 8a3.52 3.52 0 01-3.173-2A7 7 0 002 9v10a2 2 0 002 2h16a2 2 0 002-2z" /> <path d="M6 13v4" />',pickaxe:'\
-<path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999" /> <path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024" /> <path d="M16.001 11.999a19.9 1\
-9.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069" /> <path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.7\
-04 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z" />',pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" />',play:'<path d="M5 5a2 2 0 0 1 3.008-1.72\
-8l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />',plus:'<path d="M5 12h14" /> <path d="M12 5v14" />',presentation:'<path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" \
-/> <path d="m7 21 5-5 5 5" />',radio:'<path d="M16.247 7.761a6 6 0 0 1 0 8.478" /> <path d="M19.075 4.933a10 10 0 0 1 0 14.134" /> <path d="M4.925 19.067a10 10 0 0 1 0-14.134" /> <path d="M7.753 16.23\
-9a6 6 0 0 1 0-8.478" /> <circle cx="12" cy="12" r="2" />',"receipt-text":'<path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3\
- 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2\
-l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />',receipt:'\
-<path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1\
-.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933\
--.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />',"repeat-2":'<path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6"\
- /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" />',rewind:'<path d="M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z" /> <path d="M22 6a2 2 0 0 0-3.414-1.414\
-l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z" />',ribbon:'<path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" /> <path d="m12 18 2.57-3.5" /> <path d="M6.243 9.016a7 7 0 0 1 \
-11.507-.009" /> <path d="M9.35 14.53 12 11.22" /> <path d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.\
-384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />',rocket:'<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71\
--.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 \
-.05" />',"rotate-3d":'<path d="m15.194 13.707 3.814 1.86-1.86 3.814" /> <path d="M16.47214 7.52786 A 5 10 0 1 0 13 21.79796" /> <path d="M21.79796 11 A 10 5 0 1 0 19 15.57071" />',"rotate-ccw":'<path \
-d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" />',"rotate-cw":'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" />',route:'<circle cx="\
-6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" />',sailboat:'<path d="M10 2v15" /> <path d="M7 22a4 4 0 0 1-4-4 1 1 0 0 1 1-1h16a1 1\
- 0 0 1 1 1 4 4 0 0 1-4 4z" /> <path d="M9.159 2.46a1 1 0 0 1 1.521-.193l9.977 8.98A1 1 0 0 1 20 13H4a1 1 0 0 1-.824-1.567z" />',save:'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0\
- 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" />',scale:'<path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0z\
-V7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" />',school:'<path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M18 4.933V21" /> <pat\
-h d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6" /> <path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11" /> <path d="M6 4.933V21" /> <circle cx="12" c\
-y="9" r="2" />',scissors:'<circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" />',"scroll-text":'<path\
- d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />',send:'\
-<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" />',settings:'<path d=\
-"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34\
- 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" />',"share-2":'<circle cx="18" cy="5"\
- r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />',"shield-check":'<path\
- d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" />',"\
-shield-half":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M\
-12 22V2" />',"shield-x":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />\
- <path d="m14.5 9.5-5 5" /> <path d="m9.5 9.5 5 5" />',shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C1\
-4.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />',ship:'<path d="M12 2v2" /> <path d="M12 9.189V13" /> <path d="M19 12V6a2 2 0 00-2-2H7a2 2 0 00-2 2v6" /> <path d="M19.38 19A11.6 11.6 0 0021 13l-8.188-3.639a2 2\
- 0 00-1.624 0L3 13.001a11.6 11.6 0 002.81 7.76" /> <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />',shirt:'<path d="M20.38 3.46 16 2\
-a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />',"shopping-bag":'<path d="M16 10a4\
- 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />',shuffle:'\
-<path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 \
-0 1-3.3-1.8l-.359-.45" />',signpost:'<path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 \
-1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" />',siren:'<path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0\
- 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path d="M12 12v6" />',"skip-back":'<path d="M17.971 4.285A2\
- 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M3 20V4" />',"skip-forward":'<path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9\
-.997-5.998a2 2 0 0 0 .003-3.432z" />',"sliders-horizontal":'<path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d=\
-"M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" />',snowflake:'<path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /\
-> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.\
-5-3" /> <path d="m7 3 3 6h4" />',sofa:'<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2\
- 2 0 0 0-4 0z" /> <path d="M4 18v2" /> <path d="M20 18v2" /> <path d="M12 4v9" />',soup:'<path d="M11.248 3c.273.1.808.53.747 1.36-.05.83-.938 1.2-.989 2.02-.06.78.333 1.24.727 1.62" /> <path d="M16.2\
-52 3c.268.1.794.53.745 1.36-.06.83-.923 1.2-.993 2.02-.05.78.338 1.24.725 1.62" /> <path d="M19.5 12 22 6" /> <path d="M4 12a1 1 0 00-.99 1.133A9 9 0 0012 21a9 9 0 008.99-7.867A1 1 0 0020 12z" /> <pat\
-h d="M6.252 3c.268.1.794.53.745 1.36-.06.83-.923 1.2-.993 2.02-.05.78.338 1.24.735 1.62" /> <path d="M7 21h10" />',sparkles:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l\
-5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />\
- <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" />',spool:'<path d="M17 13.44 4.442 17.082A2 2 0 0 0 4.982 21H19a2 2 0 0 0 .558-3.921l-1.115-.32A2 2 0 0 1 17 14.837V7.66" /> <\
-path d="m7 10.56 12.558-3.642A2 2 0 0 0 19.018 3H5a2 2 0 0 0-.558 3.921l1.115.32A2 2 0 0 1 7 9.163v7.178" />',sprout:'<path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4\
- 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" />',square:'<rect width="18" height="18" x="3" y="3" rx="2" />',star:'<path d="M11.525 2.295a.53.53 0 \
-0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 \
-21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />',"step-back":'<path d="M13.971 4.285A2 2 0 0 1 17 6v12\
-a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M21 20V4" />',"step-forward":'<path d="M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />\
- <path d="M3 4v16" />',stethoscope:'<path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" \
-cy="10" r="2" />',sticker:'<path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /> <path d="\
-M8 13h.01" /> <path d="M16 13h.01" /> <path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1" />',store:'<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 \
-0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> \
-<path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />',sun:'<circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 \
-1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" />',sunset:'<path d="M12 10V2" /> <path d="m4.93 10.93 1.41 1.41" /> <path d\
-="M2 18h2" /> <path d="M20 18h2" /> <path d="m19.07 10.93-1.41 1.41" /> <path d="M22 22H2" /> <path d="m16 6-4 4-4-4" /> <path d="M16 18a4 4 0 0 0-8 0" />',"swatch-book":'<path d="M11 17a4 4 0 0 1-8 0\
-V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z" /> <path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7" /> <path d="M 7 17h.01" /> <path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L\
-9.9 19.8" />',swords:'<path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0\
- 01-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" />',"table-2":'<path d="M3 9h18" /> <path d="M9 3\
-v18" /> <rect x="3" y="3" width="18" height="18" rx="2" />',target:'<circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" />',tent:'<path d="M3.5 21 14 3" />\
- <path d="M20.5 21 10 3" /> <path d="M15.5 21 12 15l-3.5 6" /> <path d="M2 21h20" />',"thumbs-up":'<path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0\
- 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /> <path d="M7 10v12" />',"ticket-check":'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a\
-2 2 0 0 0-2 2Z" /> <path d="m9 12 2 2 4-4" />',ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="\
-M13 17v2" /> <path d="M13 11v2" />',timer:'<line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" />',"train-front":'<path d="M8 3.1V7a4 4 0 0 0 \
-8 0V3.1" /> <path d="m9 15-1-1" /> <path d="m15 15 1-1" /> <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /> <path d="m8 19-2 3" /> <path d="m16 19 2 3" />',trash:'<path d="M10 \
-11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />',"tree-palm":'<path d="M13 8c0-2.76-2.46-5\
--5.5-5S2 5.24 2 8h2l1-1 1 1h4" /> <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /> <path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.\
-95-1.96-5.27-1.8-7.42.35" /> <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" />',"tree-pine":'<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1\
- 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z" /> <path d="M12 22v-3" />',trees:'<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6\
-" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" />',"trending-down":'<path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-\
-5 5L2 7" />',"trending-up":'<path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" />',"triangle-alert":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d=\
-"M12 9v4" /> <path d="M12 17h.01" />',trophy:'<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 \
-7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />',truck:'<path d="M14\
- 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r=\
-"2" /> <circle cx="7" cy="18" r="2" />',tv:'<path d="m17 2-5 5-5-5" /> <rect width="20" height="15" x="2" y="7" rx="2" />',umbrella:'<path d="M12 13v7a2 2 0 0 0 4 0" /> <path d="M12 2v2" /> <path d="M\
-20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z" />',"undo-2":'<path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />',"user-round-\
-minus":'<path d="M2 21a8 8 0 0 1 13.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="M22 19h-6" />',"user-round-plus":'<path d="M2 21a8 8 0 0 1 13.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="\
-M19 16v6" /> <path d="M22 19h-6" />',"user-round":'<circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" />',"users-round":'<path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" />\
- <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />',video:'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /\
->',volleyball:'<path d="M11 7a16 16 20 0 1 10.98 4.362" /> <path d="M12 12a13 13 0 0 1-8.66 5" /> <path d="M16.83 13.634a16 16 0 0 1-9.267 7.328" /> <path d="M20.66 17A13 13 0 0 0 12 12a13 13 0 0 1 0-\
-10" /> <path d="M8.17 15.366a16 16 0 0 1-1.713-11.69" /> <circle cx="12" cy="12" r="10" />',"volume-1":'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6\
-a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" />',"volume-2":'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0\
- 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />',"volu\
-me-x":'<path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /> <path d="m16.5 14.5\
- 5-5" /> <path d="m16.5 9.5 5 5" />',vote:'<path d="m9 12 2 2 4-4" /> <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z" /> <path d="M22 19H2" />',wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0\
- 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />',"wand-sparkles":'<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.\
-72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d=\
-"M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" />',warehouse:'<path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /> <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3\
-.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /> <path d="M6 13h12" /> <path d="M6 17h12" />',waves:'<path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2\
- 5q2.5 2 5 0t5 0 5 0 5 0" />',weight:'<circle cx="12" cy="5" r="3" /> <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" />',wheat:'<path\
- d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0\
- 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l\
--1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11\
-l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />',whistle:'<path d="M10 6v4" /> <path d="M21 6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.675A7 7 0 1 1 9 6z" />',"wifi-off":'<path d="M\
-12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="\
-M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" />',wifi:'<path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 \
-1 7 0" />',wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />',wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0\
- 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />',x:'<path d="M18 6 6 18" /> <path d="m6 6 12 \
-12" />',zap:'<path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" />',"zoom-\
-in":'<circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" />',"zoom-out":'<circle cx="11" cy="11\
-" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="8" x2="14" y1="11" y2="11" />'},SES_DOSYALARI={efekt:{adim_tas_1:"ses/adim_tas_1.b1f98c9be048fc71.m4a",adim_tas_2:"ses/adim_tas_2.6a\
-68439c7d0e0458.m4a",adim_tas_3:"ses/adim_tas_3.4e0aa8362aefb2f8.m4a",alkis:"ses/alkis.72ff36b3d14ab176.m4a",anma:"ses/anma.40be3894ec4c25ec.m4a",arac_bin:"ses/arac_bin.06e5e74d87b95bfd.m4a",arac_in:"s\
-es/arac_in.4a30544e88f5ea4b.m4a",ayna_parilti:"ses/ayna_parilti.e00ecafc996d6277.m4a",basla:"ses/basla.454728ca0d3848c1.m4a",bildirim:"ses/bildirim.815ada292deafda1.m4a",cekic_iska:"ses/cekic_iska.d14\
-af2c9603ea0c7.m4a",cekic_iyi:"ses/cekic_iyi.6626ee176adb4d55.m4a",cekic_kusursuz:"ses/cekic_kusursuz.703544c7e7ccc2eb.m4a",cekic_seri:"ses/cekic_seri.f371f087a0fe90b2.m4a",deklansor:"ses/deklansor.791\
-f9111db5b0884.m4a",direk:"ses/direk.91a68d663dd9f65a.m4a",dokunus:"ses/dokunus.e08940d760b53633.m4a",duduk:"ses/duduk.c5a9104e309cc8d9.m4a",gol:"ses/gol.471b840a880ca3e3.m4a",gorev:"ses/gorev.bc2fcd6b\
-bebe3dd5.m4a",guc_zil:"ses/guc_zil.e41e2d353ac88714.m4a",hata:"ses/hata.86009c1fccc6b706.m4a",hedef_varis:"ses/hedef_varis.f73c5c064f721e5b.m4a",kaleci_kurtaris:"ses/kaleci_kurtaris.5b2f18b97a7e3156.m\
-4a",kapi_ac:"ses/kapi_ac.ab5eb8e4e1cc3835.m4a",kartopu_at:"ses/kartopu_at.8d8dbc82010502d9.m4a",kartopu_vur:"ses/kartopu_vur.55045c70a22fc720.m4a",kiyafet:"ses/kiyafet.8fd41a3899f8e985.m4a",korna:"ses\
-/korna.3d71b47729d51bbc.m4a",korna_motor:"ses/korna_motor.054a2ea235ad02da.m4a",kutlama:"ses/kutlama.b1a92d5159e4fb4e.m4a",mesaj:"ses/mesaj.3502c315fd67f100.m4a",meydan_cingirak:"ses/meydan_cingirak.b\
-7ae806ee0bb5fb5.m4a",meydan_kanat:"ses/meydan_kanat.1cdfb5a2a310f065.m4a",miting_alkis:"ses/miting_alkis.e59dcf84c186bcc4.m4a",miting_cosku:"ses/miting_cosku.dfef6a56a5e171fd.m4a",nota_iska:"ses/nota_\
-iska.a191202e91a34a2e.m4a",odul:"ses/odul.76ac36a0bc654e32.m4a",onay:"ses/onay.d22d0d5ef0d73a8f.m4a",oy:"ses/oy.32d553a7bd9fe653.m4a",para_gel:"ses/para_gel.bb4b612d6a4ee967.m4a",para_git:"ses/para_gi\
-t.c29ebf6000e1611e.m4a",pencere:"ses/pencere.4fa9f18e2835e602.m4a",rehber_balon:"ses/rehber_balon.35b39644642ecae9.m4a",savas_atis_1:"ses/savas_atis_1.37257fc0049648b9.m4a",savas_atis_2:"ses/savas_ati\
-s_2.4e9469e83207d025.m4a",savas_atis_3:"ses/savas_atis_3.9d9229aa14c7cd2a.m4a",savas_boru:"ses/savas_boru.b4b9ba8e1867176f.m4a",savas_final:"ses/savas_final.d1d24f780ddf6f75.m4a",savas_kalp:"ses/savas\
-_kalp.73a0af5accf7aa75.m4a",savas_patlama_1:"ses/savas_patlama_1.1309c69b09871082.m4a",savas_patlama_2:"ses/savas_patlama_2.cfb3fb4e7fdc68bb.m4a",seviye:"ses/seviye.57d8fa8da1d4fcb5.m4a",su_sicrama:"s\
-es/su_sicrama.106dc998fba57e0a.m4a",tamam:"ses/tamam.7dc2161462f80477.m4a",telefon_ac:"ses/telefon_ac.651c2c36f6f3f999.m4a",telefon_titresim:"ses/telefon_titresim.275c17786ac40733.m4a",tokmak_vur:"ses\
-/tokmak_vur.af5c8e1d0f7fff31.m4a",top_sekme:"ses/top_sekme.1289614f743b9905.m4a",top_vurus:"ses/top_vurus.f2868b3590e4ef68.m4a",uyari:"ses/uyari.4c4b88e6cdf8625d.m4a",vurus:"ses/vurus.e76e26300f5633b5\
-.m4a",yolculuk:"ses/yolculuk.43197b0f6fb403f9.m4a",zil:"ses/zil.6a3fa9c4263b94ce.m4a"},muzik:{sehir:"ses/sehir.27d023a369c42113.m4a",tema:"ses/tema.2820b3becb994404.m4a"},ortam:{atolye_ortam:"ses/atol\
-ye_ortam.b82428e8801fbb9c.m4a",kafe_ortam:"ses/kafe_ortam.ef58c8cf61d089fd.m4a",kulup_ortam:"ses/kulup_ortam.d9ccd6674e0e458f.m4a",meydan_fiskiye:"ses/meydan_fiskiye.a7e2f70dd8fd6133.m4a",meydan_gece:"\
-ses/meydan_gece.1ef1c9846f26b6f4.m4a",meydan_kalabalik:"ses/meydan_kalabalik.8e0b7f415aedc26c.m4a",meydan_ortam:"ses/meydan_ortam.f1eb778ab37d4425.m4a",meydan_trafik:"ses/meydan_trafik.3305d78b407455d\
-b.m4a",miting_ortam:"ses/miting_ortam.a439f41eec336268.m4a",savas_ortam:"ses/savas_ortam.37f07338ab529731.m4a"},kisa:{film_miting:"ses/film_miting.6b63f8d4351a4354.m4a",bando:"ses/kisa_bando.95ef2e329\
-dad81a0.m4a",ev:"ses/kisa_ev.66ecfffd0d79db0f.m4a",fonk:"ses/kisa_fonk.ddf2622bac78d0a5.m4a",pop:"ses/kisa_pop.90402bc4cdc35cd1.m4a"},calgi:{alt_bas:"ses/calgi_alt_bas.b71a25264692450c.m4a",bakir:"ses\
-/calgi_bakir.372578e27b2c1e3d.m4a",bas:"ses/calgi_bas.a737752eab96ae58.m4a",davul_canli:"ses/calgi_davul_canli.02e99ed7ec560f0f.m4a",davul_elektronik:"ses/calgi_davul_elektronik.61a82cb9ea70809f.m4a",
-davul_firca:"ses/calgi_davul_firca.6f85eeee5a32c17f.m4a",gitar_akustik:"ses/calgi_gitar_akustik.ea8dbe960205d0da.m4a",gitar_solo:"ses/calgi_gitar_solo.2c978d9b76a07afb.m4a",gitar_temiz:"ses/calgi_gita\
-r_temiz.04a888e2878934a9.m4a",guc_akoru:"ses/calgi_guc_akoru.ed9f74941a169b26.m4a",islik:"ses/calgi_islik.2218d1a66c324119.m4a",kontrbas:"ses/calgi_kontrbas.c9117ee0a04ff093.m4a",koro_o:"ses/calgi_kor\
-o_o.930186f9fbc99ca3.m4a",mizika:"ses/calgi_mizika.6404c73d160ac79e.m4a",on_ses:"ses/calgi_on_ses.3873c39e3656ba57.m4a",org:"ses/calgi_org.a523ed1c77ca409b.m4a",piyano:"ses/calgi_piyano.5cd4cab9ce867e\
-f4.m4a",saksafon:"ses/calgi_saksafon.fac9ec4f4892a51b.m4a",sentez:"ses/calgi_sentez.cce9b67b8775c65f.m4a",tinla:"ses/calgi_tinla.bb57d922d00693ce.m4a",tuslu:"ses/calgi_tuslu.7f4d733fd8c07064.m4a",vibrafon:"\
-ses/calgi_vibrafon.bdc0fe12dcaf8c89.m4a",vurmali:"ses/calgi_vurmali.a1701ad6a257924e.m4a",yayli:"ses/calgi_yayli.0d827c5b8d003992.m4a",yumusak:"ses/calgi_yumusak.65a154e8dafb26bc.m4a"}},TANITIM_DOSYALARI={
-video:"tanitim/tanitim.7d5ee18e8ed023f3.mp4",poster:"tanitim/tanitim.4932ace0d03d4e3c.jpg",sure_ms:20917},DIL_LISTESI={tr:{ad:"T\xFCrk\xE7e",yerel:"tr-TR"},en:{ad:"English",yerel:"en-US"},es:{ad:"Espa\
-\xF1ol",yerel:"es-419"},pt:{ad:"Portugu\xEAs",yerel:"pt-BR"},de:{ad:"Deutsch",yerel:"de-DE"},fr:{ad:"Fran\xE7ais",yerel:"fr-FR"},it:{ad:"Italiano",yerel:"it-IT"},nl:{ad:"Nederlands",yerel:"nl-NL"},pl:{
-ad:"Polski",yerel:"pl-PL"},ro:{ad:"Rom\xE2n\u0103",yerel:"ro-RO"},hu:{ad:"Magyar",yerel:"hu-HU"},cs:{ad:"\u010Ce\u0161tina",yerel:"cs-CZ"},hr:{ad:"Hrvatski",yerel:"hr-HR"},sr:{ad:"Srpski",yerel:"sr-La\
-tn-RS"},bg:{ad:"\u0411\u044A\u043B\u0433\u0430\u0440\u0441\u043A\u0438",yerel:"bg-BG",yazi:"kiril"},el:{ad:"\u0395\u03BB\u03BB\u03B7\u03BD\u03B9\u03BA\u03AC",yerel:"el-GR",yazi:"yunan"},ru:{ad:"\u0420\u0443\u0441\u0441\u043A\u0438\
-\u0439",yerel:"ru-RU",yazi:"kiril"},uk:{ad:"\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430",yerel:"uk-UA",yazi:"kiril"},sv:{ad:"Svenska",yerel:"sv-SE"},da:{ad:"Dansk",yerel:"da-DK"},no:{
-ad:"Norsk",yerel:"nb-NO"},fi:{ad:"Suomi",yerel:"fi-FI"},ar:{ad:"\u0627\u0644\u0639\u0631\u0628\u064A\u0629",yerel:"ar-u-nu-latn",sag:!0,yazi:"arap"},ja:{ad:"\u65E5\u672C\u8A9E",yerel:"ja-JP",yazi:"jap\
-on"},ko:{ad:"\uD55C\uAD6D\uC5B4",yerel:"ko-KR",yazi:"kore"}},DIL_YAKIN={nb:"no",nn:"no",bs:"hr",cnr:"sr",sh:"sr",me:"sr",mo:"ro",be:"ru",ca:"es",gl:"es",eu:"es"},DIL=(()=>{const DILLER=Object.keys(DIL_LISTESI),
-bilinen=x=>{const k=String(x??"").toLowerCase().split(/[-_]/)[0],y=Object.hasOwn(DIL_YAKIN,k)?DIL_YAKIN[k]:k;return DILLER.includes(y)?y:null};let secili=null;try{secili=localStorage.getItem("civora.d\
-il")}catch{}const cihaz=[...navigator.languages??[],navigator.language].filter(Boolean),kod=DILLER.includes(secili)?secili:cihaz.length?cihaz.map(bilinen).find(Boolean)??"en":"tr",{yerel,sag=!1}=DIL_LISTESI[kod];
-try{document.documentElement.lang=kod,document.documentElement.dir=sag?"rtl":"ltr"}catch{}const katalog=kod!=="tr"&&typeof DIL_KATALOG=="object"?DIL_KATALOG:{};kod!=="tr"&&typeof DIL_KATALOG!="object"&&
-console.warn("Dil katalo\u011Fu y\xFCklenmedi ("+kod+"); metinler T\xFCrk\xE7e");let ondalik=".";try{ondalik=new Intl.NumberFormat(yerel).formatToParts(1.5).find(x=>x.type==="decimal")?.value??"."}catch{}
-return{kod,yerel,sag,DILLER,katalog,ondalik,cogul:new Intl.PluralRules(yerel),secildi:DILLER.includes(secili),eposta:kod==="tr"?"tr":"en",sec:(tr,en)=>(kod==="tr"?tr:kod==="en"?en||tr:typeof katalog[tr]==
-"string"&&katalog[tr]||en||tr)??"",oku:metin=>{const s=String(metin??"").replace(/[^\d.,-]/g,"");return Number(ondalik===","?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,""))},ayarla(yeni){if(DILLER.
-includes(yeni)){try{localStorage.setItem("civora.dil",yeni)}catch{}yeni!==kod&&location.reload()}}}})();if(DIL.sag)for(const T of[globalThis.CanvasRenderingContext2D,globalThis.OffscreenCanvasRenderingContext2D])
-for(const ad of T?["fillText","strokeText","measureText"]:[]){const asil=T.prototype[ad];T.prototype[ad]=function(metin,...kalan){const arap=/[\u0600-\u06FF]/.test(metin);return this.direction!=="ltr"&&
-(this.direction="ltr"),arap&&this.letterSpacing&&this.letterSpacing!=="0px"&&(this.letterSpacing="0px"),asil.call(this,arap?"\u2067"+metin+"\u2069":metin,...kalan)}}function \u00E7(metin,d){let s=metin.
-includes("::")?metin.replace(/^[a-z_]+::/,""):metin;if(DIL.kod!=="tr"){const k=DIL.katalog[metin];if(typeof k=="string")s=k;else if(k&&typeof k=="object"){const n=typeof d?.n=="string"?DIL.oku(d.n):Number(
-d?.n??(typeof d?.kr=="string"?DIL.oku(d.kr):0));s=k[DIL.cogul.select(Number.isFinite(n)?n:0)]??k.other??metin}}return d?s.replace(/\{(\w+)\}/g,(m,a)=>a in d?typeof d[a]=="number"?d[a].toLocaleString(DIL.
-yerel):String(d[a]??""):m):s}const \u00E7v=(metin,d)=>metin==null?"":\u00E7(String(metin),d),veri=x=>x,listeYaz=l=>new Intl.ListFormat(DIL.yerel,{type:"conjunction"}).format(l.map(String));function dunyaAdlariniDileUydur(dunya){
-if(DIL.kod!=="tr"&&dunya)for(const grup of[dunya.ulkeler,dunya.bolgeler])for(const[id,x]of Object.entries(grup??{})){const ad=DIL.katalog["yer::"+id]??x.en;ad&&(x.ad=ad)}}const Parcalar=(()=>{const SURUM="\
-2026-12-25-7efac5fb-c0f4702e";let dunyaYolu=null,yeniSurum=null,sonDenetim=0,denetimSozu=null;const sozler=new Map;function surumBulundu(s){if(!(typeof s!="string"||!s||s===SURUM||s===yeniSurum)){yeniSurum=
-s;try{dispatchEvent(new CustomEvent("civora-surum",{detail:{surum:s}}))}catch{}}}function denetle({zorla=!1}={}){if(denetimSozu)return denetimSozu;if(!zorla&&Date.now()-sonDenetim<6e4)return Promise.resolve(
-yeniSurum);sonDenetim=Date.now();try{denetimSozu=fetch(`surum.json?t=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>(surumBulundu(j?.surum),yeniSurum),()=>yeniSurum).finally(()=>{
-denetimSozu=null})}catch{return denetimSozu=null,Promise.resolve(yeniSurum)}return denetimSozu}function kayit(ad){if(!sozler.has(ad)){let tamam2,ret;const soz=new Promise((r,j)=>{tamam2=r,ret=j});soz.
-catch(()=>{}),sozler.set(ad,{soz,tamam:tamam2,ret,bitti:!1,hata:!1,yukleniyor:!1})}return sozler.get(ad)}function tamam(ad,surum){const k=kayit(ad);k.hata||(surum&&surumBulundu(surum),k.bitti=!0,k.yukleniyor=
-!1,k.tamam())}function yuklenemedi(ad,beklenen=kayit(ad)){sozler.get(ad)!==beklenen||beklenen.bitti||beklenen.hata||(beklenen.hata=!0,beklenen.yukleniyor=!1,beklenen.ret(new Error("PARCA_YUKLENEMEDI:"+
-ad)),denetle({zorla:!0}))}function ekle(ad,k){if(sozler.get(ad)!==k||k.bitti||k.hata)return;let s=document.querySelector(`script[data-parca="${ad}"]`);s?.dataset.parcaDurum==="hata"&&(s.remove(),s=null);
-const yeni=!s;s??=document.createElement("script"),s.dataset.parca=ad,s.addEventListener("error",()=>{s.dataset.parcaDurum="hata",yuklenemedi(ad,k)}),s.addEventListener("load",()=>{ad==="dil"?tamam(ad):
-ad!=="uc"&&!k.bitti&&yuklenemedi(ad,k)}),yeni&&(s.src=ad==="dunya"?dunyaYolu:`${ad==="dil"?"dil/"+DIL.kod:ad}.js?v=${SURUM}`,s.async=ad==="dunya"||ad.startsWith("ek_")||ad.startsWith("uc_"),document.head.
-append(s))}function bekle(ad){let k=kayit(ad);return k.hata&&(document.querySelector(`script[data-parca="${ad}"]`)?.remove(),sozler.delete(ad),k=kayit(ad)),k.bitti||k.yukleniyor||(k.yukleniyor=!0,(ad===
-"app"&&DIL.kod!=="tr"?bekle("dil"):Promise.resolve()).then(()=>ekle(ad,k),()=>yuklenemedi(ad,k))),k.soz}const hazir=ad=>kayit(ad).bitti;function dunya(yol){return typeof yol!="string"||!/^veri\/dunya\.[a-f0-9]{64}\.js$/.
-test(yol)||dunyaYolu&&dunyaYolu!==yol?Promise.reject(new Error("DUNYA_YOLU_GECERSIZ")):(dunyaYolu=yol,bekle("dunya"))}return{SURUM,tamam,bekle,hazir,yuklenemedi,dunya,denetle,get yeniSurum(){return yeniSurum}}})();
-for(const s of document.querySelectorAll("script[data-parca]"))s.dataset.parcaDurum==="hata"&&Parcalar.yuklenemedi(s.dataset.parca),s.addEventListener("error",()=>Parcalar.yuklenemedi(s.dataset.parca));
-const $=(s,el=document)=>el.querySelector(s),$$=(s,el=document)=>[...el.querySelectorAll(s)],esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),
-adAgirligi=ad=>[...ad].reduce((n,h)=>n+(/[\u1100-\u11ff\u3005\u3041-\u3096\u30a1-\u30fc\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7a3]/.test(h)?2:1),0),adEnAz=min=>["ja","ko"].includes(DIL.kod)?min-1:min,IKON_YONLU=new Set(
-["arrow-left","arrow-right","arrow-up-right","chevron-left","chevron-right","undo-2","send","log-in","log-out"]),ikonCizgi=ad=>DIL.sag&&IKON_YONLU.has(ad)?`<g transform="matrix(-1 0 0 1 24 0)">${IKON[ad]}\
-</g>`:IKON[ad]??"",ikon=(ad,sinif="")=>`<svg class="ik ${sinif}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true\
-">${ikonCizgi(ad)}</svg>`,sayi=n=>Number(n).toLocaleString(DIL.yerel),acikPay=panel=>{const r=panel.getBoundingClientRect(),n=x=>x/Math.max(1,innerWidth)*2-1;return DIL.sag?[Math.min(.3,Math.max(-1,n(
-r.right+12))),1]:[-1,Math.max(-.3,Math.min(1,n(r.left-12)))]},dilSecenekleri=()=>DIL.DILLER.map(k=>`<option value="${k}" lang="${k}"${k===DIL.kod?" selected":""}>${DIL_LISTESI[k].ad}</option>`).join(""),
-kr=alt=>(alt/100).toLocaleString(DIL.yerel,{minimumFractionDigits:alt%100?2:0,maximumFractionDigits:2}),krKisa=alt=>{try{return(Number(alt)/100).toLocaleString(DIL.yerel,{notation:"compact",roundingMode:"\
-trunc"})}catch{return kr(Math.trunc(Number(alt)/100)*100)}},yuzde=p=>\u00E7("%{n}",{n:Math.round(p*100)}),sure=sn=>{sn=Math.max(0,Math.round(sn));const s=Math.floor(sn/3600),d=Math.floor(sn%3600/60),n=sn%
-60;return s>=48?s%24?\u00E7("{g} g\xFCn {s} sa",{g:Math.floor(s/24),s:s%24}):\u00E7("{g} g\xFCn",{g:Math.floor(s/24)}):s>0?\u00E7("{s} sa {d} dk",{s,d}):d>0?\u00E7("{d} dk {n} sn",{d,n:String(n).padStart(
-2,"0")}):\u00E7("{n} sn",{n})},kisaSure=sn=>{sn=Math.max(0,Math.round(sn));const s=Math.floor(sn/3600),d=Math.floor(sn%3600/60),n=sn%60;return(s>0?`${s}:${String(d).padStart(2,"0")}`:String(d))+":"+String(
-n).padStart(2,"0")},kisalt=ad=>ad.split(/\s+/).map(p=>p[0]).join("").slice(0,2).toLocaleUpperCase(DIL.yerel);function rastgele(tohum){let a=tohum>>>0;return()=>{a=a+1831565813|0;let t=Math.imul(a^a>>>
-15,1|a);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}const ozet=s=>{let h=2166136261;for(const c of String(s))h^=c.codePointAt(0),h=Math.imul(h,16777619);return h>>>0},yumusak={cikis:t=>1-
-Math.pow(1-t,3),girisCikis:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,geri:t=>1+2.5*Math.pow(t-1,3)+1.5*Math.pow(t-1,2)},hareketAzalt=matchMedia("(prefers-reduced-motion: reduce)").matches,YaziBoyu=(()=>{
-const SECENEK=["100","112.5","125"],oku=()=>{try{const v=localStorage.getItem("civora.yazi");return SECENEK.includes(v)?v:"100"}catch{return"100"}},uygula=v=>{document.documentElement.style.fontSize=v===
-"100"?"":v+"%"};function ayarla(v){const d=SECENEK.includes(v)?v:"100";let kaldi=!0;try{d==="100"?localStorage.removeItem("civora.yazi"):localStorage.setItem("civora.yazi",d)}catch{kaldi=!1}return uygula(
-d),kaldi}return{SECENEK,ayarla,get secim(){return document.documentElement.style.fontSize?document.documentElement.style.fontSize.replace("%",""):oku()}}})(),telefon=()=>matchMedia("(max-width: 860px)").
-matches,uygulamada=()=>{try{return!!window.Capacitor?.isNativePlatform?.()}catch{return!1}};async function resimPaylas(png,ad,baslik="Civora"){if(uygulamada()){const P=window.Capacitor?.Plugins??{};if(!P.
-Share?.share||!P.Filesystem?.writeFile)return"guncelle";const data=await new Promise((ok,red)=>{const o=new FileReader;o.onload=()=>ok(String(o.result).split(",")[1]??""),o.onerror=()=>red(o.error),o.
-readAsDataURL(png)}),{uri}=await P.Filesystem.writeFile({path:ad,data,directory:"CACHE"});try{return await P.Share.share({title:baslik,dialogTitle:baslik,files:[uri]}),"paylas"}catch(e){if(/cancel/i.test(
-String(e?.message??e)))return null;throw e}}if(navigator.share&&navigator.canShare&&typeof File<"u")try{const veri2={files:[new File([png],ad,{type:"image/png"})],title:baslik};if(navigator.canShare(veri2))
-return await navigator.share(veri2),"paylas"}catch(e){if(e?.name==="AbortError")return null}const a=document.createElement("a");a.href=URL.createObjectURL(png),a.download=ad,document.body.appendChild(
-a);try{a.click()}finally{a.remove(),setTimeout(()=>URL.revokeObjectURL(a.href),3e4)}return"indir"}const PlanYazisi=(()=>{const ozgun=new WeakMap,kendi=new WeakMap,bekleyen=new Map;let istek=0;const kucuk=(hedef,o)=>hedef>
-o*1.001;function uygula(svg,yeniden=!1){if(svg.isConnected)for(const t of svg.querySelectorAll("text:not([data-baski])")){const ayr=t.closest("[data-ayrinti]");kendi.has(t)||kendi.set(t,t.style.fontSize);
-const k=kendi.get(t);let o=yeniden?void 0:ozgun.get(t);if(o===void 0&&(!ayr&&t.style.fontSize!==k&&(t.style.fontSize=k),o=parseFloat(getComputedStyle(t).fontSize)||0,ozgun.set(t,o)),ayr&&svg.contains(
-ayr)){const m2=o?(ayr.parentElement??svg).getScreenCTM?.():null,olcek2=m2?Math.hypot(m2.a,m2.b):0;if(!olcek2)continue;const gizle=kucuk(11/olcek2,o)?"none":"";ayr.style.display!==gizle&&(ayr.style.display=
-gizle);continue}const m=o?t.getScreenCTM?.():null,olcek=m?Math.hypot(m.a,m.b):0;if(!olcek)continue;const hedef=11/olcek,buyut=kucuk(hedef,o),yeni=buyut?`${Number((hedef*1.0005).toPrecision(4))}px`:k;if(t.
-style.fontSize!==yeni&&(t.style.fontSize=yeni),t.dataset.kisa!==void 0){t.dataset.uzun??=t.textContent;const ad=buyut?t.dataset.kisa:t.dataset.uzun;t.textContent!==ad&&(t.textContent=ad)}}}function sirala(svg,yeniden=!1){
-bekleyen.set(svg,yeniden||!!bekleyen.get(svg)),istek||=requestAnimationFrame(()=>{istek=0;const l=[...bekleyen];bekleyen.clear();for(const[x,y]of l)uygula(x,y)})}const boyGozu=typeof ResizeObserver=="\
-function"?new ResizeObserver(l=>{for(const x of l)x.target.isConnected?sirala(x.target,!0):boyGozu.unobserve(x.target)}):null,izle=svg=>{boyGozu?.observe(svg),sirala(svg)},SECICI="svg[role='img'][view\
-Box]";return typeof MutationObserver=="function"&&new MutationObserver(kayitlar=>{for(const k of kayitlar)for(const n of k.addedNodes){if(n.nodeType!==1)continue;const ust=n.closest?.(SECICI);if(ust){
-ust===n?izle(n):sirala(ust);continue}for(const svg of n.querySelectorAll?.(SECICI)??[])izle(svg)}}).observe(document.documentElement,{childList:!0,subtree:!0}),{uygula,EN_AZ:11}})(),FORM_KILIT_MS=1500;
-document.addEventListener("submit",e=>{const f=e.target;if(!(f instanceof HTMLFormElement))return;const t=Date.now();if(f._mesgul&&t-f._mesgul<FORM_KILIT_MS){e.preventDefault(),e.stopImmediatePropagation();
-return}f._mesgul=t,f.addEventListener("input",()=>{f._mesgul=0},{once:!0})},!0);const formSerbest=f=>{f&&(f._mesgul=0)};let alanHataNo=0;function alanHataSil(f,m){const el=f.querySelector(`[aria-descr\
-ibedby~="${m.id}"]`);if(el){const kalan=(el.getAttribute("aria-describedby")??"").split(/\s+/).filter(x=>x&&x!==m.id);kalan.length?el.setAttribute("aria-describedby",kalan.join(" ")):el.removeAttribute(
-"aria-describedby"),el.removeAttribute("aria-invalid")}m.remove()}function alanHatalari(f,hatalar){for(const m of $$(".alan-hata",f))alanHataSil(f,m);let ilk=null;for(const[ad,ileti]of hatalar){const el=f.
-querySelector(`[name="${ad}"]`);if(!el)continue;const m=document.createElement("small");m.className="alan-hata",m.id=`alan-hata-${++alanHataNo}`,m.setAttribute("aria-hidden","true"),m.innerHTML=`${ikon(
-"circle-alert")}<span>${esc(ileti)}</span>`;const etiket=el.closest("label");etiket?.classList.contains("alan")?etiket.append(m):(etiket??el).after(m),el.setAttribute("aria-invalid","true"),el.setAttribute(
-"aria-describedby",[el.getAttribute("aria-describedby"),m.id].filter(Boolean).join(" "));const temizle=()=>{el.removeEventListener("input",temizle),el.removeEventListener("change",temizle),m.isConnected&&
-alanHataSil(f,m)};el.addEventListener("input",temizle),el.addEventListener("change",temizle),ilk??=el}return ilk?.focus(),hatalar.length>0}const tostBaglanti=()=>[\u00E7("Ba\u011Flant\u0131 koptu, i\u015Flemin sonuc\
-u gelmedi. Yeniden basabilirsin: ayn\u0131 i\u015Flem iki kez yap\u0131lmaz."),\u00E7("Sunucuya ula\u015F\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131 denetle.")];function tost(metin,ik="\
-sparkles",ses=null,{sessiz=!1}={}){const kutu=$("#tostlar");let red=null;try{red=Uc.cizici?.telefonRedAni??null}catch{}if(ik==="layers"&&red!=null&&performance.now()-red<1e3){const el2=document.createElement(
-"div");return el2.className="tost",el2}const eski=[...kutu.children].filter(x=>!x.classList.contains("cikis")),uyari=ik==="circle-alert"||ik==="lock",AG=uyari?tostBaglanti():[],sira=AG.indexOf(String(
-metin)),ayni=uyari?eski.find(x=>x._uyari===String(metin)||sira>=0&&AG.includes(x._uyari)):null;if(ayni)return sira>=0&&sira<AG.indexOf(ayni._uyari)&&(ayni._uyari=String(metin),ayni.querySelector("span").
-textContent=metin),tostZamanla(ayni,3600),ayni.classList.remove("tost-yine"),ayni.offsetWidth,ayni.classList.add("tost-yine"),!sessiz&&typeof Ses=="object"&&(ses?Ses.efekt(ses,{ozel:!0}):Ses.bildir(!0)),
-ik==="circle-alert"&&typeof Kazanc=="object"&&Kazanc.hata(),ayni;for(const x of eski.slice(0,Math.max(0,eski.length-1)))clearTimeout(x._cik),x.classList.add("cikis"),setTimeout(()=>x.remove(),320);const el=document.
-createElement("div");return el.className="tost",el.innerHTML=`${ikon(ik)}<span>${esc(metin)}</span>`,uyari&&(el._uyari=String(metin)),kutu.appendChild(el),tostZamanla(el,3600),!sessiz&&typeof Ses=="ob\
-ject"&&(ses?Ses.efekt(ses,{ozel:!0}):Ses.bildir(ik==="circle-alert")),ik==="circle-alert"&&typeof Kazanc=="object"&&Kazanc.hata(),typeof Kazanc=="object"&&Kazanc.tostGeldi?.(el,ik),el}function tostZamanla(el,ms){
-clearTimeout(el._cik),el._cik=setTimeout(()=>{el.classList.add("cikis"),setTimeout(()=>el.remove(),320)},ms)}function dokunusBeklet(is=null,ms=450){const o=document.createElement("div");o.className="d\
-okunus-beklet",o.setAttribute("aria-hidden","true"),document.body.appendChild(o),setTimeout(()=>o.remove(),4e3),Promise.resolve(is).catch(()=>{}).then(()=>setTimeout(()=>o.remove(),ms))}const pencereOlayKatmani=new WeakMap,
-pencereOdakKaydi=new WeakMap,PENCERE_KATMAN=".perde, .cekic-perde, .penalti-perde, .sahne-perde, .ins-toren-perde",pencereUstKatman=()=>[...document.querySelectorAll(PENCERE_KATMAN)].filter(p=>p.getClientRects().
-length).at(-1)??null,pencereUstteMi=(perde,olay)=>(olay&&pencereOlayKatmani.has(olay)?pencereOlayKatmani.get(olay):pencereUstKatman())===perde;document.addEventListener("keydown",e=>{(e.key==="Escape"||
-e.key==="Tab")&&pencereOlayKatmani.set(e,pencereUstKatman())},!0),document.addEventListener("keydown",e=>{if(e.key!=="Tab"||e.defaultPrevented)return;const perde=pencereOlayKatmani.get(e),kayit=pencereOdakKaydi.
-get(perde);if(!perde?.isConnected||!kayit)return;const l=kayit.alanlar(),ilk=l[0],son=l.at(-1);l.length?e.shiftKey&&(document.activeElement===ilk||!perde.contains(document.activeElement))?(e.preventDefault(),
-son.focus()):!e.shiftKey&&(document.activeElement===son||!perde.contains(document.activeElement))&&(e.preventDefault(),ilk.focus()):(e.preventDefault(),kayit.odakla())}),document.addEventListener("foc\
-usin",e=>{const perde=pencereUstKatman(),kayit=pencereOdakKaydi.get(perde);!kayit||e.target.closest?.(".gz-ortu, .af-ortu, .ks-ortu, .dy-ortu")||(perde.contains(e.target)?kayit.son=e.target:kayit.odakla(
-kayit.son))});function pencereOdak(perde,{ses="pencere"}={}){ses&&typeof Ses=="object"&&Ses.efekt(ses);const acan=document.activeElement instanceof HTMLElement?document.activeElement:null;let kapali=!1;
-const alanlar=()=>[...perde.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")].filter(el=>!el.matches(":disabled")&&el.tabIndex>=0&&el.getClientRects().length&&getComputedStyle(
-el).visibility!=="hidden"),odakla=hedef=>{if(kapali||!perde.isConnected||!pencereUstteMi(perde))return;const l=alanlar(),el=l.includes(hedef)?hedef:l[0]??perde.querySelector("[role=dialog]")??perde;l.
-includes(el)||(el.tabIndex=-1),el.focus({preventScroll:!0})},kayit={alanlar,odakla,son:null};pencereOdakKaydi.set(perde,kayit),queueMicrotask(()=>{perde.contains(document.activeElement)||odakla()});const don=()=>{
-if(kapali)return;kapali=!0,pencereOdakKaydi.delete(perde);const ust=pencereUstKatman();acan?.isConnected&&(!ust||ust.contains(acan))&&acan.focus({preventScroll:!0}),ust&&!ust.contains(document.activeElement)&&
-pencereOdakKaydi.get(ust)?.odakla()};return don.odakla=odakla,don}let pencereSayaci=0;const pencereBaslikKimligi=()=>"pencere-baslik-"+ ++pencereSayaci,PENCERE_BEKLE_MS=2e4,ASENKRON_ISLEV=(async()=>{}).
-constructor;function pencere({ust,baslik,govde,dugmeler,ses}){const perde=document.createElement("div");perde.className="perde";const bk=pencereBaslikKimligi();perde.innerHTML=`<div class="pencere" ro\
-le="dialog" aria-modal="true" aria-labelledby="${bk}">
+ rx="2" /> <path d="M6 8h4" /> <path d="M14 8h.01" /> <path d="M18 8h.01" /> <path d="M2 12h20" /> <path d="M6 12v4" /> <path d="M10 12v4" /> <path d="M14 12v4" /> <path d="M18 12v4" />',keyboard:'<pa\
+th d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" he\
+ight="16" x="2" y="4" rx="2" />',lamp:'<path d="M12 12v6" /> <path d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z" /> <path d="M8 20a2 2 0 \
+0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" />',"land-plot":'<path d="m12 8 6-3-6-3v10" /> <path d="m8 11.99-5.5 3.14a1 1 0 0 0 0 1.74l8.5 4.86a2 2 0 0 0 2 0l8.5-4.86a1 1 0 0 0 0-1.74L16\
+ 12" /> <path d="m6.49 12.85 11.02 6.3" /> <path d="M17.51 12.85 6.5 19.15" />',landmark:'<path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.2\
+2-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" />',languages:'<path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1"\
+ /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" />',layers:'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 1\
+2a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />',"layout-grid":'<rect width="7" height=\
+"7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" />',leaf:'<path d="M11 20a\
+10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /> <path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" />',library:'<path \
+d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" />',lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 \
+2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" />',"list-checks":'<path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" />',"list-ordered":'\
+<path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" />',"loader-circle":'<p\
+ath d="M21 12a9 9 0 1 1-6.219-8.56" />',"locate-fixed":'<line x1="2" x2="5" y1="12" y2="12" /> <line x1="19" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="5" /> <line x1="12" x2="12" y1=\
+"19" y2="22" /> <circle cx="12" cy="12" r="7" /> <circle cx="12" cy="12" r="3" />',"lock-open":'<rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" />',lock:'<\
+rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" />',"log-in":'<path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1\
+-2 2h-4" />',"log-out":'<path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />',"mail-open":'<path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 \
+0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z" /> <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" />',"map-pin-house":'<path d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1\
+ 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" /> <path d="M18 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 .601.2" /> <path d="M18 22v-3" /> <circle cx="10" cy="10" r="3" />',"map-pin":'\
+<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" />',"maximize-2":'<path d="M15 3h6v6" /> <path d="m21 3-\
+7 7" /> <path d="m3 21 7-7" /> <path d="M9 21H3v-6" />',medal:'<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /> <path d="M\
+11 12 5.12 2.2" /> <path d="m13 12 5.88-9.8" /> <path d="M8 7h8" /> <circle cx="12" cy="17" r="5" /> <path d="M12 18v-2h-.5" />',megaphone:'<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0\
+ 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" />',"message-circle":'<path d="M2.992 16.342a2\
+ 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />',"message-square-text":'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 \
+2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" />',"mic-vocal":'<path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818\
+a1 1 0 0 0 1.314.087L15.09 12" /> <path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5" /> <circle cx="16" cy="7" r="5" />',mic:'<path d="M12 19v3" /\
+> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" />',minus:'<path d="M5 12h14" />',"moon-star":'<path d="M18 5h4" /> <path d="M20 3v4" /> <path d="M20.985 12.48\
+6a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />',moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.26\
+8c.344-.215.825-.004.803.401" />',motorbike:'<path d="m18 14-1-3" /> <path d="m3 9 6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81" /> <path d="M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0\
+ 17 5" /> <circle cx="19" cy="17" r="3" /> <circle cx="5" cy="17" r="3" />',mountain:'<path d="m8 3 4 8 5-5 5 15H2L8 3z" />',"mouse-pointer-click":'<path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" />\
+ <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />',"move-\
+horizontal":'<path d="m18 8 4 4-4 4" /> <path d="M2 12h20" /> <path d="m6 8-4 4 4 4" />',move:'<path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path \
+d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" />',"music-2":'<path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" /> <circle cx="9" cy="18" r="4" />',"music-4":'<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0\
+ 0 0-.72.96V19" /> <path d="M21 6 9 9.5" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" />',navigation:'<polygon points="3 11 22 2 13 21 11 13 3 11" />',network:'<rect x="16" y="16" \
+width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12\
+V8" />',newspaper:'<path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="1\
+0" y="6" rx="1" />',"notebook-pen":'<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path\
+ d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />',package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a\
+2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" />',palette:'<path d="M12 22\
+a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5\
+" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />',"party-popper":'<path d="M5.8 11.3 2 22l10.7-3.79" /> <path d\
+="M4 3h.01" /> <path d="M22 8h.01" /> <path d="M15 2h.01" /> <path d="M22 20h.01" /> <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" /> <path\
+ d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17" /> <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" /> <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83\
+-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" />',pause:'<rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" />',"paw-print":'<circle cx="11\
+" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />',pencil:'<p\
+ath d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />',percent:'<line x1="19" x2="5" y1="5"\
+ y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /> <circle cx="17.5" cy="17.5" r="2.5" />',"person-standing":'<circle cx="12" cy="5" r="1" /> <path d="m9 20 3-6 3 6" /> <path d="m6 8 6 2 6-2" /> <path d\
+="M12 10v4" />',piano:'<path d="M10 13v4" /> <path d="M14 13v4" /> <path d="M18 13v4" /> <path d="M2 13h20" /> <path d="M22 11.5A3.5 3.5 0 0018.5 8a3.52 3.52 0 01-3.173-2A7 7 0 002 9v10a2 2 0 002 2h16\
+a2 2 0 002-2z" /> <path d="M6 13v4" />',pickaxe:'<path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999" /> <path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0\
+ 1 5.822 3.024" /> <path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069" /> <path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.20\
+5 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z" />',pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 \
+7 7" />',play:'<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />',plus:'<path d="M5 12h14" /> <path d="M12 5v14" />',presentation:'<path d="M2 3h20" /> <p\
+ath d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" />',radio:'<path d="M16.247 7.761a6 6 0 0 1 0 8.478" /> <path d="M19.075 4.933a10 10 0 0 1 0 14.134" /> <path d="M4.925 19.0\
+67a10 10 0 0 1 0-14.134" /> <path d="M7.753 16.239a6 6 0 0 1 0-8.478" /> <circle cx="12" cy="12" r="2" />',"receipt-text":'<path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 \
+3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1\
+ 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6\
+a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />',receipt:'<path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.\
+934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 \
+1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />',"repeat-2":'<path d="m2\
+ 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" />',rewind:'<path d="M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 \
+0 12 18z" /> <path d="M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z" />',ribbon:'<path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" /> <path d="m12\
+ 18 2.57-3.5" /> <path d="M6.243 9.016a7 7 0 0 1 11.507-.009" /> <path d="M9.35 14.53 12 11.22" /> <path d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4\
+.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />',rocket:'<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <pa\
+th d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />\
+ <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />',"rotate-3d":'<path d="m15.194 13.707 3.814 1.86-1.86 3.814" /> <path d="M16.47214 7.52786 A 5 10 0 1 0 13 21.79796" /> <path d="M21.79796 11 A\
+ 10 5 0 1 0 19 15.57071" />',"rotate-ccw":'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" />',"rotate-cw":'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\
+" /> <path d="M21 3v5h-5" />',route:'<circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" />',sailboat:'<path d="M10 2v15" /> \
+<path d="M7 22a4 4 0 0 1-4-4 1 1 0 0 1 1-1h16a1 1 0 0 1 1 1 4 4 0 0 1-4 4z" /> <path d="M9.159 2.46a1 1 0 0 1 1.521-.193l9.977 8.98A1 1 0 0 1 20 13H4a1 1 0 0 1-.824-1.567z" />',save:'<path d="M15.2 3a\
+2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" />',scale:'<path \
+d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" />',school:'<path d="M14 21v-3a2\
+ 2 0 0 0-4 0v3" /> <path d="M18 4.933V21" /> <path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6" /> <path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 \
+11" /> <path d="M6 4.933V21" /> <circle cx="12" cy="9" r="2" />',scissors:'<circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <p\
+ath d="M14.8 14.8 20 20" />',"scroll-text":'<path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0\
+ 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />',send:'<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path\
+ d="m21.854 2.147-10.94 10.939" />',settings:'<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.\
+34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="1\
+2" cy="12" r="3" />',"share-2":'<circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2\
+="8.59" y1="6.51" y2="10.49" />',"shield-check":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5\
+ 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" />',"shield-half":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.5\
+2 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 22V2" />',"shield-x":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.1\
+7 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m14.5 9.5-5 5" /> <path d="m9.5 9.5 5 5" />',shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 \
+0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />',ship:'<path d="M12 2v2" /> <path d="M12 9.189V13" /> <path d="M19 12V6a2 2 0 00-2-2H7a2 2 0 00-2 2v6" /> <\
+path d="M19.38 19A11.6 11.6 0 0021 13l-8.188-3.639a2 2 0 00-1.624 0L3 13.001a11.6 11.6 0 002.81 7.76" /> <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1\
+.3 0 1.9.5 2.5 1" />',shirt:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0\
+ 0 0-1.34-2.23z" />',"shopping-bag":'<path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2\
+-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />',shuffle:'<path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.\
+972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />',signpost:'<path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 \
+0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" />',siren:'<path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a\
+1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path\
+ d="M12 12v6" />',"skip-back":'<path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M3 20V4" />',"skip-forward":'<path d="M21 4v16" /> <path d\
+="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />',"sliders-horizontal":'<path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" />\
+ <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" />',snowflake:'<path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m1\
+4 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15"\
+ /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" />',sofa:'<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 \
+0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M4 18v2" /> <path d="M20 18v2" /> <path d="M12 4v9" />',soup:'<path d="M11.248 3c.273.1.808.53.747 1.36-.05.83-.938 1.\
+2-.989 2.02-.06.78.333 1.24.727 1.62" /> <path d="M16.252 3c.268.1.794.53.745 1.36-.06.83-.923 1.2-.993 2.02-.05.78.338 1.24.725 1.62" /> <path d="M19.5 12 22 6" /> <path d="M4 12a1 1 0 00-.99 1.133A9\
+ 9 0 0012 21a9 9 0 008.99-7.867A1 1 0 0020 12z" /> <path d="M6.252 3c.268.1.794.53.745 1.36-.06.83-.923 1.2-.993 2.02-.05.78.338 1.24.735 1.62" /> <path d="M7 21h10" />',sparkles:'<path d="M11.017 2.8\
+14a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1\
+ 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" />',spool:'<path d="M17 13.44 4.442 17.082A2 2 0 0 0 4.982 21H19a2 2 0 0\
+ 0 .558-3.921l-1.115-.32A2 2 0 0 1 17 14.837V7.66" /> <path d="m7 10.56 12.558-3.642A2 2 0 0 0 19.018 3H5a2 2 0 0 0-.558 3.921l1.115.32A2 2 0 0 1 7 9.163v7.178" />',sprout:'<path d="M14 9.536V7a4 4 0 \
+0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" />',square:'<rect width="18" height="18" x="3" \
+y="3" rx="2" />',star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 \
+1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />',
+"step-back":'<path d="M13.971 4.285A2 2 0 0 1 17 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M21 20V4" />',"step-forward":'<path d="M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 \
+0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /> <path d="M3 4v16" />',stethoscope:'<path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> \
+<path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" />',sticker:'<path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-\
+2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h.01" /> <path d="M16 13h.01" /> <path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1" />',store:'<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <p\
+ath d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1\
+ 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />',sun:'<circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <pa\
+th d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" />',sunset:'<path d="M1\
+2 10V2" /> <path d="m4.93 10.93 1.41 1.41" /> <path d="M2 18h2" /> <path d="M20 18h2" /> <path d="m19.07 10.93-1.41 1.41" /> <path d="M22 22H2" /> <path d="m16 6-4 4-4-4" /> <path d="M16 18a4 4 0 0 0-\
+8 0" />',"swatch-book":'<path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z" /> <path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7" /> <path d="M 7 17h.01" /> <path d="m11 8 2.3-2.3a2.4 2\
+.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8" />',swords:'<path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /> <path d="m14.\
+828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 \
+20" />',"table-2":'<path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" />',target:'<circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="\
+12" cy="12" r="2" />',tent:'<path d="M3.5 21 14 3" /> <path d="M20.5 21 10 3" /> <path d="M15.5 21 12 15l-3.5 6" /> <path d="M2 21h20" />',"thumbs-up":'<path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56\
+l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /> <path d="M7 10v12" />',"ticket-check":'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2\
+h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="m9 12 2 2 4-4" />',ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-\
+2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" />',timer:'<line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" \
+r="8" />',"train-front":'<path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" /> <path d="m9 15-1-1" /> <path d="m15 15 1-1" /> <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /> <path d="m8 19-\
+2 3" /> <path d="m16 19 2 3" />',trash:'<path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1\
+ 2 2v2" />',"tree-palm":'<path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /> <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /> <path d="M5.89 9.71c-2.15 2.15-\
+2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /> <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" />',"tree-pine":'<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7\
+a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z" /> <path d="M12 22v-3" />',trees:'<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3\
+ 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" />',"trending-dow\
+n":'<path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" />',"trending-up":'<path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" />',"triangle-alert":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l\
+-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" />',trophy:'<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1\
+ 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0\
+ 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.3\
+5A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" />',tv:'<path d="m17 2-5 5-5-5" /> <rect width="20" height="15" x="2" y="7" rx="2" />',umbrella:'<path d="M12 1\
+3v7a2 2 0 0 0 4 0" /> <path d="M12 2v2" /> <path d="M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z" />',"undo-2":'<path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0\
+ 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />',"user-round-minus":'<path d="M2 21a8 8 0 0 1 13.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="M22 19h-6" />',"user-round-plus":'<path d="M2 21a8 8 0 0 1 1\
+3.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="M19 16v6" /> <path d="M22 19h-6" />',"user-round":'<circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" />',"users-round":'<path d="M18 \
+21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />',video:'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"\
+ /> <rect x="2" y="6" width="14" height="12" rx="2" />',volleyball:'<path d="M11 7a16 16 20 0 1 10.98 4.362" /> <path d="M12 12a13 13 0 0 1-8.66 5" /> <path d="M16.83 13.634a16 16 0 0 1-9.267 7.328" /\
+> <path d="M20.66 17A13 13 0 0 0 12 12a13 13 0 0 1 0-10" /> <path d="M8.17 15.366a16 16 0 0 1-1.713-11.69" /> <circle cx="12" cy="12" r="10" />',"volume-1":'<path d="M11 4.702a.705.705 0 0 0-1.203-.49\
+8L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" />',"volume-2":'<path d="M11 4.\
+702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> \
+<path d="M19.364 18.364a9 9 0 0 0 0-12.728" />',"volume-x":'<path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.38\
+3 3.384A.7.7 0 0 0 11 19.298z" /> <path d="m16.5 14.5 5-5" /> <path d="m16.5 9.5 5 5" />',vote:'<path d="m9 12 2 2 4-4" /> <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z" /> <path d="M22 19H2" /\
+>',wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />',"wand-sparkle\
+s":'<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /\
+> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" />',warehouse:'<path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /> <path d="M22 19a2 2 0 0\
+ 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /> <path d="M6 13h12" /> <path d="M6 17h12" />',waves:'<path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />\
+ <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" />',weight:'<circle cx="12" cy="5" r="3" /> <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.9\
+25-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" />',wheat:'<path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 \
+1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4\
+h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53\
+a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />',whistle:'<path d="M10 6v4" /> <path d="M21 6a1 1 0 0 1 1 1v2a1 1 0 0 1-\
+1 1h-5.675A7 7 0 1 1 9 6z" />',"wifi-off":'<path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <\
+path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" />',wifi:'<path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.8\
+59a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" />',wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />',wrench:'\
+<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.98\
+4z" />',x:'<path d="M18 6 6 18" /> <path d="m6 6 12 12" />',zap:'<path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5\
+ 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" />',"zoom-in":'<circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1\
+="11" y2="11" />',"zoom-out":'<circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="8" x2="14" y1="11" y2="11" />'},SES_DOSYALARI={efekt:{adim_tas_1:"ses/adim_tas_1\
+.b1f98c9be048fc71.m4a",adim_tas_2:"ses/adim_tas_2.6a68439c7d0e0458.m4a",adim_tas_3:"ses/adim_tas_3.4e0aa8362aefb2f8.m4a",alkis:"ses/alkis.72ff36b3d14ab176.m4a",anma:"ses/anma.40be3894ec4c25ec.m4a",arac_bin:"\
+ses/arac_bin.06e5e74d87b95bfd.m4a",arac_in:"ses/arac_in.4a30544e88f5ea4b.m4a",ayna_parilti:"ses/ayna_parilti.e00ecafc996d6277.m4a",basla:"ses/basla.454728ca0d3848c1.m4a",bildirim:"ses/bildirim.815ada2\
+92deafda1.m4a",cekic_iska:"ses/cekic_iska.d14af2c9603ea0c7.m4a",cekic_iyi:"ses/cekic_iyi.6626ee176adb4d55.m4a",cekic_kusursuz:"ses/cekic_kusursuz.703544c7e7ccc2eb.m4a",cekic_seri:"ses/cekic_seri.f371f\
+087a0fe90b2.m4a",deklansor:"ses/deklansor.791f9111db5b0884.m4a",direk:"ses/direk.91a68d663dd9f65a.m4a",dokunus:"ses/dokunus.e08940d760b53633.m4a",duduk:"ses/duduk.c5a9104e309cc8d9.m4a",gol:"ses/gol.47\
+1b840a880ca3e3.m4a",gorev:"ses/gorev.bc2fcd6bbebe3dd5.m4a",guc_zil:"ses/guc_zil.e41e2d353ac88714.m4a",hata:"ses/hata.86009c1fccc6b706.m4a",hedef_varis:"ses/hedef_varis.f73c5c064f721e5b.m4a",kaleci_kurtaris:"\
+ses/kaleci_kurtaris.5b2f18b97a7e3156.m4a",kapi_ac:"ses/kapi_ac.ab5eb8e4e1cc3835.m4a",kartopu_at:"ses/kartopu_at.8d8dbc82010502d9.m4a",kartopu_vur:"ses/kartopu_vur.55045c70a22fc720.m4a",kiyafet:"ses/ki\
+yafet.8fd41a3899f8e985.m4a",korna:"ses/korna.3d71b47729d51bbc.m4a",korna_motor:"ses/korna_motor.054a2ea235ad02da.m4a",kutlama:"ses/kutlama.b1a92d5159e4fb4e.m4a",mesaj:"ses/mesaj.3502c315fd67f100.m4a",
+meydan_cingirak:"ses/meydan_cingirak.b7ae806ee0bb5fb5.m4a",meydan_kanat:"ses/meydan_kanat.1cdfb5a2a310f065.m4a",miting_alkis:"ses/miting_alkis.e59dcf84c186bcc4.m4a",miting_cosku:"ses/miting_cosku.dfef\
+6a56a5e171fd.m4a",nota_iska:"ses/nota_iska.a191202e91a34a2e.m4a",odul:"ses/odul.76ac36a0bc654e32.m4a",onay:"ses/onay.d22d0d5ef0d73a8f.m4a",oy:"ses/oy.32d553a7bd9fe653.m4a",para_gel:"ses/para_gel.bb4b6\
+12d6a4ee967.m4a",para_git:"ses/para_git.c29ebf6000e1611e.m4a",pencere:"ses/pencere.4fa9f18e2835e602.m4a",rehber_balon:"ses/rehber_balon.35b39644642ecae9.m4a",savas_atis_1:"ses/savas_atis_1.37257fc0049\
+648b9.m4a",savas_atis_2:"ses/savas_atis_2.4e9469e83207d025.m4a",savas_atis_3:"ses/savas_atis_3.9d9229aa14c7cd2a.m4a",savas_boru:"ses/savas_boru.b4b9ba8e1867176f.m4a",savas_final:"ses/savas_final.d1d24\
+f780ddf6f75.m4a",savas_kalp:"ses/savas_kalp.73a0af5accf7aa75.m4a",savas_patlama_1:"ses/savas_patlama_1.1309c69b09871082.m4a",savas_patlama_2:"ses/savas_patlama_2.cfb3fb4e7fdc68bb.m4a",seviye:"ses/sevi\
+ye.57d8fa8da1d4fcb5.m4a",su_sicrama:"ses/su_sicrama.106dc998fba57e0a.m4a",tamam:"ses/tamam.7dc2161462f80477.m4a",telefon_ac:"ses/telefon_ac.651c2c36f6f3f999.m4a",telefon_titresim:"ses/telefon_titresim\
+.275c17786ac40733.m4a",tokmak_vur:"ses/tokmak_vur.af5c8e1d0f7fff31.m4a",top_sekme:"ses/top_sekme.1289614f743b9905.m4a",top_vurus:"ses/top_vurus.f2868b3590e4ef68.m4a",uyari:"ses/uyari.4c4b88e6cdf8625d.\
+m4a",vurus:"ses/vurus.e76e26300f5633b5.m4a",yolculuk:"ses/yolculuk.43197b0f6fb403f9.m4a",zil:"ses/zil.6a3fa9c4263b94ce.m4a"},muzik:{sehir:"ses/sehir.27d023a369c42113.m4a",tema:"ses/tema.2820b3becb9944\
+04.m4a"},ortam:{atolye_ortam:"ses/atolye_ortam.b82428e8801fbb9c.m4a",kafe_ortam:"ses/kafe_ortam.ef58c8cf61d089fd.m4a",kulup_ortam:"ses/kulup_ortam.d9ccd6674e0e458f.m4a",meydan_fiskiye:"ses/meydan_fisk\
+iye.a7e2f70dd8fd6133.m4a",meydan_gece:"ses/meydan_gece.1ef1c9846f26b6f4.m4a",meydan_kalabalik:"ses/meydan_kalabalik.8e0b7f415aedc26c.m4a",meydan_ortam:"ses/meydan_ortam.f1eb778ab37d4425.m4a",meydan_trafik:"\
+ses/meydan_trafik.3305d78b407455db.m4a",miting_ortam:"ses/miting_ortam.a439f41eec336268.m4a",savas_ortam:"ses/savas_ortam.37f07338ab529731.m4a"},kisa:{film_miting:"ses/film_miting.6b63f8d4351a4354.m4a",
+bando:"ses/kisa_bando.95ef2e329dad81a0.m4a",ev:"ses/kisa_ev.66ecfffd0d79db0f.m4a",fonk:"ses/kisa_fonk.ddf2622bac78d0a5.m4a",pop:"ses/kisa_pop.90402bc4cdc35cd1.m4a"},calgi:{alt_bas:"ses/calgi_alt_bas.b\
+71a25264692450c.m4a",bakir:"ses/calgi_bakir.372578e27b2c1e3d.m4a",bas:"ses/calgi_bas.a737752eab96ae58.m4a",davul_canli:"ses/calgi_davul_canli.02e99ed7ec560f0f.m4a",davul_elektronik:"ses/calgi_davul_el\
+ektronik.61a82cb9ea70809f.m4a",davul_firca:"ses/calgi_davul_firca.6f85eeee5a32c17f.m4a",gitar_akustik:"ses/calgi_gitar_akustik.ea8dbe960205d0da.m4a",gitar_solo:"ses/calgi_gitar_solo.2c978d9b76a07afb.m\
+4a",gitar_temiz:"ses/calgi_gitar_temiz.04a888e2878934a9.m4a",guc_akoru:"ses/calgi_guc_akoru.ed9f74941a169b26.m4a",islik:"ses/calgi_islik.2218d1a66c324119.m4a",kontrbas:"ses/calgi_kontrbas.c9117ee0a04f\
+f093.m4a",koro_o:"ses/calgi_koro_o.930186f9fbc99ca3.m4a",mizika:"ses/calgi_mizika.6404c73d160ac79e.m4a",on_ses:"ses/calgi_on_ses.3873c39e3656ba57.m4a",org:"ses/calgi_org.a523ed1c77ca409b.m4a",piyano:"\
+ses/calgi_piyano.5cd4cab9ce867ef4.m4a",saksafon:"ses/calgi_saksafon.fac9ec4f4892a51b.m4a",sentez:"ses/calgi_sentez.cce9b67b8775c65f.m4a",tinla:"ses/calgi_tinla.bb57d922d00693ce.m4a",tuslu:"ses/calgi_t\
+uslu.7f4d733fd8c07064.m4a",vibrafon:"ses/calgi_vibrafon.bdc0fe12dcaf8c89.m4a",vurmali:"ses/calgi_vurmali.a1701ad6a257924e.m4a",yayli:"ses/calgi_yayli.0d827c5b8d003992.m4a",yumusak:"ses/calgi_yumusak.6\
+5a154e8dafb26bc.m4a"}},TANITIM_DOSYALARI={video:"tanitim/tanitim.7d5ee18e8ed023f3.mp4",poster:"tanitim/tanitim.4932ace0d03d4e3c.jpg",sure_ms:20917},DIL_LISTESI={tr:{ad:"T\xFCrk\xE7e",yerel:"tr-TR"},en:{
+ad:"English",yerel:"en-US"},es:{ad:"Espa\xF1ol",yerel:"es-419"},pt:{ad:"Portugu\xEAs",yerel:"pt-BR"},de:{ad:"Deutsch",yerel:"de-DE"},fr:{ad:"Fran\xE7ais",yerel:"fr-FR"},it:{ad:"Italiano",yerel:"it-IT"},
+nl:{ad:"Nederlands",yerel:"nl-NL"},pl:{ad:"Polski",yerel:"pl-PL"},ro:{ad:"Rom\xE2n\u0103",yerel:"ro-RO"},hu:{ad:"Magyar",yerel:"hu-HU"},cs:{ad:"\u010Ce\u0161tina",yerel:"cs-CZ"},hr:{ad:"Hrvatski",yerel:"\
+hr-HR"},sr:{ad:"Srpski",yerel:"sr-Latn-RS"},bg:{ad:"\u0411\u044A\u043B\u0433\u0430\u0440\u0441\u043A\u0438",yerel:"bg-BG",yazi:"kiril"},el:{ad:"\u0395\u03BB\u03BB\u03B7\u03BD\u03B9\u03BA\u03AC",yerel:"\
+el-GR",yazi:"yunan"},ru:{ad:"\u0420\u0443\u0441\u0441\u043A\u0438\u0439",yerel:"ru-RU",yazi:"kiril"},uk:{ad:"\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430",yerel:"uk-UA",yazi:"kiril"},sv:{
+ad:"Svenska",yerel:"sv-SE"},da:{ad:"Dansk",yerel:"da-DK"},no:{ad:"Norsk",yerel:"nb-NO"},fi:{ad:"Suomi",yerel:"fi-FI"},ar:{ad:"\u0627\u0644\u0639\u0631\u0628\u064A\u0629",yerel:"ar-u-nu-latn",sag:!0,yazi:"\
+arap"},ja:{ad:"\u65E5\u672C\u8A9E",yerel:"ja-JP",yazi:"japon"},ko:{ad:"\uD55C\uAD6D\uC5B4",yerel:"ko-KR",yazi:"kore"}},DIL_YAKIN={nb:"no",nn:"no",bs:"hr",cnr:"sr",sh:"sr",me:"sr",mo:"ro",be:"ru",ca:"e\
+s",gl:"es",eu:"es"},DIL=(()=>{const DILLER=Object.keys(DIL_LISTESI),bilinen=x=>{const k=String(x??"").toLowerCase().split(/[-_]/)[0],y=Object.hasOwn(DIL_YAKIN,k)?DIL_YAKIN[k]:k;return DILLER.includes(
+y)?y:null};let secili=null;try{secili=localStorage.getItem("civora.dil")}catch{}const cihaz=[...navigator.languages??[],navigator.language].filter(Boolean),kod=DILLER.includes(secili)?secili:cihaz.length?
+cihaz.map(bilinen).find(Boolean)??"en":"tr",{yerel,sag=!1}=DIL_LISTESI[kod];try{document.documentElement.lang=kod,document.documentElement.dir=sag?"rtl":"ltr"}catch{}const katalog=kod!=="tr"&&typeof DIL_KATALOG==
+"object"?DIL_KATALOG:{};kod!=="tr"&&typeof DIL_KATALOG!="object"&&console.warn("Dil katalo\u011Fu y\xFCklenmedi ("+kod+"); metinler T\xFCrk\xE7e");let ondalik=".";try{ondalik=new Intl.NumberFormat(yerel).
+formatToParts(1.5).find(x=>x.type==="decimal")?.value??"."}catch{}return{kod,yerel,sag,DILLER,katalog,ondalik,cogul:new Intl.PluralRules(yerel),secildi:DILLER.includes(secili),eposta:kod==="tr"?"tr":"\
+en",sec:(tr,en)=>(kod==="tr"?tr:kod==="en"?en||tr:typeof katalog[tr]=="string"&&katalog[tr]||en||tr)??"",oku:metin=>{const s=String(metin??"").replace(/[^\d.,-]/g,"");return Number(ondalik===","?s.replace(
+/\./g,"").replace(",","."):s.replace(/,/g,""))},ayarla(yeni){if(DILLER.includes(yeni)){try{localStorage.setItem("civora.dil",yeni)}catch{}yeni!==kod&&location.reload()}}}})();if(DIL.sag)for(const T of[
+globalThis.CanvasRenderingContext2D,globalThis.OffscreenCanvasRenderingContext2D])for(const ad of T?["fillText","strokeText","measureText"]:[]){const asil=T.prototype[ad];T.prototype[ad]=function(metin,...kalan){
+const arap=/[\u0600-\u06FF]/.test(metin);return this.direction!=="ltr"&&(this.direction="ltr"),arap&&this.letterSpacing&&this.letterSpacing!=="0px"&&(this.letterSpacing="0px"),asil.call(this,arap?"\u2067"+
+metin+"\u2069":metin,...kalan)}}const FARE_METIN={},fareli=()=>{try{return!!window.CivoraMasaustu||matchMedia("(hover: hover) and (pointer: fine)").matches}catch{return!1}};function \u00E7(metin,d){Object.
+hasOwn(FARE_METIN,metin)&&fareli()&&(metin=FARE_METIN[metin]);let s=metin.includes("::")?metin.replace(/^[a-z_]+::/,""):metin;if(DIL.kod!=="tr"){const k=DIL.katalog[metin];if(typeof k=="string")s=k;else if(k&&
+typeof k=="object"){const n=typeof d?.n=="string"?DIL.oku(d.n):Number(d?.n??(typeof d?.kr=="string"?DIL.oku(d.kr):0));s=k[DIL.cogul.select(Number.isFinite(n)?n:0)]??k.other??metin}}return d?s.replace(
+/\{(\w+)\}/g,(m,a)=>a in d?typeof d[a]=="number"?d[a].toLocaleString(DIL.yerel):String(d[a]??""):m):s}const \u00E7v=(metin,d)=>metin==null?"":\u00E7(String(metin),d),veri=x=>x,listeYaz=l=>new Intl.ListFormat(
+DIL.yerel,{type:"conjunction"}).format(l.map(String));function dunyaAdlariniDileUydur(dunya){if(DIL.kod!=="tr"&&dunya)for(const grup of[dunya.ulkeler,dunya.bolgeler])for(const[id,x]of Object.entries(grup??
+{})){const ad=DIL.katalog["yer::"+id]??x.en;ad&&(x.ad=ad)}}const Parcalar=(()=>{const SURUM="2026-12-26-60b9fbe5-33e72a23";let dunyaYolu=null,yeniSurum=null,sonDenetim=0,denetimSozu=null;const sozler=new Map;
+function surumBulundu(s){if(!(typeof s!="string"||!s||s===SURUM||s===yeniSurum)){yeniSurum=s;try{dispatchEvent(new CustomEvent("civora-surum",{detail:{surum:s}}))}catch{}}}function denetle({zorla=!1}={}){
+if(denetimSozu)return denetimSozu;if(!zorla&&Date.now()-sonDenetim<6e4)return Promise.resolve(yeniSurum);sonDenetim=Date.now();try{denetimSozu=fetch(`surum.json?t=${Date.now()}`,{cache:"no-store"}).then(
+r=>r.ok?r.json():null).then(j=>(surumBulundu(j?.surum),yeniSurum),()=>yeniSurum).finally(()=>{denetimSozu=null})}catch{return denetimSozu=null,Promise.resolve(yeniSurum)}return denetimSozu}function kayit(ad){
+if(!sozler.has(ad)){let tamam2,ret;const soz=new Promise((r,j)=>{tamam2=r,ret=j});soz.catch(()=>{}),sozler.set(ad,{soz,tamam:tamam2,ret,bitti:!1,hata:!1,yukleniyor:!1})}return sozler.get(ad)}function tamam(ad,surum){
+const k=kayit(ad);k.hata||(surum&&surumBulundu(surum),k.bitti=!0,k.yukleniyor=!1,k.tamam())}function yuklenemedi(ad,beklenen=kayit(ad)){sozler.get(ad)!==beklenen||beklenen.bitti||beklenen.hata||(beklenen.
+hata=!0,beklenen.yukleniyor=!1,beklenen.ret(new Error("PARCA_YUKLENEMEDI:"+ad)),denetle({zorla:!0}))}function ekle(ad,k){if(sozler.get(ad)!==k||k.bitti||k.hata)return;let s=document.querySelector(`scr\
+ipt[data-parca="${ad}"]`);s?.dataset.parcaDurum==="hata"&&(s.remove(),s=null);const yeni=!s;s??=document.createElement("script"),s.dataset.parca=ad,s.addEventListener("error",()=>{s.dataset.parcaDurum=
+"hata",yuklenemedi(ad,k)}),s.addEventListener("load",()=>{ad==="dil"?tamam(ad):ad!=="uc"&&!k.bitti&&yuklenemedi(ad,k)}),yeni&&(s.src=ad==="dunya"?dunyaYolu:`${ad==="dil"?"dil/"+DIL.kod:ad}.js?v=${SURUM}`,
+s.async=ad==="dunya"||ad.startsWith("ek_")||ad.startsWith("uc_"),document.head.append(s))}function bekle(ad){let k=kayit(ad);return k.hata&&(document.querySelector(`script[data-parca="${ad}"]`)?.remove(),
+sozler.delete(ad),k=kayit(ad)),k.bitti||k.yukleniyor||(k.yukleniyor=!0,(ad==="app"&&DIL.kod!=="tr"?bekle("dil"):Promise.resolve()).then(()=>ekle(ad,k),()=>yuklenemedi(ad,k))),k.soz}const hazir=ad=>kayit(
+ad).bitti;function dunya(yol){return typeof yol!="string"||!/^veri\/dunya\.[a-f0-9]{64}\.js$/.test(yol)||dunyaYolu&&dunyaYolu!==yol?Promise.reject(new Error("DUNYA_YOLU_GECERSIZ")):(dunyaYolu=yol,bekle(
+"dunya"))}return{SURUM,tamam,bekle,hazir,yuklenemedi,dunya,denetle,get yeniSurum(){return yeniSurum}}})();for(const s of document.querySelectorAll("script[data-parca]"))s.dataset.parcaDurum==="hata"&&
+Parcalar.yuklenemedi(s.dataset.parca),s.addEventListener("error",()=>Parcalar.yuklenemedi(s.dataset.parca));const $=(s,el=document)=>el.querySelector(s),$$=(s,el=document)=>[...el.querySelectorAll(s)],
+esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),adAgirligi=ad=>[...ad].reduce((n,h)=>n+(/[\u1100-\u11ff\u3005\u3041-\u3096\u30a1-\u30fc\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7a3]/.
+test(h)?2:1),0),adEnAz=min=>["ja","ko"].includes(DIL.kod)?min-1:min,IKON_YONLU=new Set(["arrow-left","arrow-right","arrow-up-right","chevron-left","chevron-right","undo-2","send","log-in","log-out"]),
+ikonCizgi=ad=>DIL.sag&&IKON_YONLU.has(ad)?`<g transform="matrix(-1 0 0 1 24 0)">${IKON[ad]}</g>`:IKON[ad]??"",ikon=(ad,sinif="")=>`<svg class="ik ${sinif}" viewBox="0 0 24 24" fill="none" stroke="curr\
+entColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ikonCizgi(ad)}</svg>`,sayi=n=>Number(n).toLocaleString(DIL.yerel),acikPay=panel=>{const r=panel.getBoundingClientRect(),
+n=x=>x/Math.max(1,innerWidth)*2-1;return DIL.sag?[Math.min(.3,Math.max(-1,n(r.right+12))),1]:[-1,Math.max(-.3,Math.min(1,n(r.left-12)))]},dilSecenekleri=()=>DIL.DILLER.map(k=>`<option value="${k}" lan\
+g="${k}"${k===DIL.kod?" selected":""}>${DIL_LISTESI[k].ad}</option>`).join(""),kr=alt=>(alt/100).toLocaleString(DIL.yerel,{minimumFractionDigits:alt%100?2:0,maximumFractionDigits:2}),krKisa=alt=>{try{
+return(Number(alt)/100).toLocaleString(DIL.yerel,{notation:"compact",roundingMode:"trunc"})}catch{return kr(Math.trunc(Number(alt)/100)*100)}},yuzde=p=>\u00E7("%{n}",{n:Math.round(p*100)}),sure=sn=>{sn=
+Math.max(0,Math.round(sn));const s=Math.floor(sn/3600),d=Math.floor(sn%3600/60),n=sn%60;return s>=48?s%24?\u00E7("{g} g\xFCn {s} sa",{g:Math.floor(s/24),s:s%24}):\u00E7("{g} g\xFCn",{g:Math.floor(s/24)}):
+s>0?\u00E7("{s} sa {d} dk",{s,d}):d>0?\u00E7("{d} dk {n} sn",{d,n:String(n).padStart(2,"0")}):\u00E7("{n} sn",{n})},kisaSure=sn=>{sn=Math.max(0,Math.round(sn));const s=Math.floor(sn/3600),d=Math.floor(
+sn%3600/60),n=sn%60;return(s>0?`${s}:${String(d).padStart(2,"0")}`:String(d))+":"+String(n).padStart(2,"0")},kisalt=ad=>ad.split(/\s+/).map(p=>p[0]).join("").slice(0,2).toLocaleUpperCase(DIL.yerel);function rastgele(tohum){
+let a=tohum>>>0;return()=>{a=a+1831565813|0;let t=Math.imul(a^a>>>15,1|a);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}const ozet=s=>{let h=2166136261;for(const c of String(s))h^=
+c.codePointAt(0),h=Math.imul(h,16777619);return h>>>0},yumusak={cikis:t=>1-Math.pow(1-t,3),girisCikis:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,geri:t=>1+2.5*Math.pow(t-1,3)+1.5*Math.pow(t-1,2)},hareketAzalt=matchMedia(
+"(prefers-reduced-motion: reduce)").matches,YaziBoyu=(()=>{const SECENEK=["100","112.5","125"],oku=()=>{try{const v=localStorage.getItem("civora.yazi");return SECENEK.includes(v)?v:"100"}catch{return"\
+100"}},uygula=v=>{document.documentElement.style.fontSize=v==="100"?"":v+"%"};function ayarla(v){const d=SECENEK.includes(v)?v:"100";let kaldi=!0;try{d==="100"?localStorage.removeItem("civora.yazi"):localStorage.
+setItem("civora.yazi",d)}catch{kaldi=!1}return uygula(d),kaldi}return{SECENEK,ayarla,get secim(){return document.documentElement.style.fontSize?document.documentElement.style.fontSize.replace("%",""):
+oku()}}})(),telefon=()=>matchMedia("(max-width: 860px)").matches,uygulamada=()=>{try{return!!window.Capacitor?.isNativePlatform?.()}catch{return!1}},masaustu=()=>{try{return window.CivoraMasaustu??null}catch{
+return null}},BILGISAYAR=typeof matchMedia=="function"?matchMedia("(min-width: 1000px) and (min-height: 540px)"+(masaustu()?"":" and (hover: hover) and (pointer: fine)")):null,bilgisayar=()=>!!BILGISAYAR?.
+matches;async function resimPaylas(png,ad,baslik="Civora"){if(uygulamada()){const P=window.Capacitor?.Plugins??{};if(!P.Share?.share||!P.Filesystem?.writeFile)return"guncelle";const data=await new Promise(
+(ok,red)=>{const o=new FileReader;o.onload=()=>ok(String(o.result).split(",")[1]??""),o.onerror=()=>red(o.error),o.readAsDataURL(png)}),{uri}=await P.Filesystem.writeFile({path:ad,data,directory:"CACH\
+E"});try{return await P.Share.share({title:baslik,dialogTitle:baslik,files:[uri]}),"paylas"}catch(e){if(/cancel/i.test(String(e?.message??e)))return null;throw e}}if(navigator.share&&navigator.canShare&&
+typeof File<"u")try{const veri2={files:[new File([png],ad,{type:"image/png"})],title:baslik};if(navigator.canShare(veri2))return await navigator.share(veri2),"paylas"}catch(e){if(e?.name==="AbortError")
+return null}const a=document.createElement("a");a.href=URL.createObjectURL(png),a.download=ad,document.body.appendChild(a);try{a.click()}finally{a.remove(),setTimeout(()=>URL.revokeObjectURL(a.href),3e4)}
+return"indir"}const PlanYazisi=(()=>{const ozgun=new WeakMap,kendi=new WeakMap,bekleyen=new Map;let istek=0;const kucuk=(hedef,o)=>hedef>o*1.001;function uygula(svg,yeniden=!1){if(svg.isConnected)for(const t of svg.
+querySelectorAll("text:not([data-baski])")){const ayr=t.closest("[data-ayrinti]");kendi.has(t)||kendi.set(t,t.style.fontSize);const k=kendi.get(t);let o=yeniden?void 0:ozgun.get(t);if(o===void 0&&(!ayr&&
+t.style.fontSize!==k&&(t.style.fontSize=k),o=parseFloat(getComputedStyle(t).fontSize)||0,ozgun.set(t,o)),ayr&&svg.contains(ayr)){const m2=o?(ayr.parentElement??svg).getScreenCTM?.():null,olcek2=m2?Math.
+hypot(m2.a,m2.b):0;if(!olcek2)continue;const gizle=kucuk(11/olcek2,o)?"none":"";ayr.style.display!==gizle&&(ayr.style.display=gizle);continue}const m=o?t.getScreenCTM?.():null,olcek=m?Math.hypot(m.a,m.
+b):0;if(!olcek)continue;const hedef=11/olcek,buyut=kucuk(hedef,o),yeni=buyut?`${Number((hedef*1.0005).toPrecision(4))}px`:k;if(t.style.fontSize!==yeni&&(t.style.fontSize=yeni),t.dataset.kisa!==void 0){
+t.dataset.uzun??=t.textContent;const ad=buyut?t.dataset.kisa:t.dataset.uzun;t.textContent!==ad&&(t.textContent=ad)}}}function sirala(svg,yeniden=!1){bekleyen.set(svg,yeniden||!!bekleyen.get(svg)),istek||=
+requestAnimationFrame(()=>{istek=0;const l=[...bekleyen];bekleyen.clear();for(const[x,y]of l)uygula(x,y)})}const boyGozu=typeof ResizeObserver=="function"?new ResizeObserver(l=>{for(const x of l)x.target.
+isConnected?sirala(x.target,!0):boyGozu.unobserve(x.target)}):null,izle=svg=>{boyGozu?.observe(svg),sirala(svg)},SECICI="svg[role='img'][viewBox]";return typeof MutationObserver=="function"&&new MutationObserver(
+kayitlar=>{for(const k of kayitlar)for(const n of k.addedNodes){if(n.nodeType!==1)continue;const ust=n.closest?.(SECICI);if(ust){ust===n?izle(n):sirala(ust);continue}for(const svg of n.querySelectorAll?.(
+SECICI)??[])izle(svg)}}).observe(document.documentElement,{childList:!0,subtree:!0}),{uygula,EN_AZ:11}})(),FORM_KILIT_MS=1500;document.addEventListener("submit",e=>{const f=e.target;if(!(f instanceof HTMLFormElement))
+return;const t=Date.now();if(f._mesgul&&t-f._mesgul<FORM_KILIT_MS){e.preventDefault(),e.stopImmediatePropagation();return}f._mesgul=t,f.addEventListener("input",()=>{f._mesgul=0},{once:!0})},!0);const formSerbest=f=>{
+f&&(f._mesgul=0)};let alanHataNo=0;function alanHataSil(f,m){const el=f.querySelector(`[aria-describedby~="${m.id}"]`);if(el){const kalan=(el.getAttribute("aria-describedby")??"").split(/\s+/).filter(
+x=>x&&x!==m.id);kalan.length?el.setAttribute("aria-describedby",kalan.join(" ")):el.removeAttribute("aria-describedby"),el.removeAttribute("aria-invalid")}m.remove()}function alanHatalari(f,hatalar){for(const m of $$(
+".alan-hata",f))alanHataSil(f,m);let ilk=null;for(const[ad,ileti]of hatalar){const el=f.querySelector(`[name="${ad}"]`);if(!el)continue;const m=document.createElement("small");m.className="alan-hata",
+m.id=`alan-hata-${++alanHataNo}`,m.setAttribute("aria-hidden","true"),m.innerHTML=`${ikon("circle-alert")}<span>${esc(ileti)}</span>`;const etiket=el.closest("label");etiket?.classList.contains("alan")?
+etiket.append(m):(etiket??el).after(m),el.setAttribute("aria-invalid","true"),el.setAttribute("aria-describedby",[el.getAttribute("aria-describedby"),m.id].filter(Boolean).join(" "));const temizle=()=>{
+el.removeEventListener("input",temizle),el.removeEventListener("change",temizle),m.isConnected&&alanHataSil(f,m)};el.addEventListener("input",temizle),el.addEventListener("change",temizle),ilk??=el}return ilk?.
+focus(),hatalar.length>0}const tostBaglanti=()=>[\u00E7("Ba\u011Flant\u0131 koptu, i\u015Flemin sonucu gelmedi. Yeniden basabilirsin: ayn\u0131 i\u015Flem iki kez yap\u0131lmaz."),\u00E7("Sunucuya ula\
+\u015F\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131 denetle.")];function tost(metin,ik="sparkles",ses=null,{sessiz=!1}={}){const kutu=$("#tostlar");let red=null;try{red=Uc.cizici?.telefonRedAni??
+null}catch{}if(ik==="layers"&&red!=null&&performance.now()-red<1e3){const el2=document.createElement("div");return el2.className="tost",el2}const eski=[...kutu.children].filter(x=>!x.classList.contains(
+"cikis")),uyari=ik==="circle-alert"||ik==="lock",AG=uyari?tostBaglanti():[],sira=AG.indexOf(String(metin)),ayni=uyari?eski.find(x=>x._uyari===String(metin)||sira>=0&&AG.includes(x._uyari)):null;if(ayni)
+return sira>=0&&sira<AG.indexOf(ayni._uyari)&&(ayni._uyari=String(metin),ayni.querySelector("span").textContent=metin),tostZamanla(ayni,3600),ayni.classList.remove("tost-yine"),ayni.offsetWidth,ayni.classList.
+add("tost-yine"),!sessiz&&typeof Ses=="object"&&(ses?Ses.efekt(ses,{ozel:!0}):Ses.bildir(!0)),ik==="circle-alert"&&typeof Kazanc=="object"&&Kazanc.hata(),ayni;for(const x of eski.slice(0,Math.max(0,eski.
+length-1)))clearTimeout(x._cik),x.classList.add("cikis"),setTimeout(()=>x.remove(),320);const el=document.createElement("div");return el.className="tost",el.innerHTML=`${ikon(ik)}<span>${esc(metin)}</\
+span>`,uyari&&(el._uyari=String(metin)),kutu.appendChild(el),tostZamanla(el,3600),!sessiz&&typeof Ses=="object"&&(ses?Ses.efekt(ses,{ozel:!0}):Ses.bildir(ik==="circle-alert")),ik==="circle-alert"&&typeof Kazanc==
+"object"&&Kazanc.hata(),typeof Kazanc=="object"&&Kazanc.tostGeldi?.(el,ik),el}function tostZamanla(el,ms){clearTimeout(el._cik),el._cik=setTimeout(()=>{el.classList.add("cikis"),setTimeout(()=>el.remove(),
+320)},ms)}function dokunusBeklet(is=null,ms=450){const o=document.createElement("div");o.className="dokunus-beklet",o.setAttribute("aria-hidden","true"),document.body.appendChild(o),setTimeout(()=>o.remove(),
+4e3),Promise.resolve(is).catch(()=>{}).then(()=>setTimeout(()=>o.remove(),ms))}const pencereOlayKatmani=new WeakMap,pencereOdakKaydi=new WeakMap,PENCERE_KATMAN=".perde, .cekic-perde, .penalti-perde, .\
+sahne-perde, .ins-toren-perde",pencereUstKatman=()=>[...document.querySelectorAll(PENCERE_KATMAN)].filter(p=>p.getClientRects().length).at(-1)??null,pencereUstteMi=(perde,olay)=>(olay&&pencereOlayKatmani.
+has(olay)?pencereOlayKatmani.get(olay):pencereUstKatman())===perde;document.addEventListener("keydown",e=>{(e.key==="Escape"||e.key==="Tab")&&pencereOlayKatmani.set(e,pencereUstKatman())},!0),document.
+addEventListener("keydown",e=>{if(e.key!=="Tab"||e.defaultPrevented)return;const perde=pencereOlayKatmani.get(e),kayit=pencereOdakKaydi.get(perde);if(!perde?.isConnected||!kayit)return;const l=kayit.alanlar(),
+ilk=l[0],son=l.at(-1);l.length?e.shiftKey&&(document.activeElement===ilk||!perde.contains(document.activeElement))?(e.preventDefault(),son.focus()):!e.shiftKey&&(document.activeElement===son||!perde.contains(
+document.activeElement))&&(e.preventDefault(),ilk.focus()):(e.preventDefault(),kayit.odakla())}),document.addEventListener("focusin",e=>{const perde=pencereUstKatman(),kayit=pencereOdakKaydi.get(perde);
+!kayit||e.target.closest?.(".gz-ortu, .af-ortu, .ks-ortu, .dy-ortu")||(perde.contains(e.target)?kayit.son=e.target:kayit.odakla(kayit.son))});function pencereOdak(perde,{ses="pencere"}={}){ses&&typeof Ses==
+"object"&&Ses.efekt(ses);const acan=document.activeElement instanceof HTMLElement?document.activeElement:null;let kapali=!1;const alanlar=()=>[...perde.querySelectorAll("a[href], button, input, select\
+, textarea, [tabindex]")].filter(el=>!el.matches(":disabled")&&el.tabIndex>=0&&el.getClientRects().length&&getComputedStyle(el).visibility!=="hidden"),odakla=hedef=>{if(kapali||!perde.isConnected||!pencereUstteMi(
+perde))return;const l=alanlar(),el=l.includes(hedef)?hedef:l[0]??perde.querySelector("[role=dialog]")??perde;l.includes(el)||(el.tabIndex=-1),el.focus({preventScroll:!0})},kayit={alanlar,odakla,son:null};
+pencereOdakKaydi.set(perde,kayit),queueMicrotask(()=>{perde.contains(document.activeElement)||odakla()});const don=()=>{if(kapali)return;kapali=!0,pencereOdakKaydi.delete(perde);const ust=pencereUstKatman();
+acan?.isConnected&&(!ust||ust.contains(acan))&&acan.focus({preventScroll:!0}),ust&&!ust.contains(document.activeElement)&&pencereOdakKaydi.get(ust)?.odakla()};return don.odakla=odakla,don}let pencereSayaci=0;
+const pencereBaslikKimligi=()=>"pencere-baslik-"+ ++pencereSayaci,PENCERE_BEKLE_MS=2e4,ASENKRON_ISLEV=(async()=>{}).constructor;function pencere({ust,baslik,govde,dugmeler,ses}){const perde=document.createElement(
+"div");perde.className="perde";const bk=pencereBaslikKimligi();perde.innerHTML=`<div class="pencere" role="dialog" aria-modal="true" aria-labelledby="${bk}">
       ${ust?`<p class="ust-yazi">${esc(ust)}</p>`:""}
       <h2 class="b2" id="${bk}">${esc(baslik)}</h2>
       <div>${govde}</div>
@@ -460,8 +463,8 @@ href,yokla()}addEventListener("popstate",()=>{const ayniAdres=location.href===so
 document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:!0})),queueMicrotask(yokla);return}oncekiBekci&&!sonBekci&&history.back()});const kur=()=>new MutationObserver(yokla).observe(document.
 body,{childList:!0,attributes:!0,attributeFilter:["class"]});return document.body?kur():addEventListener("DOMContentLoaded",kur,{once:!0}),document.addEventListener("keydown",e=>{if(e.key!=="Escape"||
 e.defaultPrevented||pencereOlayKatmani.get(e)||document.querySelector(".gz-ortu, .af-ortu, .ks-ortu, .dy-ortu"))return;const x=document.querySelector(".miting-masa .miting-kapat");x?.getClientRects().
-length&&(e.preventDefault(),x.click())}),{yokla,yaz,bekciMi}})(),yuzdePpm=metin=>{const s=String(metin??"").replace(/[%\s]/g,"").replace(",",".");return/^\d+(\.\d{1,4})?$/.test(s)?Math.round(Number(s)*
-1e4):NaN},adetAl=metin=>{const s=String(metin??"").trim();return/^\d{1,9}$/.test(s)?Number(s):NaN},krediGirdi=alt=>(Number(alt??0)/100).toLocaleString(DIL.yerel,{useGrouping:!1,maximumFractionDigits:2}),
+length&&(e.preventDefault(),x.click())}),{yokla,yaz,bekciMi,acik}})(),yuzdePpm=metin=>{const s=String(metin??"").replace(/[%\s]/g,"").replace(",",".");return/^\d+(\.\d{1,4})?$/.test(s)?Math.round(Number(
+s)*1e4):NaN},adetAl=metin=>{const s=String(metin??"").trim();return/^\d{1,9}$/.test(s)?Number(s):NaN},krediGirdi=alt=>(Number(alt??0)/100).toLocaleString(DIL.yerel,{useGrouping:!1,maximumFractionDigits:2}),
 krediAlt=metin=>{let s=String(metin??"").replace(/[\s'’]/g,"");return s=DIL.ondalik==="."?s.replace(/,/g,""):s.replace(/\./g,"").replace(",","."),/^\d+(\.\d{1,2})?$/.test(s)?Math.round(Number(s)*100):
 NaN},TEN=["#F3D2B3","#E8BC94","#D7A07A","#B97B55","#8E5A3B","#6A4029"],SAC=["#2B211C","#4A3326","#7A4E2D","#B07A43","#D9B26A","#8A8580"],GIYSI=["#174A40","#C65A3B","#23395B","#D9A548","#367F70","#7D5F\
 A0","#8B6B4A"],ZEMIN=["#F6E3BE","#DCEBE3","#F6E1D8","#DFE5EF","#ECE4F3","#EDE7D6"],AVATAR_BEDEN={ince:{o:.86,boyun:8.4,rx:10.8},orta:{o:1,boyun:9.2,rx:11.2},iri:{o:1.16,boyun:10.6,rx:11.7}};let magazaSvgSayac=0;
@@ -704,38 +707,38 @@ depoOku=()=>{try{return JSON.parse(localStorage.getItem(DEPO)??"null")}catch{ret
 function yeniKusak(){return yenileniyor=null,sonlanmaHatasi=null,++oturumKusagi}function kusakDogrula(kusak){if(kusak!==oturumKusagi)throw new SunucuHatasi("SESSION_CHANGED",\u00E7("Giri\u015F yap\u0131lmam\u0131\u015F."))}
 function yenilemeHatasiniKoru(e){if(!oturum&&e?.oturumSonlandiKusagi===oturumKusagi)throw e;return null}function oturumKoy(o,{yenileme=!1}={}){(!yenileme||!oturum||o?.user?.id&&oturum.user?.id&&o.user.
 id!==oturum.user.id)&&yeniKusak(),oturum=o?{access_token:o.access_token,refresh_token:o.refresh_token,expires_at:Number(o.expires_at)||0,user:o.user??(yenileme?oturum?.user:null)??null}:null,depoYaz(oturum);
-for(const f of oturumDinleyici)try{f(oturum)}catch(e){console.error(e)}}function siteAdresi(){return location.origin+location.pathname}async function yukle(){let r;try{r=await fetch("yapilandirma.json",
-{cache:"no-store"})}catch{throw new SunucuHatasi("AG",\u00E7("Sunucuya ula\u015F\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131 denetle."),"",0)}if(!r.ok)throw new SunucuHatasi("CONFIG_MISS\
-ING",\u00E7("Oyunun ayar dosyas\u0131 bulunamad\u0131."));ayar=await r.json(),oturum=depoOku()}async function ham(yol,{yontem="POST",govde,token,basliklar={},kusak=oturumKusagi}={}){kusakDogrula(kusak);
-let r;const yetki=token??(String(ayar.anahtar).startsWith("eyJ")?ayar.anahtar:null),yazi=govde===void 0?void 0:JSON.stringify(govde),kalici=yazi!==void 0&&yazi.length<2e4&&typeof document=="object"&&document.
-visibilityState==="hidden"?{keepalive:!0}:{};try{r=await fetch(ayar.supabaseUrl+yol,{method:yontem,headers:{apikey:ayar.anahtar,"content-type":"application/json",...yetki?{authorization:"Bearer "+yetki}:
-{},"x-supabase-api-version":"2024-01-01",...basliklar},body:yazi,...kalici})}catch{throw kusakDogrula(kusak),new SunucuHatasi("AG",\u00E7("Sunucuya ula\u015F\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131 denetle."),
-"",0)}let metin;try{metin=await r.text()}catch{throw kusakDogrula(kusak),new SunucuHatasi("AG",\u00E7("Sunucuya ula\u015F\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131 denetle."),"",0)}kusakDogrula(
-kusak);let veri2=null;try{veri2=metin?JSON.parse(metin):null}catch{veri2=metin}return{durum:r.status,ok:r.ok,veri:veri2}}function girisHatasi(r){const v=r.veri??{},kod=v.error_code??(typeof v.code=="s\
-tring"?v.code:null)??v.error??"AUTH_"+r.durum;return new SunucuHatasi(kod,GIRIS_HATALARI[kod]??v.msg??v.message??v.error_description??\u00E7("Giri\u015F i\u015Flemi yap\u0131lamad\u0131."),"",r.durum)}
-const Giris={get oturum(){return oturum},get kusak(){return oturumKusagi},get sonlanmaHatasi(){return sonlanmaHatasi},get kullanici(){return oturum?.user??null},dinle(f){return oturumDinleyici.add(f),
-()=>oturumDinleyici.delete(f)},async kayit(email,parola){const kusak=yeniKusak(),r=await ham("/auth/v1/signup?redirect_to="+encodeURIComponent(siteAdresi()),{kusak,govde:{email,password:parola,data:{locale:DIL.
-eposta,dil:DIL.kod}}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return r.veri?.access_token&&oturumKoy(r.veri),{dogrulamaGerekli:!r.veri?.access_token}},async giris(email,parola){const kusak=yeniKusak(),
-r=await ham("/auth/v1/token?grant_type=password",{kusak,govde:{email,password:parola}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return oturumKoy(r.veri),oturum},async misafir(){const kusak=yeniKusak(),
-r=await ham("/auth/v1/signup",{kusak,govde:{data:{locale:DIL.eposta,dil:DIL.kod,misafir:!0}}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return oturumKoy(r.veri),oturum},get misafirMi(){return!!oturum?.
-user?.is_anonymous},async kaliciYap(email,parola){const kusak=oturumKusagi,t=await Giris.gecerliJeton(),r=await ham("/auth/v1/user?redirect_to="+encodeURIComponent(siteAdresi()),{kusak,yontem:"PUT",token:t,
-govde:{email,password:parola,data:{locale:DIL.eposta,dil:DIL.kod,misafir:!1}}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return oturum&&(oturum.user=r.veri??oturum.user,depoYaz(oturum)),r.veri},
-async yenile(){if(!oturum?.refresh_token)throw new SunucuHatasi("NOT_AUTHENTICATED",\u00E7("Giri\u015F yap\u0131lmam\u0131\u015F."));if(!yenileniyor){const kusak=oturumKusagi,yenilenenJeton=oturum.refresh_token,
-p=(async()=>{const r=await ham("/auth/v1/token?grant_type=refresh_token",{kusak,govde:{refresh_token:yenilenenJeton}});if(kusakDogrula(kusak),oturum.refresh_token===yenilenenJeton){if(!r.ok){const hata=girisHatasi(
-r);throw r.durum>=400&&r.durum<500&&r.durum!==429&&(oturumKoy(null),hata.oturumSonlandiKusagi=oturumKusagi,sonlanmaHatasi=hata),hata}oturumKoy(r.veri,{yenileme:!0})}})().finally(()=>{yenileniyor===p&&
-(yenileniyor=null)});yenileniyor=p}return yenileniyor},async gecerliJeton(){const kusak=oturumKusagi;return oturum?(oturum.expires_at*1e3-Date.now()<6e4&&await Giris.yenile(),kusakDogrula(kusak),oturum.
-access_token):null},async cikis(){const t=oturum?.access_token;oturumKoy(null),t&&await ham("/auth/v1/logout",{token:t}).catch(()=>{})},yereldenCik(){oturumKoy(null)},yereldenAl(o){if(!(!o?.access_token||
-!oturum)){if(o.user?.id&&oturum.user?.id&&o.user.id!==oturum.user.id){oturumKoy(o);return}oturum={...oturum,access_token:o.access_token,refresh_token:o.refresh_token??oturum.refresh_token,expires_at:Number(
-o.expires_at)||oturum.expires_at}}},async sifirlamaIste(email){const r=await ham("/auth/v1/recover?redirect_to="+encodeURIComponent(siteAdresi()),{govde:{email}});if(!r.ok)throw girisHatasi(r)},async parolaDegistir(yeni){
-const kusak=oturumKusagi,t=await Giris.gecerliJeton(),r=await ham("/auth/v1/user",{kusak,yontem:"PUT",token:t,govde:{password:yeni}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r)},async telefonKodu(telefon2){
-const kusak=oturumKusagi,t=await Giris.gecerliJeton(),r=await ham("/auth/v1/user",{kusak,yontem:"PUT",token:t,govde:{phone:telefon2}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);oturum&&r.veri?.
-id&&(oturum.user=r.veri,depoYaz(oturum))},async telefonDogrula(telefon2,kod){const kusak=oturumKusagi,t=await Giris.gecerliJeton().catch(yenilemeHatasiniKoru),r=await ham("/auth/v1/verify",{kusak,token:t??
-void 0,govde:{type:"phone_change",phone:telefon2,token:kod}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);r.veri?.access_token&&oturumKoy(r.veri,{yenileme:!0})},async dilYaz(kod){const kusak=oturumKusagi,
-t=await Giris.gecerliJeton().catch(()=>null);t&&await ham("/auth/v1/user",{kusak,yontem:"PUT",token:t,govde:{data:{locale:kod}}}).catch(()=>{})},async dogrulamaYenidenGonder(email){const r=await ham("\
-/auth/v1/resend",{govde:{type:"signup",email,options:{emailRedirectTo:siteAdresi()}}});if(!r.ok)throw girisHatasi(r)},adresiIsle(){const h=location.hash.startsWith("#")?location.hash.slice(1):"";if(!h.
-includes("access_token=")&&!h.includes("error="))return null;const p=new URLSearchParams(h);if(history.replaceState(null,"",location.pathname+location.search),p.get("error")){const kod=p.get("error_co\
-de")??p.get("error");return{hata:new SunucuHatasi(kod,GIRIS_HATALARI[kod]??p.get("error_description")??\u00E7("Ba\u011Flant\u0131 ge\xE7ersiz."))}}return oturumKoy({access_token:p.get("access_token"),
-refresh_token:p.get("refresh_token"),expires_at:Number(p.get("expires_at"))||Math.floor(Date.now()/1e3)+Number(p.get("expires_in")||3600),user:null}),{tur:p.get("type")??"signup"}},async kullaniciGetir(){
+for(const f of oturumDinleyici)try{f(oturum)}catch(e){console.error(e)}}function siteAdresi(){return masaustu()?.site||location.origin+location.pathname}async function yukle(){let r;try{r=await fetch(
+"yapilandirma.json",{cache:"no-store"})}catch{throw new SunucuHatasi("AG",\u00E7("Sunucuya ula\u015F\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131 denetle."),"",0)}if(!r.ok)throw new SunucuHatasi(
+"CONFIG_MISSING",\u00E7("Oyunun ayar dosyas\u0131 bulunamad\u0131."));ayar=await r.json(),oturum=depoOku()}async function ham(yol,{yontem="POST",govde,token,basliklar={},kusak=oturumKusagi}={}){kusakDogrula(
+kusak);let r;const yetki=token??(String(ayar.anahtar).startsWith("eyJ")?ayar.anahtar:null),yazi=govde===void 0?void 0:JSON.stringify(govde),kalici=yazi!==void 0&&yazi.length<2e4&&typeof document=="obj\
+ect"&&document.visibilityState==="hidden"?{keepalive:!0}:{};try{r=await fetch(ayar.supabaseUrl+yol,{method:yontem,headers:{apikey:ayar.anahtar,"content-type":"application/json",...yetki?{authorization:"\
+Bearer "+yetki}:{},"x-supabase-api-version":"2024-01-01",...basliklar},body:yazi,...kalici})}catch{throw kusakDogrula(kusak),new SunucuHatasi("AG",\u00E7("Sunucuya ula\u015F\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131 den\
+etle."),"",0)}let metin;try{metin=await r.text()}catch{throw kusakDogrula(kusak),new SunucuHatasi("AG",\u00E7("Sunucuya ula\u015F\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131 denetle."),"",
+0)}kusakDogrula(kusak);let veri2=null;try{veri2=metin?JSON.parse(metin):null}catch{veri2=metin}return{durum:r.status,ok:r.ok,veri:veri2}}function girisHatasi(r){const v=r.veri??{},kod=v.error_code??(typeof v.
+code=="string"?v.code:null)??v.error??"AUTH_"+r.durum;return new SunucuHatasi(kod,GIRIS_HATALARI[kod]??v.msg??v.message??v.error_description??\u00E7("Giri\u015F i\u015Flemi yap\u0131lamad\u0131."),"",
+r.durum)}const Giris={get oturum(){return oturum},get kusak(){return oturumKusagi},get sonlanmaHatasi(){return sonlanmaHatasi},get kullanici(){return oturum?.user??null},dinle(f){return oturumDinleyici.
+add(f),()=>oturumDinleyici.delete(f)},async kayit(email,parola){const kusak=yeniKusak(),r=await ham("/auth/v1/signup?redirect_to="+encodeURIComponent(siteAdresi()),{kusak,govde:{email,password:parola,
+data:{locale:DIL.eposta,dil:DIL.kod}}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return r.veri?.access_token&&oturumKoy(r.veri),{dogrulamaGerekli:!r.veri?.access_token}},async giris(email,parola){
+const kusak=yeniKusak(),r=await ham("/auth/v1/token?grant_type=password",{kusak,govde:{email,password:parola}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return oturumKoy(r.veri),oturum},async misafir(){
+const kusak=yeniKusak(),r=await ham("/auth/v1/signup",{kusak,govde:{data:{locale:DIL.eposta,dil:DIL.kod,misafir:!0}}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return oturumKoy(r.veri),oturum},
+get misafirMi(){return!!oturum?.user?.is_anonymous},async kaliciYap(email,parola){const kusak=oturumKusagi,t=await Giris.gecerliJeton(),r=await ham("/auth/v1/user?redirect_to="+encodeURIComponent(siteAdresi()),
+{kusak,yontem:"PUT",token:t,govde:{email,password:parola,data:{locale:DIL.eposta,dil:DIL.kod,misafir:!1}}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return oturum&&(oturum.user=r.veri??oturum.
+user,depoYaz(oturum)),r.veri},async yenile(){if(!oturum?.refresh_token)throw new SunucuHatasi("NOT_AUTHENTICATED",\u00E7("Giri\u015F yap\u0131lmam\u0131\u015F."));if(!yenileniyor){const kusak=oturumKusagi,
+yenilenenJeton=oturum.refresh_token,p=(async()=>{const r=await ham("/auth/v1/token?grant_type=refresh_token",{kusak,govde:{refresh_token:yenilenenJeton}});if(kusakDogrula(kusak),oturum.refresh_token===
+yenilenenJeton){if(!r.ok){const hata=girisHatasi(r);throw r.durum>=400&&r.durum<500&&r.durum!==429&&(oturumKoy(null),hata.oturumSonlandiKusagi=oturumKusagi,sonlanmaHatasi=hata),hata}oturumKoy(r.veri,{
+yenileme:!0})}})().finally(()=>{yenileniyor===p&&(yenileniyor=null)});yenileniyor=p}return yenileniyor},async gecerliJeton(){const kusak=oturumKusagi;return oturum?(oturum.expires_at*1e3-Date.now()<6e4&&
+await Giris.yenile(),kusakDogrula(kusak),oturum.access_token):null},async cikis(){const t=oturum?.access_token;oturumKoy(null),t&&await ham("/auth/v1/logout",{token:t}).catch(()=>{})},yereldenCik(){oturumKoy(
+null)},yereldenAl(o){if(!(!o?.access_token||!oturum)){if(o.user?.id&&oturum.user?.id&&o.user.id!==oturum.user.id){oturumKoy(o);return}oturum={...oturum,access_token:o.access_token,refresh_token:o.refresh_token??
+oturum.refresh_token,expires_at:Number(o.expires_at)||oturum.expires_at}}},async sifirlamaIste(email){const r=await ham("/auth/v1/recover?redirect_to="+encodeURIComponent(siteAdresi()),{govde:{email}});
+if(!r.ok)throw girisHatasi(r)},async parolaDegistir(yeni){const kusak=oturumKusagi,t=await Giris.gecerliJeton(),r=await ham("/auth/v1/user",{kusak,yontem:"PUT",token:t,govde:{password:yeni}});if(kusakDogrula(
+kusak),!r.ok)throw girisHatasi(r)},async telefonKodu(telefon2){const kusak=oturumKusagi,t=await Giris.gecerliJeton(),r=await ham("/auth/v1/user",{kusak,yontem:"PUT",token:t,govde:{phone:telefon2}});if(kusakDogrula(
+kusak),!r.ok)throw girisHatasi(r);oturum&&r.veri?.id&&(oturum.user=r.veri,depoYaz(oturum))},async telefonDogrula(telefon2,kod){const kusak=oturumKusagi,t=await Giris.gecerliJeton().catch(yenilemeHatasiniKoru),
+r=await ham("/auth/v1/verify",{kusak,token:t??void 0,govde:{type:"phone_change",phone:telefon2,token:kod}});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);r.veri?.access_token&&oturumKoy(r.veri,{yenileme:!0})},
+async dilYaz(kod){const kusak=oturumKusagi,t=await Giris.gecerliJeton().catch(()=>null);t&&await ham("/auth/v1/user",{kusak,yontem:"PUT",token:t,govde:{data:{locale:kod}}}).catch(()=>{})},async dogrulamaYenidenGonder(email){
+const r=await ham("/auth/v1/resend",{govde:{type:"signup",email,options:{emailRedirectTo:siteAdresi()}}});if(!r.ok)throw girisHatasi(r)},adresiIsle(){const h=location.hash.startsWith("#")?location.hash.
+slice(1):"";if(!h.includes("access_token=")&&!h.includes("error="))return null;const p=new URLSearchParams(h);if(history.replaceState(null,"",location.pathname+location.search),p.get("error")){const kod=p.
+get("error_code")??p.get("error");return{hata:new SunucuHatasi(kod,GIRIS_HATALARI[kod]??p.get("error_description")??\u00E7("Ba\u011Flant\u0131 ge\xE7ersiz."))}}return oturumKoy({access_token:p.get("ac\
+cess_token"),refresh_token:p.get("refresh_token"),expires_at:Number(p.get("expires_at"))||Math.floor(Date.now()/1e3)+Number(p.get("expires_in")||3600),user:null}),{tur:p.get("type")??"signup"}},async kullaniciGetir(){
 const kusak=oturumKusagi,t=await Giris.gecerliJeton(),r=await ham("/auth/v1/user",{kusak,yontem:"GET",token:t});if(kusakDogrula(kusak),!r.ok)throw girisHatasi(r);return oturum.user=r.veri,depoYaz(oturum),
 r.veri}},anahtar=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12),Hatalar=(()=>{const liste=[],temiz=s=>String(s??"").replace(/[^A-Za-z0-9_.:@/-]/g,
 "").slice(0,60);function ekle(metin){const m=temiz(metin);m&&(liste.push({an:Date.now(),m}),liste.length>5&&liste.shift())}const dosya=u=>String(u??"").split(/[?#]/)[0].split("/").pop();typeof addEventListener==
@@ -1471,23 +1474,19 @@ p.atMs)&&p.ms>0)}const durusYaz=liste=>yolDuruslari(liste).map(p=>`${p.atMs}:${p
 return{atMs:a,ms:m}}).filter(p=>Number.isFinite(p.atMs)&&p.ms>0);function yolOrani(bas,son,simdi,duruslar=[]){let top=0,v=simdi;for(const p of duruslar)top+=p.ms,v-=Math.min(p.ms,Math.max(0,simdi-p.atMs));
 const hareket=son-top-bas;return hareket>0?Math.max(0,Math.min(1,(v-bas)/hareket)):simdi>=son?1:0}const gecikmeYaz=ms=>Number(ms)%6e4?sure(Number(ms)/1e3):\u00E7("{n} dk",{n:sayi(Number(ms)/6e4)});function geriSay(kok,bitince){
 let bitti=!1;const adim=()=>{const simdi=Date.now();let dolan=!1;for(const el of $$("[data-bitis]",kok)){const kalan=(Date.parse(el.dataset.bitis)-simdi)/1e3,yazi=kalan>0?el.dataset.kisa!=null?kisaSure(
-kalan):sure(kalan):\u00E7("bitti");el.textContent=yazi,el.dataset.kisa!=null&&el.toggleAttribute("data-uzun",yazi.length>5),kalan<=0&&(dolan=!0)}for(const el of $$("[data-ilerleme]",kok)){const[bas,son]=el.
-dataset.ilerleme.split("|").map(Date.parse);!Number.isFinite(bas)||!Number.isFinite(son)||(el.style.width=Math.round(yolOrani(bas,son,simdi,durusOku(el.dataset.duruslar))*100)+"%")}if(typeof OyunDili==
-"object")for(const el of $$("[data-halka]",kok)){const[bas,son]=el.dataset.halka.split("|").map(Date.parse);Number.isFinite(bas)&&Number.isFinite(son)&&OyunDili.halkaYaz(el,yolOrani(bas,son,simdi,durusOku(
-el.dataset.duruslar)))}dolan&&!bitti&&bitince&&(bitti=!0,setTimeout(bitince,1500))};adim();const t=setInterval(adim,1e3);return()=>clearInterval(t)}function tazeleyici(is){let calisan=null,tekrar=!1;return async function(){
-if(calisan)return tekrar=!0,calisan;calisan=(async()=>{do{tekrar=!1;try{await is()}catch(e){tost(hataMetni(e),"circle-alert")}}while(tekrar)})();try{await calisan}finally{calisan=null}}}function gecikmeli(sayac){
-const ms=Math.min(6e4,4e3*2**sayac.n);return sayac.n++,ms}const saatYaz=iso=>new Date(iso).toLocaleString(DIL.yerel,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});function tarihRozeti(iso,{
-etiket="",saat=!1,canli=!1,gun=null}={}){const t=new Date(iso);if(!iso||!Number.isFinite(t.getTime()))return"";const yil=t.getFullYear()!==new Date().getFullYear(),tarih=t.toLocaleDateString(DIL.yerel,
-{day:"numeric",month:"long",...yil?{year:"numeric"}:{}}),s=saat?t.toLocaleTimeString(DIL.yerel,{hour:"2-digit",minute:"2-digit"}):"",g=gun??Math.max(0,Math.ceil((t.getTime()-Date.now())/864e5)),kalan=canli?
-`<span data-bitis="${esc(iso)}"></span>`:esc(g>0?\u00E7("{n} g\xFCn kald\u0131",{n:g}):\u00E7("bug\xFCn"));return`<span class="tarih-rozet" data-tarih="${esc(iso)}">${etiket?`<span class="tarih-etiket\
-">${esc(etiket)}</span>`:""}<b class="tarih-gun">${esc(tarih)}${s?` <span class="tarih-saat">${esc(s)}</span>`:""}</b><span class="tarih-kalan">${kalan}</span></span>`}const GirisEkrani=(()=>{let yenidenGonderSon=0;
-function sahne({bas,govde,ek="",dipnot="",ekran=""}){$("#uygulama").innerHTML=`
-      <div class="giris-sahne">
-        <picture>
-          <source media="(max-width: 700px) and (orientation: portrait)" srcset="img/acilis_dikey.webp">
-          <img src="img/acilis_yatay.webp" alt="" class="giris-resim">
-        </picture>
-        <section class="giris-kart giris-iki" data-ekran="${ekran}">
+kalan):sure(kalan):\u00E7("bitti");el.textContent=yazi,el.dataset.kisa!=null&&(el.toggleAttribute("data-uzun",yazi.length>5),el.toggleAttribute("data-bitti",kalan<=0)),kalan<=0&&(dolan=!0)}for(const el of $$(
+"[data-ilerleme]",kok)){const[bas,son]=el.dataset.ilerleme.split("|").map(Date.parse);!Number.isFinite(bas)||!Number.isFinite(son)||(el.style.width=Math.round(yolOrani(bas,son,simdi,durusOku(el.dataset.
+duruslar))*100)+"%")}for(const el of $$("[data-dolgu]",kok)){const[bas,son]=el.dataset.dolgu.split("|").map(Date.parse);Number.isFinite(bas)&&Number.isFinite(son)&&(el.style.height=Math.round(yolOrani(
+bas,son,simdi,"")*100)+"%")}if(typeof OyunDili=="object")for(const el of $$("[data-halka]",kok)){const[bas,son]=el.dataset.halka.split("|").map(Date.parse);Number.isFinite(bas)&&Number.isFinite(son)&&
+OyunDili.halkaYaz(el,yolOrani(bas,son,simdi,durusOku(el.dataset.duruslar)))}dolan&&!bitti&&bitince&&(bitti=!0,setTimeout(bitince,1500))};adim();const t=setInterval(adim,1e3);return()=>clearInterval(t)}
+function tazeleyici(is){let calisan=null,tekrar=!1;return async function(){if(calisan)return tekrar=!0,calisan;calisan=(async()=>{do{tekrar=!1;try{await is()}catch(e){tost(hataMetni(e),"circle-alert")}}while(tekrar)})();
+try{await calisan}finally{calisan=null}}}function gecikmeli(sayac){const ms=Math.min(6e4,4e3*2**sayac.n);return sayac.n++,ms}const saatYaz=iso=>new Date(iso).toLocaleString(DIL.yerel,{weekday:"short",
+day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});function tarihRozeti(iso,{etiket="",saat=!1,canli=!1,gun=null}={}){const t=new Date(iso);if(!iso||!Number.isFinite(t.getTime()))return"";const yil=t.
+getFullYear()!==new Date().getFullYear(),tarih=t.toLocaleDateString(DIL.yerel,{day:"numeric",month:"long",...yil?{year:"numeric"}:{}}),s=saat?t.toLocaleTimeString(DIL.yerel,{hour:"2-digit",minute:"2-d\
+igit"}):"",g=gun??Math.max(0,Math.ceil((t.getTime()-Date.now())/864e5)),kalan=canli?`<span data-bitis="${esc(iso)}"></span>`:esc(g>0?\u00E7("{n} g\xFCn kald\u0131",{n:g}):\u00E7("bug\xFCn"));return`<s\
+pan class="tarih-rozet" data-tarih="${esc(iso)}">${etiket?`<span class="tarih-etiket">${esc(etiket)}</span>`:""}<b class="tarih-gun">${esc(tarih)}${s?` <span class="tarih-saat">${esc(s)}</span>`:""}</\
+b><span class="tarih-kalan">${kalan}</span></span>`}const GirisEkrani=(()=>{let yenidenGonderSon=0;function sahne({bas,govde,ek="",dipnot="",ekran=""}){const sil=bilgisayar(),kart=`<section class="gir\
+is-kart giris-iki" data-ekran="${ekran}">
           <div class="giris-bas">
             <div class="giris-logo"><img src="img/amblem.png" alt="" width="52" height="52"><div><small>${\u00E7("\xC7EVR\u0130M\u0130\xC7\u0130 D\xDCNYA")}</small><b>C\u0130VORA</b></div>
               <label class="dil-sec">${ikon("globe")}<select id="dil-sec" aria-label="${esc(\u00E7("Oyunun dili"))}">${dilSecenekleri()}</select></label></div>
@@ -1496,9 +1495,21 @@ function sahne({bas,govde,ek="",dipnot="",ekran=""}){$("#uygulama").innerHTML=`
           <div class="giris-govde">${govde}</div>
           ${ek}
           ${dipnot}
-        </section>
-      </div>`,$("#dil-sec").onchange=e=>DIL.ayarla(e.target.value)}const kutu=(tur,metin)=>metin?`<div class="${tur==="hata"?"hata-kutusu":tur==="uyari"?"bilgi-kutusu uyari-kutusu":"bilgi-kutusu"}" ro\
-le="${tur==="bilgi"?"status":"alert"}">
+        </section>`,kalan=sil?$("#uygulama > .giris-sahne > .sil-giris-ev"):null;document.body.classList.toggle("sil",sil),kalan?($(".giris-kart",kalan).outerHTML=kart,typeof GirisMeydan=="object"&&GirisMeydan.
+yerlestir()):$("#uygulama").innerHTML=`
+      <div class="giris-sahne">
+        <picture>
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="img/acilis_dikey.webp">
+          <img src="img/acilis_yatay.webp" alt="" class="giris-resim">
+        </picture>
+        ${sil?`<div class="sil-canli" id="sil-canli" aria-hidden="true"></div>
+        <div class="sil-oyun-ad" aria-hidden="true"><b>C\u0130VORA</b><span>${\u00E7("\xDClkeni kur, \u015Fehrini b\xFCy\xFCt, tarihini birlikte yaz.")}</span></div>
+        <div class="sil-giris-ev"><div class="sil-tepe" aria-hidden="true"><span><img src="img/amblem.png" alt=""></span></div>${kart}</div>`:kart}
+      </div>`,sil&&!kalan&&arkaMeydan($("#uygulama > .giris-sahne")),sil&&$(".giris-govde :is(input, button)",$("#uygulama"))?.focus({preventScroll:!0}),$("#dil-sec").onchange=e=>DIL.ayarla(e.target.value)}
+async function arkaMeydan(kap){try{await Parcalar.bekle("app")}catch{return}kap.isConnected&&await GirisMeydan.ac($("#sil-canli",kap),{mod:"giris"})&&kap.isConnected&&kap.classList.add("canli")}document.
+addEventListener("keydown",e=>{e.key==="Escape"&&bilgisayar()&&!e.defaultPrevented&&!document.querySelector(".perde")?$(".giris-sahne #giris-git")?.click():e.key==="Enter"&&bilgisayar()&&e.target?.matches?.(
+".giris-sahne input[type=checkbox], .yapim input[type=checkbox]")&&(e.preventDefault(),e.repeat||e.target.click())});const kutu=(tur,metin)=>metin?`<div class="${tur==="hata"?"hata-kutusu":tur==="uyar\
+i"?"bilgi-kutusu uyari-kutusu":"bilgi-kutusu"}" role="${tur==="bilgi"?"status":"alert"}">
     ${ikon(tur==="bilgi"?"info":"circle-alert")}<span>${esc(metin)}</span></div>`:"";function depoKapali(){try{const k="civora.depo-sinama";return localStorage.setItem(k,"1"),localStorage.removeItem(k),
 !1}catch{return!0}}function formBagla(sec,is){const f=$(sec);f.addEventListener("submit",async e=>{e.preventDefault();const d=$("button[type=submit]",f),yer=$(".form-mesaj",f);d.disabled=!0,yer.innerHTML=
 "";try{await is(new FormData(f),yer)}catch(err){yer.innerHTML=kutu("hata",hataMetni(err))}finally{d.disabled=!1,formSerbest(f)}})}const epostaGecerli=e=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e),onayHatalari=v=>[
@@ -1520,9 +1531,9 @@ parolaHatalari=(p1,p2)=>p1.length<8?[["parola",\u00E7("Parola en az 8 karakter o
       ${depo?kutu("uyari",\u00E7("Taray\u0131c\u0131n bu sitenin verisini saklam\u0131yor: sayfay\u0131 yenileyince ya da kapat\u0131nca yeniden giri\u015F yapman gerekir.")):""}`,ek:`
       <div class="misafir-kutu">
         <button class="dugme ikincil tam" id="misafir-gir" type="button">${ikon("footprints")}${\u00E7("Misafir olarak dene")}</button>
-        <small>${uygulamada()?\u00E7("Hesap a\xE7madan bakmak i\xE7in. \u0130lerlemen yaln\u0131z bu uygulamada kal\u0131r; \xE7\u0131k\u0131\u015F yaparsan ya da uygulamay\u0131 silersen geri d\xF6nemezsin. Be\u011Fenirsen Ayarlar'dan e-posta ekleyip \
-kal\u0131c\u0131 yapabilirsin."):\u00E7("Hesap a\xE7madan bakmak i\xE7in. \u0130lerlemen yaln\u0131z bu taray\u0131c\u0131da kal\u0131r; \xE7\u0131k\u0131\u015F yaparsan geri d\xF6nemezsin. Be\u011Fenirsen Ayarlar'dan e-posta ekleyip kal\u0131c\u0131 yapabilirsin.")}\
-</small>
+        <small>${uygulamada()||masaustu()?\u00E7("Hesap a\xE7madan bakmak i\xE7in. \u0130lerlemen yaln\u0131z bu uygulamada kal\u0131r; \xE7\u0131k\u0131\u015F yaparsan ya da uygulamay\u0131 silersen geri d\xF6nemezsin. Be\u011Fenirsen Ayarlar'dan e-po\
+sta ekleyip kal\u0131c\u0131 yapabilirsin."):\u00E7("Hesap a\xE7madan bakmak i\xE7in. \u0130lerlemen yaln\u0131z bu taray\u0131c\u0131da kal\u0131r; \xE7\u0131k\u0131\u015F yaparsan geri d\xF6nemezsin. Be\u011Fenirsen Ayarlar'dan e-posta ekleyip kal\u0131c\u0131 yapa\
+bilirsin.")}</small>
         ${depo?`<div id="misafir-depo">${kutu("uyari",\u00E7("Bu taray\u0131c\u0131da misafir hesab\u0131n yaln\u0131z bu sekmede ya\u015Far: sayfay\u0131 yenileyince ya da kapat\u0131nca kaybolur ve geri d\xF6n\xFClemez. Kal\u0131c\u0131 olsun istiyo\
 rsan e-postayla kay\u0131t ol ya da taray\u0131c\u0131n\u0131n ayarlar\u0131ndan bu siteye veri saklama izni ver."))}</div>`:""}
         <form class="form" id="misafir-form" novalidate hidden>
@@ -1612,7 +1623,11 @@ lar"),\u00E7("Karakter, parti, gazete, birlik, m\xFCzik grubu, \u015Fark\u0131, 
 a uzun ask\u0131y\u0131 ikinci bir yetkili onaylar.",{sus:aralik(yaptirimSuresi(sus[0]),yaptirimSuresi(sus[sus.length-1])),aski:aralik(yaptirimSuresi(aski[0]*24),yaptirimSuresi(aski[aski.length-1]*24)),
 gun:Number(S.severeDays??7)})],["scale",\u00E7("\u0130tiraz"),\u00E7("Her yapt\u0131r\u0131m\u0131n nedenini g\xF6r\xFCrs\xFCn ve {gun} g\xFCn i\xE7inde bir kez itiraz edebilirsin. \u0130tiraz\u0131na yapt\u0131r\u0131m\u0131 verenden ba\u015Fka bir yetkili ba\
 kar.",{gun:Number(S.appealDays??14)})],["circle-alert",\u00E7("Raporla"),\u00E7('Kurala uymayan bir mesaj, payla\u015F\u0131m, yorum, ad ya da ki\u015Fi g\xF6r\xFCrsen "Raporla"ya dokun. Raporun gizlidir; raporlanan ki\u015Fi \
-kimin raporlad\u0131\u011F\u0131n\u0131 g\xF6rmez.')]]}const toplulukKurallariHtml=()=>`<div class="kural-maddeleri">${toplulukMaddeleri().map(([ik,b,m])=>`<div class="kural-madde">
+kimin raporlad\u0131\u011F\u0131n\u0131 g\xF6rmez.')]]}Object.assign(FARE_METIN,veri({"Ki\u015Fi ba\u015F\u0131na tek hesap. Hile, a\xE7\u0131k kullanma, bot ve otomatik dokunma programlar\u0131 yasak. Bir hata bulursan kullanma\
+; Ayarlar \u2192 Geri bildirim'den bildir.":"Ki\u015Fi ba\u015F\u0131na tek hesap. Hile, a\xE7\u0131k kullanma, bot ve otomatik t\u0131klama programlar\u0131 yasak. Bir hata bulursan kullanma; Ayarlar \u2192 Geri bildirim'den bildir.",
+'Kurala uymayan bir mesaj, payla\u015F\u0131m, yorum, ad ya da ki\u015Fi g\xF6r\xFCrsen "Raporla"ya dokun. Raporun gizlidir; raporlanan ki\u015Fi kimin raporlad\u0131\u011F\u0131n\u0131 g\xF6rmez.':'K\
+urala uymayan bir mesaj, payla\u015F\u0131m, yorum, ad ya da ki\u015Fi g\xF6r\xFCrsen "Raporla"ya t\u0131kla. Raporun gizlidir; raporlanan ki\u015Fi kimin raporlad\u0131\u011F\u0131n\u0131 g\xF6rmez.'}));
+const toplulukKurallariHtml=()=>`<div class="kural-maddeleri">${toplulukMaddeleri().map(([ik,b,m])=>`<div class="kural-madde">
     <span class="ik-kutu">${ikon(ik)}</span><div><b>${esc(b)}</b><p>${esc(m)}</p></div></div>`).join("")}</div>`;async function toplulukKurallari({kabul=!1}={}){Durum.v.ozet?.character&&await Durum.kurallar().
 catch(()=>null);const surum=Number(Durum.v.kurallar?.data?.social?.community?.rulesVersion??1),ch=Durum.v.ozet?.character??{},kabulEdilen=ch.community_rules_accepted!=null?Number(ch.community_rules_accepted):
 null,ust=ch.terms_accepted===!1&&(kabulEdilen!=null||ch.chat_terms_accepted===!0)?`<div class="bilgi-kutusu">${ikon("scroll-text")}<span>${\u00E7("Topluluk kurallar\u0131 g\xFCncellendi. Sohbet, payla\u015F\u0131m ve y\
@@ -1682,7 +1697,7 @@ Giris.sonlanmaHatasi){const kusak=Sunucu.Giris.kusak;return Sunucu.Giris.oturum|
 giris({hata:\u00E7("Oturumun sona erdi; yeniden giri\u015F yap.")})),!0)}function acilisHatasi(metin){$("#uygulama").innerHTML=`<div class="baslangic"><img src="img/amblem.png" alt="" width="72" heigh\
 t="72">
       <p>${esc(metin)}</p><button class="dugme ikincil" type="button" id="acilis-yenile">${\u00E7("Yeniden dene")}</button></div>`,$("#acilis-yenile").addEventListener("click",()=>location.reload()),addEventListener(
-"online",()=>location.reload(),{once:!0})}function parcaBoyutu(){return({"app":1016983,"diller":{"en":543896,"es":565842,"pt":574280,"de":593478,"fr":584507,"it":568481,"nl":570480,"pl":590972,"ro":581360,"hu":583355,"cs":589185,"hr":571837,"sr":562987,"bg":639556,"el":681865,"ru":662293,"uk":665849,"sv":561133,"da":559011,"no":554568,"fi":568033,"ar":631684,"ja":604510,"ko":578131}})}const mb=n=>\u00E7("{n} MB",{n:(Number(n||0)/1048576).toLocaleString(DIL.yerel,{minimumFractionDigits:1,maximumFractionDigits:1})});
+"online",()=>location.reload(),{once:!0})}function parcaBoyutu(){return({"app":1058985,"diller":{"en":548415,"es":570749,"pt":578796,"de":598278,"fr":589296,"it":573261,"nl":575036,"pl":595666,"ro":586036,"hu":588179,"cs":593672,"hr":576220,"sr":567566,"bg":644761,"el":687126,"ru":667352,"uk":671647,"sv":565832,"da":563615,"no":558820,"fi":572556,"ar":636642,"ja":609582,"ko":582896}})}const mb=n=>\u00E7("{n} MB",{n:(Number(n||0)/1048576).toLocaleString(DIL.yerel,{minimumFractionDigits:1,maximumFractionDigits:1})});
 function yavasIlerleme(){const t0=Date.now(),zaman=setInterval(()=>{const kap=$("#perde .perde-ic")??$("#baslangic");if(!kap||Parcalar.hazir("app")){clearInterval(zaman),$("#baslangic-ilerleme")?.remove();
 return}const sn=Math.round((Date.now()-t0)/1e3);if(sn<10)return;const B0=parcaBoyutu(),B={app:B0?.app,dil:B0?.diller?.[DIL.kod]},liste=[...DIL.kod!=="tr"?[["dil",\u00E7("Dil katalo\u011Fu")]]:[],["app",
 \u00E7("Oyun dosyas\u0131")]],toplam=liste.reduce((t,[a])=>t+Number(B?.[a]??0),0)||1,oran=Math.round(liste.reduce((t,[a])=>t+(Parcalar.hazir(a)?Number(B?.[a]??0):0),0)/toplam*100);let yer=$("#baslangi\
@@ -1712,14 +1727,14 @@ e)||!gecerli()||e.kod==="SESSION_CHANGED")return;if(e.kod==="NO_CHARACTER")retur
 ac();if(!Sunucu.Giris.oturum||e.kod==="NOT_AUTHENTICATED"||String(e.kod).startsWith("refresh_token")){const kapanis=Sunucu.Giris.cikis(),kapanisKusagi=Sunucu.Giris.kusak;return await kapanis,kapanisKusagi!==
 Sunucu.Giris.kusak?void 0:GirisEkrani.giris({hata:\u00E7("Oturumun sona erdi; yeniden giri\u015F yap.")})}return acilisHatasi(hataMetni(e))}Sunucu.cagir("ping").catch(()=>{}),Durum.kurallar().then(()=>{
 gecerli()&&(Kabuk.ustGuncelle(),Gorunus.yenile())}).catch(e=>{sonlananOturumuGoster(e)}),await Durum.askerlik().catch(e=>{sonlananOturumuGoster(e)}),gecerli()&&(await devletler,gecerli()&&(Durum.canliBaslat(),
-Kabuk.sifirla(),await Kabuk.git(location.hash.slice(1)||(Durum.v.ozet?.sleep?"sehir/ev":"meydan/meydan"),{gecmis:!1}),gecerli()&&(Perde.asama(.8),Konusma.baslat().catch(e=>console.warn("Sohbet a\xE7\u0131lama\
-d\u0131:",e)),typeof Sezon=="object"&&Sezon.acilis(),typeof Anit=="object"&&Anit.baslat(),typeof Gelen=="object"&&Gelen.ayarla(Durum.v.ozet?.inbox_unread??0),adYenileIste(),toplulukSurumDenetle())))}function aski(){
-AskiEkrani.acik||!Sunucu.Giris.oturum||(Konusma.bitir(),Durum.canliBitir(),Kabuk.sifirla(),AskiEkrani.ac())}addEventListener("civora:aski",aski);async function cikis(){Konusma.bitir(),Durum.temizle(),
-Gorunus.temizle();const kapanis=Sunucu.Giris.cikis(),kapanisKusagi=Sunucu.Giris.kusak;await kapanis,kapanisKusagi===Sunucu.Giris.kusak&&(Kabuk.sifirla(),history.replaceState(null,"",location.pathname),
-GirisEkrani.giris({mesaj:\u00E7("\xC7\u0131k\u0131\u015F yapt\u0131n.")}))}return addEventListener("storage",e=>{if(e.key!=="civora.oturum")return;const eski=Sunucu.Giris.oturum;let yeni=null;try{if(yeni=
-e.newValue?JSON.parse(e.newValue):null,yeni&&(typeof yeni!="object"||typeof yeni.access_token!="string"||!yeni.access_token))return}catch{return}!yeni&&eski?(typeof Konusma=="object"&&Konusma.bitir(),
-Durum.temizle(),typeof Gorunus=="object"&&Gorunus.temizle(),Sunucu.Giris.yereldenCik(),typeof Kabuk=="object"&&Kabuk.sifirla(),history.replaceState(null,"",location.pathname),GirisEkrani.giris({mesaj:\u00E7(
-"Ba\u015Fka bir sekmede \xE7\u0131k\u0131\u015F yap\u0131ld\u0131.")})):yeni&&!eski||yeni&&eski&&yeni.user?.id&&eski.user?.id&&yeni.user.id!==eski.user.id?location.reload():yeni&&eski&&Sunucu.Giris.yereldenAl(
-yeni)}),document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&Sunucu.Giris.oturum&&Durum.v.ozet&&(Sunucu.cagir("ping").catch(()=>{}),Durum.ozet().catch(()=>{}),Durum.
-v.askerlik&&Durum.askerlik().catch(()=>{}))}),setInterval(()=>{document.visibilityState==="visible"&&Sunucu.Giris.oturum&&Durum.v.ozet&&(Sunucu.cagir("ping").catch(()=>{}),Durum.v.askerlik&&Durum.askerlik().
-catch(()=>{}))},600*1e3),{basla,oturumAcildi,cikis,aski,yapim:yapimAc,yapimKullan}})();Uygulama.basla(),Parcalar.tamam("acilis");
+Kabuk.sifirla(),typeof GirisMeydan=="object"&&GirisMeydan.birak(),await Kabuk.git(location.hash.slice(1)||(Durum.v.ozet?.sleep?"sehir/ev":"meydan/meydan"),{gecmis:!1}),gecerli()&&(Perde.asama(.8),Konusma.
+baslat().catch(e=>console.warn("Sohbet a\xE7\u0131lamad\u0131:",e)),typeof Sezon=="object"&&Sezon.acilis(),typeof Anit=="object"&&Anit.baslat(),typeof Gelen=="object"&&Gelen.ayarla(Durum.v.ozet?.inbox_unread??
+0),adYenileIste(),toplulukSurumDenetle())))}function aski(){AskiEkrani.acik||!Sunucu.Giris.oturum||(Konusma.bitir(),Durum.canliBitir(),Kabuk.sifirla(),AskiEkrani.ac())}addEventListener("civora:aski",aski);
+async function cikis(){Konusma.bitir(),Durum.temizle(),Gorunus.temizle();const kapanis=Sunucu.Giris.cikis(),kapanisKusagi=Sunucu.Giris.kusak;await kapanis,kapanisKusagi===Sunucu.Giris.kusak&&(Kabuk.sifirla(),
+history.replaceState(null,"",location.pathname),GirisEkrani.giris({mesaj:\u00E7("\xC7\u0131k\u0131\u015F yapt\u0131n.")}))}return addEventListener("storage",e=>{if(e.key!=="civora.oturum")return;const eski=Sunucu.
+Giris.oturum;let yeni=null;try{if(yeni=e.newValue?JSON.parse(e.newValue):null,yeni&&(typeof yeni!="object"||typeof yeni.access_token!="string"||!yeni.access_token))return}catch{return}!yeni&&eski?(typeof Konusma==
+"object"&&Konusma.bitir(),Durum.temizle(),typeof Gorunus=="object"&&Gorunus.temizle(),Sunucu.Giris.yereldenCik(),typeof Kabuk=="object"&&Kabuk.sifirla(),history.replaceState(null,"",location.pathname),
+GirisEkrani.giris({mesaj:\u00E7("Ba\u015Fka bir sekmede \xE7\u0131k\u0131\u015F yap\u0131ld\u0131.")})):yeni&&!eski||yeni&&eski&&yeni.user?.id&&eski.user?.id&&yeni.user.id!==eski.user.id?location.reload():
+yeni&&eski&&Sunucu.Giris.yereldenAl(yeni)}),document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&Sunucu.Giris.oturum&&Durum.v.ozet&&(Sunucu.cagir("ping").catch(()=>{}),
+Durum.ozet().catch(()=>{}),Durum.v.askerlik&&Durum.askerlik().catch(()=>{}))}),setInterval(()=>{document.visibilityState==="visible"&&Sunucu.Giris.oturum&&Durum.v.ozet&&(Sunucu.cagir("ping").catch(()=>{}),
+Durum.v.askerlik&&Durum.askerlik().catch(()=>{}))},600*1e3),{basla,oturumAcildi,cikis,aski,yapim:yapimAc,yapimKullan}})();Uygulama.basla(),Parcalar.tamam("acilis");

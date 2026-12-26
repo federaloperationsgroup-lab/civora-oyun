@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-25-7efac5fb-c0f4702e (ek_98t_insaat.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (ek_98t_insaat.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/insaat",{async ac(kap){let v=null,kapandi=!1;const onde=insaatOnde;insaatOnde=null;const form={},f=id=>form[id]??={sirket:null,bedel:"",gun:3,adet:1,birim:1};async function yukle(){
 [v]=await Promise.all([Sunucu.cagir("construction_board",{}),Durum.ozet(),Durum.kurallar()])}const kural=()=>v?.rule??{};function ilerleme(etiket,a,b){const oran=b>0?Math.min(100,Math.round(a/b*100)):
 0;return`<div class="ins-ilerleme"><span>${esc(etiket)}</span><span class="cubuk"><i style="width:${oran}%"></i></span>
@@ -140,4 +140,4 @@ fm=f(j.id);el.addEventListener("change",()=>{fm.birim=Number(new FormData(el).ge
 Durum.ozet().catch(()=>{}),tazele()}))&&yaz(el,async()=>{const r=await Sunucu.yap("construction_work",{p_job:j.id,p_units:fm.birim,p_expected_wage_cr:fm.birim*Number(j.wage_cr??0)});tost(\u00E7("\u015Eanti\
 yede \xE7al\u0131\u015F\u0131yorsun: {n} birim, {kr} kredi hesab\u0131na ge\xE7ti. Biti\u015F {zaman}.",{n:sayi(r.shift?.units??fm.birim),kr:kr(r.shift?.wage_cr??0),zaman:saatYaz(r.shift?.ends_at)}),"\
 hammer")})})}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{/^(construction\.|municipal\.)/.test(olay)&&tazele()}),saat=setInterval(
-()=>{!kapandi&&document.visibilityState==="visible"&&tazele()},6e4);return()=>{kapandi=!0,b1(),clearInterval(saat)}}}),Parcalar.tamam("ek_98t_insaat","2026-12-25-7efac5fb-c0f4702e");
+()=>{!kapandi&&document.visibilityState==="visible"&&tazele()},6e4);return()=>{kapandi=!0,b1(),clearInterval(saat)}}}),Parcalar.tamam("ek_98t_insaat","2026-12-26-60b9fbe5-33e72a23");
