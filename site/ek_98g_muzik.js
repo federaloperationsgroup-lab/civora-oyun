@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/muzik",{async ac(kap){let v=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},oda=ProvaOdasi.ac();oda.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&
 profilAc(id,()=>tazele());return}if(ad==="calgi"){sahneRolu();return}const el=$({afis:"#muzik-ayar",gosterge:"#muzik-provalar",pano:"#muzik-repertuvar"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?
 "auto":"smooth",block:"start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.m?.rule??Durum.v.kurallar?.data?.culture??
@@ -80,7 +80,7 @@ on>`:""}
           <h2 class="b2">${\u00E7("Beste")}</h2></div>
           <button class="dugme altin kucuk-d" id="muzik-sarki-ac" ${dolu?"disabled":""} title="${dolu?esc(\u00E7("En \xE7ok {n} a\xE7\u0131k taslak; \xF6nce birini bitir ya da b\u0131rak.",{n:Number(S.
 draftsPerBand??3)})):""}">${ikon("plus")}${\u00E7("Yeni \u015Fark\u0131")}</button></div>
-        <p class="kucuk">${esc(calismaYazi())}</p>
+        <p class="kucuk">${esc(calismaYazi())}</p>${Number(v.m.me?.units_today??0)>=Number(v.m.me?.daily_cap??8)?Simdi.html("muzik"):""}
         ${taslak.length?`<div class="muzik-sarkilar">${taslak.map(s=>sarkiSatir(s,!0)).join("")}</div>`:`<p class="bos">${\u00E7("A\xE7\u0131k taslak yok. Yeni bir \u015Fark\u0131 a\xE7; grubun her \xFCyesi yazabilir.")}\
 </p>`}
         ${biten.length?`<details class="birlik-ac" data-ac="biten" open><summary>${\u00E7("Bitmi\u015F \u015Fark\u0131lar \xB7 {n}",{n:biten.length})}</summary>
@@ -534,4 +534,4 @@ tost(\u00E7("Kasadan {ulke} hazinesine {kr} kredi ba\u011F\u0131\u015Fland\u0131
 kapandi||ciz()});await yukle(),ciz();const ayir=KonserHedef.ayirAl();ayir&&(B()&&yetki("rehearse")?konserAyir(ayir.bolge):tost(B()?\u00E7("Konseri y\xF6netici ya da vekil ay\u0131r\u0131r."):\u00E7("K\
 onser vermek i\xE7in \xF6nce bir gruba kat\u0131l ya da grup kur."),"circle-alert"));const b1=Durum.dinle("olay",({olay})=>{/^band\./.test(olay)?(yakinda(),konusmaTazele()):/^(concert\.|instrument\.|contest\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),
-kanalBirak=null,kanal=null,oda.kapat(),TamSahne.birak(kap),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-26-26c9ffb6-fe2fc7f8");
+kanalBirak=null,kanal=null,oda.kapat(),TamSahne.birak(kap),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-26-cdcd0db6-c76c655c");

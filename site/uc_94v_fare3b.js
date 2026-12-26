@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (uc_94v_fare3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (uc_94v_fare3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function fareParilti3b(THREE,sahne){const renk=new THREE.Color().setStyle("#FFD27A",THREE.LinearSRGBColorSpace),isik=new THREE.ShaderMaterial({uniforms:{renk:{value:renk},guc:{value:0}},vertexShader:`\
 #include <common>
 #include <skinning_pars_vertex>
@@ -37,4 +37,4 @@ p||(bosalt(),anahtar=null)}for(const[o,k]of ciftler)k.matrix.copy(o.matrixWorld)
 return ciftler.length},get anahtar(){return acikMi?anahtar:null}}}function sahneFare3b(THREE,{tuval,kamera,sahne,bul,ad,kirlet}){const p=fareParilti3b(THREE,sahne),isin=new THREE.Raycaster,imlec=new THREE.
 Vector2;return{fare(cx,cy){const r=tuval.getBoundingClientRect();imlec.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1),isin.setFromCamera(imlec,kamera);const h=bul(isin),a=h?ad(h)??null:null;return p.
 ver(a?h:null),kirlet(),a?{...a,anahtar:h.anahtar}:null},fareBirak(){p.ver(null),kirlet()},guncelle:(dt,hareketsiz)=>p.guncelle(dt,hareketsiz),get parilti(){return{anahtar:p.anahtar,ag:p.sayi}}}}function fareSahibi3b(vurus,l,sahne){
-for(let o=vurus?.object;o&&o!==sahne;o=o.parent){const x=l.find(y=>y.nesne===o);if(x)return x}return null}Parcalar.tamam("uc_94v_fare3b","2026-12-26-26c9ffb6-fe2fc7f8");
+for(let o=vurus?.object;o&&o!==sahne;o=o.parent){const x=l.find(y=>y.nesne===o);if(x)return x}return null}Parcalar.tamam("uc_94v_fare3b","2026-12-26-cdcd0db6-c76c655c");

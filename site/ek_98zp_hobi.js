@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zp_hobi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (ek_98zp_hobi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/hobiler",{async ac(kap){let v=null,kapandi=!1,durdur=()=>{};const sahne=HobiSahnesi.ac();sahne.dinle("sec",ad=>{const el=$({mutfak:"#hobi-mutfak",diller:"#hobi-diller",kiler:"#hobi\
 -kiler",terzi:"#hobi-terzi"}[ad]??"#hobi-seans",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vu\
 rgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let gorunus,bekleyenZaman=null,kirli=!1,bekleyen=!1,kapaliAcik=!1,terziKapaliAcik=!1,takiKapaliAcik=!1,sonRenk=[5,1],sonKumas=1,sonDesen=0;kap.addEventListener(
@@ -34,8 +34,8 @@ son.kind==="tailoring"?\u00E7("Gard\u0131robuna kondu \xB7 {kumas} \xB7 terzilik
 ondu \xB7 a\u015F\xE7\u0131l\u0131k {s}",{n:sayi(son.portions??0),s:sayi(son.to_level??0)}))}</div></div>
               ${son.kind==="tailoring"?`<button class="dugme sade kucuk-d" data-git="hayat/gorunum">${ikon("shirt")}${\u00E7("Gard\u0131robum")}</button>`:"<span></span>"}</div></div>`:"",durum=kalan()<=
 0?\u00E7("Bug\xFCnk\xFC seanslar\u0131n\u0131 yapt\u0131n; yar\u0131n (UTC gece yar\u0131s\u0131) yeniden."):son?"":\u00E7("\u015Eu an seans yok. A\u015Fa\u011F\u0131dan bir dil se\xE7, bir tarif pi\u015Fir ya da bir giysi dik.");
-govde=sonKart+(durum?`<p class="bos"${sonKart?' style="margin-top:8px"':""}>${durum}</p>`:"")}return`<section class="kart" id="hobi-seans"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Bug\xFC\
-n")}</p>
+govde=sonKart+(durum?`<p class="bos"${sonKart?' style="margin-top:8px"':""}>${durum}</p>`:"")+(kalan()<=0?Simdi.html("hobi"):"")}return`<section class="kart" id="hobi-seans"><div class="kart-bas"><div\
+><p class="ust-yazi">${\u00E7("Bug\xFCn")}</p>
           <h2 class="b2">${\u00E7("{n} / {m} seans",{n:sayi(kullanilan),m:sayi(toplam)})}</h2></div><span class="hobi-haklar" aria-hidden="true">${noktalar}</span></div>
         ${govde}
         ${tavan>0?`<p class="kucuk" style="margin-top:8px" id="hobi-keyif">${ikon("face-slightly-smiling")} ${esc(kova>=tavan?\u00E7("Hobiler keyfi bug\xFCn {a} / {b}: bug\xFCnl\xFCk doldu.",{a:kova,b:tavan}):
@@ -231,4 +231,4 @@ r?.meal?.recipe)}),"undo-2"),await tazele()});const f=$("#hobi-dil-form",kap);f?
 ype=submit]",f),()=>basla("language",dil))})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()}),arkaTazele=tazeleyici(async()=>{if(await yukle(),!kapandi){if(kirli){bekleyen=!0;return}ciz()}});
 await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(hobby\.|meal\.|travel\.arrived|mood\.|venue\.meal_|homeparty\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazeleIste()},3e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyenZaman),
-sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zp_hobi","2026-12-26-26c9ffb6-fe2fc7f8");
+sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zp_hobi","2026-12-26-cdcd0db6-c76c655c");

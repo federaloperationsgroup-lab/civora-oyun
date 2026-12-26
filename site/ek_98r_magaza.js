@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98r_magaza.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (ek_98r_magaza.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/magaza",{async ac(kap){let v=null,l=null,tur="cerceve",suzgec="hepsi",hedefUrun=null,hedefPaket=null,hedefKarakter=MagazaGiris.hedef;MagazaGiris.hedef=null;let kapandi=!1,mesgul=!1;
 try{const s=JSON.parse(sessionStorage.getItem("civora.magaza")??"null");sessionStorage.removeItem("civora.magaza"),s&&MAGAZA_TURLER.some(([k])=>k===s.tur)&&(tur=s.tur,hedefUrun=typeof s.urun=="string"?
 s.urun:null),s&&Object.hasOwn(PAKET_RAF,s.paket??"")&&(hedefPaket=s.paket)}catch{}async function yukle(){const[s,m]=await Promise.all([Sunucu.cagir("store_view"),Sunucu.cagir("my_look"),Durum.kurallar()]);
@@ -208,4 +208,4 @@ id?\u00E7("{ad} tak\u0131ld\u0131: {yer}.",{ad:\u00E7v(urun(id)?.name??id),yer})
 at\u0131ld\u0131 ({tl}); \xF6deme do\u011Frulan\u0131nca \xFCr\xFCnler eklenir.",{tl:tlYaz(r.price_try)}),"hourglass")})}]});await yukle(),ciz();const sayac=setInterval(()=>{const n=v?.showcase?.next_at?
 Date.parse(v.showcase.next_at):0;n&&Date.now()>=n&&!mesgul&&!kapandi&&Sunucu.cagir("store_view").then(x=>{v=x,kapandi||ciz()}).catch(()=>{})},6e4),b0=Gorunus.dinle(k=>{if(!kapandi&&l&&k.includes(l.character_id)){
 const x=Gorunus.al(l.character_id);x?.look&&(l={...l,look:x.look},ciz())}}),b1=typeof Ezgi=="object"?Ezgi.dinle(()=>{!kapandi&&tur==="mars"&&katalogCiz()}):()=>{};return()=>{kapandi=!0,b0(),b1(),clearInterval(
-sayac),typeof Ezgi=="object"&&String(Ezgi.calan??"").startsWith("mars:")&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98r_magaza","2026-12-26-26c9ffb6-fe2fc7f8");
+sayac),typeof Ezgi=="object"&&String(Ezgi.calan??"").startsWith("mars:")&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98r_magaza","2026-12-26-cdcd0db6-c76c655c");

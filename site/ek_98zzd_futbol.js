@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/futbol",{async ac(kap){let v=null,mac=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,izlenen=futbolIzlenecek;futbolIzlenecek=null;let sonCanli=0,sonGenel=0,yoklamaZaman=null,sonEvre=null;
 const saha=HaliSaha.ac(),spiker=MacSpikeri.ac("futbol-spiker"),ben=()=>Durum.v.ozet?.character??{},R=()=>futbolKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.
 scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="ben"){git("#futbol-ben");return}git("#futbol-macim")});
@@ -179,8 +179,8 @@ EY":null:"FOOTBALL_TRAVELING",nereye=v.fee_to==="municipality"?\u00E7("belediye 
 nereye,n:sayi(r.perDay??3)}))}</p>
         ${neden?`<div class="bilgi-kutusu uyari-kutusu" id="futbol-sart" data-sart="${neden}" style="margin-top:8px">${ikon(neden==="FOOTBALL_TRAVELING"?"route":neden==="FOOTBALL_NO_MONEY"?"coins":"ho\
 urglass")}<span>${esc(FUTBOL_SART[neden])}
-          ${neden==="FOOTBALL_TRAVELING"?` <button class="baglanti" type="button" data-git="sehir/yol">${\u00E7("Seyahat")}</button>`:""}</span></div>`:`<div class="oneri-dugmeler" style="margin-top:8\
-px"><button class="dugme altin" id="futbol-kur-ac" ${mesgul?"disabled":""}>${ikon("calendar-plus")}${\u00E7("Ma\xE7 kur")}</button>
+          ${neden==="FOOTBALL_TRAVELING"?` <button class="baglanti" type="button" data-git="sehir/yol">${\u00E7("Seyahat")}</button>`:""}</span></div>${neden==="FOOTBALL_DAILY"?Simdi.html("futbol"):""}`:
+`<div class="oneri-dugmeler" style="margin-top:8px"><button class="dugme altin" id="futbol-kur-ac" ${mesgul?"disabled":""}>${ikon("calendar-plus")}${\u00E7("Ma\xE7 kur")}</button>
               ${r.private?`<button class="dugme ikincil" id="futbol-ozel-ac" ${mesgul?"disabled":""}>${ikon("lock")}${\u00E7("Arkada\u015Flarla \xF6zel ma\xE7")}</button>`:""}</div>`}
         ${r.private?`<p class="kucuk" style="margin-top:8px">${esc(\u00E7("\xD6zel ma\xE7a yaln\u0131z davet etti\u011Fin arkada\u015Flar\u0131n ve tan\u0131d\u0131klar\u0131n kat\u0131l\u0131r (en \xE7ok {n} ki\u015Fi). Dostluk ma\xE7\u0131d\u0131r: sonu\xE7 say\u0131lmaz.",
 {n:sayi(r.private.maxInvites??9)}))}</p>`:""}
@@ -363,4 +363,4 @@ x>150&&x<bekle&&(bekle=x)}const Z=futbolZaman();for(const x of[-el+300,Z.yari-el
 hidden){sonrakiYoklama();return}const evre=mac?.phase;canli?(await canliYukle(),mac?.phase!==evre||mac?.phase==="finished"||Date.now()-sonGenel>3e4?(await yukle(),!kapandi&&!mesgul&&!document.querySelector(
 ".perde")&&ciz()):canliCiz()):(await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()),sonEvre=mac?.phase??null,sonrakiYoklama()},Math.max(150,bekle))}if(await yukle(),!kap.isConnected)
 return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{/^football\./.test(olay)&&tazele().then(()=>sonrakiYoklama())});return()=>{kapandi=!0,b1(),clearTimeout(yoklamaZaman),
-kararKapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-26-26c9ffb6-fe2fc7f8");
+kararKapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-26-cdcd0db6-c76c655c");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zzp6_yayinci.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (ek_98zzp6_yayinci.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/yayinci",{async ac(kap){let v,l,kapandi=!1,sekme="sayilar",renk=null,kapak=null,bekliyor=!1,kart={tasarim:0,soz:0},kartNo=0;try{[v,l]=await Promise.all([Sunucu.cagir("creator_me"),
 Sunucu.cagir("my_look"),Durum.kurallar()])}catch(e){kap.innerHTML=`<div class="sayfa sayfa-dar"><div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(e))}</span></div></div>`;return}if(!v?.
 mine){setTimeout(()=>Kabuk.git("hayat/profil"));return}const R=v.colors??hayranRenkleri(),SEKMELER=[["sayilar","chart-line",\u00E7("Say\u0131lar")],["kazak","shirt",\u00E7("Kazak")],["paylas","share-2",
@@ -60,4 +60,4 @@ figur3bOrnek),figur3bOrnek.kapBagla(sahneEl),figur3bOrnek.durumYaz(durum3b()),!c
 e),kapandi||(sahneBirak(),k.durum("hata"))}finally{bekliyor=!1}}}ciz(),kapak=SahneKapak.bagla(sahneEl,{anahtar:"figur",ad:\u00E7("Yay\u0131nc\u0131"),acilis:\u00E7("Fig\xFCr haz\u0131rlan\u0131yor\u2026"),
 dene:()=>sahneBagla()}),await sahneBagla();const b0=Gorunum.dinle(()=>{kapandi||(Gorunum.uc()?etkin3b()||sahneBagla():(sahneBirak(),kapak.durum("hata")))}),b1=Durum.dinle("olay",({olay})=>{/^creator\./.
 test(olay)&&Sunucu.cagir("creator_me").then(x=>{kapandi||!x?.mine||(v=x,sekme==="sayilar"&&ciz())}).catch(()=>{})});return()=>{kapandi=!0,b0(),b1(),sahneBirak()}}}),Parcalar.tamam("ek_98zzp6_yayinci",
-"2026-12-26-26c9ffb6-fe2fc7f8");
+"2026-12-26-cdcd0db6-c76c655c");

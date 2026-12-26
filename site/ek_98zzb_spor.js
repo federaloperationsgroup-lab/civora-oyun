@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/spor",{async ac(kap){let v=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,gorunus,secilen=null,rekorSekme="sehir";const siralama={country:null,world:null},siralamaHata={country:null,
 world:null},salon=SporSalonu.ac(),ben=()=>Durum.v.ozet?.character??{},R=()=>sporKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.scrollIntoView({behavior:hareketAzalt?
 "auto":"smooth",block:"start"}),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".spor-paneller",kap);if(!yerModu()||
@@ -51,6 +51,7 @@ n">
           <span class="cip ${Number(m.left_today??0)>0?"yesil":"mercan"}" data-spor-hak="${sayi(m.left_today??0)}">${esc(\u00E7("Hak {n}/{m}",{n:sayi(m.left_today??0),m:sayi(hak)}))}</span></div>
         <p class="kucuk">${esc(m.member?\u00E7("Seans {dk} dakika \xB7 \xFCyesin: \xFCcretsiz \xB7 1 erzak \xB7 g\xFCnde en \xE7ok {n}.",{dk:sayi(r.session?.minutes??20),n:sayi(hak)}):\u00E7("Seans {d\
 k} dakika \xB7 \xFCcret {kr} kredi ({nereye}) \xB7 1 erzak \xB7 g\xFCnde en \xE7ok {n}.",{dk:sayi(r.session?.minutes??20),kr:kr(fee),nereye,n:sayi(hak)}))}</p>
+        ${Number(m.left_today??0)<=0?Simdi.html("spor"):""}
         ${etkiler.length?`<div class="liste" id="spor-etkiler" style="margin-top:6px">${etkiler.map(([ik,x,tur])=>`<div class="liste-satir" data-spor-etki="${tur}"><span class="liste-ikon ${tur==="ale\
 tler"?"mercan":"deniz"}">${ikon(ik)}</span>
           <div><div class="alt" style="margin:0">${esc(x)}</div></div>${tur==="antrenor"?`<button class="dugme sade kucuk-d" id="spor-antrenor-birak">${ikon("x")}${\u00E7("Antren\xF6rs\xFCz")}</button\
@@ -304,4 +305,4 @@ siralama[kapsam]=await Sunucu.cagir("gym_ranking",{p_scope:kapsam}),siralamaHata
 kapsam).catch(()=>{}),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});if(await yukle(),!kap.isConnected)return salon.kapat(),removeEventListener("resize",boyutDinle),()=>{};ciz();const b1=Durum.
 dinle("olay",({olay,yuk})=>{/^gym\./.test(olay)&&tazele().then(()=>{olay==="gym.completed"&&!kapandi&&salon.oyna(yuk?.data?.record_taken||yuk?.data?.city_record?"rekor":"bitti")})});let son=Date.now();
 const saat=setInterval(()=>{if(kapandi||document.hidden)return;sayacYaz();const a=me().active,bitti=a&&Date.parse(a.ends_at)<=simdi();Date.now()-son>=(bitti?1e4:3e4)&&(son=Date.now(),tazele())},1e3);return()=>{
-kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-26-26c9ffb6-fe2fc7f8");
+kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-26-cdcd0db6-c76c655c");

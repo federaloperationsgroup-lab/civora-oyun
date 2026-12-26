@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-26c9ffb6-fe2fc7f8 (ek_98zk_saglik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (ek_98zk_saglik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/saglik",{async ac(kap){let c=null,kapandi=!1,durdur=()=>{};const sahne=SaglikSahnesi.ac();sahne.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}const hedef=ad===
 "doktor"&&id?`[data-saglik-nobet="${CSS.escape(id)}"]`:{ben:c?.my_visit?"#saglik-siram":"#saglik-yorgunluk",sira:"#saglik-doktorlar",oda:"#saglik-doktorluk",yorgunluk:"#saglik-yorgunluk",doktor:"#sagl\
 ik-doktorlar"}[ad],el=hedef?$(hedef,kap):null;el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});
@@ -13,9 +13,9 @@ void 0?Sunucu.cagir("my_look").catch(()=>null):null]);c=x,gorunus===void 0&&(gor
 \u015F {a} / {b}",{k:receteKat(f.boost.speed_ppm),saat:saatKisa(f.boost.ends_at),a:sayi(f.boost.extra_applied??0),b:sayi(f.boost.extra_total??0)}))}</span></div>`:""}
         <p class="kucuk" style="margin-top:6px">${\u00E7("Cephede ve y\xF6netime el koyma giri\u015Fiminde her vuru\u015F {v} puan ekler; {dk} dakikada bir puan kendili\u011Finden azal\u0131r. Yorgunluk sava\u015Fta g\xFCc\xFCn\xFC, ener\
 jini ya da sonucu de\u011Fi\u015Ftirmez.",{v:sayi(c.rule?.fatigue?.perHit??1),dk:sayi(c.rule?.fatigue?.recoverMinutesPerPoint??15)})}</p>
-        <p class="kucuk" style="margin-top:4px">${\u00E7("Bug\xFCn {n} / {m} muayene.",{n:sayi(c.today??0),m:sayi(gunluk)})}</p></section>`}function siramHtml(){const v=c.my_visit;if(!v)return"";const basladi=Date.
-parse(v.slot_starts_at)<=Date.now(),baskaSehir=v.region_id!==c.region_id;return`<section class="kart" id="saglik-siram"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("S\u0131radaki muayenen")}\
-</p>
+        <p class="kucuk" style="margin-top:4px">${\u00E7("Bug\xFCn {n} / {m} muayene.",{n:sayi(c.today??0),m:sayi(gunluk)})}</p>${Number(c.today??0)>=gunluk?Simdi.html("saglik"):""}</section>`}function siramHtml(){
+const v=c.my_visit;if(!v)return"";const basladi=Date.parse(v.slot_starts_at)<=Date.now(),baskaSehir=v.region_id!==c.region_id;return`<section class="kart" id="saglik-siram"><div class="kart-bas"><div>\
+<p class="ust-yazi">${\u00E7("S\u0131radaki muayenen")}</p>
           <h2 class="b2">${esc(v.doctor??"")}</h2></div><span class="ik-kutu">${ikon("stethoscope")}</span></div>
         <div class="liste"><div class="liste-satir"><span class="liste-ikon yesil">${ikon("clock-3")}</span>
           <div><span class="tur">${basladi?\u00E7("Muayene s\xFCr\xFCyor"):\u00E7("Muayene saati")}</span><b>${esc(saatYaz(v.slot_starts_at))}</b>
@@ -188,4 +188,4 @@ f),birim=Number(fd.get("birim")),ucret=krediAlt(fd.get("ucret"));if(!Number.isFi
  birim, \xFCcret {kr} kredi.",{n:birim,kr:kr(ucret)}),"stethoscope"),await tazele()})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()}),arkaTazele=tazeleyici(async()=>{if(await yukle(),
 !kapandi){if(kirli){ertelendi=!0;return}ciz()}});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(clinic\.|travel\.arrived|war\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazeleIste()},3e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),sahne.
-kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zk_saglik","2026-12-26-26c9ffb6-fe2fc7f8");
+kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zk_saglik","2026-12-26-cdcd0db6-c76c655c");
