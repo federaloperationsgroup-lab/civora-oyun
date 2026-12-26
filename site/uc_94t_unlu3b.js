@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (uc_94t_unlu3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (uc_94t_unlu3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const UNLU_HAREKET={lina:"ozcekim",bella:"paraSac"},UNLU_HAYRAN_YER=[[-1.95,1.66,"bekle"],[-1.42,1.72,"selam"],[1.3,1.72,"alkis"],[1.85,1.62,"selam"]];function unluHayranlari(){const U=MEYDAN_UNLU;return UNLU_HAYRAN_YER.
 map(([a,r,eylem])=>[U.x+Math.sin(U.yon+a)*r,U.z+Math.cos(U.yon+a)*r,U.yon+a+Math.PI,eylem])}function unluKose3b(THREE,sahne,{tuvalDoku,golgeli,olcek=.7,hareketAzalt=!1}={}){const U=MEYDAN_UNLU,kok=new THREE.
 Group,fig=new THREE.Group;kok.position.set(U.x,.03,U.z),kok.rotation.y=U.yon,kok.visible=!1,kok.add(fig),sahne.add(kok);const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.75,...ek}),
@@ -37,4 +37,4 @@ Math.atan2(ben.x-U.x,ben.z-U.z)-U.yon:0,f=Math.atan2(Math.sin(hedef-fig.rotation
 h)||3)*1e3,selam=simdi-selamT0<2400,hareket=!selam&&simdi-hareketT0<hs;!selam&&!hareket&&!hareketAzalt&&simdi-sonHareket>15e3&&(hareketT0=sonHareket=simdi);const ad=selam?"selamla":hareket?h:"bekle",s=fp.
 eylemSuresi(ad)||2,gecen=selam?(simdi-selamT0)/2400:hareket?(simdi-hareketT0)/hs:t%s/s;return fp.pozla(ad,Math.min(.999,gecen),hareket?(simdi-hareketT0)/1e3:t,hareketAzalt,!selam&&!hareket&&!hareketAzalt),
 hareketAzalt||fp.canli(t+2.3),!1},get durum(){return{id,gorunur:kok.visible,gidiyor:!!gidisT0,x:U.x,z:U.z,yakin,parca:fp?.karakter??null,eylem:fp?.parcalar?.hareket?.ad??null}}}}Parcalar.tamam("uc_94t\
-_unlu3b","2026-12-26-60b9fbe5-33e72a23");
+_unlu3b","2026-12-26-3bea499b-3898e3c7");

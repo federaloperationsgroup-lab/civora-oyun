@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (ek_98ze_ekonomi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98ze_ekonomi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ekonomi",{async ac(kap){let pano=null,kamu=null,stok=null,lojistik=null,kapandi=!1,denetim=null,rapor=null,para=null,paraSehir=null;try{paraSehir=sessionStorage.getItem("civora.ekon\
 omi.sehir")||null,sessionStorage.removeItem("civora.ekonomi.sehir")}catch{}let ulkeSec=null;try{ulkeSec=sessionStorage.getItem("civora.ekonomi.ulke")||null}catch{}const sahne=EkonomiSahnesi.ac();sahne.
 dinle("sec",ad=>{if(ad==="pano"){$("#ekonomi-akis",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});return}const rota={pazar:"sehir/pazar",hazine:"ulke/ozet",belediye:"sehir\
@@ -207,4 +207,4 @@ para hazineye).",{kr:kr(top)}):\u00E7("Miktar\u0131 denetle.")};p.form.addEventL
 dinle("ulke-olay",({olay})=>{/^(procurement\.|tax\.audit|treasury\.report|cabinet\.(appointed|ended))/.test(olay)&&tazele()}),b2=Sunucu.Canli.dinle("public:procurement",(olay,yuk)=>{yuk?.data?.country_id===
 biz()&&tazele()}),b3=Durum.dinle("olay",({olay})=>{/^(shipment\.|market\.)/.test(olay)&&tazele()}),zaman=setInterval(async()=>{if(document.visibilityState!=="visible")return;const ulke=biz(),yeni=await Sunucu.
 cagir("economy_board",ulke?{p_country:ulke}:{}).catch(()=>null);yeni&&!kapandi&&(pano=yeni,sahne.yaz(pano))},6e4);return()=>{kapandi=!0,b1(),b2(),b3(),clearInterval(zaman),sahne.kapat(),TamSahne.birak(
-kap)}}}),Parcalar.tamam("ek_98ze_ekonomi","2026-12-26-60b9fbe5-33e72a23");
+kap)}}}),Parcalar.tamam("ek_98ze_ekonomi","2026-12-26-3bea499b-3898e3c7");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (ek_26_pazar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_26_pazar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/pazar",{async ac(kap){let secili="erzak@1",yalnizBurada=!1;try{secili=sessionStorage.getItem("civora.pazar")||"erzak@1",yalnizBurada=sessionStorage.getItem("civora.pazar.burada")===
 "1"}catch{}PAZAR_URUNLER.includes(secili)||(secili="erzak@1");let kaynak="",satisHatasi=null,satisTaslak=null;const taslakOku=f=>({varlik:f.elements.namedItem("varlik")?.value??"",miktar:f.elements.namedItem(
 "miktar")?.value??"1",fiyat:f.elements.namedItem("fiyat")?.value??""});try{kaynak=sessionStorage.getItem("civora.pazar.kaynak")||"",sessionStorage.removeItem("civora.pazar.kaynak")}catch{}let ozetler=[],
@@ -350,15 +350,15 @@ q=(Durum.v.kurallar??await Durum.kurallar().catch(()=>null))?.data?.minigame?.pa
 {kr:kr(q.minTotalCr)}),"hand-coins"),alPenceresi(o,{miktar});return}const d=await Pazarlik.ac({order:o.order_id,qty:miktar,toplam,ucret:Number(t?.fee??0),urun:varlikAdi(o.asset)});alPenceresi(o,{miktar,
 anlasma:d})}async function al(){try{await alis()}catch(e){throw tazele(),e}}async function alis(){const t=await Sunucu.cagir("market_quote",{p_order_id:o.order_id,p_qty:miktar}),mod=t.delivery?.local?
 null:teslim??(t.delivery?.modes?.includes("ship")?"ship":"warehouse"),beklenen=mod==="ship"?t.ship_total:t.total,r=anlasma?await Sunucu.yap("market_buy_bargain",{p_order_id:o.order_id,p_qty:miktar,p_expected_total:beklenen,
-p_bargain:anlasma.jeton,...mod?{p_delivery:mod}:{}}):await Sunucu.yap("market_buy",{p_order_id:o.order_id,p_qty:miktar,p_expected_total:beklenen,...mod?{p_delivery:mod}:{}});mod==="ship"?tost(\u00E7("\
-{n} {urun} ald\u0131n ({kr} kredi); kargo {dk} dakikada gelir (\u015Eehrim \u2192 Depo).",{n:miktar,urun:varlikAdi(o.asset),kr:kr(beklenen),dk:sayi(r?.shipment?.minutes??0)}),"truck"):mod==="warehouse"?
-tost(\u00E7("{n} {urun} ald\u0131n ({kr} kredi); {ulke} deposunda (\u015Eehrim \u2192 Depo).",{n:miktar,urun:varlikAdi(o.asset),kr:kr(beklenen),ulke:ulkeAdi(ulke)}),"warehouse"):tost(\u00E7("{n} {urun\
-} ald\u0131n ({kr} kredi).",{n:miktar,urun:varlikAdi(o.asset),kr:kr(t.total)}),"store"),Number(r?.bargain?.amount_cr??0)>0&&tost(\u00E7("Pazarl\u0131kla {kr} kredi geri geldi.",{kr:kr(r.bargain.amount_cr)}),
-"hand-coins"),tazele()}const toplamYaz=t=>{const top=document.getElementById("al-toplam");if(!top)return;const mal=t?Number(t.total):miktar*o.unit_price,navlun=teslim==="ship"?Number(sonTeklif?.delivery?.
-ship?.fee_cr??0):0;top.textContent=navlun>0?\u00E7("Toplam: {kr} kredi (mal {mal} + navlun {navlun})",{kr:kr(mal+navlun),mal:kr(mal),navlun:kr(navlun)}):\u00E7("Toplam: {kr} kredi",{kr:kr(mal)}),anlasma&&
-(top.textContent+=" \xB7 "+\u00E7("pazarl\u0131kla {kr} kredi",{kr:kr(mal+navlun-Number(anlasma.indirim))}))},teslimYaz=t=>{const yer=document.getElementById("al-teslim"),dl=t?.delivery;if(!yer||!dl||
-dl.local)return;const gemi=dl.modes?.includes("ship");(!teslim||teslim==="ship"&&!gemi)&&(teslim=gemi?"ship":"warehouse");const s=dl.ship??{};yer.innerHTML=`<p class="ust-yazi" style="margin:0 0 6px">${\u00E7(
-"Teslim \u015Fart\u0131")}</p><div class="radyo-liste">
+p_bargain:anlasma.jeton,...mod?{p_delivery:mod}:{}}):await Sunucu.yap("market_buy",{p_order_id:o.order_id,p_qty:miktar,p_expected_total:beklenen,...mod?{p_delivery:mod}:{}}),ne={n:miktar,urun:varlikAdi(
+o.asset)},geri=Number(r?.bargain?.amount_cr??0),soz=mod==="ship"?\u00E7("{n} {urun} ald\u0131n ({kr} kredi); kargo {dk} dakikada gelir (\u015Eehrim \u2192 Depo).",{...ne,kr:kr(beklenen),dk:sayi(r?.shipment?.
+minutes??0)}):mod==="warehouse"?\u00E7("{n} {urun} ald\u0131n ({kr} kredi); {ulke} deposunda (\u015Eehrim \u2192 Depo).",{...ne,kr:kr(beklenen),ulke:ulkeAdi(ulke)}):\u00E7("{n} {urun} ald\u0131n ({kr} kred\
+i).",{...ne,kr:kr(t.total)});tost(geri>0?`${soz} ${\u00E7("Pazarl\u0131kla {kr} kredi geri geldi.",{kr:kr(geri)})}`:soz,mod==="ship"?"truck":mod==="warehouse"?"warehouse":"store"),tazele()}const toplamYaz=t=>{
+const top=document.getElementById("al-toplam");if(!top)return;const mal=t?Number(t.total):miktar*o.unit_price,navlun=teslim==="ship"?Number(sonTeklif?.delivery?.ship?.fee_cr??0):0;top.textContent=navlun>
+0?\u00E7("Toplam: {kr} kredi (mal {mal} + navlun {navlun})",{kr:kr(mal+navlun),mal:kr(mal),navlun:kr(navlun)}):\u00E7("Toplam: {kr} kredi",{kr:kr(mal)}),anlasma&&(top.textContent+=" \xB7 "+\u00E7("paz\
+arl\u0131kla {kr} kredi",{kr:kr(mal+navlun-Number(anlasma.indirim))}))},teslimYaz=t=>{const yer=document.getElementById("al-teslim"),dl=t?.delivery;if(!yer||!dl||dl.local)return;const gemi=dl.modes?.includes(
+"ship");(!teslim||teslim==="ship"&&!gemi)&&(teslim=gemi?"ship":"warehouse");const s=dl.ship??{};yer.innerHTML=`<p class="ust-yazi" style="margin:0 0 6px">${\u00E7("Teslim \u015Fart\u0131")}</p><div cl\
+ass="radyo-liste">
           <label class="radyo"><input type="radio" name="teslim" value="ship" ${teslim==="ship"?"checked":""} ${gemi?"":"disabled"}>
             <span><b>${ikon("truck")} ${\u00E7("Bana g\xF6nder")}</b><span class="kucuk">${gemi?\u00E7("Kargoyla {dk} dakikada bulundu\u011Fun yere ({yer}) gelir; navlun {kr} kredi.",{dk:sayi(s.minutes??
 0),yer:esc(bolgeAdi(Durum.v.ozet?.character?.location)),kr:kr(s.fee_cr??0)})+(s.trade_discount?" "+\u00E7("Ticaret anla\u015Fmas\u0131yla navlun yar\u0131."):"")+((s.lines??[]).length?" "+\u00E7("Yol \
@@ -377,4 +377,4 @@ some(o=>o.asset===x&&Number(o.qty)>0));let secildi=null;try{secildi=sessionStora
 test(olay),magaza=/^(store\.|medal\.)/.test(olay);!butik&&!magaza||(await ozetYukle({butik,magaza}),ciz())}),nabizZaman=setInterval(async()=>{if(document.visibilityState!=="visible")return;const[oz,nb,
 sh]=await Promise.all([Sunucu.cagir("market_overview").catch(()=>null),Sunucu.cagir("market_pulse").catch(()=>null),Sunucu.cagir("city_pulse").catch(()=>null)]);oz&&(ozetler=oz),nb&&(nabiz=nb),sh&&(sehir=
 sh),carsiYaz()},6e4);return()=>{b1(),b2(),b3(),clearInterval(nabizZaman),removeEventListener("resize",boyutDinle),removeEventListener("keydown",silTus),clearTimeout(silTeklifSaat),typeof Siluet=="obje\
-ct"&&Siluet.yerBirak(),carsi.kapat()}}}),Parcalar.tamam("ek_26_pazar","2026-12-26-60b9fbe5-33e72a23");
+ct"&&Siluet.yerBirak(),carsi.kapat()}}}),Parcalar.tamam("ek_26_pazar","2026-12-26-3bea499b-3898e3c7");

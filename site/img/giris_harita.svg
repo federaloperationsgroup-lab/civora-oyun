@@ -1,0 +1,31 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="600" height="980" viewBox="0 0 600 980" fill="none">
+ <defs>
+  <pattern id="grid" x="0" y="0" width="90" height="136" patternUnits="userSpaceOnUse">
+   <g stroke="#dad8aa" stroke-width="1.4">
+    <rect x="3" y="3" width="50" height="48" rx="4"/><rect x="59" y="3" width="28" height="48" rx="4"/>
+    <rect x="3" y="57" width="23" height="76" rx="4"/><rect x="32" y="57" width="55" height="26" rx="4"/>
+    <rect x="32" y="89" width="33" height="44" rx="4"/><rect x="71" y="89" width="16" height="44" rx="4"/>
+   </g>
+  </pattern>
+  <pattern id="a" width="90" height="136" patternUnits="userSpaceOnUse" patternTransform="rotate(-26) scale(.79)"><path fill="url(#grid)" d="M0 0H90V136H0Z"/></pattern>
+  <pattern id="b" width="90" height="136" patternUnits="userSpaceOnUse" patternTransform="rotate(24) scale(.94)"><path fill="url(#grid)" d="M0 0H90V136H0Z"/></pattern>
+  <pattern id="c" width="90" height="136" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><path fill="url(#grid)" d="M0 0H90V136H0Z"/></pattern>
+  <path id="river" d="M-40 248Q65 279 78 198C116 46 211 91 237 193S445 151 492 243C552 339 643 281 671 341"/>
+  <g id="town">
+   <path d="M-40 -50H650V220L405 136 250 57 85 185-40 121Z" fill="url(#a)"/>
+   <path d="M-40 133 85 197 251 68 406 148 659 234V540H-40Z" fill="url(#b)"/>
+   <g stroke="#ffe8b4" stroke-width="1.7">
+    <path d="M-40 127 85 191 250 63 406 142 660 227M245-10l5 73-26 42M83 190L-10 347M406 142 508-20"/>
+    <circle cx="405" cy="142" r="27"/><circle cx="405" cy="142" r="19"/>
+    <use xlink:href="#river" stroke-width="36"/><use xlink:href="#river" stroke="#0a3644" stroke-width="33"/>
+    <use xlink:href="#river" stroke-width="23"/><use xlink:href="#river" stroke="#0a3644" stroke-width="21"/>
+    <path d="m12 206 4 94m-9-94 4 94m101-80-85-52m87 45-85-52m242-24-1 145m7-145-1 145M521 220l-69 93m77-90-69 93"/>
+   </g>
+  </g>
+ </defs>
+ <use xlink:href="#town"/><use xlink:href="#town" transform="translate(600 980) rotate(180)"/>
+ <g stroke="#fee0af" stroke-width="1.8">
+  <path d="M634 385 439 529 123 456-33 650M634 392 441 535 125 462-33 659"/>
+  <path d="M-10 541 390 487 662 304M-10 548 390 494 665 310"/>
+ </g>
+</svg>

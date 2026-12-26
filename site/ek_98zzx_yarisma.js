@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (ek_98zzx_yarisma.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98zzx_yarisma.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/yarisma",{async ac(kap){const kusak=Sunucu.Giris.kusak,rota=Kabuk.etkin;let kapandi=!1,v=null,sonuc=null,gecmis=null,mesgul=!1,gecikme=null,pencereSon=null;function formAc(o){return pencereSon?.
 kapat(),pencereSon=pencereForm(o),pencereSon}const gece=YarismaGecesi.ac(),yasiyor=()=>!kapandi&&kusak===Sunucu.Giris.kusak&&rota===Kabuk.etkin&&kap.isConnected;async function yukle(){if(!yasiyor())return;
 const s=await Sunucu.cagir("contest_status");if(!yasiyor())return;const r=await Sunucu.cagir("contest_results",{p_season:gecmis??Number(s.season)});yasiyor()&&(v=s,sonuc=r)}const basvurum=()=>{const e=Yarisma.
@@ -38,7 +38,7 @@ if(!sarkilar.length){tost(\u00E7("Ba\u015Fvuru i\xE7in repertuvarda bitmi\u015F 
 baslik:\u00E7("Yar\u0131\u015Fmaya ba\u015Fvur"),onayAd:\u00E7("Ba\u015Fvur"),onayIkon:"eighth-notes",govde:`<p class="aciklama">${\u00E7("Bu \u015Fark\u0131 ve grubun \xFClkeni temsil etmek i\xE7in ba\u015Fvurur. Ba\u015Fvuru\
  \xFCcretsizdir.")}</p><label class="alan"><span>${\u00E7("\u015Eark\u0131")}</span><select name="sarki" required>${sarkilar.map(s=>`<option value="${esc(s.song_id)}">${esc(s.title)}</option>`).join("")}\
 </select></label>`,is:async f=>{if(!yasiyor())throw new Error(\u00E7("Bu ekran kapand\u0131; yar\u0131\u015Fmay\u0131 yeniden a\xE7."));await yap("contest_enter",{p_band:m.band_id,p_song:String(f.get(
-"sarki"))},\u00E7("Yar\u0131\u015Fma ba\u015Fvurun kaydedildi."))}})}function cekil(){const e=basvurum();!yasiyor()||!e?.can_withdraw||formAc({ust:\u00E7("\u015Eark\u0131 Yar\u0131\u015Fmas\u0131"),baslik:\u00E7(
+"sarki"))},Durum.olaySozu("contest.entry",{season:v.season}))}})}function cekil(){const e=basvurum();!yasiyor()||!e?.can_withdraw||formAc({ust:\u00E7("\u015Eark\u0131 Yar\u0131\u015Fmas\u0131"),baslik:\u00E7(
 "Ba\u015Fvuruyu \xE7ek"),onayAd:\u00E7("Ba\u015Fvuruyu \xE7ek"),onayIkon:"x",govde:`<p class="aciklama">${\u00E7("Ba\u015Fvurun \xE7ekilir. Bu sezon grubun yeniden ba\u015Fvuramaz.")}</p>`,is:async()=>{
 if(!yasiyor())throw new Error(\u00E7("Bu ekran kapand\u0131; yar\u0131\u015Fmay\u0131 yeniden a\xE7."));await yap("contest_withdraw",{p_entry:e.entry_id},\u00E7("Yar\u0131\u015Fma ba\u015Fvurun \xE7ekildi."))}})}
 function oyVer(e){!yasiyor()||!e||mesgul||Yarisma.oyEngeli(v,e)||formAc({ust:\u00E7("\u015Eark\u0131 Yar\u0131\u015Fmas\u0131"),baslik:\u00E7("Gizli oy ver"),onayAd:\u00E7("Oyumu kaydet"),onayIkon:"vo\
@@ -48,4 +48,4 @@ v,e));await yap("contest_vote",{p_entry:e.entry_id},\u00E7("Gizli oyun kaydedild
 dinle("olay",({olay})=>{!/^contest\./.test(olay)||!yasiyor()||(clearTimeout(gecikme),gecikme=setTimeout(()=>{tazele().catch(()=>{})},250))}),saat=setInterval(()=>{yasiyor()&&tazele().catch(()=>{})},6e4),
 kapat=()=>{kapandi||(kapandi=!0,removeEventListener("pagehide",kapat),birak(),clearTimeout(gecikme),clearInterval(saat),pencereSon?.kapat(),gece.kapat(),Yarisma.liste(v).some(e=>Yarisma.sarki(e).song_id===
 Ezgi.calan)&&Ezgi.durdur())};addEventListener("pagehide",kapat,{once:!0});try{await yukle(),yasiyor()?ciz():kapat()}catch(e){const etkin=yasiyor();if(kapat(),etkin)throw e}return kapat}}),Parcalar.tamam(
-"ek_98zzx_yarisma","2026-12-26-60b9fbe5-33e72a23");
+"ek_98zzx_yarisma","2026-12-26-3bea499b-3898e3c7");

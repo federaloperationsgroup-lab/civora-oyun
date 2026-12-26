@@ -1,0 +1,14 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 116" fill="none">
+<defs>
+ <linearGradient id="brass"><stop stop-color="#9d7951"/><stop offset=".24" stop-color="#e5af68"/><stop offset=".5" stop-color="#ffe2a5"/><stop offset=".76" stop-color="#e5af68"/><stop offset="1" stop-color="#9d7951"/></linearGradient>
+ <g id="wing">
+ <path d="M150 85H53L137 81.5 157 84V85ZM158 93H76L142 90 158 91.5V93ZM158 101H102L143 98.4 158 100V101Z" fill="url(#brass)"/>
+ <path d="m77 69 3-7.6 2.8 7.6L90 72l-7.2 2.7L80 81l-3-6.3-7-2.7zM139 57l3-10 3 10 8.3 3-8.3 3-3 8.2-3-8.2-8-3zM110 64l2-4.2 1.9 4.2 5 2.2-5 1.7-1.9 5-2-5-4.8-1.7z" fill="#ffdb91"/>
+ </g>
+</defs>
+<g stroke="url(#brass)" stroke-width="1.25">
+<path d="M156 83A54 54 0 0 1 264 83" opacity=".9"/><path d="M152 83A58 58 0 0 1 268 83" opacity=".4"/>
+<path d="M154 57 150 55M160 47l-9-6M168 38l-3-4M177 31l-8-12M188 25l-2-5M198 22l-2.7-14M210 20V2M222 22l2.7-14M232 25l2-5M243 31l8-12M252 38l3-4M260 47l9-6M266 57l4-2"/>
+</g>
+<use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(420 0) scale(-1 1)"/>
+</svg>

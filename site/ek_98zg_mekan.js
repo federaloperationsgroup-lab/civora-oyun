@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-60b9fbe5-33e72a23 (ek_98zg_mekan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-26-3bea499b-3898e3c7 (ek_98zg_mekan.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/mekanlar",{async ac(kap){let r=null,hata=null;const bildiri=mekanBildiri;mekanBildiri=null,await Durum.kurallar().catch(()=>null);async function yukle(){try{r=await MekanYolu.burada(),
 hata=null}catch(e){hata=e}}function ciz(){if(hata&&!r){kap.innerHTML=`<div class="sayfa"><div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(hata))}</span></div>
           <button class="dugme ikincil" style="margin-top:14px" id="mekan-yeniden">${\u00E7("Yeniden dene")}</button></div>`,$("#mekan-yeniden",kap).onclick=()=>tazele();return}const sis=r.system,venues=r.
@@ -189,8 +189,9 @@ ucret.default??0))}" autocomplete="off">
             <div class="alt">${esc([canli?\u00E7("s\xFCr\xFCyor"):SAHNE_BITIS[s.end_reason]??"",\u00E7("{n} dinleyici",{n:sayi(s.listeners??0)}),\u00E7("{n} alk\u0131\u015F",{n:sayi(s.applause??0)}),Number(
 s.tips_count??0)>0?\u00E7("{n} bah\u015Fi\u015F ({kr} kredi)",{n:sayi(s.tips_count),kr:kr(s.tips_cr??0)}):"",Number(s.requests_played??0)>0?\u00E7("{n} istek \xE7al\u0131nd\u0131",{n:sayi(s.requests_played)}):
 ""].filter(Boolean).join(" \xB7 "))}</div></div>
-          ${canli?`<button class="dugme sade kucuk-d" data-sahne-bitir="${esc(s.id)}">${ikon("x")}${\u00E7("Seti bitir")}</button>`:"<span></span>"}</div>`};return`<section class="kart" id="mekanim-sa\
-hne"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Sahne")}</p><h2 class="b2">${\u00E7("DJ ve canl\u0131 performans")}</h2></div><span class="ik-kutu">${ikon("headphones")}</span></div>
+          ${canli?`<button class="dugme sade kucuk-d" data-sahne-bitir="${esc(s.id)}"${s.mine?" data-benim":""}>${ikon("x")}${\u00E7("Seti bitir")}</button>`:"<span></span>"}</div>`};return`<section c\
+lass="kart" id="mekanim-sahne"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Sahne")}</p><h2 class="b2">${\u00E7("DJ ve canl\u0131 performans")}</h2></div><span class="ik-kutu">${ikon("head\
+phones")}</span></div>
         <form class="form" data-mekanim-sahne novalidate>
           <fieldset class="alan"><legend>${\u00E7("Sahneye kim \xE7\u0131kar")}</legend><div class="radyo-liste">${kapilar.map(k=>`<label class="radyo"><input type="radio" name="sahne_kapi" value="${esc(
 k)}" ${v2.stage_policy===k?"checked":""}>
@@ -282,24 +283,25 @@ ahne]",kap);fs?.addEventListener("submit",async e=>{e.preventDefault();const yaz
 m)}</span></div>`:""},k=String(new FormData(fs).get("sahne_kapi")??""),d=$("button[type=submit]",fs);d.disabled=!0;try{kartAl(await MekanYolu.sahneKapi(v.venue_id,k)),tost(\u00E7("Sahnenin kap\u0131s\u0131 kayd\
 edildi."),"headphones"),yazilaniUnut("data-mekanim-sahne"),ciz()}catch(err){yaz(hataMetni(err)),d.disabled=!1}finally{formSerbest(fs)}});for(const b of $$("[data-sahne-bitir]",kap))b.onclick=()=>{pencere(
 {ust:\u00E7("Sahne"),baslik:\u00E7("Set bitsin mi?"),govde:`<p class="aciklama">${\u00E7("Sahnedekilerin seti biter; o ana dek gelen dinleyicilerin \xFCn\xFC verilir.")}</p>`,dugmeler:[{ad:\u00E7("Vaz\
-ge\xE7")},{ad:\u00E7("Seti bitir"),sinif:"mercan",ikon:"x",is:()=>mekanIsle(null,async()=>{const j=await MekanYolu.sahneBitir(v.venue_id);tost(\u00E7("Set bitti: {n} dinleyici, {m} alk\u0131\u015F.",{
-n:sayi(j?.ended?.listeners??0),m:sayi(j?.ended?.applause??0)}),"headphones"),await tazele()})}]})};for(const b of $$("[data-etkinlik-iptal]",kap))b.onclick=()=>{const e=(v.manage?.events??[]).find(x=>x.
-event_id===b.dataset.etkinlikIptal);pencere({ust:\u00E7("Etkinlik"),baslik:\u00E7("{tur} iptal edilsin mi?",{tur:MEKAN_ETKINLIK[e?.kind]??""}),govde:`<p class="aciklama">${\u00E7("\u0130lgilenenlere iptal \
-haberi gider.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\u0130ptal et"),sinif:"mercan",ikon:"x",is:()=>mekanIsle(null,async()=>{await MekanYolu.etkinlikIptal(b.dataset.etkinlikIptal),tost(
-\u00E7("Etkinlik iptal edildi."),"x"),await tazele()})}]})};const fe=$("[data-mekanim-etkinlik]",kap);fe?.addEventListener("submit",async e=>{e.preventDefault();const yaz=m=>{$(".form-mesaj",fe).innerHTML=
-m?`<div class="hata-kutusu" style="margin-top:10px">${ikon("circle-alert")}<span>${esc(m)}</span></div>`:""},fd=new FormData(fe),z=new Date(String(fd.get("zaman")??""));if(Number.isNaN(z.getTime())){yaz(
-\u00E7("Ba\u015Flang\u0131\xE7 zaman\u0131n\u0131 se\xE7.")),formSerbest(fe);return}const d=$("button[type=submit]",fe);d.disabled=!0;try{await MekanYolu.etkinlikAc(v.venue_id,String(fd.get("tur")),z.
-toISOString(),Number(fd.get("saat"))),tost(\u00E7("Etkinlik a\xE7\u0131ld\u0131: {tur}, {zaman}.",{tur:MEKAN_ETKINLIK[String(fd.get("tur"))]??"",zaman:saatYaz(z.toISOString())}),"calendar"),yazilaniUnut(
-"data-mekanim-etkinlik"),await tazele()}catch(err){yaz(hataMetni(err)),d.disabled=!1}finally{formSerbest(fe)}});const fy=$("[data-mekanim-yonetici]",kap);$("[data-yonetici-ekle]",fy??kap)?.addEventListener(
-"click",e=>mekanIsle(e.currentTarget,async()=>{const k=$("select[name=kisi]",fy)?.value;k&&(kartAl(await MekanYolu.yonetici(v.venue_id,k,!0)),tost(\u00E7("Y\xF6netici eklendi."),"key-round"),yazilaniUnut(
-"data-mekanim-yonetici"),ciz())}));for(const b of $$("[data-yonetici-cikar]",kap))b.onclick=()=>mekanIsle(b,async()=>{kartAl(await MekanYolu.yonetici(v.venue_id,b.dataset.yoneticiCikar,!1)),tost(\u00E7(
-"Y\xF6neticilikten \xE7\u0131kar\u0131ld\u0131."),"key-round"),ciz()});const fd2=$("[data-mekanim-ad]",kap);fd2?.addEventListener("submit",async e=>{e.preventDefault();const N=R().name??{min:3,max:40},
-yaz=m=>{$(".form-mesaj",fd2).innerHTML=m?`<div class="hata-kutusu" style="margin-top:10px">${ikon("circle-alert")}<span>${esc(m)}</span></div>`:""},ad=String(new FormData(fd2).get("ad")??"").trim().replace(
-/\s+/g," ");if(ad.length<Number(N.min)||ad.length>Number(N.max)){yaz(\u00E7("Mek\xE2n\u0131n ad\u0131 {a}\u2013{b} harf olmal\u0131.",{a:Number(N.min),b:Number(N.max)})),formSerbest(fd2);return}const d=$(
-"button[type=submit]",fd2);d.disabled=!0;try{kartAl(await MekanYolu.adDegistir(v.venue_id,ad)),tost(\u00E7("Mek\xE2n\u0131n ad\u0131 de\u011Fi\u015Fti: {ad}.",{ad}),"id-card"),yazilaniUnut("data-mekan\
-im-ad"),await tazele()}catch(err){yaz(hataMetni(err)),d.disabled=!1}finally{formSerbest(fd2)}}),$("#mekanim-kapat",kap)?.addEventListener("click",()=>{pencere({ust:\u00E7("Mek\xE2n\u0131 kapat"),baslik:v.
-name,govde:`<p class="aciklama">${\u00E7("Mek\xE2n kapan\u0131r ve geri a\xE7\u0131lmaz; ruhsat geri verilmez. Kasadaki kredi ve tezg\xE2htaki erzak sana d\xF6ner.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},
-{ad:\u00E7("Kapat"),sinif:"mercan",ikon:"x",is:()=>mekanIsle(null,async()=>{await MekanYolu.kapat(v.venue_id),tost(\u00E7("Mek\xE2n\u0131n kapand\u0131: {ad}.",{ad:v.name}),"x"),Durum.ozet().catch(()=>{});
-try{sessionStorage.removeItem("civora.mekanim")}catch{}Kabuk.git("sehir/mekanlar")})}]})})}const tazele=tazeleyici(async()=>{await yukle(),ciz()}),arkaTazele=tazeleyici(async()=>{if(await yukle(),kirli){
-bekleyen=!0;return}ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^venue\./.test(olay)&&tazeleIste()}),saat=setInterval(()=>{!document.hidden&&!$(":focus",kap)&&tazeleIste()},6e4);
-return()=>{b1(),clearInterval(saat),kap.removeEventListener("input",degisti),kap.removeEventListener("change",degisti)}}}),Parcalar.tamam("ek_98zg_mekan","2026-12-26-60b9fbe5-33e72a23");
+ge\xE7")},{ad:\u00E7("Seti bitir"),sinif:"mercan",ikon:"x",is:()=>mekanIsle(null,async()=>{const t0=Date.now(),j=await MekanYolu.sahneBitir(v.venue_id);tost(b.dataset.benim!=null&&await Durum.olaySozuBekle(
+"venue.stage_ended",t0)||\u00E7("Set bitti: {n} dinleyici, {m} alk\u0131\u015F.",{n:sayi(j?.ended?.listeners??0),m:sayi(j?.ended?.applause??0)}),"headphones"),await tazele()})}]})};for(const b of $$("\
+[data-etkinlik-iptal]",kap))b.onclick=()=>{const e=(v.manage?.events??[]).find(x=>x.event_id===b.dataset.etkinlikIptal);pencere({ust:\u00E7("Etkinlik"),baslik:\u00E7("{tur} iptal edilsin mi?",{tur:MEKAN_ETKINLIK[e?.
+kind]??""}),govde:`<p class="aciklama">${\u00E7("\u0130lgilenenlere iptal haberi gider.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("\u0130ptal et"),sinif:"mercan",ikon:"x",is:()=>mekanIsle(
+null,async()=>{await MekanYolu.etkinlikIptal(b.dataset.etkinlikIptal),tost(\u00E7("Etkinlik iptal edildi."),"x"),await tazele()})}]})};const fe=$("[data-mekanim-etkinlik]",kap);fe?.addEventListener("s\
+ubmit",async e=>{e.preventDefault();const yaz=m=>{$(".form-mesaj",fe).innerHTML=m?`<div class="hata-kutusu" style="margin-top:10px">${ikon("circle-alert")}<span>${esc(m)}</span></div>`:""},fd=new FormData(
+fe),z=new Date(String(fd.get("zaman")??""));if(Number.isNaN(z.getTime())){yaz(\u00E7("Ba\u015Flang\u0131\xE7 zaman\u0131n\u0131 se\xE7.")),formSerbest(fe);return}const d=$("button[type=submit]",fe);d.
+disabled=!0;try{await MekanYolu.etkinlikAc(v.venue_id,String(fd.get("tur")),z.toISOString(),Number(fd.get("saat"))),tost(\u00E7("Etkinlik a\xE7\u0131ld\u0131: {tur}, {zaman}.",{tur:MEKAN_ETKINLIK[String(
+fd.get("tur"))]??"",zaman:saatYaz(z.toISOString())}),"calendar"),yazilaniUnut("data-mekanim-etkinlik"),await tazele()}catch(err){yaz(hataMetni(err)),d.disabled=!1}finally{formSerbest(fe)}});const fy=$(
+"[data-mekanim-yonetici]",kap);$("[data-yonetici-ekle]",fy??kap)?.addEventListener("click",e=>mekanIsle(e.currentTarget,async()=>{const k=$("select[name=kisi]",fy)?.value;k&&(kartAl(await MekanYolu.yonetici(
+v.venue_id,k,!0)),tost(\u00E7("Y\xF6netici eklendi."),"key-round"),yazilaniUnut("data-mekanim-yonetici"),ciz())}));for(const b of $$("[data-yonetici-cikar]",kap))b.onclick=()=>mekanIsle(b,async()=>{kartAl(
+await MekanYolu.yonetici(v.venue_id,b.dataset.yoneticiCikar,!1)),tost(\u00E7("Y\xF6neticilikten \xE7\u0131kar\u0131ld\u0131."),"key-round"),ciz()});const fd2=$("[data-mekanim-ad]",kap);fd2?.addEventListener(
+"submit",async e=>{e.preventDefault();const N=R().name??{min:3,max:40},yaz=m=>{$(".form-mesaj",fd2).innerHTML=m?`<div class="hata-kutusu" style="margin-top:10px">${ikon("circle-alert")}<span>${esc(m)}\
+</span></div>`:""},ad=String(new FormData(fd2).get("ad")??"").trim().replace(/\s+/g," ");if(ad.length<Number(N.min)||ad.length>Number(N.max)){yaz(\u00E7("Mek\xE2n\u0131n ad\u0131 {a}\u2013{b} harf olmal\u0131.",
+{a:Number(N.min),b:Number(N.max)})),formSerbest(fd2);return}const d=$("button[type=submit]",fd2);d.disabled=!0;try{kartAl(await MekanYolu.adDegistir(v.venue_id,ad)),tost(\u00E7("Mek\xE2n\u0131n ad\u0131 de\u011Fi\u015Fti: {\
+ad}.",{ad}),"id-card"),yazilaniUnut("data-mekanim-ad"),await tazele()}catch(err){yaz(hataMetni(err)),d.disabled=!1}finally{formSerbest(fd2)}}),$("#mekanim-kapat",kap)?.addEventListener("click",()=>{pencere(
+{ust:\u00E7("Mek\xE2n\u0131 kapat"),baslik:v.name,govde:`<p class="aciklama">${\u00E7("Mek\xE2n kapan\u0131r ve geri a\xE7\u0131lmaz; ruhsat geri verilmez. Kasadaki kredi ve tezg\xE2htaki erzak sana d\xF6ner.")}\
+</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kapat"),sinif:"mercan",ikon:"x",is:()=>mekanIsle(null,async()=>{await MekanYolu.kapat(v.venue_id),tost(\u00E7("Mek\xE2n\u0131n kapand\u0131: {ad}.",
+{ad:v.name}),"x"),Durum.ozet().catch(()=>{});try{sessionStorage.removeItem("civora.mekanim")}catch{}Kabuk.git("sehir/mekanlar")})}]})})}const tazele=tazeleyici(async()=>{await yukle(),ciz()}),arkaTazele=tazeleyici(
+async()=>{if(await yukle(),kirli){bekleyen=!0;return}ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^venue\./.test(olay)&&tazeleIste()}),saat=setInterval(()=>{!document.hidden&&!$(
+":focus",kap)&&tazeleIste()},6e4);return()=>{b1(),clearInterval(saat),kap.removeEventListener("input",degisti),kap.removeEventListener("change",degisti)}}}),Parcalar.tamam("ek_98zg_mekan","2026-12-26-\
+3bea499b-3898e3c7");
