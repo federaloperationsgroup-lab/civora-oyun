@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-26-cdcd0db6-c76c655c (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/ayarlar",{async ac(kap){const[liste,silme,dog,guven]=await Promise.all([Sunucu.cagir("my_feedback").catch(()=>null),Sunucu.cagir("account_deletion_status").catch(()=>null),Sunucu.cagir(
 "verification_status").catch(()=>null),Sunucu.cagir("trust_status").catch(()=>null)]),email=Sunucu.Giris.kullanici?.email??"",misafir=Sunucu.Giris.misafirMi,gbler=Array.isArray(liste)?liste:liste?.items??
 [],bekleyenSilme=silme?.status==="pending",baslangicKarti=()=>{const o=Durum.v.ozet?.onboarding;if(!o||typeof Rehber!="object")return"";const rol=o.role?Rehber.ROL[o.role]:null;return`<section class="\
@@ -145,12 +145,6 @@ e")}</span></div>
 \u0131 toplan\u0131r. Ad\u0131n, hesab\u0131n ve yazd\u0131klar\u0131n g\xF6nderilmez; ekran\u0131n kaydedilmez.")}</span></span></label>
           </section>`}
           ${baslangicKarti()}
-          <section class="kart" id="oyun-kart">
-            <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Oyun")}</p><h2 class="b2">${\u00E7("Ya\u015Fayan \u015Fehir")}</h2></div><span class="ik-kutu">${ikon("trees")}</span></div>
-            <label class="radyo"><input type="checkbox" id="mini-kolay" ${typeof CekicOyunu=="object"&&CekicOyunu.kolay?"checked":""}>
-              <span><b>${\u00E7("Mini oyunlar: kolay")}</b><span class="kucuk">${hareketAzalt?\u00E7("Hareketi azaltm\u0131\u015Fs\u0131n; kolay ayar \xF6nerilir. Ye\u015Fil b\xF6lge geni\u015F, h\u0131z sabit; iyi i\u015F primi en \xE7ok %10."):
-\u00E7('Ye\u015Fil b\xF6lge geni\u015F, h\u0131z sabit; iyi i\u015F primi en \xE7ok %10. "Karakterim oynas\u0131n" her zaman var.')}</span></span></label>
-          </section>
           <section class="kart">
             <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Dil")}</p><h2 class="b2">${\u00E7("Oyunun dili")}</h2></div><span class="ik-kutu">${ikon("globe")}</span></div>
             <label class="alan"><span class="gizli-ad">${\u00E7("Oyunun dili")}</span><select id="dil-secim">${dilSecenekleri()}</select></label>
@@ -243,37 +237,36 @@ ge-check"),await Durum.ozet().catch(()=>{}),Kabuk.git("hayat/ayarlar",{gecmis:!1
 erasyon-kayitlarim",kap).onclick=()=>yaptirimlarimAc(),$("#dil-secim",kap).addEventListener("change",async e=>{await Promise.all([Sunucu.cagir("locale_set",{p_locale:e.target.value}).catch(()=>{}),Sunucu.
 Giris.dilYaz(e.target.value)]),DIL.ayarla(e.target.value)}),$("#sayac-ayar",kap)?.addEventListener("change",e=>{Sayac.izinAyarla(e.target.checked),tost(e.target.checked?\u00E7("Te\u015Fekk\xFCrler! Ekranlar a\
 ds\u0131z say\u0131lacak."):\u00E7("Saya\xE7 kapand\u0131; bu cihazdaki kayd\u0131 silindi."),"badge-check")});const ayarTost=(kaldi,metin,simge)=>kaldi===!1?tost(\u00E7("Se\xE7imin uyguland\u0131 ama bu ciha\
-za kaydedilemedi (depo dolu olabilir). Oyunu yeniden a\xE7\u0131nca eski h\xE2line d\xF6ner."),"circle-alert"):tost(metin,simge);$("#mini-kolay",kap)?.addEventListener("change",e=>{const kaldi=CekicOyunu.
-kolayAyarla(e.target.checked);ayarTost(kaldi,e.target.checked?\u00E7("Mini oyunlar kolay ayarda."):\u00E7("Mini oyunlar ola\u011Fan ayarda."),"hammer")}),$("#yazi-secim",kap).addEventListener("change",
-e=>{const kaldi=YaziBoyu.ayarla(e.target.value);ayarTost(kaldi,\u00E7("Yaz\u0131 boyu kaydedildi."),"zoom-in")}),$("#toren-ayar",kap).addEventListener("change",e=>{const kaldi=Toren.ayarla(e.target.checked);
-ayarTost(kaldi,e.target.checked?\u00E7("T\xF6renler a\xE7\u0131k."):\u00E7("T\xF6renler kapal\u0131."),"party-popper")}),$("#titresim-ayar",kap).addEventListener("change",e=>{const kaldi=Titresim.ayarla(
-e.target.checked);ayarTost(kaldi,e.target.checked?\u00E7("Titre\u015Fim a\xE7\u0131k."):\u00E7("Titre\u015Fim kapal\u0131."),"volume-2"),e.target.checked&&Titresim.titret("hafif")}),$("#ortam-secim",kap).
-addEventListener("change",e=>{const kaldi=Ses.ayarlaOrtam(e.target.value);ayarTost(kaldi,e.target.value==="kapali"?\u00E7("Ortam sesi kapal\u0131."):\u00E7("Ortam sesi kaydedildi."),"volume-2")}),$("#\
-muzik-secim",kap).addEventListener("change",e=>{const kaldi=Ses.ayarlaMuzik(e.target.value);ayarTost(kaldi,e.target.value==="kapali"?\u00E7("M\xFCzik kapal\u0131."):\u00E7("M\xFCzik kaydedildi; birazdan \
-\xE7alar."),"eighth-notes")}),typeof Sezon=="object"&&(Sezon.tatilKarti($("#tatil-yer",kap)),Sezon.bildirimKarti($("#bildirim-yer",kap))),$("#ses-secim",kap).addEventListener("change",e=>{const kaldi=Ses.
-ayarla(e.target.value);ayarTost(kaldi,e.target.value==="kapali"?\u00E7("Ses kapal\u0131."):\u00E7("Ses kaydedildi."),"volume-2"),e.target.value!=="kapali"&&Ses.bildir()}),$("[data-git-pilot]",kap)?.addEventListener(
-"click",()=>Kabuk.git("hayat/pilot")),typeof Yayinci=="object"&&Yayinci.ayarBagla(kap),$("#gb-form",kap).addEventListener("submit",async e=>{e.preventDefault();const v=new FormData(e.target),yer=$(".f\
-orm-mesaj",e.target),metin=String(v.get("metin")??"").trim();if(metin.length<10){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("En az 10 karakter yaz.")}</span></div>`;
-return}try{await Sunucu.yap("feedback_send",{p_kind:String(v.get("tur")),p_body:metin,p_context:GeriBildirim.baglam(Kabuk.onceki??"hayat/ayarlar")}),tost(\u00E7("Geri bildirimin al\u0131nd\u0131. Te\u015Fekk\xFCrler!"),
-"badge-check"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}}),$("#parola-form",kap)?.addEventListener(
-"submit",async e=>{e.preventDefault();const p=String(new FormData(e.target).get("parola")??""),yer=$(".form-mesaj",e.target);if(yer.innerHTML="",!alanHatalari(e.target,p.length<8?[["parola",\u00E7("Pa\
-rola en az 8 karakter olmal\u0131.")]]:[]))try{await Sunucu.Giris.parolaDegistir(p),tost(\u00E7("Parolan de\u011Fi\u015Ftirildi."),"lock"),e.target.reset()}catch(err){yer.innerHTML=`<div class="hata-k\
-utusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}}),$("#cikis",kap).onclick=()=>{if(!Sunucu.Giris.misafirMi){Uygulama.cikis();return}pencere({ust:\u00E7("Misafir hesab\u0131"),
-baslik:\u00E7("\xC7\u0131k\u0131ls\u0131n m\u0131?"),govde:`<p class="aciklama">${esc(\u00E7("Misafir hesab\u0131ndan \xE7\u0131karsan bu karaktere bir daha giremezsin. \xD6nce Ayarlar'dan e-posta ve parola ekleyerek\
- hesab\u0131 kal\u0131c\u0131 yapabilirsin."))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Yine de \xE7\u0131k"),sinif:"mercan",ikon:"door-open",is:()=>Uygulama.cikis()}]})},$("#kalici-form",
-kap)?.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,v=new FormData(f),yer=$(".form-mesaj",f),d=$("button[type=submit]",f),ePosta=String(v.get("email")??"").trim(),p=String(v.
-get("parola")??"");if(yer.innerHTML="",alanHatalari(f,[.../^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ePosta)?[]:[["email",\u00E7("E-posta adresini denetle.")]],...p.length<8?[["parola",\u00E7("Parola en az \
-8 karakter olmal\u0131.")]]:[]])){formSerbest(f);return}d.disabled=!0;try{await Sunucu.Giris.kaliciYap(ePosta,p),yer.innerHTML=`<div class="bilgi-kutusu">${ikon("send")}<span>${esc(\u00E7("{email} adr\
-esine do\u011Frulama ba\u011Flant\u0131s\u0131 g\xF6nderildi. Ba\u011Flant\u0131ya t\u0131klay\u0131nca hesab\u0131n kal\u0131c\u0131 olur; sonra bu e-posta ve parolayla her cihazdan girebilirsin.",{email:ePosta}))}\
-</span></div>`,f.querySelectorAll("input").forEach(g=>{g.disabled=!0})}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,d.disabled=!1}finally{
-formSerbest(f)}}),$("#veri-indir",kap).onclick=async()=>{try{const v=await Sunucu.cagir("my_data_export"),url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"})),a=document.
-createElement("a");a.href=url,a.download="civora-verilerim.json",a.click(),setTimeout(()=>URL.revokeObjectURL(url),5e3)}catch(err){tost(hataMetni(err),"circle-alert")}},$("#silme-vazgec",kap)?.addEventListener(
-"click",async()=>{try{await Sunucu.yap("account_deletion_cancel"),tost(\u00E7("Hesap silme talebin iptal edildi."),"check"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){tost(hataMetni(err),"circl\
-e-alert")}}),$("#silme-baslat",kap)?.addEventListener("click",async()=>{let on;try{on=await Sunucu.cagir("account_deletion_preview")}catch(err){tost(hataMetni(err),"circle-alert");return}const ad=Durum.
-v.ozet?.character?.name??"";let onay="";pencere({ust:\u00E7("Hesab\u0131 sil"),baslik:\u00E7("Emin misin?"),govde:`<p class="aciklama">${\u00E7("Karakterin, mesajlar\u0131n ve ki\u015Fisel verilerin silinir; ba\
-\u015Fka oyuncular\u0131n haklar\u0131 korunur.")} ${on?.summary?esc(\u00E7v(on.summary)):""}</p>
+za kaydedilemedi (depo dolu olabilir). Oyunu yeniden a\xE7\u0131nca eski h\xE2line d\xF6ner."),"circle-alert"):tost(metin,simge);$("#yazi-secim",kap).addEventListener("change",e=>{const kaldi=YaziBoyu.
+ayarla(e.target.value);ayarTost(kaldi,\u00E7("Yaz\u0131 boyu kaydedildi."),"zoom-in")}),$("#toren-ayar",kap).addEventListener("change",e=>{const kaldi=Toren.ayarla(e.target.checked);ayarTost(kaldi,e.target.
+checked?\u00E7("T\xF6renler a\xE7\u0131k."):\u00E7("T\xF6renler kapal\u0131."),"party-popper")}),$("#titresim-ayar",kap).addEventListener("change",e=>{const kaldi=Titresim.ayarla(e.target.checked);ayarTost(
+kaldi,e.target.checked?\u00E7("Titre\u015Fim a\xE7\u0131k."):\u00E7("Titre\u015Fim kapal\u0131."),"volume-2"),e.target.checked&&Titresim.titret("hafif")}),$("#ortam-secim",kap).addEventListener("chang\
+e",e=>{const kaldi=Ses.ayarlaOrtam(e.target.value);ayarTost(kaldi,e.target.value==="kapali"?\u00E7("Ortam sesi kapal\u0131."):\u00E7("Ortam sesi kaydedildi."),"volume-2")}),$("#muzik-secim",kap).addEventListener(
+"change",e=>{const kaldi=Ses.ayarlaMuzik(e.target.value);ayarTost(kaldi,e.target.value==="kapali"?\u00E7("M\xFCzik kapal\u0131."):\u00E7("M\xFCzik kaydedildi; birazdan \xE7alar."),"eighth-notes")}),typeof Sezon==
+"object"&&(Sezon.tatilKarti($("#tatil-yer",kap)),Sezon.bildirimKarti($("#bildirim-yer",kap))),$("#ses-secim",kap).addEventListener("change",e=>{const kaldi=Ses.ayarla(e.target.value);ayarTost(kaldi,e.
+target.value==="kapali"?\u00E7("Ses kapal\u0131."):\u00E7("Ses kaydedildi."),"volume-2"),e.target.value!=="kapali"&&Ses.bildir()}),$("[data-git-pilot]",kap)?.addEventListener("click",()=>Kabuk.git("ha\
+yat/pilot")),typeof Yayinci=="object"&&Yayinci.ayarBagla(kap),$("#gb-form",kap).addEventListener("submit",async e=>{e.preventDefault();const v=new FormData(e.target),yer=$(".form-mesaj",e.target),metin=String(
+v.get("metin")??"").trim();if(metin.length<10){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${\u00E7("En az 10 karakter yaz.")}</span></div>`;return}try{await Sunucu.yap("feedb\
+ack_send",{p_kind:String(v.get("tur")),p_body:metin,p_context:GeriBildirim.baglam(Kabuk.onceki??"hayat/ayarlar")}),tost(\u00E7("Geri bildirimin al\u0131nd\u0131. Te\u015Fekk\xFCrler!"),"badge-check"),
+Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}}),$("#parola-form",kap)?.addEventListener("\
+submit",async e=>{e.preventDefault();const p=String(new FormData(e.target).get("parola")??""),yer=$(".form-mesaj",e.target);if(yer.innerHTML="",!alanHatalari(e.target,p.length<8?[["parola",\u00E7("Par\
+ola en az 8 karakter olmal\u0131.")]]:[]))try{await Sunucu.Giris.parolaDegistir(p),tost(\u00E7("Parolan de\u011Fi\u015Ftirildi."),"lock"),e.target.reset()}catch(err){yer.innerHTML=`<div class="hata-ku\
+tusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`}}),$("#cikis",kap).onclick=()=>{if(!Sunucu.Giris.misafirMi){Uygulama.cikis();return}pencere({ust:\u00E7("Misafir hesab\u0131"),baslik:\u00E7(
+"\xC7\u0131k\u0131ls\u0131n m\u0131?"),govde:`<p class="aciklama">${esc(\u00E7("Misafir hesab\u0131ndan \xE7\u0131karsan bu karaktere bir daha giremezsin. \xD6nce Ayarlar'dan e-posta ve parola ekleyerek hesab\u0131 kal\u0131c\u0131\
+ yapabilirsin."))}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Yine de \xE7\u0131k"),sinif:"mercan",ikon:"door-open",is:()=>Uygulama.cikis()}]})},$("#kalici-form",kap)?.addEventListener("submi\
+t",async e=>{e.preventDefault();const f=e.target,v=new FormData(f),yer=$(".form-mesaj",f),d=$("button[type=submit]",f),ePosta=String(v.get("email")??"").trim(),p=String(v.get("parola")??"");if(yer.innerHTML=
+"",alanHatalari(f,[.../^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ePosta)?[]:[["email",\u00E7("E-posta adresini denetle.")]],...p.length<8?[["parola",\u00E7("Parola en az 8 karakter olmal\u0131.")]]:[]])){formSerbest(
+f);return}d.disabled=!0;try{await Sunucu.Giris.kaliciYap(ePosta,p),yer.innerHTML=`<div class="bilgi-kutusu">${ikon("send")}<span>${esc(\u00E7("{email} adresine do\u011Frulama ba\u011Flant\u0131s\u0131 g\xF6nderildi. Ba\u011Flant\
+\u0131ya t\u0131klay\u0131nca hesab\u0131n kal\u0131c\u0131 olur; sonra bu e-posta ve parolayla her cihazdan girebilirsin.",{email:ePosta}))}</span></div>`,f.querySelectorAll("input").forEach(g=>{g.disabled=
+!0})}catch(err){yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(err))}</span></div>`,d.disabled=!1}finally{formSerbest(f)}}),$("#veri-indir",kap).onclick=async()=>{
+try{const v=await Sunucu.cagir("my_data_export"),url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url,a.download="civora-ver\
+ilerim.json",a.click(),setTimeout(()=>URL.revokeObjectURL(url),5e3)}catch(err){tost(hataMetni(err),"circle-alert")}},$("#silme-vazgec",kap)?.addEventListener("click",async()=>{try{await Sunucu.yap("ac\
+count_deletion_cancel"),tost(\u00E7("Hesap silme talebin iptal edildi."),"check"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){tost(hataMetni(err),"circle-alert")}}),$("#silme-baslat",kap)?.addEventListener(
+"click",async()=>{let on;try{on=await Sunucu.cagir("account_deletion_preview")}catch(err){tost(hataMetni(err),"circle-alert");return}const ad=Durum.v.ozet?.character?.name??"";let onay="";pencere({ust:\u00E7(
+"Hesab\u0131 sil"),baslik:\u00E7("Emin misin?"),govde:`<p class="aciklama">${\u00E7("Karakterin, mesajlar\u0131n ve ki\u015Fisel verilerin silinir; ba\u015Fka oyuncular\u0131n haklar\u0131 korunur.")}\
+ ${on?.summary?esc(\u00E7v(on.summary)):""}</p>
           <label class="alan" style="margin-top:12px"><span>${\u00E7("Onay i\xE7in karakter ad\u0131n\u0131 yaz:")} <b>${esc(ad)}</b></span><input id="silme-onay" autocomplete="off"></label>`,dugmeler:[
 {ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Silme talebini g\xF6nder"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("account_deletion_request",{p_confirm:onay}),tost(Durum.olaySozu("account.deletion_requ\
 ested",{}),"circle-alert"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){if(err.kod==="REAUTH_REQUIRED"){tost(\u00E7("G\xFCvenlik i\xE7in \xE7\u0131k\u0131\u015F yap\u0131p yeniden giri\u015F yap, sonra tekrar dene."),
 "lock");return}tost(hataMetni(err),"circle-alert")}}}]}),document.getElementById("silme-onay")?.addEventListener("input",e=>{onay=e.target.value})});const b1=Durum.dinle("ozet",()=>{const k=$("#baslan\
-gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-26-cdcd0db6-c76c655c");
+gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-28-de8ea6f9-73cd370a");
