@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_27_ulke.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ozet",{async ac(kap){let o=null,g=null,isb=null,hk=null,cs=null,yv=null,ek=null;const baskent=BaskentSahnesi.ac();baskent.dinle("sec",ad=>{const rota={meclis:"ulke/meclis",kisla:"ul\
 ke/cephe",depo:"sehir/is",hazine:"ulke/ekonomi"}[ad];rota&&Kabuk.git(rota)});async function yukle(){[o,g,isb,hk,cs,ek,yv]=await Promise.all([Sunucu.cagir("country_overview"),Sunucu.cagir("customs").catch(
 ()=>null),Sunucu.cagir("coop_status").catch(()=>null),Sunucu.cagir("movement_status").catch(()=>null),Sunucu.cagir("capital_scene").catch(()=>null),Sunucu.cagir("seizure_status").catch(()=>null),Sunucu.
@@ -385,21 +385,21 @@ ff"?\u00E7("E\u015Fit kalanlar ikinci turda"):\u00E7("Kesin sonu\xE7"))}`:""}
           </div>
           <div class="yigin">${e?meclisBuyuklukHtml({election:!0,frozen:e.seats!=null,seats:e.seats,active:e.active_voters??null,forecast:v.s.parliament_forecast??null}):""}${ittifaklarPaneli(v.g)}${v.
 r?.campaign||(v.r?.live??[]).length?mitingPaneli(v.r,{kimlik:"secim-miting"}):""}${belediyeHtml()}${partiHtml()}</div>
-        </div></div>`;const ikiB=sandikVar,gs=sonuc?{anahtar:`${e.election_id}:${e.stage}`,sonuc,adaylar:e.candidates,ulke:v.s.country_id,ikiB,alt:e.stage==="runoff"?\u00E7("\u0130lk tur say\u0131ld\u0131 \xB7 e\u015Fit kal\
-anlar ikinci turda"):\u00E7("Sand\u0131klar a\xE7\u0131ld\u0131 \xB7 kesin sonu\xE7")}:v.s.last_results?{anahtar:`son:${ozet(JSON.stringify(v.s.last_results))}`,sonuc:v.s.last_results,adaylar:v.s.last_candidates,
-ulke:v.s.country_id,alt:\u00E7("Son se\xE7imin sonucu"),ikiB}:null,yer=$("#secim-gecesi-yer",kap);yer&&gs&&(yer.replaceWith(gece.el),gece.yaz(gs));const sy=$("#sandik-yer",kap);if(sy&&(sy.replaceWith(
-sandik.el),sandik.yaz(sandikVeri())),bagla(),kayma){const yp=$(".yer-paneller",kap);yp&&(yp.scrollTop=kayma)}vurguSurdur(),yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(riza.eylem)}),OyunDili.
-canlandir($("#secim-ekran",kap),{ilk:ilkCizim}),ilkCizim=!1,requestAnimationFrame(odakYaz);const an=e?siradakiAn(e):null;an!==sonAn&&(sonAn=an,sayac.n=0),durdur=geriSay(kap,()=>setTimeout(tazele,gecikmeli(
-sayac)))}let sonAn=null;const sayac={n:0};function bagla(){ogreticiBagla(kap,tazele);for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);ittifakRaporBagla(kap),mitingBagla(kap,v.
-r,{tazele});for(const b of $$("[data-bld-ac]",kap))b.onclick=()=>bldAc(b.dataset.bldAc);const isaretle=(f,kume,ust)=>{for(const g of $$("input",f))g.onchange=()=>{const k=kume();if(g.type==="radio")k.
-clear(),k.add(g.value);else if(g.checked){if(k.size>=ust){g.checked=!1,tost(\u00E7("En \xE7ok {n} aday se\xE7ebilirsin.",{n:ust}),"circle-alert");return}k.add(g.value)}else k.delete(g.value)}};for(const f of $$(
-"fieldset.pusula[data-yaris]",kap)){const yaris=f.dataset.yaris;isaretle(f,()=>isaret[yaris],Number(f.dataset.ust))}for(const f of $$("fieldset.pusula[data-ara-yaris]",kap)){const yaris=f.dataset.araYaris;
-isaretle(f,()=>araIsaret[yaris],Number(f.dataset.ust))}for(const b of $$("[data-oy-ver]",kap))b.onclick=()=>oyVer(b.dataset.oyVer);for(const b of $$("[data-ara-oy-ver]",kap))b.onclick=()=>araOyVer(b.dataset.
-araOyVer);for(const b of $$("[data-aday]",kap))b.onclick=()=>{const yaris=b.dataset.aday,liste=!!v.s.election?.list_vote,mbKural=!!Durum.v.kurallar?.data?.civic?.speaker;pencere({ust:\u00E7("Adayl\u0131k"),
-baslik:yaris==="president"?\u00E7("Ba\u015Fkanl\u0131k adayl\u0131\u011F\u0131"):\u00E7("Meclis adayl\u0131\u011F\u0131"),govde:`<p class="aciklama">${yaris==="president"?\u00E7("Ba\u015Fkan \xFClkeyi y\xF6netir\
-: vergi ve sava\u015F yetkisi \xF6nerir, meclisin verdi\u011Fi yetkiyle sava\u015F ilan eder."):mbKural&&liste?\u00E7("Milletvekili meclis oylamalar\u0131nda oy verir, s\xF6z ister ve Meclis Ba\u015Fkan\u0131n\u0131 gizli o\
-yla se\xE7er; vatanda\u015Fl\u0131k yasas\u0131 ve g\xF6revden alma \xF6nerebilir. Partin seni listesine yazarsa listesiyle yar\u0131\u015F\u0131rs\u0131n; yazmazsa tek ki\u015Filik ba\u011F\u0131ms\u0131z listesin."):
-mbKural?\u00E7("Milletvekili meclis oylamalar\u0131nda oy verir, s\xF6z ister ve Meclis Ba\u015Fkan\u0131n\u0131 gizli oyla se\xE7er; vatanda\u015Fl\u0131k yasas\u0131 ve g\xF6revden alma \xF6nerebilir."):
+        </div></div>`;const grafik=sandikVar,gs=sonuc?{anahtar:`${e.election_id}:${e.stage}`,sonuc,adaylar:e.candidates,ulke:v.s.country_id,grafik,alt:e.stage==="runoff"?\u00E7("\u0130lk tur say\u0131ld\u0131 \xB7 e\u015Fit\
+ kalanlar ikinci turda"):\u00E7("Sand\u0131klar a\xE7\u0131ld\u0131 \xB7 kesin sonu\xE7")}:v.s.last_results?{anahtar:`son:${ozet(JSON.stringify(v.s.last_results))}`,sonuc:v.s.last_results,adaylar:v.s.
+last_candidates,ulke:v.s.country_id,alt:\u00E7("Son se\xE7imin sonucu"),grafik}:null,yer=$("#secim-gecesi-yer",kap);yer&&gs&&(yer.replaceWith(gece.el),gece.yaz(gs));const sy=$("#sandik-yer",kap);if(sy&&
+(sy.replaceWith(sandik.el),sandik.yaz(sandikVeri())),bagla(),kayma){const yp=$(".yer-paneller",kap);yp&&(yp.scrollTop=kayma)}vurguSurdur(),yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>rizaEylem(
+riza.eylem)}),OyunDili.canlandir($("#secim-ekran",kap),{ilk:ilkCizim}),ilkCizim=!1,requestAnimationFrame(odakYaz);const an=e?siradakiAn(e):null;an!==sonAn&&(sonAn=an,sayac.n=0),durdur=geriSay(kap,()=>setTimeout(
+tazele,gecikmeli(sayac)))}let sonAn=null;const sayac={n:0};function bagla(){ogreticiBagla(kap,tazele);for(const b of $$("[data-git]",kap))b.onclick=()=>Kabuk.git(b.dataset.git);ittifakRaporBagla(kap),
+mitingBagla(kap,v.r,{tazele});for(const b of $$("[data-bld-ac]",kap))b.onclick=()=>bldAc(b.dataset.bldAc);const isaretle=(f,kume,ust)=>{for(const g of $$("input",f))g.onchange=()=>{const k=kume();if(g.
+type==="radio")k.clear(),k.add(g.value);else if(g.checked){if(k.size>=ust){g.checked=!1,tost(\u00E7("En \xE7ok {n} aday se\xE7ebilirsin.",{n:ust}),"circle-alert");return}k.add(g.value)}else k.delete(g.
+value)}};for(const f of $$("fieldset.pusula[data-yaris]",kap)){const yaris=f.dataset.yaris;isaretle(f,()=>isaret[yaris],Number(f.dataset.ust))}for(const f of $$("fieldset.pusula[data-ara-yaris]",kap)){
+const yaris=f.dataset.araYaris;isaretle(f,()=>araIsaret[yaris],Number(f.dataset.ust))}for(const b of $$("[data-oy-ver]",kap))b.onclick=()=>oyVer(b.dataset.oyVer);for(const b of $$("[data-ara-oy-ver]",
+kap))b.onclick=()=>araOyVer(b.dataset.araOyVer);for(const b of $$("[data-aday]",kap))b.onclick=()=>{const yaris=b.dataset.aday,liste=!!v.s.election?.list_vote,mbKural=!!Durum.v.kurallar?.data?.civic?.
+speaker;pencere({ust:\u00E7("Adayl\u0131k"),baslik:yaris==="president"?\u00E7("Ba\u015Fkanl\u0131k adayl\u0131\u011F\u0131"):\u00E7("Meclis adayl\u0131\u011F\u0131"),govde:`<p class="aciklama">${yaris===
+"president"?\u00E7("Ba\u015Fkan \xFClkeyi y\xF6netir: vergi ve sava\u015F yetkisi \xF6nerir, meclisin verdi\u011Fi yetkiyle sava\u015F ilan eder."):mbKural&&liste?\u00E7("Milletvekili meclis oylamalar\
+\u0131nda oy verir, s\xF6z ister ve Meclis Ba\u015Fkan\u0131n\u0131 gizli oyla se\xE7er; vatanda\u015Fl\u0131k yasas\u0131 ve g\xF6revden alma \xF6nerebilir. Partin seni listesine yazarsa listesiyle yar\u0131\u015F\u0131rs\u0131n; yazmazsa tek ki\u015Filik ba\u011F\u0131ms\u0131z listes\
+in."):mbKural?\u00E7("Milletvekili meclis oylamalar\u0131nda oy verir, s\xF6z ister ve Meclis Ba\u015Fkan\u0131n\u0131 gizli oyla se\xE7er; vatanda\u015Fl\u0131k yasas\u0131 ve g\xF6revden alma \xF6nerebilir."):
 liste?\u00E7("Milletvekili meclis oylamalar\u0131nda oy verir; vatanda\u015Fl\u0131k yasas\u0131, ba\u015Fkan vekili ve g\xF6revden alma \xF6nerebilir. Partin seni listesine yazarsa listesiyle yar\u0131\u015F\u0131rs\u0131n; yazmazsa tek ki\u015Filik ba\u011F\u0131m\
 s\u0131z listesin."):\u00E7("Milletvekili meclis oylamalar\u0131nda oy verir; vatanda\u015Fl\u0131k yasas\u0131, ba\u015Fkan vekili ve g\xF6revden alma \xF6nerebilir.")} ${\u00E7("Adayl\u0131\u011F\u0131n herkese g\xF6\
 r\xFCn\xFCr.")}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Aday ol"),sinif:"altin",is:()=>islem("candidacy_register",{p_race:yaris},\u00E7("Adayl\u0131\u011F\u0131n kaydedildi."),"megaphone")}]})};
@@ -726,4 +726,4 @@ swords",govde:`<p class="aciklama">${\u00E7("Sald\u0131r\u0131 <b>{koken}</b> b\
 yap("campaign_declare",{p_authorization:yetki,p_target_region:hedef,p_origin_region:koken});tost(\u00E7("Sava\u015F ilan edildi. \u0130lk tur: {zaman}.",{zaman:saatYaz(s.first_round_at)}),"swords"),Durum.
 askerlik().catch(()=>{}),await tazele()}})}const tazele=tazeleyici(async()=>{await yukle(),ciz()});await yukle(),ciz();const rehberBirak=typeof MakamRehberi=="object"?MakamRehberi.bagla(kap,"meclis"):
 null,b1=Durum.dinle("ulke-olay",({olay,yuk})=>{olay==="parliament.motion_voted"&&salon.oy(yuk?.data),/^(parliament\.|office\.|tax\.|citizenship\.policy|country\.war_)/.test(olay)&&tazele()});return()=>{
-rehberBirak?.(),durdur(),b1(),salon.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_27_ulke","2026-12-28-92fd4ee1-7f39cbe0");
+rehberBirak?.(),durdur(),b1(),salon.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_27_ulke","2026-12-28-6162b8d2-c901dabc");

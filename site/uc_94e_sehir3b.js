@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (uc_94e_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (uc_94e_sehir3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirYuru3bKur(THREE,modeller,yenile){const grup=new THREE.Group;grup.name="yurunen_sehir";const kendi={geo:new Set,mat:new Set,doku:new Set},M=(renk,ek={})=>{const m=new THREE.MeshStandardMaterial(
 {color:renk,roughness:.9,...ek});return kendi.mat.add(m),m},G=g=>(kendi.geo.add(g),g);let plan=null,katman=null,ANA_UZAK=60,ORTA_UZAK=110,GORUS=240,UFUK_UZAK=155;const VITRIN_SAYI=40,VITRIN_UZAK=70,VITRINLI=/dukkan|kahve|is_hani|kulup|pansiyon/,
 _m=new THREE.Matrix4,_q=new THREE.Quaternion,_v=new THREE.Vector3,_s=new THREE.Vector3,_y=new THREE.Vector3(0,1,0),_c=new THREE.Color,SIFIR=new THREE.Matrix4().makeScale(0,0,0),SEHIR_TONLAR=["#FFFFFF",
@@ -116,4 +116,4 @@ sayi,modeller:katman.trafik.modeller,yeniden:D.yeniden,hareketsiz:D.hareketsiz,a
 const{cephe,katSayisi}=sehirIsletmeCephesi(kayit);if(b.kat=katSayisi,b.yuk+=kayit.ekKat*3.15,b.cephe=cephe,takim&&(cephe==="fabrika"||cephe==="atolye")){const secim=sehirModelSec({...b,rol:"atolye"},takim,
 b.sans);b.model=secim.kod?null:secim.model}const kutu=b.model&&typeof MODEL_KUTU=="object"&&MODEL_KUTU[b.model];if(kutu){b.kod=!1,b.olcek=1,b.dar=b.en/kutu[0],b.oy=b.yuk/kutu[1];for(const yuz of b.yuzler)
 yuz.derin*=b.boy/(iz.derin*kutu[2])}}function sehirBaca(b,kayit){if(!kayit?.isletmeler.some(co=>co.producing===!0))return null;const tur=b.cephe||b.cesit;if(tur!=="fabrika"&&tur!=="atolye")return null;
-const c=Math.cos(b.yon),s=Math.sin(b.yon),x=.31*b.gx,z=-.335*b.gz;return{x:b.x+c*x+s*z,z:b.z+c*z-s*x,y:b.yuk+5*(tur==="fabrika"?1.1:.65)}}Parcalar.tamam("uc_94e_sehir3b","2026-12-28-92fd4ee1-7f39cbe0");
+const c=Math.cos(b.yon),s=Math.sin(b.yon),x=.31*b.gx,z=-.335*b.gz;return{x:b.x+c*x+s*z,z:b.z+c*z-s*x,y:b.yuk+5*(tur==="fabrika"?1.1:.65)}}Parcalar.tamam("uc_94e_sehir3b","2026-12-28-6162b8d2-c901dabc");

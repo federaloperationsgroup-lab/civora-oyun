@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (uc_94x_sehir_isaret3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (uc_94x_sehir_isaret3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirIsaretKaydi(plan,bag,veri,simdi=Date.now()){const acik=new Set,santiyeler=[],kayit=veri.bolge===plan.bolge?veri.isaret:null;if(!kayit||!bag)return{acik,santiyeler,kargoSon:0,uretim:!1};for(const k of bag.
 binalar.values()){const{bina:b,mekan:m,ev}=k;(kayit.guncel&&k.isletmeler.some(x=>x.slot_group==="dukkan"&&x.company_id&&(x.status==null||x.status==="active"))||m?.status==="open"&&!m.system&&m.venue_id)&&
 acik.add(b.id),ev?.build_status==="building"&&santiyeler.push({x:b.x,z:b.z,boy:Math.max(19,3.3*b.kat+6)})}const fark=Number.isFinite(kayit.saat)?kayit.saat:0;function santiye(p,yer){if(!yer||p.region_id&&
@@ -16,4 +16,4 @@ M("#FFFFFF"),8*(govde.length+kol.length));im.name="sehir_vinc",im.frustumCulled=
 i,parcalar[i%parcalar.length].renk);grup.add(im);const taban=new THREE.Matrix4,m=new THREE.Matrix4;let sonKam,onceki,yakin=[];function yaz(liste){for(const parca of liste)im.setMatrixAt(im.count++,m.multiplyMatrices(
 taban,parca.yer))}return(liste,kam,t,dur,simdi)=>{if(sonKam!==kam||liste!==onceki){sonKam=kam,onceki=liste;const uzaklik=p=>Math.hypot(p.x-kam.x,p.z-kam.z);yakin=liste.filter(p=>uzaklik(p)<230).sort((a,b)=>uzaklik(
 a)-uzaklik(b))}im.count=0;for(const p of yakin)if(!(simdi>=p.son)&&(taban.makeScale(1,p.boy/23,1).setPosition(p.x,0,p.z),yaz(govde),taban.makeRotationY(dur?0:Math.sin(t*.25+p.x)*1.3).setPosition(p.x,p.
-boy,p.z),yaz(kol),im.count===im.instanceMatrix.count))break;im.visible=im.count>0,im.visible&&(im.instanceMatrix.needsUpdate=!0)}}Parcalar.tamam("uc_94x_sehir_isaret3b","2026-12-28-92fd4ee1-7f39cbe0");
+boy,p.z),yaz(kol),im.count===im.instanceMatrix.count))break;im.visible=im.count>0,im.visible&&(im.instanceMatrix.needsUpdate=!0)}}Parcalar.tamam("uc_94x_sehir_isaret3b","2026-12-28-6162b8d2-c901dabc");

@@ -1,11 +1,11 @@
-// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (ek_98zzt_odalar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
-"use strict";Kabuk.kaydet("sehir/odalar",{async ac(kap){let o=null,h=null,secili=null,kapandi=!1,hata3b=!1,ayr="";const mod=()=>Gorunum.uc()&&!hata3b?"3b":"2b";async function yukle(){o=await Sunucu.cagir("chambers"),
-secili??=o?.member_kind??o?.kinds?.find(k=>k.members>0)?.kind??"sanayi",h=await Sunucu.cagir("chamber_hall",{p_kind:secili})}const veri=()=>odaSalonVerisi(h,secili),kural=()=>Durum.v.kurallar?.data?.profession?.
-chambers??{},sec_=()=>({minMembers:2,voidRetryDays:2,...kural().election??{},...h?.chamber?.rule?.election??{}}),yazi_=()=>({minLen:10,maxLen:280,perDay:1,...kural().post??{},...h?.chamber?.rule?.post??
-{}});function sec(ad){ayr=odaSalonAyrinti(veri(),ad);const el=$("#oda-ayrinti",kap);el&&(el.textContent=ayr)}function birak(){odaSalon3bOrnek&&Uc.cizici?.etkin===odaSalon3bOrnek&&Uc.cizici.birak(odaSalon3bOrnek)}
-const yap=async(ad,p,mesaj)=>{try{await Sunucu.yap(ad,p),mesaj&&tost(mesaj,"badge-check"),await tazele()}catch(e){tost(hataMetni(e),"circle-alert")}};function uyelikKarti(k,c){const ben=o.member_kind;
-if(ben===k.kind){const gun=Number(c?.me?.member_days??0);return`<p>${\u00E7("{oda} \xFCyesisin ({n} g\xFCnd\xFCr).",{oda:MESLEK_ODA_AD[k.kind],n:sayi(gun)})}${c?.me?.president?" "+\u00E7("Odan\u0131n ba\u015Fka\
-n\u0131s\u0131n."):""}</p>
+// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zzt_odalar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";Kabuk.kaydet("sehir/odalar",{async ac(kap){let o=null,h=null,secili=null,kapandi=!1,ayr="",kapak=null,bekliyor=!1;async function yukle(){o=await Sunucu.cagir("chambers"),secili??=o?.member_kind??o?.kinds?.
+find(k=>k.members>0)?.kind??"sanayi",h=await Sunucu.cagir("chamber_hall",{p_kind:secili})}const veri=()=>odaSalonVerisi(h,secili),kural=()=>Durum.v.kurallar?.data?.profession?.chambers??{},sec_=()=>({
+minMembers:2,voidRetryDays:2,...kural().election??{},...h?.chamber?.rule?.election??{}}),yazi_=()=>({minLen:10,maxLen:280,perDay:1,...kural().post??{},...h?.chamber?.rule?.post??{}});function sec(ad){
+ayr=odaSalonAyrinti(veri(),ad);const el=$("#oda-ayrinti",kap);el&&(el.textContent=ayr)}function birak(){odaSalon3bOrnek&&kapak?.benim(odaSalon3bOrnek)&&Uc.cizici?.etkin===odaSalon3bOrnek&&Uc.cizici.birak(
+odaSalon3bOrnek),kapak?.sahnedenAyir(odaSalon3bOrnek)}const yap=async(ad,p,mesaj)=>{try{await Sunucu.yap(ad,p),mesaj&&tost(mesaj,"badge-check"),await tazele()}catch(e){tost(hataMetni(e),"circle-alert")}};
+function uyelikKarti(k,c){const ben=o.member_kind;if(ben===k.kind){const gun=Number(c?.me?.member_days??0);return`<p>${\u00E7("{oda} \xFCyesisin ({n} g\xFCnd\xFCr).",{oda:MESLEK_ODA_AD[k.kind],n:sayi(
+gun)})}${c?.me?.president?" "+\u00E7("Odan\u0131n ba\u015Fkan\u0131s\u0131n."):""}</p>
           <button class="dugme sade kucuk-d" type="button" id="oda-cik">${ikon("log-out")}${\u00E7("Odadan ayr\u0131l")}</button>`}const sart=`<p class="kucuk">${esc(odaSartMetni(k.kind,k.progress))}<\
 /p>`;return ben?`${sart}<p class="kucuk">${\u00E7("\u015Eu an {oda} \xFCyesisin; ayn\u0131 anda tek odan\u0131n \xFCyesi olunur.",{oda:MESLEK_ODA_AD[ben]})}</p>`:o.cooldown_until?`${sart}<p class="kuc\
 uk">${\u00E7("Odadan ayr\u0131ld\u0131n; {zaman} yeniden girebilirsin.",{zaman:saatYaz(o.cooldown_until)})}</p>`:`${sart}<button class="dugme kucuk-d" type="button" id="oda-gir"${k.qualifies?"":" disa\
@@ -30,8 +30,8 @@ maxLen),n:sayi(y.perDay)})}
             ${kalan?"":`<p class="kucuk">${\u00E7("Bug\xFCn\xFCn duyurusunu yazd\u0131n; yar\u0131n yeniden yazabilirsin.")}</p>`}
             <button class="dugme kucuk-d" type="submit"${kalan?"":" disabled"}>${ikon("megaphone")}${\u00E7("Duyur")}</button>
             <div class="form-mesaj"></div></form>`:""}`}function ciz(){if(o?.enabled===!1){kap.innerHTML=`<div class="sayfa"><h1 class="b1">${\u00E7("Meslek odalar\u0131")}</h1><p class="bos">${\u00E7(
-"Meslek odalar\u0131 \u015Fu an kapal\u0131.")}</p></div>`;return}const d=veri(),m=mod(),c=h?.chamber??null,k=(o?.kinds??[]).find(x=>x.kind===secili)??{kind:secili,progress:null,qualifies:!1},ulke=o?.
-country_id??Durum.v.ozet?.character?.citizenship??"",sira=c?.ranking?.rows??[];kap.innerHTML=`<div class="sayfa">
+"Meslek odalar\u0131 \u015Fu an kapal\u0131.")}</p></div>`;return}const d=veri(),c=h?.chamber??null,cizilen=etkin3b()&&kapak?.durumu==="hazir";kapak?.sahnedenAyir(odaSalon3bOrnek);const k=(o?.kinds??[]).
+find(x=>x.kind===secili)??{kind:secili,progress:null,qualifies:!1},ulke=o?.country_id??Durum.v.ozet?.character?.citizenship??"",sira=c?.ranking?.rows??[];kap.innerHTML=`<div class="sayfa">
         <div class="sayfa-bas"><div>${ulkeUst(ulke,\u00E7("meslek odalar\u0131"))}<h1 class="b1">${\u00E7("Meslek odalar\u0131")}</h1>
           <p class="aciklama">${\u00E7("Her meslek kendi odas\u0131nda toplan\u0131r: \xFCyeler ba\u015Fkan\u0131n\u0131 gizli oyla se\xE7er, ba\u015Fkan duyuru yazar, sezonun en iyileri panoda. Ba\u015Fkanl\u0131k ve s\u0131ralama g\xFC\xE7 ya da oy vermez\
 .")}</p></div>
@@ -43,14 +43,8 @@ MESLEK_ODA_AD[x.kind]??x.kind)}
             <span class="oda-sayi">${sayi(x.members??0)}</span>${o.member_kind===x.kind?`<b class="oda-odan">${\u00E7("odan")}</b>`:""}${x.election?`<span class="oda-secim-nokta" title="${esc(\u00E7("\
 Se\xE7im s\xFCr\xFCyor"))}"></span>`:""}</button>`).join("")}</div>
         <section class="kart oda-kart" id="oda-salon" style="margin-top:12px"><div class="kart-bas"><div><p class="ust-yazi">${esc(MESLEK_ODA_AD[secili]??"")}</p>
-            <h2 class="b2">${d.baskan?\u00E7("Ba\u015Fkan: {ad}",{ad:d.baskan.ad}):\u00E7("Odan\u0131n salonu")}</h2></div>
-            ${Gorunum.webglVar()?`<button data-gorunum-dugme class="dugme sade kucuk-d" id="oda-mod" aria-pressed="${m==="2b"}" title="${m==="3b"?\u00E7("Hafif g\xF6r\xFCn\xFCme (2B) ge\xE7"):\u00E7("\
-3B g\xF6r\xFCn\xFCme ge\xE7")}">${ikon("layers")}${m==="3b"?\u00E7("2B"):\u00E7("3B")}</button>`:""}</div>
-          <div class="oda-sahne sahne3b" id="oda-sahne" data-mod="${m}">
-            ${m==="3b"?`<div class="yukleniyor oda-on${odaSalon3bOrnek&&Uc.cizici?.etkin===odaSalon3bOrnek?" bitti":""}" id="oda-yukleniyor" aria-label="${\u00E7("Salon a\xE7\u0131l\u0131yor\u2026")}"\
->${odaSalon2b(d)}</div>`:""}
-            <div class="oda-2b" id="oda-2b"${m==="3b"?" hidden":""}>${m==="2b"?odaSalon2b(d):""}</div>
-          </div>
+            <h2 class="b2">${d.baskan?\u00E7("Ba\u015Fkan: {ad}",{ad:d.baskan.ad}):\u00E7("Odan\u0131n salonu")}</h2></div></div>
+          <div class="oda-sahne sahne3b" id="oda-sahne" data-mod="3b">${SahneKapak.html("oda-salon",\u00E7("Salon a\xE7\u0131l\u0131yor\u2026"))}</div>
           <p class="kucuk tam-yuzen" id="oda-ayrinti" aria-live="polite" style="margin-top:8px">${esc(ayr||\u00E7("K\xFCrs\xFCye, panolara, sand\u0131\u011Fa ya da s\u0131ralara dokun: ayr\u0131nt\u0131s\u0131 burada."))}\
 </p>
           <p class="kucuk">${c?\u00E7("{n} \xFCye \xB7 son 24 saatte salona {m} \xFCye u\u011Frad\u0131.",{n:sayi(d.uye),m:sayi(d.mevcut)}):\u00E7("Bu oda hen\xFCz kurulmad\u0131: ilk \xFCye girince kurulur.")}\
@@ -78,10 +72,11 @@ e=>{const on=e.currentTarget.dataset.on==="1";yap("chamber_candidacy",{p_on:on},
 ata-oda-oy]",kap))b.onclick=()=>yap("chamber_vote",{p_election:h.chamber.election.election_id,p_candidate:b.dataset.odaOy},\u00E7("Oyun sand\u0131kta."));$("#oda-rapor",kap)?.addEventListener("click",
 e=>raporla({tur:"chamber_post",ref:e.currentTarget.dataset.post,ad:MESLEK_ODA_AD[secili]})),$("#oda-duyuru-form",kap)?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,kutu=$(
 ".form-mesaj",f);try{await Sunucu.yap("chamber_post",{p_body:f.metin.value}),tost(\u00E7("Duyuru odaya as\u0131ld\u0131."),"megaphone"),await tazele()}catch(x){kutu.innerHTML=`<div class="hata-kutusu"\
->${esc(hataMetni(x))}</div>`}}),$("#oda-mod",kap)?.addEventListener("click",()=>{hata3b=!1;const ikiB=mod()==="3b";Gorunum.ayarla(ikiB?"2b":"3b"),tost(ikiB?\u00E7("Hafif g\xF6r\xFCn\xFCm (2B) se\xE7ildi. Ayarlar'\
-dan de\u011Fi\u015Ftirebilirsin."):\u00E7("3B g\xF6r\xFCn\xFCm se\xE7ildi."),"layers")});for(const g of $$("#oda-2b [data-oda-sec]",kap))g.addEventListener("click",()=>sec(g.dataset.odaSec));TamSahne.
-kur(kap,$("#oda-salon",kap)),sahneBagla(d)}async function sahneBagla(d){const kutu=$("#oda-sahne",kap);if(!kutu||mod()!=="3b"){birak();return}try{const{THREE,cizici}=await Uc.yukle("98zzt_odalar.js");
-if(kapandi||$("#oda-sahne",kap)!==kutu)return;odaSalon3bOrnek??=odaSalon3bKur(THREE,cizici);const a=odaSalon3bOrnek;if(a.dinle("sec",sec),a.kapBagla(kutu),a.durumYaz(d),!cizici.bagla(a,kutu))throw new Error(
-"webgl-bagla");$("#oda-yukleniyor",kutu)?.classList.add("bitti")}catch(e){if(console.warn("3B oda salonu a\xE7\u0131lamad\u0131:",e),kapandi)return;hata3b=!0,tost(\u00E7("3B sahne bu cihazda a\xE7\u0131lamad\u0131\
-; hafif g\xF6r\xFCn\xFCm g\xF6steriliyor."),"layers"),ciz()}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^chamber\./.test(
-olay)&&tazele()}),b2=Gorunum.dinle(()=>{o&&ciz()});return()=>{kapandi=!0,b1(),b2(),birak(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzt_odalar","2026-12-28-92fd4ee1-7f39cbe0");
+>${esc(hataMetni(x))}</div>`}}),kapak=SahneKapak.bagla($("#oda-sahne",kap),{anahtar:"oda-salon",ad:\u00E7("Odan\u0131n salonu"),acilis:\u00E7("Salon a\xE7\u0131l\u0131yor\u2026"),dene:()=>sahneBagla(),
+hazir:cizilen}),TamSahne.kur(kap,$("#oda-salon",kap)),sahneBagla()}const etkin3b=()=>!!odaSalon3bOrnek&&Uc.cizici?.etkin===odaSalon3bOrnek&&!!kapak?.benim(odaSalon3bOrnek);async function sahneBagla(){
+const kutu=$("#oda-sahne",kap),k=kapak;if(!(!kutu||!k||kapandi||bekliyor)){if(k.telefonda()){k.durum("telefon");return}if(!Gorunum.uc()){k.durum("hata");return}bekliyor=!0,k.durumu!=="hazir"&&k.durum(
+"bekliyor");try{const{THREE,cizici}=await Uc.yukle("98zzt_odalar.js");if(kapandi||$("#oda-sahne",kap)!==kutu)return;odaSalon3bOrnek??=odaSalon3bKur(THREE,cizici);const a=odaSalon3bOrnek;if(k.sahneyeBagla(
+a),a.dinle("sec",sec),a.kapBagla(kutu),a.durumYaz(veri()),!cizici.bagla(a,kutu))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B oda salonu a\xE7\u0131lamad\u0131:",e),kapandi||$("#oda-sahn\
+e",kap)!==kutu)return;birak(),k.durum("hata")}finally{bekliyor=!1,!kapandi&&$("#oda-sahne",kap)&&$("#oda-sahne",kap)!==kutu&&sahneBagla()}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});
+await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^chamber\./.test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{kapak&&(Gorunum.uc()?etkin3b()||sahneBagla():(birak(),kapak.durum("hata")))});return()=>{
+kapandi=!0,b1(),b2(),birak(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzt_odalar","2026-12-28-6162b8d2-c901dabc");
