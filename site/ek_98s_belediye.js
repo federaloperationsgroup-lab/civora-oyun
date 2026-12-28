@@ -1,12 +1,12 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98s_belediye.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/belediye",{async ac(kap){let s=null,bolge=bldBakilan;bldBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac(),oda=BelediyeOdasi.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti(
-"belediye");yerTanis("belediye");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;const sira=sahneSirasiKur();let saatFarki=0;sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#bld-adaylar",kap):$("#bld-oy",kap)??
-$("#bld-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"},duzen={tur:"maraton",gun:"",saat:"15:00",
-havuz:""};let ev=null;async function yukle(){[s]=await Promise.all([Sunucu.cagir("municipal_status",{p_region:bolge}),Durum.ozet(),Durum.kurallar()]),saatFarki=s?.server_time?Date.parse(s.server_time)-
-Date.now():0,ev=s?.municipality?await Sunucu.cagir("cityevents",{p_region:s.region_id}).catch(()=>null):null}const rm=()=>s.rule?.mayor??{},rp=()=>s.rule?.projects??{},ben=()=>Durum.v.ozet?.character??
-{},simdi=()=>Date.now(),secmen=()=>!s.voter_code;function baskanKarti(){const m=s.mayor,e=s.election,yeniSecim=e?Date.parse(e.voting_start)<=simdi()?\u00E7("Belediye se\xE7iminde oylama s\xFCr\xFCyor."):
-Date.parse(e.candidacy_start)<=simdi()?\u00E7("Belediye se\xE7iminde adayl\u0131k s\xFCr\xFCyor."):\u00E7("S\u0131radaki belediye se\xE7iminin adayl\u0131\u011F\u0131 {zaman} ba\u015Flar.",{zaman:saatYaz(
-e.candidacy_start)}):"",bg=OyunDili.bilgi(`${m?"":`<p>${\u00E7("G\xF6revde belediye ba\u015Fkan\u0131 yok: b\xFCt\xE7e birikir, projelerin bak\u0131m\u0131 \xF6denmeye devam eder; se\xE7ilen ba\u015Fkan g\xF6reve ba\u015Flay\u0131nca b\xFCt\xE7eyi o kullan\u0131r.")}\
+"belediye");yerTanis("belediye");let ilkIpucu=null,ipucuDegisti=!1,ilkCizim=!0;const sira=sahneSirasiKur();let saatFarki=0;sandik.dinle("sec",ad=>{const hedef=ad==="adaylar"?$("#bld-adaylar",kap):$("#\
+bld-oy",kap)??$("#bld-adaylar",kap);kartaGit(hedef)});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"},duzen={tur:"maraton",gun:"",saat:"15:00",havuz:""};let ev=null;async function yukle(){
+[s]=await Promise.all([Sunucu.cagir("municipal_status",{p_region:bolge}),Durum.ozet(),Durum.kurallar()]),saatFarki=s?.server_time?Date.parse(s.server_time)-Date.now():0,ev=s?.municipality?await Sunucu.
+cagir("cityevents",{p_region:s.region_id}).catch(()=>null):null}const rm=()=>s.rule?.mayor??{},rp=()=>s.rule?.projects??{},ben=()=>Durum.v.ozet?.character??{},simdi=()=>Date.now(),secmen=()=>!s.voter_code;
+function baskanKarti(){const m=s.mayor,e=s.election,yeniSecim=e?Date.parse(e.voting_start)<=simdi()?\u00E7("Belediye se\xE7iminde oylama s\xFCr\xFCyor."):Date.parse(e.candidacy_start)<=simdi()?\u00E7(
+"Belediye se\xE7iminde adayl\u0131k s\xFCr\xFCyor."):\u00E7("S\u0131radaki belediye se\xE7iminin adayl\u0131\u011F\u0131 {zaman} ba\u015Flar.",{zaman:saatYaz(e.candidacy_start)}):"",bg=OyunDili.bilgi(
+`${m?"":`<p>${\u00E7("G\xF6revde belediye ba\u015Fkan\u0131 yok: b\xFCt\xE7e birikir, projelerin bak\u0131m\u0131 \xF6denmeye devam eder; se\xE7ilen ba\u015Fkan g\xF6reve ba\u015Flay\u0131nca b\xFCt\xE7eyi o kullan\u0131r.")}\
 </p>`}
         <p>${\u00E7("Gelir: ba\u015Fkentte toplanan sat\u0131\u015F ve maa\u015F vergisinin belediye pay\u0131, konser ve st\xFCdyo kiralar\u0131. Gider: projelerin kurulu\u015Fu ve g\xFCnl\xFCk bak\u0131m\u0131 ({kr} kr/g\xFCn), ba\u015Fkan\u0131n \xF6demeleri.",
 {kr:kr(s.upkeep_per_day_cr??0)})}</p>`);return`<section class="op bld-op" id="bld-kart" data-bld-durum="${m?"mayor":"none"}">
@@ -290,4 +290,4 @@ ye b\xFCt\xE7esi"),baslik:\u00E7("\xD6demeyi onayla"),govde:`<p class="aciklama"
 ld\u0131; resm\xEE kayda girdi."),"hand-coins")}})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const rehberBirak=typeof MakamRehberi=="object"?MakamRehberi.bagla(
 kap,"belediye"):null,b1=Durum.dinle("ulke-olay",({olay})=>{/^(mayor\.|municipal\.|cityevent\.|construction\.)/.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||document.visibilityState!=="visible"||
 (sandik.el.isConnected?tazele():s?.municipality&&oda.el.isConnected&&(s.projects??[]).some(p=>p.project?.status==="building")&&oda.yaz(s,saatFarki))},6e4);return()=>{rehberBirak?.(),kapandi=!0,durdur(),
-b1(),clearInterval(saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-28-6162b8d2-c901dabc");
+b1(),clearInterval(saat),sira.kapat(),oda.kapat(),sandik.kapat(),YerRehberi.birak(yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98s_belediye","2026-12-28-0f84fa32-440ec03b");

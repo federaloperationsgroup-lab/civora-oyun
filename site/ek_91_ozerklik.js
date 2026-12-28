@@ -1,12 +1,11 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_91_ozerklik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
-"use strict";Kabuk.kaydet("ulke/bolge",{async ac(kap){let s=null,bolge=ozkBakilan;ozkBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac();sandik.dinle("sec",ad=>{(ad==="adaylar"?$("#ozk-adaylar",
-kap):$("#ozk-oy",kap)??$("#ozk-adaylar",kap))?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"};let secilenAd=null;
-async function yukle(){[s]=await Promise.all([Sunucu.cagir("autonomy_status",{p_region:bolge}),Durum.ozet(),Durum.kurallar()])}const r=()=>s.rule,bk=()=>s.independence?.rule??(()=>{const c=Durum.v.kurallar?.
-data?.civic;return c?.independence?{...c.independence,warFreeDays:c.autonomy?.region?.warFreeDays,voter:c.autonomy?.voter,petition:{...c.independence.petition,signerRetentionDays:c.autonomy?.petition?.
-signerRetentionDays}}:null})(),ben=()=>Durum.v.ozet?.character??{},benimBolgem=()=>!!s.region.my_region;function sart(tamam,ad,alt){return`<div class="sart ${tamam?"tamam":"eksik"}">${ikon(tamam?"badg\
-e-check":"circle-alert")}<span><b>${esc(ad)}</b><span class="kucuk">${esc(alt)}</span></span><span></span></div>`}function sartGrubu(ust,l,id){const eksik=l.filter(x=>!x[0]);return`<div class="ozk-sar\
-t-grup" data-ozk-sart-grup="${id}"><p class="ust-yazi">${esc(ust)} <span class="cip ${eksik.length?"":"yesil"}" data-ozk-sart-sayi>${\u00E7("{a}/{b} tamam",{a:l.length-eksik.length,b:l.length})}</span\
-></p>
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_91_ozerklik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";Kabuk.kaydet("ulke/bolge",{async ac(kap){let s=null,bolge=ozkBakilan;ozkBakilan=null;let kapandi=!1,durdur=()=>{};const sandik=SandikBasi.ac();sandik.dinle("sec",ad=>{const hedef=ad==="adaylar"?$("#oz\
+k-adaylar",kap):$("#ozk-oy",kap)??$("#ozk-adaylar",kap);kartaGit(hedef)});const odeme={q:"",sonuc:null,secilen:null,tutar:"",amac:"aid"};let secilenAd=null;async function yukle(){[s]=await Promise.all(
+[Sunucu.cagir("autonomy_status",{p_region:bolge}),Durum.ozet(),Durum.kurallar()])}const r=()=>s.rule,bk=()=>s.independence?.rule??(()=>{const c=Durum.v.kurallar?.data?.civic;return c?.independence?{...c.
+independence,warFreeDays:c.autonomy?.region?.warFreeDays,voter:c.autonomy?.voter,petition:{...c.independence.petition,signerRetentionDays:c.autonomy?.petition?.signerRetentionDays}}:null})(),ben=()=>Durum.
+v.ozet?.character??{},benimBolgem=()=>!!s.region.my_region;function sart(tamam,ad,alt){return`<div class="sart ${tamam?"tamam":"eksik"}">${ikon(tamam?"badge-check":"circle-alert")}<span><b>${esc(ad)}<\
+/b><span class="kucuk">${esc(alt)}</span></span><span></span></div>`}function sartGrubu(ust,l,id){const eksik=l.filter(x=>!x[0]);return`<div class="ozk-sart-grup" data-ozk-sart-grup="${id}"><p class="\
+ust-yazi">${esc(ust)} <span class="cip ${eksik.length?"":"yesil"}" data-ozk-sart-sayi>${\u00E7("{a}/{b} tamam",{a:l.length-eksik.length,b:l.length})}</span></p>
         ${eksik.length?`<div class="yigin" style="gap:8px">${eksik.map(x=>sart(...x)).join("")}</div>`:`<p class="kucuk">${\u00E7("Hepsi tamam.")}</p>`}</div>`}function engelHtml(b,bgm=!1){return b?`<\
 div class="hata-kutusu tarihli-kutu" data-${bgm?"bgm":"ozk"}-engel="${esc(b.code)}">${ikon("circle-alert")}<span>${esc(bgm?bgmEngel(b.code,bk()):ozkEngel(b.code,r()))}</span>${b.until?tarihRozeti(b.until,
 {etiket:\u00E7("A\xE7\u0131l\u0131r"),saat:!0,canli:!0}):""}</div>`:""}function sartlarKarti(){const g=s.region,b=s.blocker,me=s.me,c=ben(),k=r(),bolgeSart=[[!g.capital,\u00E7("Ba\u015Fkent de\u011Fil"),
@@ -402,4 +401,4 @@ kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>
 const b5=ulke?Sunucu.Canli.dinle("movement:"+ulke,olay=>{/^autonomy\./.test(olay)&&tazele()},{katilinca:()=>{katildi&&tazele(),katildi=!0}}):()=>{},b2=Durum.dinle("devlet",()=>tazele()),b3=Sunucu.Canli.
 dinle("public:campaign",(olay,yuk)=>{const x=yuk?.data??{},w=s?.drive?.war;!w?.campaign_id||x.campaign_id!==w.campaign_id||/^(independence\.war_|war\.(round_closed|campaign_closed|paused|resuming|cancelled))/.
 test(olay)&&tazele()}),saat=setInterval(()=>{!kapandi&&document.visibilityState==="visible"&&sandik.el.isConnected&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),b2(),b3(),b5(),clearInterval(saat),
-sandik.kapat()}}}),Parcalar.tamam("ek_91_ozerklik","2026-12-28-6162b8d2-c901dabc");
+sandik.kapat()}}}),Parcalar.tamam("ek_91_ozerklik","2026-12-28-0f84fa32-440ec03b");

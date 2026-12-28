@@ -1,21 +1,21 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zp_hobi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zp_hobi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/hobiler",{async ac(kap){let v=null,kapandi=!1,durdur=()=>{};const sahne=HobiSahnesi.ac();sahne.dinle("sec",ad=>{const el=$({mutfak:"#hobi-mutfak",diller:"#hobi-diller",kiler:"#hobi\
--kiler",terzi:"#hobi-terzi"}[ad]??"#hobi-seans",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vu\
-rgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let gorunus,bekleyenZaman=null,kirli=!1,bekleyen=!1,kapaliAcik=!1,terziKapaliAcik=!1,takiKapaliAcik=!1,sonRenk=[5,1],sonKumas=1,sonDesen=0;kap.addEventListener(
-"toggle",e=>{e.target?.id==="hobi-kapali"&&(kapaliAcik=e.target.open),e.target?.id==="hobi-terzi-kapali"&&(terziKapaliAcik=e.target.open),e.target?.id==="hobi-taki-kapali"&&(takiKapaliAcik=e.target.open)},
-!0),kap.addEventListener("input",e=>{e.target.closest("#hobi-dil-form")&&(kirli=!0)}),kap.addEventListener("change",e=>{e.target.closest("#hobi-dil-form")&&(kirli=!0)});const tazeleIste=()=>{kirli?bekleyen=
-!0:arkaTazele()},yakinda=()=>{clearTimeout(bekleyenZaman),bekleyenZaman=setTimeout(()=>{kapandi||tazeleIste()},600)};async function yukle(){const[x,bak]=await Promise.all([Sunucu.cagir("hobbies"),gorunus===
-void 0?Sunucu.cagir("my_look").catch(()=>null):null]);v=x,gorunus===void 0&&(gorunus=bak?.look??null);const t=v.session?.kind==="tailoring"?v.session:v.last?.kind==="tailoring"?v.last:null;t&&(sonRenk=
-[Number(t.color1??5),Number(t.color2??1)],sonKumas=Number(t.fabric??1),sonDesen=Number(t.pattern??0))}const R=()=>v?.rule?{...hobiKurali(),...v.rule}:hobiKurali(),kalan=()=>Math.max(0,Number(v.left_today??
-0)),suren=()=>v.session??null;function seansEngeli(){return suren()?\u00E7("S\xFCren bir seans\u0131n var"):kalan()<=0?\u00E7("Bug\xFCnk\xFC seanslar\u0131n bitti"):null}const dilEngeli=seviye=>Number(
-seviye)>=Number(R().max??100)?\u00E7("En \xFCst seviyedesin"):null;function tarifEngeli(t){return Number(v.cooking?.level??0)>=Number(R().max??100)?\u00E7("En \xFCst seviyedesin"):Number(v.stock?.erzak??
-0)<Number(t.erzak)||Number(v.stock?.tahil??0)<Number(t.tahil)?\u00E7("Malzeme yok"):null}function seansHtml(){const s=suren(),toplam=Number(R().session?.daily??3),kullanilan=Number(v.used_today??0),noktalar=Array.
-from({length:toplam},(_,i)=>`<span class="hobi-hak${i<kullanilan?" dolu":""}"></span>`).join(""),m=v.mood,kova=Number(m?.today?.hobby??0),tavan=Number(m?.caps?.hobby??0);let govde;if(s){const dil=s.kind===
-"language",terzi=s.kind==="tailoring",ad=dil?dilAdi(s.lang):terzi?giysiModelAdi(s.model):yemekAdi(s.recipe),kaz=hobiKazanc(s.from_level,s.bonus),alt=dil?\u00E7("Seviye {a} \u2192 {b}{ek}",{a:sayi(s.from_level),
-b:sayi(Math.min(Number(R().max??100),Number(s.from_level)+kaz)),ek:Number(s.bonus)?" "+\u00E7("(dilin \xFClkesinde +{n})",{n:Number(s.bonus)}):""}):terzi?\u00E7("{kumas} \xB7 {kalite} \xB7 terzilik {a} \u2192 {b\
-}",{kumas:giysiKumasYazisi(s.color1,s.color2,s.pattern),kalite:GIYSI_KALITE_AD[s.quality]??"",a:sayi(s.from_level),b:sayi(Number(s.from_level)+kaz)}):\u00E7("{n} porsiyon \xB7 {kalite} \xB7 a\u015F\xE7\u0131l\u0131k {a} \u2192 {b\
-}",{n:sayi(s.portions??0),kalite:HOBI_KALITE[s.quality]??"",a:sayi(s.from_level),b:sayi(Number(s.from_level)+kaz)}),sinif=dil?"deniz":terzi?"mor":"mercan";govde=`<div class="liste"><div class="liste-s\
-atir" id="hobi-suren" data-tur="${esc(s.kind)}" data-bitti="${s.due?1:0}"><span class="liste-ikon ${sinif}">${ikon(dil?"languages":terzi?"scissors":"cooking-pot")}</span>
+-kiler",terzi:"#hobi-terzi"}[ad]??"#hobi-seans",kap);kartaGit(el,"center")});const ben=()=>Durum.v.ozet?.character??{};let gorunus,bekleyenZaman=null,kirli=!1,bekleyen=!1,kapaliAcik=!1,terziKapaliAcik=!1,
+takiKapaliAcik=!1,sonRenk=[5,1],sonKumas=1,sonDesen=0;kap.addEventListener("toggle",e=>{e.target?.id==="hobi-kapali"&&(kapaliAcik=e.target.open),e.target?.id==="hobi-terzi-kapali"&&(terziKapaliAcik=e.
+target.open),e.target?.id==="hobi-taki-kapali"&&(takiKapaliAcik=e.target.open)},!0),kap.addEventListener("input",e=>{e.target.closest("#hobi-dil-form")&&(kirli=!0)}),kap.addEventListener("change",e=>{
+e.target.closest("#hobi-dil-form")&&(kirli=!0)});const tazeleIste=()=>{kirli?bekleyen=!0:arkaTazele()},yakinda=()=>{clearTimeout(bekleyenZaman),bekleyenZaman=setTimeout(()=>{kapandi||tazeleIste()},600)};
+async function yukle(){const[x,bak]=await Promise.all([Sunucu.cagir("hobbies"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null]);v=x,gorunus===void 0&&(gorunus=bak?.look??null);const t=v.
+session?.kind==="tailoring"?v.session:v.last?.kind==="tailoring"?v.last:null;t&&(sonRenk=[Number(t.color1??5),Number(t.color2??1)],sonKumas=Number(t.fabric??1),sonDesen=Number(t.pattern??0))}const R=()=>v?.
+rule?{...hobiKurali(),...v.rule}:hobiKurali(),kalan=()=>Math.max(0,Number(v.left_today??0)),suren=()=>v.session??null;function seansEngeli(){return suren()?\u00E7("S\xFCren bir seans\u0131n var"):kalan()<=
+0?\u00E7("Bug\xFCnk\xFC seanslar\u0131n bitti"):null}const dilEngeli=seviye=>Number(seviye)>=Number(R().max??100)?\u00E7("En \xFCst seviyedesin"):null;function tarifEngeli(t){return Number(v.cooking?.
+level??0)>=Number(R().max??100)?\u00E7("En \xFCst seviyedesin"):Number(v.stock?.erzak??0)<Number(t.erzak)||Number(v.stock?.tahil??0)<Number(t.tahil)?\u00E7("Malzeme yok"):null}function seansHtml(){const s=suren(),
+toplam=Number(R().session?.daily??3),kullanilan=Number(v.used_today??0),noktalar=Array.from({length:toplam},(_,i)=>`<span class="hobi-hak${i<kullanilan?" dolu":""}"></span>`).join(""),m=v.mood,kova=Number(
+m?.today?.hobby??0),tavan=Number(m?.caps?.hobby??0);let govde;if(s){const dil=s.kind==="language",terzi=s.kind==="tailoring",ad=dil?dilAdi(s.lang):terzi?giysiModelAdi(s.model):yemekAdi(s.recipe),kaz=hobiKazanc(
+s.from_level,s.bonus),alt=dil?\u00E7("Seviye {a} \u2192 {b}{ek}",{a:sayi(s.from_level),b:sayi(Math.min(Number(R().max??100),Number(s.from_level)+kaz)),ek:Number(s.bonus)?" "+\u00E7("(dilin \xFClkesinde +\
+{n})",{n:Number(s.bonus)}):""}):terzi?\u00E7("{kumas} \xB7 {kalite} \xB7 terzilik {a} \u2192 {b}",{kumas:giysiKumasYazisi(s.color1,s.color2,s.pattern),kalite:GIYSI_KALITE_AD[s.quality]??"",a:sayi(s.from_level),
+b:sayi(Number(s.from_level)+kaz)}):\u00E7("{n} porsiyon \xB7 {kalite} \xB7 a\u015F\xE7\u0131l\u0131k {a} \u2192 {b}",{n:sayi(s.portions??0),kalite:HOBI_KALITE[s.quality]??"",a:sayi(s.from_level),b:sayi(
+Number(s.from_level)+kaz)}),sinif=dil?"deniz":terzi?"mor":"mercan";govde=`<div class="liste"><div class="liste-satir" id="hobi-suren" data-tur="${esc(s.kind)}" data-bitti="${s.due?1:0}"><span class="l\
+iste-ikon ${sinif}">${ikon(dil?"languages":terzi?"scissors":"cooking-pot")}</span>
             <div><span class="tur">${esc(dil?\u00E7("Dil \xE7al\u0131\u015F\u0131yorsun"):terzi?\u00E7("Dikiyorsun"):\u00E7("Ocakta"))} \xB7 ${s.due?esc(\u00E7("s\xFCre doldu")):`<span data-bitis="${esc(
 s.ends_at)}"></span>`}</span>
               <b>${esc(ad)}</b><div class="alt">${esc(alt)}</div>
@@ -231,4 +231,4 @@ r?.meal?.recipe)}),"undo-2"),await tazele()});const f=$("#hobi-dil-form",kap);f?
 ype=submit]",f),()=>basla("language",dil))})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()}),arkaTazele=tazeleyici(async()=>{if(await yukle(),!kapandi){if(kirli){bekleyen=!0;return}ciz()}});
 await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(hobby\.|meal\.|travel\.arrived|mood\.|venue\.meal_|homeparty\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazeleIste()},3e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyenZaman),
-sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zp_hobi","2026-12-28-6162b8d2-c901dabc");
+sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zp_hobi","2026-12-28-0f84fa32-440ec03b");

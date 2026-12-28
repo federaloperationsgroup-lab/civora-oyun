@@ -1,19 +1,18 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zm_dersler.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zm_dersler.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/dersler",{async ac(kap){let v=null,kapandi=!1,durdur=()=>{},odak=null;const sahne=SinifSahnesi.ac();sahne.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}
-const el=(ad==="tahta"&&id?$(`[data-ders-satir="${CSS.escape(id)}"]`,kap):null)??$(ad==="ben"?"#dersler-ogrenci":"#dersler-sehir",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"\
-center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let gorunus,bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),
-bekleyen=setTimeout(()=>{kapandi||tazele()},600)};let kirli=!1,ertelendi=!1;kap.addEventListener("input",e=>{e.target.closest("#dersler-ac-form")&&(kirli=!0)});const tazeleIste=()=>{kirli?ertelendi=!0:
-tazele()};async function yukle(){const[x,bak]=await Promise.all([Sunucu.cagir("lessons"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null]);v=x,gorunus===void 0&&(gorunus=bak?.look??null)}
-const R=()=>v?.rule??meslekKurali().lessons??{},beceriler=()=>(v?.skills_list??Object.keys(BECERI)).filter(b=>BECERI[b]);function sahneDersi(){const sehir=v.city??[],hepsi=[...sehir,...v.teaching??[],
-...v.learning??[]],sec=odak?hepsi.find(l=>l.lesson_id===odak):null;if(sec)return sec;odak=null;const burada=l=>l.region_id===v.region_id;return(v.teaching??[]).find(l=>l.status==="running"&&burada(l))??
-(v.learning??[]).find(l=>l.status==="running"&&burada(l))??[...v.teaching??[],...v.learning??[]].filter(burada).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at))[0]??sehir[0]??null}const dilim=kod=>(v?.
-languages??[]).find(x=>x.lang===kod)??null,DR=()=>R().language??null,dilDersi=l=>l?.skill==="language";function yazilmaEngeli(l){if(l.mine)return \u00E7("Kendi dersin");if(l.status!=="scheduled")return \u00E7(
-"Ders ba\u015Flad\u0131");if(v.on_road)return \u00E7("Yoldas\u0131n");if(l.my_seat?.status==="enrolled")return null;if(dilDersi(l)&&dilim(l.lang)?.native)return \u00E7("Ana dilin");const sev=dilDersi(
-l)?Number(dilim(l.lang)?.level??0):Number(v.skills?.[l.skill]??0),en=Number(l.teacher_level??0)-Number(dilDersi(l)?DR()?.gap??20:R().gapLevels??5);return sev>en?\u00E7("Seviyen y\xFCksek (en \xE7ok {n})",
-{n:sayi(Math.max(0,en))}):l.blocked?\u00E7("Bu derse yaz\u0131lamazs\u0131n"):Number(l.enrolled??0)>=Number(l.capacity??0)?\u00E7("Yer yok"):null}const kazancYazi=l=>dilDersi(l)?\u00E7("dil seviyesi +\
-{n}",{n:sayi(dilDersKazanci(dilim(l.lang)?.level??0,DR()))}):\u00E7("ders hakk\u0131 {n} dk",{n:sayi(l.credit_minutes??0)});function dersSatir(l,{sahneDugme=!0}={}){const yazili=l.my_seat?.status==="e\
-nrolled",engel=yazilmaEngeli(l),suruyor=l.status==="running";return`<div class="liste-satir ders-satir" data-ders-satir="${esc(l.lesson_id)}" data-ders-konu="${esc(l.skill)}${l.lang?":"+esc(l.lang):""}\
-"><span class="liste-ikon ${suruyor?"mercan":yazili?"yesil":""}">${ikon(dersIkon(l.skill))}</span>
+const el=(ad==="tahta"&&id?$(`[data-ders-satir="${CSS.escape(id)}"]`,kap):null)??$(ad==="ben"?"#dersler-ogrenci":"#dersler-sehir",kap);kartaGit(el,"center")});const ben=()=>Durum.v.ozet?.character??{};
+let gorunus,bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||tazele()},600)};let kirli=!1,ertelendi=!1;kap.addEventListener("input",e=>{e.target.closest("#ders\
+ler-ac-form")&&(kirli=!0)});const tazeleIste=()=>{kirli?ertelendi=!0:tazele()};async function yukle(){const[x,bak]=await Promise.all([Sunucu.cagir("lessons"),gorunus===void 0?Sunucu.cagir("my_look").catch(
+()=>null):null]);v=x,gorunus===void 0&&(gorunus=bak?.look??null)}const R=()=>v?.rule??meslekKurali().lessons??{},beceriler=()=>(v?.skills_list??Object.keys(BECERI)).filter(b=>BECERI[b]);function sahneDersi(){
+const sehir=v.city??[],hepsi=[...sehir,...v.teaching??[],...v.learning??[]],sec=odak?hepsi.find(l=>l.lesson_id===odak):null;if(sec)return sec;odak=null;const burada=l=>l.region_id===v.region_id;return(v.
+teaching??[]).find(l=>l.status==="running"&&burada(l))??(v.learning??[]).find(l=>l.status==="running"&&burada(l))??[...v.teaching??[],...v.learning??[]].filter(burada).sort((a,b)=>Date.parse(a.starts_at)-
+Date.parse(b.starts_at))[0]??sehir[0]??null}const dilim=kod=>(v?.languages??[]).find(x=>x.lang===kod)??null,DR=()=>R().language??null,dilDersi=l=>l?.skill==="language";function yazilmaEngeli(l){if(l.mine)
+return \u00E7("Kendi dersin");if(l.status!=="scheduled")return \u00E7("Ders ba\u015Flad\u0131");if(v.on_road)return \u00E7("Yoldas\u0131n");if(l.my_seat?.status==="enrolled")return null;if(dilDersi(l)&&
+dilim(l.lang)?.native)return \u00E7("Ana dilin");const sev=dilDersi(l)?Number(dilim(l.lang)?.level??0):Number(v.skills?.[l.skill]??0),en=Number(l.teacher_level??0)-Number(dilDersi(l)?DR()?.gap??20:R().
+gapLevels??5);return sev>en?\u00E7("Seviyen y\xFCksek (en \xE7ok {n})",{n:sayi(Math.max(0,en))}):l.blocked?\u00E7("Bu derse yaz\u0131lamazs\u0131n"):Number(l.enrolled??0)>=Number(l.capacity??0)?\u00E7(
+"Yer yok"):null}const kazancYazi=l=>dilDersi(l)?\u00E7("dil seviyesi +{n}",{n:sayi(dilDersKazanci(dilim(l.lang)?.level??0,DR()))}):\u00E7("ders hakk\u0131 {n} dk",{n:sayi(l.credit_minutes??0)});function dersSatir(l,{
+sahneDugme=!0}={}){const yazili=l.my_seat?.status==="enrolled",engel=yazilmaEngeli(l),suruyor=l.status==="running";return`<div class="liste-satir ders-satir" data-ders-satir="${esc(l.lesson_id)}" data\
+-ders-konu="${esc(l.skill)}${l.lang?":"+esc(l.lang):""}"><span class="liste-ikon ${suruyor?"mercan":yazili?"yesil":""}">${ikon(dersIkon(l.skill))}</span>
         <div><span class="tur">${esc(suruyor?\u00E7("\u015Eimdi \xB7 biti\u015F {saat}",{saat:saatKisa(l.ends_at)}):saatYaz(l.starts_at))}${l.region_id!==v.region_id?" \xB7 "+esc(bolgeAdi(l.region_id)):
 ""}</span>
           <b>${esc(\u00E7("{beceri} dersi",{beceri:dersKonuAdi(l.skill,l.lang)}))}</b>
@@ -193,4 +192,4 @@ yap("lesson_open",{p_skill:dil?"language":konu,p_starts_at:zaman.toISOString(),p
 !1,odak=l?.lesson_id??null,tost(\u00E7("Ders a\xE7t\u0131n: {beceri}, {saat}.",{beceri:dersKonuAdi(l?.skill??(dil?"language":konu),l?.lang??dil),saat:saatYaz(l?.starts_at??zaman.toISOString())}),"pres\
 entation"),await tazele()})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Durum.
 dinle("olay",({olay})=>{/^(lesson\.|travel\.arrived|training\.|media\.stream_)/.test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazeleIste()},3e4);return()=>{
-kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zm_dersler","2026-12-28-6162b8d2-c901dabc");
+kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zm_dersler","2026-12-28-0f84fa32-440ec03b");

@@ -1,19 +1,18 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zx_evcil.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zx_evcil.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/evcil",{async ac(kap){let v=null,yuklendi=0,kapandi=!1,mesgul=!1,gorunus,tur="kedi",cins="tekir";const sahne=EvcilSahnesi.ac();sahne.dinle("sec",ad=>{const ilk=(v?.pets??[]).find(p=>p.
 state==="ac"||p.state==="acikti")??(v?.pets??[])[0],esyadaki=ad==="kafes"||ad==="akvaryum"?(v?.pets??[]).find(p=>p.species===(ad==="kafes"?"kus":"balik")):null,sec=ad.startsWith("hayvan:")?`#evcil-${ad.
-slice(7)}`:esyadaki?`#evcil-${esyadaki.id}`:ad==="mama"&&ilk?`#evcil-${ilk.id}`:ad==="ben"?"#evcil-dost":(v?.pets??[]).length?`#evcil-${v.pets[0].id}`:"#evcil-barinak",el=$(sec,kap);el&&(el.scrollIntoView(
-{behavior:hareketAzalt?"auto":"smooth",block:"center"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.rules?v.rules:
-evcilKurali(),hayvanlar=()=>v?.pets??[],gecen=()=>Math.floor((Date.now()-yuklendi)/1e3),bekle=sn=>Math.max(0,Number(sn??0)-gecen()),dakika=sn=>Math.max(1,Math.ceil(sn/60)),krediSerbest=()=>{const b=(Durum.
-v.ozet?.balances??[]).find(x=>x.asset==="CR");return Number(b?.spendable??b?.amount??0)};async function yukle(){const[x,bak]=await Promise.all([Sunucu.cagir("pets"),gorunus===void 0?Sunucu.cagir("my_l\
-ook").catch(()=>null):null]);v=x,yuklendi=Date.now(),gorunus===void 0&&(gorunus=bak?.look??null)}function kartHtml(p){const r=R(),tok=Number(p.food??0),sev=Number(p.love??0),tokMu=tok>=Number(r.food?.
-full??80),pw=bekle(p.pet_wait),oy=bekle(p.play_wait),mama=Number(v.food_stock??0),numarasiz=!(evcilTur(p.species)?.tricks??r.tricks??[]).length,sonraki=p.next_trick?\u00E7("S\u0131radaki numara: {numara} (\
-{n} bak\u0131m g\xFCn\xFC sonra)",{numara:EVCIL_NUMARA_AD[p.next_trick.id]??p.next_trick.id,n:sayi(p.next_trick.left)}):numarasiz?\u00E7("Bal\u0131k numara bilmez; onu seyretmek ikinizi de dinlendirir."):
-\u00E7("B\xFCt\xFCn numaralar\u0131 biliyor."),bakim=p.care??evcilBakimlar(p.species),sevAd=p.species==="balik"?\u00E7("Seyret"):\u00E7("Sev"),sevIk=p.species==="balik"?"eye":"hand-heart",yuruyen=evcilYuruyen(
-p.species),gelir=v.walk_pet===p.id,yuruNot=gelir?p.walk==="PET_WALK_HUNGRY"?\u00E7("Meydana gelecek; \u015Fimdi a\xE7: toklu\u011Fu en az %{n} olunca gelir.",{n:sayi(r.walk?.minFood??50)}):p.walk==="P\
-ET_WALK_SAD"?\u00E7("Meydana gelecek; \u015Fimdi keyifsiz: sevgisi en az %{n} olunca gelir.",{n:sayi(r.walk?.minLove??70)}):v.visit?\u00E7("Meydana girince arkandan y\xFCr\xFCr, misafirli\u011Fe de seninle gelir\
-; \xF6tekiler g\xF6r\xFCr ve sevebilir."):\u00E7("Meydana girince arkandan y\xFCr\xFCr; \xF6tekiler g\xF6r\xFCr ve sevebilir."):"",ister=evcilIster(p.species),esyaYok=ister&&v.items&&v.items[ister]===
-!1,tokRenk=p.state==="ac"?"mercan":tok<Number(r.hungryBelow??20)?"altin":"deniz";return`<section class="kart evcil-kart" id="evcil-${esc(p.id)}" data-evcil="${esc(p.id)}" data-hal="${esc(p.state)}" da\
-ta-tur="${esc(p.species)}">
+slice(7)}`:esyadaki?`#evcil-${esyadaki.id}`:ad==="mama"&&ilk?`#evcil-${ilk.id}`:ad==="ben"?"#evcil-dost":(v?.pets??[]).length?`#evcil-${v.pets[0].id}`:"#evcil-barinak";kartaGit($(sec,kap)??$(".evcil-k\
+art, #evcil-barinak",kap),"center")});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.rules?v.rules:evcilKurali(),hayvanlar=()=>v?.pets??[],gecen=()=>Math.floor((Date.now()-yuklendi)/1e3),bekle=sn=>Math.
+max(0,Number(sn??0)-gecen()),dakika=sn=>Math.max(1,Math.ceil(sn/60)),krediSerbest=()=>{const b=(Durum.v.ozet?.balances??[]).find(x=>x.asset==="CR");return Number(b?.spendable??b?.amount??0)};async function yukle(){
+const[x,bak]=await Promise.all([Sunucu.cagir("pets"),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null]);v=x,yuklendi=Date.now(),gorunus===void 0&&(gorunus=bak?.look??null)}function kartHtml(p){
+const r=R(),tok=Number(p.food??0),sev=Number(p.love??0),tokMu=tok>=Number(r.food?.full??80),pw=bekle(p.pet_wait),oy=bekle(p.play_wait),mama=Number(v.food_stock??0),numarasiz=!(evcilTur(p.species)?.tricks??
+r.tricks??[]).length,sonraki=p.next_trick?\u00E7("S\u0131radaki numara: {numara} ({n} bak\u0131m g\xFCn\xFC sonra)",{numara:EVCIL_NUMARA_AD[p.next_trick.id]??p.next_trick.id,n:sayi(p.next_trick.left)}):
+numarasiz?\u00E7("Bal\u0131k numara bilmez; onu seyretmek ikinizi de dinlendirir."):\u00E7("B\xFCt\xFCn numaralar\u0131 biliyor."),bakim=p.care??evcilBakimlar(p.species),sevAd=p.species==="balik"?\u00E7(
+"Seyret"):\u00E7("Sev"),sevIk=p.species==="balik"?"eye":"hand-heart",yuruyen=evcilYuruyen(p.species),gelir=v.walk_pet===p.id,yuruNot=gelir?p.walk==="PET_WALK_HUNGRY"?\u00E7("Meydana gelecek; \u015Fimdi a\xE7:\
+ toklu\u011Fu en az %{n} olunca gelir.",{n:sayi(r.walk?.minFood??50)}):p.walk==="PET_WALK_SAD"?\u00E7("Meydana gelecek; \u015Fimdi keyifsiz: sevgisi en az %{n} olunca gelir.",{n:sayi(r.walk?.minLove??
+70)}):v.visit?\u00E7("Meydana girince arkandan y\xFCr\xFCr, misafirli\u011Fe de seninle gelir; \xF6tekiler g\xF6r\xFCr ve sevebilir."):\u00E7("Meydana girince arkandan y\xFCr\xFCr; \xF6tekiler g\xF6r\xFCr ve sevebil\
+ir."):"",ister=evcilIster(p.species),esyaYok=ister&&v.items&&v.items[ister]===!1,tokRenk=p.state==="ac"?"mercan":tok<Number(r.hungryBelow??20)?"altin":"deniz";return`<section class="kart evcil-kart" i\
+d="evcil-${esc(p.id)}" data-evcil="${esc(p.id)}" data-hal="${esc(p.state)}" data-tur="${esc(p.species)}">
         <div class="kart-bas"><div><p class="ust-yazi">${esc(evcilCinsAdi(p.breed))} \xB7 ${esc(\u00E7("{n} bak\u0131m g\xFCn\xFC",{n:sayi(p.bond_days??0)}))}</p>
           <h2 class="b2">${esc(p.name)}</h2></div>
           <span class="evcil-resim">${hayvanSvg(p,evcilBosDurus(p.state),{etiket:evcilTanim(p)})}</span></div>
@@ -167,4 +166,4 @@ b.dataset.evcilCins,ciz()};$("#evcil-sahiplen",kap)?.addEventListener("click",()
 {cins:evcilCinsAdi(cins)}),onay:\u00E7("Sahiplen"),is:async ad=>sonuc(await Sunucu.yap("pet_adopt",{p_species:tur,p_breed:cins,p_name:ad}),y=>{tost(\u00E7("{ad} art\u0131k evinde! Bar\u0131na\u011Fa {kr} kredi ba\u011F\u0131\u015F\
 lad\u0131n.",{ad,kr:kr(Number(y?.fee_cr??ucret))}),"heart"),y?.adopted?.id&&setTimeout(()=>sahne.oyna("sev",y.adopted.id),400)})})})}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&
 !document.querySelector(".perde")&&ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^pet\./.test(olay)&&tazele()}),saat=setInterval(()=>{kapandi||tazele()},3e4);return()=>{kapandi=!0,
-b1(),clearInterval(saat),sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zx_evcil","2026-12-28-6162b8d2-c901dabc");
+b1(),clearInterval(saat),sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zx_evcil","2026-12-28-0f84fa32-440ec03b");

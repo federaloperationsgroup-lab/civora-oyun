@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zzr_matbaa.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/matbaa",{async ac(kap){let n=null,b=null,kapandi=!1,ayr="",okunuyor=!1,ilkCizim=!0,kapak=null,bekliyor=!1,odakX=[-1,1];const yr=YerRehberi.durum(),tanisti=yerTanisti("matbaa");yerTanis(
 "matbaa");let ilkHaber=null,haberDegisti=!1;const makaleler=new Map;async function yukle(){[n,b]=await Promise.all([Sunucu.cagir("news_feed",{p_mode:"recent",p_limit:20}).catch(()=>({articles:[]})),Sunucu.
 cagir("morning_bulletin").catch(()=>null)]),makaleler.clear();for(const a of n?.articles??[])makaleler.set(a.article_id,a)}const veri=()=>matbaaVerisi(n,b),bultenSatirlari=()=>{const l=gundemBultenSatirlari(
@@ -23,7 +23,7 @@ matbaa3bOrnek)}const yerModu=()=>document.body.classList.contains("yer-modu")&&m
 \u00E7("Matbaan\u0131n salonu")}</h2></div></div>
           <div class="matbaa-sahne sahne3b" id="matbaa-sahne" data-mod="3b">${SahneKapak.html("matbaa",\u00E7("Matbaa a\xE7\u0131l\u0131yor\u2026"))}</div>
           <div class="matbaa-secim">
-            <p class="kucuk matbaa-ayrinti" id="matbaa-ayrinti" aria-live="polite">${esc(ayr||\u00E7("Bir sayfaya, makineye, y\u0131\u011F\u0131na, panoya ya da masaya dokun: ayr\u0131nt\u0131s\u0131 burada."))}\
+            <p class="kucuk matbaa-ayrinti" id="matbaa-ayrinti" data-hep aria-live="polite">${esc(ayr||\u00E7("Bir sayfaya, makineye, y\u0131\u011F\u0131na, panoya ya da masaya dokun: ayr\u0131nt\u0131s\u0131 burada."))}\
 </p>
             <button class="dugme ikincil kucuk-d" type="button" id="matbaa-oku" hidden>${ikon("book-open")}${\u00E7("Haberi oku")}</button></div></section>
         <div class="izgara iki yer-paneller">
@@ -65,9 +65,9 @@ oku(satirlar,()=>{okunuyor=!1,kapandi||ciz()}),ciz()}),kapak=SahneKapak.bagla($(
 veri()),hazir:cizilen}),kayma){const yp=$(".yer-paneller",kap);yp&&(yp.scrollTop=kayma)}yerUstBagla(kap),YerRehberi.bagla(kap,yr,{eylem:()=>defneEylem(defne.eylem)}),OyunDili.canlandir($("#matbaa-ekra\
 n",kap),{ilk:ilkCizim}),ilkCizim=!1,sahneBagla(d),requestAnimationFrame(odakYaz)}async function sahneBagla(d){const kutu=$("#matbaa-sahne",kap),k=kapak;if(!(!kutu||!k||kapandi||bekliyor)){if(k.telefonda()){
 k.durum("telefon");return}if(!Gorunum.uc()){k.durum("hata");return}bekliyor=!0,k.durumu!=="hazir"&&k.durum("bekliyor");try{const{THREE,cizici}=await Uc.yukle("98zzr_matbaa.js");if(kapandi||$("#matbaa-\
-sahne",kap)!==kutu)return;matbaa3bOrnek??=matbaa3bKur(THREE,cizici);const a=matbaa3bOrnek;if(k.sahneyeBagla(a),a.dinle("sec",sec),a.kapBagla(kutu),a.odak(...odakX),a.durumYaz(d),!cizici.bagla(a,kutu))
-throw new Error("webgl-bagla")}catch(e){if(console.warn("3B matbaa a\xE7\u0131lamad\u0131:",e),kapandi||$("#matbaa-sahne",kap)!==kutu)return;birak(),k.durum("hata")}finally{bekliyor=!1,!kapandi&&$("#m\
-atbaa-sahne",kap)&&$("#matbaa-sahne",kap)!==kutu&&sahneBagla(veri())}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.dinle("ulke-olay",({olay})=>{
-(olay==="news.article_published"||olay==="news.paper_printed"||/^(issue|gov)\./.test(olay))&&tazele()}),b2=Gorunum.dinle(()=>{!n||!kapak||(Gorunum.uc()?etkin3b()||sahneBagla(veri()):(birak(),kapak.durum(
-"hata")))}),saat=setInterval(()=>{document.hidden||tazele()},3e5);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),birak(),okunuyor&&Seslendirme.dur(),YerRehberi.birak(yr),removeEventListener("resi\
-ze",boyutDinle)}}}),Parcalar.tamam("ek_98zzr_matbaa","2026-12-28-6162b8d2-c901dabc");
+sahne",kap)!==kutu)return;matbaa3bOrnek??=matbaa3bKur(THREE,cizici);const a=matbaa3bOrnek;if(k.sahneyeBagla(a),a.dinle("sec",sec),a.dinle("fareAdi",x=>matbaaNesneAdi(veri(),x)),a.kapBagla(kutu),a.odak(
+...odakX),a.durumYaz(d),!cizici.bagla(a,kutu))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B matbaa a\xE7\u0131lamad\u0131:",e),kapandi||$("#matbaa-sahne",kap)!==kutu)return;birak(),k.durum(
+"hata")}finally{bekliyor=!1,!kapandi&&$("#matbaa-sahne",kap)&&$("#matbaa-sahne",kap)!==kutu&&sahneBagla(veri())}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await yukle(),ciz();const b1=Durum.
+dinle("ulke-olay",({olay})=>{(olay==="news.article_published"||olay==="news.paper_printed"||/^(issue|gov)\./.test(olay))&&tazele()}),b2=Gorunum.dinle(()=>{!n||!kapak||(Gorunum.uc()?etkin3b()||sahneBagla(
+veri()):(birak(),kapak.durum("hata")))}),saat=setInterval(()=>{document.hidden||tazele()},3e5);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),birak(),okunuyor&&Seslendirme.dur(),YerRehberi.birak(
+yr),removeEventListener("resize",boyutDinle)}}}),Parcalar.tamam("ek_98zzr_matbaa","2026-12-28-0f84fa32-440ec03b");

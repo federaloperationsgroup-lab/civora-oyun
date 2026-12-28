@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zzh_millet.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zzh_millet.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/tarih",{async ac(kap){let t=null,h=null,sekme="tarih",kapandi=!1,muzeAyr="",muzeKapak=null,muzeBekliyor=!1,ulke=null,acikUlkeler=[],kars=null,karsB=null,karsHata=null;try{sekme=sessionStorage.
 getItem("civora.tarih")||"tarih"}catch{}try{ulke=sessionStorage.getItem(TARIH_ULKE)||null,sessionStorage.removeItem(TARIH_ULKE)}catch{}try{karsB=sessionStorage.getItem(TARIH_KARSI)||null,sessionStorage.
 removeItem(TARIH_KARSI)}catch{}const benimUlke=()=>Durum.v.ozet?.character?.citizenship??null,baskasi=()=>!!t&&t.country_id!==benimUlke(),ulkeYaz=u=>{ulke=u&&u!==benimUlke()?u:null};ulke===benimUlke()&&
@@ -21,8 +21,8 @@ honor?.[k]??[];return`<section class="kart" data-kursu="${k}"><div class="kart-b
 {a:sayi(Math.min(MUZE_TABLO,md.zaferler.length)),b:sayi(Math.min(MUZE_SANCAK,md.kazanilan.length)),c:sayi(Math.min(MUZE_SANCAK,md.kaybedilen.length)),d:sayi(md.baskanlar.length),e:sayi(md.kurucular.length)});
 return`<section class="kart muze-salon-kart" id="muze-salon"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("M\xFCze")}</p><h2 class="b2">${\u00E7("M\xFCzenin salonu")}</h2></div></div>
         <div class="muze-sahne sahne3b" id="muze-sahne" data-mod="3b">${SahneKapak.html("muze",\u00E7("M\xFCze a\xE7\u0131l\u0131yor\u2026"))}</div>
-        <p class="kucuk muze-ayrinti" id="muze-ayrinti" aria-live="polite">${esc(muzeAyr||(md.mars?\u00E7("Bir tabloya, sanca\u011Fa, b\xFCste, kurucular ta\u015F\u0131na ya da mar\u015F\u0131n plaketine dokun: ayr\u0131nt\u0131s\u0131 burada."):
-\u00E7("Bir tabloya, sanca\u011Fa, b\xFCste ya da kurucular ta\u015F\u0131na dokun: ayr\u0131nt\u0131s\u0131 burada.")))}</p>
+        <p class="kucuk muze-ayrinti" id="muze-ayrinti" data-hep aria-live="polite">${esc(muzeAyr||(md.mars?\u00E7("Bir tabloya, sanca\u011Fa, b\xFCste, kurucular ta\u015F\u0131na ya da mar\u015F\u0131n plaketine dokun: ayr\u0131nt\u0131s\
+\u0131 burada."):\u00E7("Bir tabloya, sanca\u011Fa, b\xFCste ya da kurucular ta\u015F\u0131na dokun: ayr\u0131nt\u0131s\u0131 burada.")))}</p>
         <p class="kucuk">${esc(ozet)}${md.mars?" "+\u00E7("Giri\u015Fin sa\u011F\u0131nda milli mar\u015F\u0131n plaketi."):""}${md.kazanilan.length>MUZE_SANCAK||md.kaybedilen.length>MUZE_SANCAK||md.zaferler.
 length>MUZE_TABLO?" "+\u00E7("Salonda en yeniler durur; hepsi zaman \xE7izelgesinde."):""}</p></section>`}function muzeSec(ad){muzeAyr=muzeAyrinti(muzeVerisi(h),ad);const el=$("#muze-ayrinti",kap);el&&
 (el.textContent=muzeAyr)}const muzeEtkin=()=>!!muze3bOrnek&&Uc.cizici?.etkin===muze3bOrnek&&!!muzeKapak?.benim(muze3bOrnek);function muzeBirak(){muze3bOrnek&&muzeKapak?.benim(muze3bOrnek)&&Uc.cizici?.
@@ -30,10 +30,10 @@ etkin===muze3bOrnek&&Uc.cizici.birak(muze3bOrnek),muzeKapak?.sahnedenAyir(muze3b
 bagla(es,{anahtar:"muze",ad:\u00E7("M\xFCze"),acilis:\u00E7("M\xFCze a\xE7\u0131l\u0131yor\u2026"),dene:()=>muzeBagla(),hazir:cizilen}):null,es&&muzeBagla()}async function muzeBagla(){const kutu=$("#m\
 uze-sahne",kap),k=muzeKapak;if(!(!kutu||!k||kapandi||muzeBekliyor)){if(k.telefonda()){k.durum("telefon");return}if(!Gorunum.uc()){k.durum("hata");return}muzeBekliyor=!0,k.durumu!=="hazir"&&k.durum("be\
 kliyor");try{const{THREE,cizici}=await Uc.yukle("98zzh_millet.js");if(kapandi||$("#muze-sahne",kap)!==kutu)return;muze3bOrnek??=muze3bKur(THREE,cizici);const a=muze3bOrnek;if(k.sahneyeBagla(a),a.dinle(
-"sec",muzeSec),a.kapBagla(kutu),a.durumYaz(muzeVerisi(h)),!cizici.bagla(a,kutu))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B m\xFCze a\xE7\u0131lamad\u0131:",e),kapandi||$("#muze-sahne",
-kap)!==kutu)return;muzeBirak(),k.durum("hata")}finally{muzeBekliyor=!1,!kapandi&&$("#muze-sahne",kap)&&$("#muze-sahne",kap)!==kutu&&muzeBagla()}}}function muzeMarsHtml(){const m=h.museum?.anthem,toren=milliMarsTorenYazi();
-return`<section class="kart" style="margin-top:16px" id="muze-mars" data-mars="${m?esc(m.song_id):""}"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("M\xFCze")} \xB7 ${\u00E7("Milli mar\u015F")}\
-</p>
+"sec",muzeSec),a.dinle("fareAdi",x=>muzeNesneAdi(muzeVerisi(h),x)),a.kapBagla(kutu),a.durumYaz(muzeVerisi(h)),!cizici.bagla(a,kutu))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B m\xFCze a\xE7\u0131\
+lamad\u0131:",e),kapandi||$("#muze-sahne",kap)!==kutu)return;muzeBirak(),k.durum("hata")}finally{muzeBekliyor=!1,!kapandi&&$("#muze-sahne",kap)&&$("#muze-sahne",kap)!==kutu&&muzeBagla()}}}function muzeMarsHtml(){
+const m=h.museum?.anthem,toren=milliMarsTorenYazi();return`<section class="kart" style="margin-top:16px" id="muze-mars" data-mars="${m?esc(m.song_id):""}"><div class="kart-bas"><div><p class="ust-yazi\
+">${\u00E7("M\xFCze")} \xB7 ${\u00E7("Milli mar\u015F")}</p>
           <h2 class="b2">${m?esc(m.title??""):\u00E7("Mar\u015F se\xE7ilmedi")}</h2></div><span class="ik-kutu">${ikon("eighth-notes")}</span></div>
         ${m?`<p class="aciklama">${esc(\u00E7("{grup} grubunun kayd\u0131; meclis {zaman} kabul etti.",{grup:m.band??"",zaman:saatYaz(m.set_at)}))}${m.proposed_by?" "+esc(\u00E7("\xD6neren: {ad}.",{ad:m.
 proposed_by})):""}</p>
@@ -149,4 +149,4 @@ t.country_id)&&karsAc()};$("#karsi-ulke",kap)?.addEventListener("change",e=>{kar
 async function karsAc(){kars=null,karsHata=null,!kapandi&&sekme==="karsilastir"&&ciz(),await karsYukle(),!kapandi&&sekme==="karsilastir"&&ciz()}const tazele=tazeleyici(async()=>{await yukle(),sekme===
 "karsilastir"&&await karsYukle(),ciz()});await Promise.all([yukle(),ulkeleriYukle(),Durum.kurallar().catch(()=>null)]),sekme==="karsilastir"&&await karsYukle(),ciz();const b1=Durum.dinle("ulke-olay",({
 olay})=>{!baskasi()&&/^(nation\.(goal_|drill_|holiday|anthem)|office\.installed|country\.war_closed|region\.annexed)/.test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{muzeKapak&&(Gorunum.uc()?muzeEtkin()||
-muzeBagla():(muzeBirak(),muzeKapak.durum("hata")))});return()=>{kapandi=!0,b1(),b2(),muzeBirak()}}}),Parcalar.tamam("ek_98zzh_millet","2026-12-28-6162b8d2-c901dabc");
+muzeBagla():(muzeBirak(),muzeKapak.durum("hata")))});return()=>{kapandi=!0,b1(),b2(),muzeBirak()}}}),Parcalar.tamam("ek_98zzh_millet","2026-12-28-0f84fa32-440ec03b");

@@ -1,17 +1,17 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zz_etkinlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zz_etkinlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/etkinlikler",{async ac(kap){let v=null,hata=null,detay=null,secili=null,kapandi=!1,mesgul=!1,saatFarki=0,bolge=null,ilkBolge=null,gorunus;const alan=EtkinlikAlani.ac();alan.dinle("\
-sec",ad=>{$(ad==="program"?"#etkinlik-program":"#etkinlik-detay",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.rules??
-etkinlikKurali()??{},simdi=()=>Date.now()+saatFarki,program=()=>v?.program??[],burada=(e=null)=>!!v&&v.here===(e?.region_id??v.region_id);async function yukle(){try{const[x,bak]=await Promise.all([Sunucu.
-cagir("cityevents",{p_region:bolge??v?.region_id??null}),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null,Durum.kurallar().catch(()=>null)]);v=x,ilkBolge??=v.region_id??null,gorunus===void 0&&
-(gorunus=bak?.look??null),hata=null;const hepsi=[...program(),...v.recent??[]],moda=(v.fashion_week?.shows??[]).map(x2=>x2.event_id);(!secili||!(hepsi.some(e=>e.id===secili)||moda.includes(secili)))&&
-(secili=(program().find(e=>e.status==="live")??program().find(e=>e.status==="scheduled")??(v.recent??[])[0]??program()[0])?.id??null),await detayYukle()}catch(e){hata=e}}async function detayYukle(){if(!secili){
-detay=null;return}try{detay=await Sunucu.cagir("cityevent_get",{p_event:secili}),saatFarki=detay?.server_time?Date.parse(detay.server_time)-Date.now():saatFarki}catch{detay=null}}function modaHtml(){const w=v.
-fashion_week,f=w?.rules??modaKurali(R());if(!w||!f)return"";const gosteriler=w.shows??[],basladi=gosteriler.some(x=>x.status==="live"||x.status==="finished"),durum=w.status==="finished"?\u00E7("Bitti"):
-basladi?\u00E7("S\xFCr\xFCyor"):\u00E7("Takvimde"),sehir=x=>{const m=x.mine,alt=[];x.status==="scheduled"&&alt.push(\u00E7("{n}/{m} kay\u0131tl\u0131",{n:sayi(x.count??0),m:sayi(w.max??20)})),Number(x.
-pool_cr)>0&&alt.push(\u00E7("\xD6d\xFCl havuzu {kr} kredi",{kr:kr(x.pool_cr)})),x.status==="finished"&&x.winner?.name&&alt.push(\u00E7("Birinci: {ad}",{ad:x.winner.name})),x.status==="cancelled"&&alt.
-push(ETKINLIK_IPTAL[x.cancel_reason]??"");const ben3=m?m.status==="finished"&&m.place?\u00E7("{n}. oldun \xB7 {p} puan",{n:sayi(m.place),p:sayi(m.points??modaPuani(m.place,f))}):m.status==="dns"?\u00E7(
-"Gelmedin"):etkinlikKayitDurum(m,"contest"):"",renk=x.status==="live"?"deniz":x.status==="cancelled"?"mercan":x.status==="finished"?"":"altin";return`<button type="button" class="liste-satir etkinlik-\
-satir moda-sehir${x.region_id===v.region_id?" secili":""}" data-moda-sehir="${esc(x.region_id)}" data-moda-etkinlik="${esc(x.event_id)}"
+sec",ad=>{kartaGit($(ad==="program"?"#etkinlik-program":"#etkinlik-detay",kap))});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.rules??etkinlikKurali()??{},simdi=()=>Date.now()+saatFarki,program=()=>v?.
+program??[],burada=(e=null)=>!!v&&v.here===(e?.region_id??v.region_id);async function yukle(){try{const[x,bak]=await Promise.all([Sunucu.cagir("cityevents",{p_region:bolge??v?.region_id??null}),gorunus===
+void 0?Sunucu.cagir("my_look").catch(()=>null):null,Durum.kurallar().catch(()=>null)]);v=x,ilkBolge??=v.region_id??null,gorunus===void 0&&(gorunus=bak?.look??null),hata=null;const hepsi=[...program(),
+...v.recent??[]],moda=(v.fashion_week?.shows??[]).map(x2=>x2.event_id);(!secili||!(hepsi.some(e=>e.id===secili)||moda.includes(secili)))&&(secili=(program().find(e=>e.status==="live")??program().find(
+e=>e.status==="scheduled")??(v.recent??[])[0]??program()[0])?.id??null),await detayYukle()}catch(e){hata=e}}async function detayYukle(){if(!secili){detay=null;return}try{detay=await Sunucu.cagir("city\
+event_get",{p_event:secili}),saatFarki=detay?.server_time?Date.parse(detay.server_time)-Date.now():saatFarki}catch{detay=null}}function modaHtml(){const w=v.fashion_week,f=w?.rules??modaKurali(R());if(!w||
+!f)return"";const gosteriler=w.shows??[],basladi=gosteriler.some(x=>x.status==="live"||x.status==="finished"),durum=w.status==="finished"?\u00E7("Bitti"):basladi?\u00E7("S\xFCr\xFCyor"):\u00E7("Takvim\
+de"),sehir=x=>{const m=x.mine,alt=[];x.status==="scheduled"&&alt.push(\u00E7("{n}/{m} kay\u0131tl\u0131",{n:sayi(x.count??0),m:sayi(w.max??20)})),Number(x.pool_cr)>0&&alt.push(\u00E7("\xD6d\xFCl havuzu {kr}\
+ kredi",{kr:kr(x.pool_cr)})),x.status==="finished"&&x.winner?.name&&alt.push(\u00E7("Birinci: {ad}",{ad:x.winner.name})),x.status==="cancelled"&&alt.push(ETKINLIK_IPTAL[x.cancel_reason]??"");const ben3=m?
+m.status==="finished"&&m.place?\u00E7("{n}. oldun \xB7 {p} puan",{n:sayi(m.place),p:sayi(m.points??modaPuani(m.place,f))}):m.status==="dns"?\u00E7("Gelmedin"):etkinlikKayitDurum(m,"contest"):"",renk=x.
+status==="live"?"deniz":x.status==="cancelled"?"mercan":x.status==="finished"?"":"altin";return`<button type="button" class="liste-satir etkinlik-satir moda-sehir${x.region_id===v.region_id?" secili":
+""}" data-moda-sehir="${esc(x.region_id)}" data-moda-etkinlik="${esc(x.event_id)}"
             data-durum="${esc(x.status)}" aria-current="${x.region_id===v.region_id?"true":"false"}">
           <span class="liste-ikon ${x.region_id===v.here?"yesil":""}">${ikon(x.region_id===v.here?"map-pin":"shirt")}</span>
           <div><span class="tur">${esc(saatYaz(x.starts_at))}</span><b>${esc(bolgeAdi(x.region_id))}</b>
@@ -420,4 +420,4 @@ id&&y.id!==secili&&(secili=y.id)})};for(const b of $$("[data-takim-ret]",kap))b.
 "Daveti reddettin."),"x"))}}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});if(await yukle(),!kap.isConnected)return alan.kapat(),()=>{};ciz();
 const b1=Durum.dinle("olay",({olay})=>{/^cityevent\.|^fashionweek\.|^board\.ended$/.test(olay)&&tazele()}),b2=Durum.dinle("ulke-olay",({olay})=>{/^(cityevent|fashionweek)\./.test(olay)&&tazele()});let son=0;
 const saat=setInterval(()=>{if(kapandi||document.hidden)return;const canli=detay?.status==="live"||program().some(e=>e.status==="scheduled"&&Date.parse(e.starts_at)<=simdi()+6e4);Date.now()-son>=(canli?
-1e4:3e4)&&(son=Date.now(),tazele())},5e3);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),alan.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zz_etkinlik","2026-12-28-6162b8d2-c901dabc");
+1e4:3e4)&&(son=Date.now(),tazele())},5e3);return()=>{kapandi=!0,b1(),b2(),clearInterval(saat),alan.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zz_etkinlik","2026-12-28-0f84fa32-440ec03b");

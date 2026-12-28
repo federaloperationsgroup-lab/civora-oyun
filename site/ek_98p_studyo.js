@@ -1,13 +1,12 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98p_studyo.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98p_studyo.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/studyo",{async ac(kap){let v=null,m=null,kapandi=!1,durdur=()=>{},masa=null,klipS=null;const sahne=StudyoSahnesi.ac();sahne.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&profilAc(id,()=>tazele());
-return}if(ad==="ep"){id&&epKartiAc(id,()=>tazele());return}const el=$({masa:"#studyo-kayitta",levha:"#studyo-son"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"\
-start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{};let bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=
-setTimeout(()=>{kapandi||tazele()},500)};let kanal=null,kanalBirak=null;async function yukle(){v=await Sunucu.cagir("studio_view",{p_region:null});const id=v?.my_band?.band_id??null;id!==kanal&&(kanalBirak?.(),
-kanalBirak=null,kanal=id,id&&(kanalBirak=Sunucu.Canli.dinle("band:"+id,olay=>{/^band\.(recording|ep)/.test(olay)&&yakinda()})))}async function muzikYukle(){return m=await Sunucu.cagir("music_overview"),
-m}async function masaAc(ilk={}){if(!studyoKurali()||masa||kapandi)return;let desk;try{desk=await Sunucu.cagir("studio_desk")}catch(e){tost(hataMetni(e),"circle-alert");return}kapandi||masa||(klipS=KlipSahnesi.
-ac(),masa=StudyoMasa.kur({desk,ilk,sahne:klipS,vazgec:masaKapat}),ciz(),masa.surdur(0))}function masaKapat(){masa?.kapat(),klipS?.kapat(),masa=klipS=null,kapandi||tazele()}const masaHtml=()=>studyoKurali()?
-`<section class="kart studyo-masa-kart" id="studyo-masa-kart"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Masa")}</p><h2 class="b2">${\u00E7("\u015Eark\u0131n\u0131 d\xFCzenle, klibini \xE7ek")}\
-</h2></div><span class="ik-kutu">${ikon("clapperboard")}</span></div>
+return}if(ad==="ep"){id&&epKartiAc(id,()=>tazele());return}const el=$({masa:"#studyo-kayitta",levha:"#studyo-son"}[ad]??"#yok",kap);kartaGit(el)});const ben=()=>Durum.v.ozet?.character??{};let bekleyen=null;
+const yakinda=()=>{clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||tazele()},500)};let kanal=null,kanalBirak=null;async function yukle(){v=await Sunucu.cagir("studio_view",{p_region:null});const id=v?.
+my_band?.band_id??null;id!==kanal&&(kanalBirak?.(),kanalBirak=null,kanal=id,id&&(kanalBirak=Sunucu.Canli.dinle("band:"+id,olay=>{/^band\.(recording|ep)/.test(olay)&&yakinda()})))}async function muzikYukle(){
+return m=await Sunucu.cagir("music_overview"),m}async function masaAc(ilk={}){if(!studyoKurali()||masa||kapandi)return;let desk;try{desk=await Sunucu.cagir("studio_desk")}catch(e){tost(hataMetni(e),"c\
+ircle-alert");return}kapandi||masa||(klipS=KlipSahnesi.ac(),masa=StudyoMasa.kur({desk,ilk,sahne:klipS,vazgec:masaKapat}),ciz(),masa.surdur(0))}function masaKapat(){masa?.kapat(),klipS?.kapat(),masa=klipS=
+null,kapandi||tazele()}const masaHtml=()=>studyoKurali()?`<section class="kart studyo-masa-kart" id="studyo-masa-kart"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Masa")}</p><h2 class="b2\
+">${\u00E7("\u015Eark\u0131n\u0131 d\xFCzenle, klibini \xE7ek")}</h2></div><span class="ik-kutu">${ikon("clapperboard")}</span></div>
         <p class="kucuk">${v.my_band?\u00E7("Davulu, gitar\u0131, klavyeyi ve soloyu se\xE7; \u015Fark\u0131n her yerde \xF6yle \xE7alar. Grubunun klibini video olarak g\xF6nder."):\u00E7("Grubun yoks\
 a deneme \u015Fark\u0131s\u0131yla oyna; kendi karakterinle klip \xE7ekip g\xF6nder.")}</p>
         <div class="satir" style="margin-top:10px"><button class="dugme altin" type="button" data-studyo-masa>${ikon("sliders-horizontal")}${\u00E7("Masaya ge\xE7")}</button></div></section>`:"";function kayittaHtml(){
@@ -89,4 +88,4 @@ e-alert");return}kayitYap(mo.band,mo,{...mo.rule??{},studio:mo.studio_rule??{},e
 async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();{const is=StudyoMasa.istek();is&&masaAc(is)}const b1=Durum.
 dinle("olay",({olay})=>{/^travel\.arrived/.test(olay)&&yakinda()}),b2=Sunucu.Canli.dinle("public:city",(olay,yuk)=>{olay==="city.ep"&&yuk?.data?.region_id===v?.region_id&&yakinda()}),saat=setInterval(
 ()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},3e4);return()=>{kapandi=!0,durdur(),b1(),b2(),kanalBirak?.(),clearInterval(saat),clearTimeout(bekleyen),masa?.kapat(),klipS?.kapat(),
-sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98p_studyo","2026-12-28-6162b8d2-c901dabc");
+sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98p_studyo","2026-12-28-0f84fa32-440ec03b");

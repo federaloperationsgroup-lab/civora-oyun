@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (uc_98zzc_futbol3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_98zzc_futbol3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const FUTBOL_OLCEK=.52,FUTBOL_POS=["kaleci","defans","orta","forvet"];function futbol3bKur(THREE,cizici,secenek={}){if(!cizici.kur())throw new Error("webgl-yok");const stad=!!secenek.stadyum,K=stad?STADYUM_K:
 1,YK=stad?STADYUM_YK:1,OLCEK=stad?STADYUM_OLCEK:.52,YUVA=stad?22:10,TOP_R=stad?.13:.1,tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(30,1,.1,stad?340:160);let w=1,
 h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d=futbolVerisi(null,null,0,{kulup:stad}),motor=futbolMotoru();const dinleyici={},etkinMi=()=>cizici.etkin===api,kirlet=()=>{kirli=!0},malzeme=new Map,M=(renk,ek={})=>{
@@ -91,9 +91,9 @@ const icinde=A.vurgu?.tur==="gol"&&Math.sign(A.top[0])===k.s&&Math.abs(A.top[0])
 find(y=>y.o?.ben&&y.kok.visible);if(benHalka.visible=!!ben,ben&&(benHalka.position.set(ben.kok.position.x,.02,ben.kok.position.z),benHalka.rotation.y=t*1.2),ortam.tabelaYaz(A,el),takip){const dt=sonT==
 null?1:Math.min(1,Math.max(0,t-sonT)),hedef=Math.max(-takip.sinir,Math.min(takip.sinir,tx*.85));takipX.simdi+=(hedef-takipX.simdi)*(azalt?1:1-Math.exp(-dt*2.2)),takipUygula(takipX.simdi)}sonT=t,ortam.
 guncelle?.(t,A,el,azalt)}const api={get etiket(){return stad?\u00E7("Stadyum (3B): saha, trib\xFCnler, tabela ve oyuncular"):\u00E7("Hal\u0131 saha (3B): saha, kaleler, tabela ve oyuncular")},sahne,kamera,
-get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?40:33},surekli:!0,dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"\
-u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),yaz()},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{(o.isMesh||o.isPoints||o.
-isSprite)&&n++}),n},get an(){return sonA},get ortam(){return ortam},get madalyali(){return yuvalar.filter(y=>y.anahtar&&y.madalya&&y.fp.d?.ek?.boyunMadalya===y.madalya).map(y=>y.anahtar)},durumYaz(y,m){
-d=y,m&&(motor=m),yaz()},acikHava:!0,kalite(k,golgeAcik=k!=="dusuk"){gunes.castShadow=golgeAcik,ortam.kalite?.(k),doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.
-pozlama,etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){gorunur&&(guncelle(t),doga.guncelle(t),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zzc_futbol3b",
-"2026-12-28-6162b8d2-c901dabc");
+listeFare3b,get tiklanir(){return tiklanir.filter(x=>x.nesne.visible)},fareAd:t=>t.ad!=="kisi"?\u00E7("Ma\xE7"):t.yuva.o?.ben?\u00E7("Sen"):t.yuva.o?.id?[futbolKisaAd(t.yuva.o)??"","konus"]:null,get kareMs(){
+return!gorunur||hareketAzalt?1e3:telefon()?40:33},surekli:!0,dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(
+g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),yaz()},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{(o.isMesh||o.isPoints||o.isSprite)&&n++}),n},get an(){return sonA},
+get ortam(){return ortam},get madalyali(){return yuvalar.filter(y=>y.anahtar&&y.madalya&&y.fp.d?.ek?.boyunMadalya===y.madalya).map(y=>y.anahtar)},durumYaz(y,m){d=y,m&&(motor=m),yaz()},acikHava:!0,kalite(k,golgeAcik=k!==
+"dusuk"){gunes.castShadow=golgeAcik,ortam.kalite?.(k),doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){
+gorunur&&(guncelle(t),doga.guncelle(t),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zzc_futbol3b","2026-12-28-0f84fa32-440ec03b");

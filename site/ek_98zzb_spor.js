@@ -1,10 +1,9 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zzb_spor.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/spor",{async ac(kap){let v=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,gorunus,secilen=null,rekorSekme="sehir";const siralama={country:null,world:null},siralamaHata={country:null,
-world:null},salon=SporSalonu.ac(),ben=()=>Durum.v.ozet?.character??{},R=()=>sporKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>$(sec,kap)?.scrollIntoView({behavior:hareketAzalt?
-"auto":"smooth",block:"start"}),yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".spor-paneller",kap);if(!yerModu()||
-!p){salon.odak(-1,1);return}const ust=($(".yer-ust",kap)?.getBoundingClientRect().bottom??0)+6;salon.odak(...acikPay(p),1-2*ust/Math.max(1,innerHeight))}const boyutDinle=()=>odakYaz();addEventListener(
-"resize",boyutDinle);function aletOdakla(tur){const a=me().active,hedef=(a?null:$(`#spor-kart-${CSS.escape(tur)}`,kap))??$("#spor-antrenman",kap);if(hedef){hedef.scrollIntoView({behavior:hareketAzalt?
-"auto":"smooth",block:"center"}),hedef.classList.remove("vurgu-yan"),hedef.offsetWidth,hedef.classList.add("vurgu-yan"),$(a?"#spor-vazgec":`[data-spor-basla='${CSS.escape(tur)}']`,hedef)?.focus({preventScroll:!0});
+world:null},salon=SporSalonu.ac(),ben=()=>Durum.v.ozet?.character??{},R=()=>sporKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>kartaGit($(sec,kap)),yerModu=()=>document.
+body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".spor-paneller",kap);if(!yerModu()||!p){salon.odak(-1,1);return}const ust=($(".yer-ust",
+kap)?.getBoundingClientRect().bottom??0)+6;salon.odak(...acikPay(p),1-2*ust/Math.max(1,innerHeight))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function aletOdakla(tur){const a=me().
+active,hedef=(a?null:$(`#spor-kart-${CSS.escape(tur)}`,kap))??$("#spor-antrenman",kap);if(hedef){kartaGit(hedef,"center"),$(a?"#spor-vazgec":`[data-spor-basla='${CSS.escape(tur)}']`,hedef)?.focus({preventScroll:!0});
 for(const b of $$("[data-spor-alet]",kap))b.setAttribute("aria-pressed",String(b.dataset.sporAlet===(a?.kind??tur)))}}salon.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="alet"&&
 yerModu()){aletOdakla(id);return}if(ad==="alet"){git(me().active?"#spor-antrenman":`#spor-kart-${id}`);return}if(ad==="tablo"){git("#spor-rekor");return}if(ad==="aletler"){git("#spor-aletler");return}
 if(ad==="antrenor"){git("#spor-antrenorler");return}git("#spor-seviye")});const antrenorler=()=>v?.gym?.trainers??[],seciliAntrenor=()=>{const t=antrenorler().find(x=>x.trainer_id===secilen);return t&&
@@ -305,4 +304,4 @@ siralama[kapsam]=await Sunucu.cagir("gym_ranking",{p_scope:kapsam}),siralamaHata
 kapsam).catch(()=>{}),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()});if(await yukle(),!kap.isConnected)return salon.kapat(),removeEventListener("resize",boyutDinle),()=>{};ciz();const b1=Durum.
 dinle("olay",({olay,yuk})=>{/^gym\./.test(olay)&&tazele().then(()=>{olay==="gym.completed"&&!kapandi&&salon.oyna(yuk?.data?.record_taken||yuk?.data?.city_record?"rekor":"bitti")})});let son=Date.now();
 const saat=setInterval(()=>{if(kapandi||document.hidden)return;sayacYaz();const a=me().active,bitti=a&&Date.parse(a.ends_at)<=simdi();Date.now()-son>=(bitti?1e4:3e4)&&(son=Date.now(),tazele())},1e3);return()=>{
-kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-28-6162b8d2-c901dabc");
+kapandi=!0,b1(),clearInterval(saat),removeEventListener("resize",boyutDinle),salon.kapat()}}}),Parcalar.tamam("ek_98zzb_spor","2026-12-28-0f84fa32-440ec03b");

@@ -1,15 +1,14 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98b_birlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98b_birlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/birlik",{async ac(kap){let v=null,secTur=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},karargah=BirlikKarargah.ac();karargah.dinle("sec",(ad,id)=>{
-if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}const el=$({takvim:"#birlik-takvim",depo:"#birlik-depo",duyuru:"#birlik-duyuru"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?"au\
-to":"smooth",block:"start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{},R=()=>birlikKurali()??{};async function yukle(){
-await Durum.kurallar();const[mine,liste]=await Promise.all([Sunucu.cagir("unit_mine"),Sunucu.cagir("units").catch(()=>({units:[],country_id:null}))]);v={mine,liste:liste.units??[],ulke:liste.country_id??
-ben().citizenship??null};const u=mine.unit;u&&!(u.calendar??[]).some(t=>t.round_id===secTur)&&(secTur=((u.calendar??[]).find(t=>t.status==="open")??(u.calendar??[])[0])?.round_id??null),kanalBagla()}function kanalBagla(){
-const id=v?.mine?.unit?.unit_id??null;id!==kanal&&(kanalBirak?.(),kanalBirak=null,kanal=id,id&&(kanalBirak=Sunucu.Canli.dinle("unit:"+id,olay=>{/^unit\./.test(olay)&&yakinda()})))}let bekleyen=null;const yakinda=()=>{
-clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||tazele()},350)};function bosHtml(){const m=v.mine,f=m.found??{},hesapTamam=!f.account_ok_at||Date.parse(f.account_ok_at)<=Date.now(),bekleme=m.
-join_after&&Date.parse(m.join_after)>Date.now()?m.join_after:null,sart=(tamam,ad,alt)=>`<div class="sart ${tamam?"tamam":"eksik"}">${ikon(tamam?"badge-check":"circle-alert")}<span><b>${esc(ad)}</b><sp\
-an class="kucuk">${esc(alt)}</span></span><span></span></div>`,kurabilir=f.citizen&&f.trained&&hesapTamam&&!bekleme,davetler=m.invites??[],basvurular=m.applications??[],bekleyenBirlik=new Set(basvurular.
-map(x=>x.unit_id));return`${bekleme?`<div class="bilgi-kutusu" style="margin-bottom:12px">${ikon("hourglass")}<span>${\u00E7("Bir birlikten ayr\u0131ld\u0131n: yeni bir birli\u011Fe girmek ya da birlik kurmak i\xE7in k\
-alan s\xFCre")} <b data-bitis="${esc(bekleme)}"></b>.</span></div>`:""}
+if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}const el=$({takvim:"#birlik-takvim",depo:"#birlik-depo",duyuru:"#birlik-duyuru"}[ad]??"#yok",kap);kartaGit(el)});const ben=()=>Durum.v.ozet?.character??
+{},R=()=>birlikKurali()??{};async function yukle(){await Durum.kurallar();const[mine,liste]=await Promise.all([Sunucu.cagir("unit_mine"),Sunucu.cagir("units").catch(()=>({units:[],country_id:null}))]);
+v={mine,liste:liste.units??[],ulke:liste.country_id??ben().citizenship??null};const u=mine.unit;u&&!(u.calendar??[]).some(t=>t.round_id===secTur)&&(secTur=((u.calendar??[]).find(t=>t.status==="open")??
+(u.calendar??[])[0])?.round_id??null),kanalBagla()}function kanalBagla(){const id=v?.mine?.unit?.unit_id??null;id!==kanal&&(kanalBirak?.(),kanalBirak=null,kanal=id,id&&(kanalBirak=Sunucu.Canli.dinle("\
+unit:"+id,olay=>{/^unit\./.test(olay)&&yakinda()})))}let bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||tazele()},350)};function bosHtml(){const m=v.mine,f=m.
+found??{},hesapTamam=!f.account_ok_at||Date.parse(f.account_ok_at)<=Date.now(),bekleme=m.join_after&&Date.parse(m.join_after)>Date.now()?m.join_after:null,sart=(tamam,ad,alt)=>`<div class="sart ${tamam?
+"tamam":"eksik"}">${ikon(tamam?"badge-check":"circle-alert")}<span><b>${esc(ad)}</b><span class="kucuk">${esc(alt)}</span></span><span></span></div>`,kurabilir=f.citizen&&f.trained&&hesapTamam&&!bekleme,
+davetler=m.invites??[],basvurular=m.applications??[],bekleyenBirlik=new Set(basvurular.map(x=>x.unit_id));return`${bekleme?`<div class="bilgi-kutusu" style="margin-bottom:12px">${ikon("hourglass")}<sp\
+an>${\u00E7("Bir birlikten ayr\u0131ld\u0131n: yeni bir birli\u011Fe girmek ya da birlik kurmak i\xE7in kalan s\xFCre")} <b data-bitis="${esc(bekleme)}"></b>.</span></div>`:""}
         ${davetler.length?`<section class="kart" id="birlik-davetler" style="margin-bottom:12px"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Davetlerin")}</p><h2 class="b2">${\u00E7("{n} \
 birlik seni \xE7a\u011F\u0131r\u0131yor",{n:davetler.length})}</h2></div><span class="ik-kutu">${ikon("user-round-plus")}</span></div>
           <div class="liste">${davetler.map(x=>`<div class="liste-satir"><span class="liste-ikon">${birlikAmblem(x)}</span>
@@ -316,4 +315,4 @@ lerine, tahsisler kayna\u011F\u0131na d\xF6ner; kasa ve depo \xFClkenin hazinesi
 ikon:"trash",is:async()=>{await islem("unit_dissolve",{},\u00E7("Birli\u011Fi da\u011F\u0131tt\u0131n."),"trash")&&(secTur=null,konusmaTazele())}}]})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||
 ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(unit\.|citizenship\.changed)/.test(olay)&&(yakinda(),olay!=="unit.invited"&&konusmaTazele())}),b2=Durum.dinle("ulke-olay",({olay})=>{
 /^unit\.(founded|dissolved)$/.test(olay)&&!v?.mine?.unit&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),b2(),
-clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),kanalBirak=null,kanal=null,karargah.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98b_birlik","2026-12-28-6162b8d2-c901dabc");
+clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),kanalBirak=null,kanal=null,karargah.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98b_birlik","2026-12-28-0f84fa32-440ec03b");

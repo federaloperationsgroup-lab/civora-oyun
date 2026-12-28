@@ -1,15 +1,15 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/muzik",{async ac(kap){let v=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},oda=ProvaOdasi.ac();oda.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&
-profilAc(id,()=>tazele());return}if(ad==="calgi"){sahneRolu();return}const el=$({afis:"#muzik-ayar",gosterge:"#muzik-provalar",pano:"#muzik-repertuvar"}[ad]??"#yok",kap);el&&(el.scrollIntoView({behavior:hareketAzalt?
-"auto":"smooth",block:"start"}),el.classList.remove("vurgu-yan"),el.offsetWidth,el.classList.add("vurgu-yan"))});const ben=()=>Durum.v.ozet?.character??{},R=()=>v?.m?.rule??Durum.v.kurallar?.data?.culture??
-{},RK=()=>({...R(),studio:v?.m?.studio_rule??R().studio??{},ep:v?.m?.ep_rule??R().ep??{}}),B=()=>v?.m?.band??null,yetki=a=>!!B()?.me?.can?.[a],benimRol=()=>B()?.me?.role??"member",cikarabilir=hedef=>yetki(
-"expel")&&hedef!=="manager"&&(benimRol()==="manager"||hedef==="member");async function yukle(){await Durum.kurallar().catch(()=>null);const[m,fv,yv]=await Promise.all([Sunucu.cagir("music_overview"),Sunucu.
-cagir("festival_view",{p_season:null}).catch(()=>null),Sunucu.cagir("contest_status").catch(()=>null)]);v={m,fv,yv},kanalBagla()}function kanalBagla(){const id=B()?.band_id??null;id!==kanal&&(kanalBirak?.(),
-kanalBirak=null,kanal=id,id&&(kanalBirak=Sunucu.Canli.dinle("band:"+id,olay=>{/^(band\.|song\.)/.test(olay)&&yakinda()})))}let bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=setTimeout(
-()=>{kapandi||tazele()},350)},calismaYazi=()=>{const me=v.m.me??{};return \u00E7("Bug\xFCn {n} / {max} birim \xE7al\u0131\u015Ft\u0131n (bir birim {d} dakika). \u015Eark\u0131 yazmak ve ki\u015Fisel prova g\xFCnl\xFCk s\u0131n\u0131ra say\u0131l\u0131r; ortak pr\
-ova say\u0131lmaz.",{n:Number(me.units_today??0),max:Number(me.daily_cap??8),d:Number(me.unit_minutes??30)})},birimSuresi=dk=>dk<60?\u00E7("{d} dk",{d:dk}):dk%60?\u00E7("{s} sa {d} dk",{s:Math.floor(dk/
-60),d:dk%60}):\u00E7("{n} sa",{n:dk/60}),birimSecimi=(ad,min,max,secili)=>`<fieldset class="alan"><legend>${\u00E7("Ka\xE7 birim")}</legend><div class="radyo-liste birlik-yatay ikili">${Array.from({length:max-
-min+1},(_,i)=>min+i).map(n=>`<label class="radyo"><input type="radio" name="${ad}" value="${n}" ${n===secili?"checked":""}>
+profilAc(id,()=>tazele());return}if(ad==="calgi"){sahneRolu();return}const el=$({afis:"#muzik-ayar",gosterge:"#muzik-provalar",pano:"#muzik-repertuvar"}[ad]??"#yok",kap);kartaGit(el)});const ben=()=>Durum.
+v.ozet?.character??{},R=()=>v?.m?.rule??Durum.v.kurallar?.data?.culture??{},RK=()=>({...R(),studio:v?.m?.studio_rule??R().studio??{},ep:v?.m?.ep_rule??R().ep??{}}),B=()=>v?.m?.band??null,yetki=a=>!!B()?.
+me?.can?.[a],benimRol=()=>B()?.me?.role??"member",cikarabilir=hedef=>yetki("expel")&&hedef!=="manager"&&(benimRol()==="manager"||hedef==="member");async function yukle(){await Durum.kurallar().catch(()=>null);
+const[m,fv,yv]=await Promise.all([Sunucu.cagir("music_overview"),Sunucu.cagir("festival_view",{p_season:null}).catch(()=>null),Sunucu.cagir("contest_status").catch(()=>null)]);v={m,fv,yv},kanalBagla()}
+function kanalBagla(){const id=B()?.band_id??null;id!==kanal&&(kanalBirak?.(),kanalBirak=null,kanal=id,id&&(kanalBirak=Sunucu.Canli.dinle("band:"+id,olay=>{/^(band\.|song\.)/.test(olay)&&yakinda()})))}
+let bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||tazele()},350)},calismaYazi=()=>{const me=v.m.me??{};return \u00E7("Bug\xFCn {n} / {max} birim \xE7al\u0131\u015Ft\u0131n (bir \
+birim {d} dakika). \u015Eark\u0131 yazmak ve ki\u015Fisel prova g\xFCnl\xFCk s\u0131n\u0131ra say\u0131l\u0131r; ortak prova say\u0131lmaz.",{n:Number(me.units_today??0),max:Number(me.daily_cap??8),d:Number(
+me.unit_minutes??30)})},birimSuresi=dk=>dk<60?\u00E7("{d} dk",{d:dk}):dk%60?\u00E7("{s} sa {d} dk",{s:Math.floor(dk/60),d:dk%60}):\u00E7("{n} sa",{n:dk/60}),birimSecimi=(ad,min,max,secili)=>`<fieldset\
+ class="alan"><legend>${\u00E7("Ka\xE7 birim")}</legend><div class="radyo-liste birlik-yatay ikili">${Array.from({length:max-min+1},(_,i)=>min+i).map(n=>`<label class="radyo"><input type="radio" name=\
+"${ad}" value="${n}" ${n===secili?"checked":""}>
         <span><b>${\u00E7("{n} birim",{n})}</b><span class="kucuk">${esc(birimSuresi(n*Number(v.m.me?.unit_minutes??30)))}</span></span></label>`).join("")}</div></fieldset>`,rolSecimi=(ad,secili)=>`<\
 fieldset class="alan"><legend>${\u00E7("Sahne rol\xFCn")}</legend><div class="radyo-liste birlik-yatay ikili">${(R().stageRoles??Object.keys(MUZIK_ROL)).map((r,i)=>`<label class="radyo"><input type="r\
 adio" name="${ad}" value="${r}" ${(secili?r===secili:i===0)?"checked":""}>
@@ -534,4 +534,4 @@ tost(\u00E7("Kasadan {ulke} hazinesine {kr} kredi ba\u011F\u0131\u015Fland\u0131
 kapandi||ciz()});await yukle(),ciz();const ayir=KonserHedef.ayirAl();ayir&&(B()&&yetki("rehearse")?konserAyir(ayir.bolge):tost(B()?\u00E7("Konseri y\xF6netici ya da vekil ay\u0131r\u0131r."):\u00E7("K\
 onser vermek i\xE7in \xF6nce bir gruba kat\u0131l ya da grup kur."),"circle-alert"));const b1=Durum.dinle("olay",({olay})=>{/^band\./.test(olay)?(yakinda(),konusmaTazele()):/^(concert\.|instrument\.|contest\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),
-kanalBirak=null,kanal=null,oda.kapat(),TamSahne.birak(kap),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-28-6162b8d2-c901dabc");
+kanalBirak=null,kanal=null,oda.kapat(),TamSahne.birak(kap),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-28-0f84fa32-440ec03b");

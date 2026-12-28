@@ -1,23 +1,23 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_98zzf_kulup.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zzf_kulup.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/stadyum",{async ac(kap){let v=null,kul=null,mac=null,lig=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,izlenen=null,kulupId=null,ligSecili=null,arama={q:"",sonuc:null},sonGenel=0,
 yoklamaZaman=null;const saha=FutbolKart.ac({kulup:!0}),spiker=MacSpikeri.ac("stadyum-spiker"),ben=()=>Durum.v.ozet?.character??{},KR=()=>kulupKurali()??v?.rule?.club??{},simdi=()=>Date.now()+saatFarki,
-git=sec=>$(sec,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}git("#stadyum-mac")});let saat={rtt:1/0,an:0};
-const saatOrnek=(zaman,t0,t1)=>{if(!zaman)return;const rtt=t1-t0,fark=Date.parse(zaman)-(t0+t1)/2;Number.isFinite(fark)&&(rtt<=saat.rtt||Date.now()-saat.an>6e4)&&(saat={rtt,an:Date.now()},saatFarki=fark)},
-zamanli=async(fn,args)=>{const t0=Date.now(),x=await Sunucu.cagir(fn,args);return saatOrnek(x?.server_time,t0,Date.now()),x},oyuncular=()=>futbolKadro(mac?.players??[]),KP=futbolKararPenceresi({fn:"cl\
-ub_choose",simdi,rtt:()=>saat.rtt,mac:()=>mac,oyuncular}),K3={get v(){return v},get kul(){return kul},get mesgul(){return mesgul},ben,KR,simdi,isle:(fn,basari)=>isle(fn,basari),yukle:()=>yukle(),ciz:()=>{
-kapandi||ciz()},kulupAc:id=>kulupAc(id),macIzle:id=>macIzle(id)};function gosterilen(){if(izlenen)return izlenen;const n=v?.mine?.next;if(n&&["locked","live","closing"].includes(n.phase))return n.id;const l=v?.
-matches??[],suren=l.find(x=>["live","locked","closing"].includes(x.phase));if(suren)return suren.id;const Z=kulupZaman(),benim=v?.mine?.id,bitenler=l.filter(x=>x.status==="finished"&&simdi()-(Date.parse(
-x.starts_at)+Z.son)<15*6e4),sec=liste=>liste.filter(x=>Date.parse(x.starts_at)<=simdi()).at(-1)??liste.at(-1),yakin=!!n&&Date.parse(n.starts_at)-simdi()<3*36e5,benimBiten=sec(bitenler.filter(x=>benim&&
-(x.home?.id===benim||x.away?.id===benim)));if(benimBiten&&!yakin)return benimBiten.id;if(n&&Date.parse(n.starts_at)-simdi()<48*36e5)return n.id;const biten=benimBiten??sec(bitenler);return biten?biten.
-id:l.find(x=>x.phase==="open")?.id??null}async function yukle(){try{const[x]=await Promise.all([zamanli("clubs"),Durum.kurallar().catch(()=>null)]);v=x,sonGenel=Date.now();const id=gosterilen();mac=id?
-await zamanli("club_match",{p_match:id}).catch(()=>null):null,izlenen&&!mac&&(izlenen=null),kulupId&&(kul=await Sunucu.cagir("club",{p_club:kulupId}).catch(e=>(tost(hataMetni(e),"circle-alert"),kulupId=
-null,null)));const ligler=v.leagues??[],benimLig=v.mine?.league?.id&&ligler.some(l=>l.id===v.mine.league.id)?v.mine.league.id:null;(!ligSecili||!ligler.some(l=>l.id===ligSecili))&&(ligSecili=benimLig??
-ligler[0]?.id??null),lig=ligSecili?await Sunucu.cagir("club_league",{p_league:ligSecili}).catch(()=>null):null,hata=null}catch(e){hata=e}}async function canliYukle(){const id=gosterilen();if(id)try{const x=await zamanli(
-"club_match",{p_match:id});if(kapandi)return;mac=x}catch{}}const R=()=>kulupKurali()??{};function spikerYaz(){const m=mac;if(!m||!["live","ended","finished"].includes(m.phase)||m.phase==="live"&&!m.watch){
-spiker.yaz(null);return}const el=futbolEl({bas:Date.parse(m.starts_at)},simdi()),Z=kulupZaman(),d=futbolVerisi(m,{id:ben().id},0,{kulup:!0}),gorunen=(m.events??[]).filter(e=>m.phase==="finished"||e.t+
-2e3<=el),l=oyuncular(),kisi=(s,yer)=>{const o=l.find(x=>x.taraf===s&&x.yer===yer);return o?o.ad||(o.ben?ben().name??null:null):null};spiker.yaz(m.id,macSpikerGirdisi(m,gorunen,Z.dakika,el>=Z.yari),{takim:s=>futbolTakimAdi(
-d,s),kisi,adam:m.motm?m.motm.name||(m.motm.me?ben().name??null:null):null})}function takimHtml(m,s){const k=s==="a"?m.home:m.away,F=kulupFormalari(m.home,m.away);return`<button type="button" class="ku\
-lup-mac-takim" data-kulup-ac="${esc(k?.id??"")}">${kulupArma(k,48)}<b>${esc(kulupAdi(k))}</b>
+git=sec=>kartaGit($(sec,kap));saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}git("#stadyum-mac")});let saat={rtt:1/0,an:0};const saatOrnek=(zaman,t0,t1)=>{if(!zaman)return;const rtt=t1-
+t0,fark=Date.parse(zaman)-(t0+t1)/2;Number.isFinite(fark)&&(rtt<=saat.rtt||Date.now()-saat.an>6e4)&&(saat={rtt,an:Date.now()},saatFarki=fark)},zamanli=async(fn,args)=>{const t0=Date.now(),x=await Sunucu.
+cagir(fn,args);return saatOrnek(x?.server_time,t0,Date.now()),x},oyuncular=()=>futbolKadro(mac?.players??[]),KP=futbolKararPenceresi({fn:"club_choose",simdi,rtt:()=>saat.rtt,mac:()=>mac,oyuncular}),K3={
+get v(){return v},get kul(){return kul},get mesgul(){return mesgul},ben,KR,simdi,isle:(fn,basari)=>isle(fn,basari),yukle:()=>yukle(),ciz:()=>{kapandi||ciz()},kulupAc:id=>kulupAc(id),macIzle:id=>macIzle(
+id)};function gosterilen(){if(izlenen)return izlenen;const n=v?.mine?.next;if(n&&["locked","live","closing"].includes(n.phase))return n.id;const l=v?.matches??[],suren=l.find(x=>["live","locked","clos\
+ing"].includes(x.phase));if(suren)return suren.id;const Z=kulupZaman(),benim=v?.mine?.id,bitenler=l.filter(x=>x.status==="finished"&&simdi()-(Date.parse(x.starts_at)+Z.son)<15*6e4),sec=liste=>liste.filter(
+x=>Date.parse(x.starts_at)<=simdi()).at(-1)??liste.at(-1),yakin=!!n&&Date.parse(n.starts_at)-simdi()<3*36e5,benimBiten=sec(bitenler.filter(x=>benim&&(x.home?.id===benim||x.away?.id===benim)));if(benimBiten&&
+!yakin)return benimBiten.id;if(n&&Date.parse(n.starts_at)-simdi()<48*36e5)return n.id;const biten=benimBiten??sec(bitenler);return biten?biten.id:l.find(x=>x.phase==="open")?.id??null}async function yukle(){
+try{const[x]=await Promise.all([zamanli("clubs"),Durum.kurallar().catch(()=>null)]);v=x,sonGenel=Date.now();const id=gosterilen();mac=id?await zamanli("club_match",{p_match:id}).catch(()=>null):null,izlenen&&
+!mac&&(izlenen=null),kulupId&&(kul=await Sunucu.cagir("club",{p_club:kulupId}).catch(e=>(tost(hataMetni(e),"circle-alert"),kulupId=null,null)));const ligler=v.leagues??[],benimLig=v.mine?.league?.id&&
+ligler.some(l=>l.id===v.mine.league.id)?v.mine.league.id:null;(!ligSecili||!ligler.some(l=>l.id===ligSecili))&&(ligSecili=benimLig??ligler[0]?.id??null),lig=ligSecili?await Sunucu.cagir("club_league",
+{p_league:ligSecili}).catch(()=>null):null,hata=null}catch(e){hata=e}}async function canliYukle(){const id=gosterilen();if(id)try{const x=await zamanli("club_match",{p_match:id});if(kapandi)return;mac=
+x}catch{}}const R=()=>kulupKurali()??{};function spikerYaz(){const m=mac;if(!m||!["live","ended","finished"].includes(m.phase)||m.phase==="live"&&!m.watch){spiker.yaz(null);return}const el=futbolEl({bas:Date.
+parse(m.starts_at)},simdi()),Z=kulupZaman(),d=futbolVerisi(m,{id:ben().id},0,{kulup:!0}),gorunen=(m.events??[]).filter(e=>m.phase==="finished"||e.t+2e3<=el),l=oyuncular(),kisi=(s,yer)=>{const o=l.find(
+x=>x.taraf===s&&x.yer===yer);return o?o.ad||(o.ben?ben().name??null:null):null};spiker.yaz(m.id,macSpikerGirdisi(m,gorunen,Z.dakika,el>=Z.yari),{takim:s=>futbolTakimAdi(d,s),kisi,adam:m.motm?m.motm.name||
+(m.motm.me?ben().name??null:null):null})}function takimHtml(m,s){const k=s==="a"?m.home:m.away,F=kulupFormalari(m.home,m.away);return`<button type="button" class="kulup-mac-takim" data-kulup-ac="${esc(
+k?.id??"")}">${kulupArma(k,48)}<b>${esc(kulupAdi(k))}</b>
         <small><span class="futbol-renk" style="--forma:${F[s]}"></span> ${esc(s==="a"?\u00E7("Ev sahibi"):\u00E7("Deplasman"))}</small></button>`}function kadroHtml(m){if(!oyuncular().length)return"";
 const d=futbolVerisi(m,{id:ben().id},0,{kulup:!0}),takim=s=>{const t=d.oyuncular.filter(o=>o.taraf===s).sort((x,y)=>x.yer-y.yer),satir=o=>{const ic=`<span class="futbol-forma" style="--forma:${futbolForma(
 o)};color:${futbolYaziRengi(futbolForma(o))}">${esc(o.no!=null?String(o.no):FUTBOL_POS_KISA[o.mevki]??"")}</span>
@@ -505,5 +505,5 @@ yari-el+300,Z.ikinci-el+300,Z.son-el+1500])x>150&&x<bekle&&(bekle=x)}yoklamaZama
 !mesgul&&!document.querySelector(".perde")&&ciz()),sonrakiYoklama()},Math.max(150,bekle))}if(kulupAcilacak&&(kulupId=kulupAcilacak,kulupAcilacak=null),kulupMacAcilacak&&(izlenen=kulupMacAcilacak,kulupMacAcilacak=
 null),await yukle(),!kap.isConnected)return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{!/^(club|cup|federation|national|transfer|sponsor)\./.test(olay)&&olay!=="\
 football.award"||tazele().then(()=>sonrakiYoklama())}),b2=typeof Ezgi=="object"?Ezgi.dinle(()=>{!kapandi&&kul&&$("#kulup-gorunum",kap)&&ciz()}):()=>{};return()=>{kapandi=!0,b1(),b2(),clearTimeout(yoklamaZaman),
-KP.kapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap),typeof Ezgi=="object"&&/^(kulup|stadyum)-mars:/.test(String(Ezgi.calan??""))&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98zzf_kulup","2026-12-28-6\
-162b8d2-c901dabc");
+KP.kapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap),typeof Ezgi=="object"&&/^(kulup|stadyum)-mars:/.test(String(Ezgi.calan??""))&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98zzf_kulup","2026-12-28-0\
+f84fa32-440ec03b");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_54_isbirligi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/isbirligi",{async ac(kap){let v=null,sekme="ortaklar";const akisKart=AkisKarti.ac();akisKart.dinle("sec",async(ad,ulke)=>{ad!=="ortak"||!ulke||(sekme="ortaklar",await tazele(),$(`[d\
 ata-is-ortak="${CSS.escape(ulke)}"]`,kap)?.scrollIntoView({behavior:"smooth",block:"center"}))});let akisVeri=null,akisAn=0,hatId=null,hat=null,sirketler=[],kanal=null,kanalVeri=null,elcilikSec=null,sonMesaj=0,
 kapandi=!1,durdur=()=>{},santiyeKapak=null,santiyeBekliyor=!1,elcilikKapak=null,elcilikBekliyor=!1,santiyeOynat=!1;const form={ulke:null,maddeler:new Set(["embassy","trade"]),yardimUlke:null,yardim:"",
@@ -52,7 +52,7 @@ map(t=>({ulke:t.partner,savas:!!t.at_war}));return ortaklar.some(o=>o.ulke===elc
         <div class="tam-yuzen">${e.ortaklar.length>1?`<div class="oneri-dugmeler" style="margin-top:8px">${e.ortaklar.map(o=>`<button class="dugme ${o.ulke===e.sec?"":"ikincil"} kucuk-d" data-elcilik-\
 sec="${esc(o.ulke)}" aria-pressed="${o.ulke===e.sec}">
           <span class="ulke-nokta" style="background:${ulkeRenk(o.ulke)}"></span> ${esc(ulkeAdi(o.ulke))}</button>`).join("")}</div>`:""}
-        <p class="kucuk" style="margin-top:8px" aria-live="polite">${yazi}</p></div>
+        <p class="kucuk" data-hep style="margin-top:8px" aria-live="polite">${yazi}</p></div>
       </section>`}function ortaklarKarti(){const ps=v.d.partners??[];return`<section class="kart" id="is-ortaklar">
         <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Ortaklar")}</p><h2 class="b2">${ps.length?\u00E7("{n} i\u015Fbirli\u011Fi anla\u015Fmas\u0131",{n:sayi(ps.length)}):\u00E7("\u0130\u015Fbirli\u011Fi a\
 nla\u015Fmas\u0131 yok")}</h2></div>
@@ -382,4 +382,4 @@ kanal)?tazele():sekme==="ortaklar"&&elcilik3bOrnek?.durumYaz?.(elcilikDurumu());
 (santiyeBirak(),santiyeKapak.durum("hata"))),elcilikKapak&&(Gorunum.uc()?elcilikEtkin()||elcilikBagla():(elcilikBirak(),elcilikKapak.durum("hata"))))}),akisSaat=setInterval(async()=>{if(!(kapandi||sekme!==
 "akis"||document.hidden||!akisKart.el.isConnected||Date.now()-akisAn<55e3)){akisAn=Date.now();try{akisVeri=await Sunucu.cagir("coop_flow"),akisKart.yaz({biz:biz(),status:v.d,akis:akisVeri})}catch{}}},
 15e3);return()=>{kapandi=!0,durdur(),clearInterval(akisSaat),b1(),b2(),b3(),b4(),b5(),elcilikBirak(),santiyeBirak(),akisKart.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_54_isbirligi","2026-12-2\
-8-6162b8d2-c901dabc");
+8-0f84fa32-440ec03b");

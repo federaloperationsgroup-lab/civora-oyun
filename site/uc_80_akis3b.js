@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (uc_80_akis3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_80_akis3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const AKIS_ARAC=3;function akis3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,
 180);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={biz:"",bizRenk:"#87938C",ortak:null,ortakRenk:"#87938C",savas:!1,giden:0,gelen:0,ogrenciGiden:0,ogrenciGelen:0,yardim:null,hat:{rail:!1,ferry:!1,
 bridge:!1},gece:0};const dinleyici={},etkinMi=()=>cizici.etkin===api,M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.85,...ek}),golgeli=m=>(m.castShadow=!0,m.receiveShadow=!0,m),
@@ -73,8 +73,9 @@ savas?"#FF5A4F":"#3FD07A"),kapiLambaMat.emissive.set(d.savas?"#FF5A4F":"#3FD07A"
 gece??0;if(doga.saat(g),suMat.color.set("#4F9DB8").multiplyScalar(1-g*.45),pencereMat.emissiveIntensity=g*1.4,ampulMat.emissiveIntensity=g*1.8,araclar(performance.now()/1e3),kapEl){const ds=kapEl.dataset,
 yeni={ortak:d.ortak??"",savas:d.savas?"1":"0",kamyon:String(sayim.kamyon),gemi:String(sayim.gemi),otobus:String(sayim.otobus),ucak:ucak.visible?"1":"0",tren:tren.visible?"1":"0",feribot:feribot.visible?
 "1":"0",kopru:kopru.visible?"1":"0"};for(const[k,v]of Object.entries(yeni))ds[k]!==v&&(ds[k]=v)}kirli=!0}const api={get etiket(){return \u00E7("\u0130\u015Fbirli\u011Fi ak\u0131\u015F\u0131 (3B): iki \xFClke aras\u0131nda kara yolu, deniz\
- yolu ve g\xF6kte ara\xE7lar")},sahne,kamera,surekli:!0,tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){
-kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),yaz()},get cizimSayisi(){
-let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y,hat:{...d.hat,...y.hat??{}}},yaz()},acikHava:!0,kalite(k,golgeAcik=k!=="dusuk"){modelli.kalite(k),gunes.castShadow=
-golgeAcik,doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){gorunur&&(doga.guncelle(t),hareketAzalt||dalgalan(t),araclar(t),kirli=!0)},
-cizilmeli(){const c=kirli;return kirli=!1,c}};return dalgalan(0),api}Parcalar.tamam("uc_80_akis3b","2026-12-28-6162b8d2-c901dabc");
+ yolu ve g\xF6kte ara\xE7lar")},sahne,kamera,listeFare3b,tiklanir,fareAd:t=>t.ad==="kapi"?\u00E7("S\u0131n\u0131r kap\u0131s\u0131"):d.ortak?ulkeAdi(d.ortak):null,surekli:!0,tonlama:ISIK.tonlama,pozlama:ISIK.
+pozlama,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&
+(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),yaz()},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){
+d={...d,...y,hat:{...d.hat,...y.hat??{}}},yaz()},acikHava:!0,kalite(k,golgeAcik=k!=="dusuk"){modelli.kalite(k),gunes.castShadow=golgeAcik,doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},
+etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){gorunur&&(doga.guncelle(t),hareketAzalt||dalgalan(t),araclar(t),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return dalgalan(0),api}Parcalar.
+tamam("uc_80_akis3b","2026-12-28-0f84fa32-440ec03b");

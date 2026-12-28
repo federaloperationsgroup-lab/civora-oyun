@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_25_calis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_25_calis.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/is",{async ac(kap){let durdur=()=>{};const hizmet=typeof IsletmeIsleri=="object"?IsletmeIsleri:null;let birimler=1,depoAdet=1;const atolye=AtolyeSahnesi.ac(),isletmeKart=IsletmeSahnesi.
 ac({calisan:!0});let veri=null,nabiz=null,gorunus,isletme=null;async function yukle(){const[is,ilan,depo,kurallar,hatlar,nb,bak,,onarim,sirketler,insaat]=await Promise.all([Sunucu.cagir("my_work"),Sunucu.
 cagir("job_offers"),Sunucu.cagir("depot_status"),Durum.kurallar(),Sunucu.cagir("coop_map").catch(()=>null),Sunucu.cagir("city_pulse").catch(()=>null),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):
@@ -6,14 +6,13 @@ null,Durum.askerlik(),Sunucu.cagir("repair_status").catch(()=>null),Sunucu.cagir
 bak?.look??null),isletme=is.active?.kind==="company"&&is.active.company_id?await Sunucu.cagir("company_live",{p_company:is.active.company_id}).catch(()=>null):null;const yer=Durum.v.ozet?.character?.location,
 santiyeler=(hatlar?.lines??[]).filter(l=>l.status==="building"&&(l.region_a===yer||l.region_b===yer)),gelen=hizmet&&!is.active&&kurallar.data.economy.production?.invitations?(await hizmet.teklifler().
 catch(()=>[])).filter(x=>!x.giden):[];return{is,ilan,depo,kurallar,santiyeler,onarim,sirketler,insaat,gelen}}const atolyeYaz=()=>{veri&&!isletme&&atolye.yaz({is:veri.is,depo:veri.depo,nabiz,gorunus,ozet:Durum.
-v.ozet,asker:Durum.v.askerlik})};function yerOdakla(ne){const y=isYeri(ne)??isYeri("is"),hedef=$(y.panel,kap);if(!hedef)return;hedef.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"center"});
-const d=$(y.odak,hedef);hedef.classList.remove("vurgu-yan"),hedef.offsetWidth,hedef.classList.add("vurgu-yan"),d?.focus({preventScroll:!0});for(const b of $$("[data-is-yer]",kap))b.setAttribute("aria-\
-pressed",String(b.dataset.isYer===y.id))}atolye.dinle("git",ne=>silde()?silGit(ne):yerOdakla(ne));let ilkCizim=!0;const yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientati\
-on: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap);if(!yerModu()||!p){atolye.odak(-1,1),isletmeKart.odak(-1,1);return}atolye.odak(...acikPay(p)),isletmeKart.odak(...acikPay(p))}
-const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz({is,ilan,depo,kurallar,santiyeler,onarim,sirketler,insaat,gelen}){veri={is,depo},durdur();const ek=kurallar.data.economy,
-birimDk=ek.workUnitMinutes??30,bugun=Number(is.units_today),sinir=Number(is.daily_cap),kalanBirim=vardiyaSiniri(is),oran=sporIsOrani();birimler=Math.max(1,Math.min(birimler,kalanBirim||1));const ak=is.
-active,sistem=ak?.kind==="system",net=Number(ilan.system_job.wage_net_per_unit??0),{esya,halka,bilgi}=OyunDili,yer=bolgeAdi(Durum.v.ozet?.character?.location??ilan.region_id),isBilgi=bilgi(`<p>${\u00E7(
-"\u0130\u015F sunucuda s\xFCrer; uygulamay\u0131 kapatsan da biter, \xFCcretin hesab\u0131na ge\xE7er.")}</p>
+v.ozet,asker:Durum.v.askerlik})};function yerOdakla(ne){const y=isYeri(ne)??isYeri("is"),hedef=$(y.panel,kap);if(hedef){kartaGit(hedef,"center"),$(y.odak,hedef)?.focus({preventScroll:!0});for(const b of $$(
+"[data-is-yer]",kap))b.setAttribute("aria-pressed",String(b.dataset.isYer===y.id))}}atolye.dinle("git",ne=>silde()?silGit(ne):yerOdakla(ne));let ilkCizim=!0;const yerModu=()=>document.body.classList.contains(
+"yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap);if(!yerModu()||!p){atolye.odak(-1,1),isletmeKart.odak(-1,1);return}atolye.odak(...acikPay(
+p)),isletmeKart.odak(...acikPay(p))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz({is,ilan,depo,kurallar,santiyeler,onarim,sirketler,insaat,gelen}){veri={is,depo},durdur();
+const ek=kurallar.data.economy,birimDk=ek.workUnitMinutes??30,bugun=Number(is.units_today),sinir=Number(is.daily_cap),kalanBirim=vardiyaSiniri(is),oran=sporIsOrani();birimler=Math.max(1,Math.min(birimler,
+kalanBirim||1));const ak=is.active,sistem=ak?.kind==="system",net=Number(ilan.system_job.wage_net_per_unit??0),{esya,halka,bilgi}=OyunDili,yer=bolgeAdi(Durum.v.ozet?.character?.location??ilan.region_id),
+isBilgi=bilgi(`<p>${\u00E7("\u0130\u015F sunucuda s\xFCrer; uygulamay\u0131 kapatsan da biter, \xFCcretin hesab\u0131na ge\xE7er.")}</p>
         ${ak?`<p>${Number(ak.gym_ppm)>0?\u00E7("{n} birim ({dk} dakika; atletik seviyenle {o} k\u0131sa). Bitince <b>{kr} kredi</b> (vergiden sonra) hesab\u0131na ge\xE7er.",{n:Number(ak.work_units),dk:vardiyaDkYaz(
 (Date.parse(ak.ends_at)-Date.parse(ak.starts_at))/6e4),o:ppmYuzde(ak.gym_ppm),kr:kr(ak.pay_net??ak.wage_net)}):\u00E7("{n} birim ({dk} dakika). Bitince <b>{kr} kredi</b> (vergiden sonra) hesab\u0131na ge\xE7e\
 r.",{n:Number(ak.work_units),dk:ak.work_units*birimDk,kr:kr(ak.pay_net??ak.wage_net)})}
@@ -183,4 +182,4 @@ all([Durum.ozet(),askerlik?Durum.askerlik():null])}catch(e){tost(hataMetni(e),"c
 ciz(await yukle());const b1=Durum.dinle("olay",({olay})=>{/^(job\.|repair\.|construction\.)/.test(olay)&&tazele()}),teklifBirak=Durum.dinle("isTeklifiYanitlandi",tazele),nabizZaman=setInterval(async()=>{
 if(document.visibilityState!=="visible")return;const nb=await Sunucu.cagir("city_pulse").catch(()=>null);nb&&(nabiz=nb,atolyeYaz())},6e4);return()=>{durdur(),b1(),teklifBirak(),clearInterval(nabizZaman),
 removeEventListener("resize",boyutDinle),removeEventListener("keydown",silTus),typeof Siluet=="object"&&Siluet.yerBirak(),atolye.kapat(),isletmeKart.kapat()}}}),Parcalar.tamam("ek_25_calis","2026-12-2\
-8-6162b8d2-c901dabc");
+8-0f84fa32-440ec03b");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (ek_22_cephe.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_22_cephe.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/cephe",{async ac(kap){const destek=typeof CepheDestegi=="object"&&CepheDestegi.etkin()?CepheDestegi.kur(kap):null,gonullu=typeof GonulluCephe=="object"&&GonulluCephe.etkin()?GonulluCephe.
 kur(id=>{izlenen=null,cepheAc(id)}):null;let kapanan=[],seferler=[];const yayinlariOku=eski=>Sunucu.cagir("campaigns").then(liste=>(destek&&(seferler=liste),kapanan=liste.filter(x=>x.rounds?.some(r=>r.
 status==="closed")),kislaCanliSeferler(liste))).catch(()=>eski);let[a,yayinlar]=await Promise.all([Durum.askerlik(),yayinlariOku([])]),oturum=null,sonuc=null,secim={kesim:"center",durus:"assault",vurus:0},
@@ -113,4 +113,4 @@ b2=Durum.dinle("ulke-olay",({olay})=>{/^nation\.drill_tournament_ended$/.test(ol
 dinle("ulke-olay",({olay})=>{/^country\.war_|^war\.(round_|campaign_)/.test(olay)&&(Durum.askerlik().catch(()=>{}),secili||yayinlariTazele())}),kislaSaat=setInterval(()=>{!document.hidden&&$("#kisla-e\
 kran",kap)?.dataset.gorunum==="kisla"?(kislaCiz(),yayinlariTazele()):!document.hidden&&secili&&(destek?.yenile(ar),gonullu?.yenile())},3e4);return()=>{kapandi=!0,clearInterval(kislaSaat),destek?.kapat(),
 gonullu?.kapat(),ozetKapat?.(),b1(),b2(),b3(),b4(),mil._dur?.(),arenaBirak&&arenaBirak(),sahne.kapat(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr)}}}),Parcalar.tamam("ek_22_cephe","2\
-026-12-28-6162b8d2-c901dabc");
+026-12-28-0f84fa32-440ec03b");

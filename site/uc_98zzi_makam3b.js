@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (uc_98zzi_makam3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_98zzi_makam3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const makamYil=an=>an?new Date(an).getUTCFullYear():"";function makam3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(34,
 1,.1,60),tuval=cizici.renderer.domElement;let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null;const dinleyici={};let d=makamVerisi(null);const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,
 roughness:.8,...ek}),KUTU=new THREE.BoxGeometry(1,1,1).translate(0,.5,0),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(KUTU,typeof mat=="string"?M(mat):mat);return m.scale.set(gx,gy,gz),
@@ -76,9 +76,10 @@ p=>new THREE.Vector3(...p));kameraSigdir(THREE,kamera,V([[-4.65,3.1,-3.68],[4.1,
 etkin===api,isin=new THREE.Raycaster,imlec=new THREE.Vector2;tuval.addEventListener("pointerup",ev=>{if(!etkinMi())return;const rr=tuval.getBoundingClientRect();imlec.set((ev.clientX-rr.left)/rr.width*
 2-1,-((ev.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(imlec,kamera);const vur=isin.intersectObjects(tiklanir.map(x=>x.nesne),!0)[0];if(!vur)return;let nesne=vur.object;for(;nesne&&!tiklanir.some(
 x=>x.nesne===nesne);)nesne=nesne.parent;const t=tiklanir.find(x=>x.nesne===nesne);t&&dinleyici.sec?.(t.ad)});const api={get etiket(){return \u00E7("Ba\u015Fkanl\u0131k makam\u0131 (3B): ba\u015Fkan\u0131n masas\u0131, k\u0131rm\u0131z\u0131 tele\
-fon, evrak, g\xFCn\xFCn emri, haftal\u0131k hedef ve eski ba\u015Fkanlar")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){
-kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kapEl&&yaz()},
-durumYaz(y){d={...d,...y},yaz()},kalite(k,golgeAcik=k!=="dusuk"){isik.castShadow=golgeAcik,modelli.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,
-etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),saatYazdir(),kirli=!0)},guncelle(dt,t){if(gorunur){if(saatYazdir(),!hareketAzalt){baskan.guncelle(t),
-kusak.visible=!!d.baskan&&baskan.gorunum!=="yeni",kure.rotation.y=t*.25;for(const[i,b]of bayraklar.entries())b.rotation.y=Math.sin(t*1.6+i)*.06;d.savas&&(telLambaMat.emissiveIntensity=Math.sin(t*5)>0?
-1.6:.15)}kirli=!0}},cizilmeli(){const x=kirli;return kirli=!1,x}};return kuruldu=!0,yaz(),api}Parcalar.tamam("uc_98zzi_makam3b","2026-12-28-6162b8d2-c901dabc");
+fon, evrak, g\xFCn\xFCn emri, haftal\u0131k hedef ve eski ba\u015Fkanlar")},sahne,kamera,listeFare3b,tiklanir,fareAd:t=>({telefon:\u00E7("Telefon"),evrak:\u00E7("Ba\u015Fvurular"),emir:\u00E7("G\xFCn\xFCn e\
+mri"),portre:\u00E7("Devlet ba\u015Fkanlar\u0131"),hedef:\u00E7("Haftal\u0131k \xFClke hedefi")})[t.ad],surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=
+fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(
+kapEl)),kapEl&&yaz()},durumYaz(y){d={...d,...y},yaz()},kalite(k,golgeAcik=k!=="dusuk"){isik.castShadow=golgeAcik,modelli.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,
+pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),saatYazdir(),kirli=!0)},guncelle(dt,t){if(gorunur){if(saatYazdir(),!hareketAzalt){
+baskan.guncelle(t),kusak.visible=!!d.baskan&&baskan.gorunum!=="yeni",kure.rotation.y=t*.25;for(const[i,b]of bayraklar.entries())b.rotation.y=Math.sin(t*1.6+i)*.06;d.savas&&(telLambaMat.emissiveIntensity=
+Math.sin(t*5)>0?1.6:.15)}kirli=!0}},cizilmeli(){const x=kirli;return kirli=!1,x}};return kuruldu=!0,yaz(),api}Parcalar.tamam("uc_98zzi_makam3b","2026-12-28-0f84fa32-440ec03b");

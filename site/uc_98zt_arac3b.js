@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-6162b8d2-c901dabc (uc_98zt_arac3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_98zt_arac3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const aracKurali=()=>Durum.v.kurallar?.data?.vehicle??{},aracTuru=id=>(aracKurali().kinds??[]).find(k=>k.id===id)??null;function aracModeli(THREE,tur,renk,ek={}){const g=new THREE.Group,kasa=new THREE.
 Group;g.add(kasa);const mats=[],geos=[],M=(c,ek2={})=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.55,...ek2});return mats.push(m),m},boya=M(renk,{roughness:.38,metalness:.12}),koyu=M("\
 #2A2724",{roughness:.8}),krom=M("#C9CED3",{roughness:.3,metalness:.6}),cam=M("#2C3E50",{roughness:.12,metalness:.25}),far=M("#FFF3C4",{emissive:new THREE.Color("#FFE7A0"),emissiveIntensity:.45}),stop=M(
@@ -71,9 +71,11 @@ imlec.set((e.clientX-rr.left)/rr.width*2-1,-((e.clientY-rr.top)/rr.height)*2+1),
 if(!vur)return;let o=vur.object;for(;o&&!tiklanir.some(x=>x.nesne===o);)o=o.parent;const t=tiklanir.find(x=>x.nesne===o);t&&dinleyici.sec?.(t.ad)});function yaz(){if(modelYaz(),kisiYaz(),kapEl){const ds=kapEl.
 dataset,yeni={kara:d.kara?d.kara.tur:"",deniz:d.deniz?d.deniz.tur:"",kit:String(Math.min(8,d.kit)),uyari:[d.kara?.uyari?"land":"",d.deniz?.uyari?"sea":""].filter(Boolean).join(","),plaka:[d.kara?.plaka??
 "",d.deniz?.plaka??""].join("|")};for(const[k,v]of Object.entries(yeni))ds[k]!==v&&(ds[k]=v)}kirli=!0}const api={get etiket(){return \u00E7("Garaj (3B): kara arac\u0131n\u0131n ve teknenin yeri, alet panosu ve \
-bak\u0131m kitleri")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&
-typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kisiAnahtar="",yaz()},get modeller(){return{land:modeller.land?.
-userData.tur??null,sea:modeller.sea?.userData.tur??null}},durumYaz(y){d={...d,...y},yaz()},kalite(k,golgeAcik=k!=="dusuk"){gunes.castShadow=golgeAcik,kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},
-tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(gorunur){if(benKok.visible){const sure=fp.
-eylemSuresi("bekle")||3;fp.pozla("bekle",(t+benFaz*sure)%sure/sure,t+benFaz*7,hareketAzalt,!0),hareketAzalt||fp.canli(t+benFaz*5)}for(const m of["land","sea"])isiklar[m].visible&&(isikMat[m].emissiveIntensity=
-hareketAzalt?.8:.4+.6*Math.abs(Math.sin(t*3)));kirli=!0}},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zt_arac3b","2026-12-28-6162b8d2-c901dabc");
+bak\u0131m kitleri")},sahne,kamera,listeFare3b,get tiklanir(){return tiklanir.filter(x=>x.nesne.visible)},fareAd:t=>({kit:\u00E7("Bak\u0131m kiti"),land:d.kara?aracAdi(d.kara.tur):\u00E7("Kara arac\u0131"),
+sea:d.deniz?aracAdi(d.deniz.tur):"",ben:\u00E7("Sen")})[t.ad]??"",surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.
+disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kisiAnahtar="",yaz()},get modeller(){
+return{land:modeller.land?.userData.tur??null,sea:modeller.sea?.userData.tur??null}},durumYaz(y){d={...d,...y},yaz()},kalite(k,golgeAcik=k!=="dusuk"){gunes.castShadow=golgeAcik,kirli=!0},boyut(gen,yuk){
+w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(gorunur){
+if(benKok.visible){const sure=fp.eylemSuresi("bekle")||3;fp.pozla("bekle",(t+benFaz*sure)%sure/sure,t+benFaz*7,hareketAzalt,!0),hareketAzalt||fp.canli(t+benFaz*5)}for(const m of["land","sea"])isiklar[m].
+visible&&(isikMat[m].emissiveIntensity=hareketAzalt?.8:.4+.6*Math.abs(Math.sin(t*3)));kirli=!0}},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zt_arac3b","2026-12-28-0f\
+84fa32-440ec03b");
