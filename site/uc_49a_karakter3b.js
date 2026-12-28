@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KARAKTER_VERI={olcek:2.5,boy:2.18,kemikler:["kalca","bel","gogus","boyun","bas","ustkolSol","onkolSol","elSol","ustkolSag","onkolSag","elSag","uylukSol","baldirSol","ayakSol","uylukSag","baldirS\
 ag","ayakSag"],iskelet:{kalca:[0,.9658,-.008],bel:[0,1.0943,-.0149],gogus:[0,1.2227,-.0219],boyun:[0,1.4476,-.034],bas:[0,1.5584,-.04],ustkolSol:[-.254,1.3816,-.0379],ustkolSag:[.254,1.3816,-.0379],onkolSol:[
 -.3833,1.1394,-.0436],onkolSag:[.3833,1.1394,-.0436],elSol:[-.5291,.9372,.0126],elSag:[.5291,.9372,.0126],uylukSol:[-.1077,.8707,-.008],uylukSag:[.1077,.8707,-.008],baldirSol:[-.1576,.4904,.0518],baldirSag:[
@@ -447,9 +447,9 @@ flat varying float uSol;`,`
 FragColor.a = 1.0 - uSol;"};function karakterMalzemesi(THREE,tur,parca,s){const K=KARAKTER_VERI,m=new THREE.MeshStandardMaterial({map:parca.doku,roughness:s.puruz??.74,metalness:s.metal??0,side:tur===
 "yuz"?THREE.FrontSide:THREE.DoubleSide}),R=x=>({value:new THREE.Color(x)}),V2=a=>({value:new THREE.Vector2(...a)}),V3=a=>({value:new THREE.Vector3(...a)}),V4=a=>({value:new THREE.Vector4(...a)}),u={uR1:R(
 s.renk1??"#FFFFFF"),uR2:R(s.renk2??"#FFFFFF"),uTen:V3(s.tenOran??[1,1,1]),uMaske:{value:parca.maske},uGogus:{value:s.gogus??0},uIsi:{value:s.isi??0},uMetal1:{value:s.metal1??0}},kume=s.kume??null,BIL=kume?
-"flat varying":"uniform",tanim={};let bil={giysi:"",yuz:`
+"flat varying":"uniform",tanim={},tanit={giysi:"",yuz:`
 uniform vec4 uGoz1; uniform vec4 uGoz2; ${BIL} vec3 uYuz; ${BIL} vec2 uKafa; ${BIL} vec3 uTenAcik;`,tek:`
-${BIL} vec2 uKes;`}[tur];const ekle=(ad,bildirim,x)=>{tanim[ad]="",bil+=`
+${BIL} vec2 uKes;`},ortakSac=tur==="tek"&&typeof bilgisayar=="function"&&!bilgisayar();let bil=tanit[tur];const ekle=(ad,bildirim,x)=>{tanim[ad]="",bil+=`
 `+bildirim,Object.assign(u,x)};if(tur==="giysi"){if(s.forma?ekle("K_FORMA","uniform sampler2D uDesen; uniform vec3 uFormaYer; uniform vec2 uFormaKol; uniform vec3 uFormaIki;",{uDesen:{value:s.forma.doku},
 uFormaYer:V3([...s.forma.yer,0]),uFormaKol:V2([s.forma.omuz?1:0,s.forma.ikiye?1:0]),uFormaIki:R(s.forma.renk2)}):s.desen&&ekle("K_DESEN","uniform sampler2D uDesen; uniform float uDesenSik;",{uDesen:{value:s.
 desen},uDesenSik:{value:s.desenSik??3.2}}),s.numara&&ekle("K_NUMARA","uniform sampler2D uNoDoku; uniform vec4 uNo;",{uNoDoku:{value:s.numara.doku},uNo:V4(s.numara.yer)}),s.yazi&&(ekle("K_YAZI",`unifor\
@@ -459,16 +459,18 @@ ekle("K_YELEK","uniform vec3 uYelek; uniform vec2 uYelekY;",{uYelek:R(s.yelek),u
 ekle("K_KENAR","uniform vec3 uBilek; uniform vec3 uBilekYon; uniform vec3 uKenar; uniform vec3 uKenarRenk;",{uBilek:V3(J.elSag),uBilekYon:{value:y},uKenar:V3([s.kenar.kol,s.kenar.etek??0,s.kenar.altin?
 1:0]),uKenarRenk:R(s.kenar.renk)})}s.ayak&&ekle("K_AYAK","uniform vec3 uAyak1; uniform vec3 uAyak2; uniform vec3 uAyakY;",{uAyak1:R(s.ayak.renk1),uAyak2:R(s.ayak.renk2),uAyakY:V3([s.ayak.konc??0,s.ayak.
 taban??0,s.ayak.etekli?1:0])})}else if(tur==="yuz"){const[a,b]=s.goz;Object.assign(u,{uGoz1:V4([a.x,a.y,a.rx,a.ry]),uGoz2:V4([b.x,b.y,b.rx,b.ry]),uYuz:V3([0,s.kas??.5,s.allik??0]),uKafa:V2([s.kafa??0,
-s.kafaTon??1]),uTenAcik:R(s.ten??"#E8BC94")})}else u.uKes=V2(s.kes?s.kes:[99,0]),parca.geo.attributes._basik&&(tanim.K_BASIK="",Object.assign(u,{uBasOrta:V3(K.basOrta),uBas:V3(s.bant?[...s.bant,1]:s.kes?
-[...s.kes,0]:[99,0,0])}));if(kume){const H={giysi:[54,55,56],yuz:[58,58,57],sac:[58,58],sakal:[58,58],sapka:[60,61],boyun:[63,64]}[kume.yer];Object.assign(tanim,{K_KUME:"",K_S1:H[0],K_S2:H[1]},H[2]?{K_ST:H[2]}:
-{},kume.basa?{K_BASA:K.kemikler.indexOf("bas")}:{},tur==="giysi"?{K_GIYSI:"",...kume.yer==="giysi"?{K_KUSAKLI:""}:{}}:tur==="yuz"?{K_YUZ:""}:{K_TEK:""}),kume.yer==="giysi"&&(bil+=`
+s.kafaTon??1]),uTenAcik:R(s.ten??"#E8BC94")})}else{u.uKes=V2(s.kes?s.kes:[99,0]);const sac=!!parca.geo.attributes._basik;(sac||ortakSac)&&(tanim.K_BASIK="",u.uBasOrta=V3(sac?K.basOrta:[0,0,0]),ortakSac&&
+kume?u.uSac={value:sac}:u.uBas=V3(sac&&s.bant?[...s.bant,1]:sac&&s.kes?[...s.kes,0]:[99,0,0]))}if(kume){const H={giysi:[54,55,56],yuz:[58,58,57],sac:[58,58],sakal:[58,58],sapka:[60,61],boyun:[63,64]}[kume.
+yer];Object.assign(tanim,{K_KUME:"",K_S1:H[0],K_S2:H[1]},H[2]?{K_ST:H[2]}:{},kume.basa?{K_BASA:K.kemikler.indexOf("bas")}:{},tur==="giysi"?{K_GIYSI:"",...kume.yer==="giysi"?{K_KUSAKLI:""}:{}}:tur==="y\
+uz"?{K_YUZ:""}:{K_TEK:""}),kume.yer==="giysi"&&(bil+=`
 flat varying vec4 uKusK;`),u.uKisiler=kume.uKisiler}const sol=!!(s.sol||kume?.sol);sol&&(tanim.K_SOL="",u.uSolSuz=KARAKTER_SOL.suz,bil+=`
 ${BIL} float uSol; uniform float uSolSuz;`,s.sol&&(u.uSol=s.sol),Object.assign(m,{blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.ZeroFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.
 OneFactor})),typeof bilgisayar=="function"&&bilgisayar()&&(tanim.K_KENAR_ISIGI=""),m.defines={...m.defines??{},...tanim},m.karakterMaske=parca.maske;const O=K.olcek.toFixed(4),Gg=K.gogus;return m.onBeforeCompile=
-g=>{Object.assign(g.uniforms,u),g.vertexShader=g.vertexShader.replace("#include <common>",`#include <common>
+g=>{Object.assign(g.uniforms,u);const sacGLSL=ortakSac&&kume?{bildirim:"uniform bool uSac;",kosul:"if (uSac) "}:null;g.vertexShader=g.vertexShader.replace("#include <common>",`#include <common>
 varying vec3 vBag; varying vec3 vBagN; varying vec3 vBol;
 #ifdef K_BASIK
 attribute float _basik; uniform vec3 uBasOrta;
+${sacGLSL?.bildirim??""}
 #endif
 #ifdef K_KUME
 ${kume?KARAKTER_GLSL.kume:""}
@@ -521,7 +523,7 @@ uniform vec3 uBas;
 #ifdef K_TEK
   uKes = vec2(99.0, 0.0);
 #ifdef K_BASIK
-  { vec4 a = kK(62); uBas = a.xyz; if (a.z < 0.5) uKes = a.xy; }
+  ${sacGLSL?.kosul??""}{ vec4 a = kK(62); uBas = a.xyz; if (a.z < 0.5) uKes = a.xy; }
 #endif
 #endif
 #else
@@ -636,4 +638,4 @@ values())a.mesh.material.dispose(),karakterBirak(a.ad,a.parca);aglar.clear(),isk
 orta:[1,1,1,1,1,1,1,1,1,1],iri:[1.13,1.1,1.16,1.14,1.12,1.1,1.15,1.13,1.1,1.07]}[beden]??[1,1,1,1,1,1,1,1,1,1],k=Math.max(0,Math.min(5,Number(kas)||0)),w=Math.max(-1,Math.min(1,(Number(kilo)||0)/100)),
 c=kadin?[.93,.95,.87,.9,1.04,1.02,.87,.95,.88,.92]:[1,1,1,1,1,1,1,1,1,1],o=(i,a,b)=>T[i]*c[i]*(1+a*k)*(1+b*w),v=(x,z)=>({x,y:1,z});return{gogus:v(o(0,.045,.09),o(1,.035,.1)),bel:v(o(2,.008,.2),o(3,.004,
 .34)),kalca:v(o(4,.01,.13),o(5,.01,.15)),kol:o(6,.065,.09),onkol:1+(o(6,.05,.06)-1)*.8,uyluk:o(7,.032,.12),baldir:1+(o(7,.03,.06)-1)*.8,boyun:v(o(8,.03,.08),o(8,.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,
-.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-28-2dcd656c-8cc337a3");
+.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-28-92fd4ee1-7f39cbe0");

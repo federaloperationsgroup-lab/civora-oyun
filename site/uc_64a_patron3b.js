@@ -1,0 +1,19 @@
+// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (uc_64a_patron3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";function patron3bKur(THREE,{sahne,kamera,figur,fp,M,kutu,silindir,urunEtiketi}){const lacivert=M("#162947"),pirinc=M("#E9AE49",{metalness:.36,roughness:.36}),doseme=M("#146765"),sedef=M("#FFF1BF",{emissive:"\
+#8A642B"}),sus=new THREE.Group,vitrin=new THREE.Group,cerceve=new THREE.Group;sahne.add(sus),sus.add(vitrin,cerceve),vitrin.position.set(3.5,0,2.73),vitrin.rotation.y=-.22,vitrin.add(kutu(1.44,.3,.51,
+lacivert),kutu(1.5,.065,.54,pirinc,0,.3),kutu(1.38,.78,.055,doseme,0,.36,-.19),kutu(1.5,.08,.52,pirinc,0,1.1),kutu(1.35,.035,.38,sedef,0,1.06),kutu(1.43,.07,.5,lacivert,0,1.18),kutu(1.35,.7,.018,M("#C\
+3F1FF",{transparent:!0,opacity:.14,depthWrite:!1}),0,.36,.21));const etiketler=[],yuz=new THREE.PlaneGeometry(.56,.56);for(const x of[-1,1]){vitrin.add(kutu(.04,.75,.45,pirinc,x*.69,.36));const resim=new THREE.
+Mesh(yuz,sedef);resim.position.set(.32*x,.72,.055),etiketler.push(resim),vitrin.add(resim),cerceve.add(kutu(.05,.73,.09,pirinc,x*1.36,-.365)),sus.add(kutu(.06,.016,6,pirinc,x*.95,.012))}for(const y of[
+-.36,.32])cerceve.add(kutu(2.84,.04,.09,pirinc,0,y));cerceve.add(kutu(2.7,.69,.04,lacivert,0,-.345,-.032)),sus.add(kutu(1.87,.012,6,doseme));let acilis=null;function yaz(d,levha){if(sus.visible=!!d.patron,
+!sus.visible)return;cerceve.position.copy(levha);const malzeme=urunEtiketi(d.urun);for(const e of etiketler)e.visible=!!malzeme,malzeme&&(e.material=malzeme);d.toren&&(acilis??=torenKur()),acilis&&(acilis.
+grup.visible=!1)}function torenKur(){const grup=new THREE.Group,seritler=[],kirmizi=M("#D23342",{side:THREE.DoubleSide}),ekip=kalabalikKur(THREE,2,{tip:"esnaf"});grup.add(ekip.grup),sus.add(grup),ekip.
+yaz([-1,1].map(x=>({...PatronPaket.kiyafet,x:1.3*x,z:2.07,yon:-.28*x,eylem:"selam",tip:"esnaf",olcek:1.06,faz:.15*x+.15})));for(const taraf of[-1,1]){const x=taraf*1.88,z=2.81;grup.add(silindir(.16,.19,
+.075,pirinc,x,0,z),silindir(.033,.046,1,pirinc,x,0,z),silindir(.07,.075,.13,sedef,x,.98,z));const parca=new THREE.Group;parca.position.set(x,.89,z),parca.add(kutu(1.88,.138,.014,kirmizi,-x/2,-.069),kutu(
+1.88,.012,.019,pirinc,-x/2,.035)),seritler.push({taraf,parca}),grup.add(parca)}const pul=new THREE.InstancedMesh(new THREE.PlaneGeometry(.064,.04),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),
+96);pul.frustumCulled=!1;for(let i=0;i<pul.count;i++)pul.setColorAt(i,new THREE.Color(["#F1BA52","#FFFBCC","#E84965","#37DDD4"][i%4]));grup.add(pul);const k=new THREE.Object3D;function oyna(sn,az){const t=sn-
+5,pay=Math.min(1,Math.max(0,t/.85));grup.visible=!0,figur.position.set(0,0,2.25),figur.rotation.y=0;const selam=t>0&&t<2.6;fp.pozla(selam?"selamla":"bekle",selam?t/2.6:0,sn,az,!selam),ekip.guncelle(az?
+0:sn);for(const{taraf,parca}of seritler)parca.rotation.z=taraf*1.37*pay*pay,parca.scale.x=1-.53*pay;if(pul.visible=t>=0&&t<3&&!az,pul.visible){for(let i=0;i<pul.count;i++){const a=i*2.4,v=2.2+i%17*.21;
+k.position.set((i%2?1:-1)*(1.8-(1+Math.sin(a))*t),1+v*t-2.4*t*t,2.2+Math.cos(a)*t),k.rotation.set(a+t*8,t*3,a-t*4),k.updateMatrix(),pul.setMatrixAt(i,k.matrix)}pul.instanceMatrix.needsUpdate=!0}}return{
+grup,oyna}}function kare(sn,az){if(!acilis||sn==null)return;acilis.oyna(sn,az);const bak=(x,y,z,en,dx,dy)=>{const mesafe=en/(2*Math.tan(kamera.fov*Math.PI/360)*Math.min(2.1,kamera.aspect));kamera.position.
+set(x+dx,y+dy,z+mesafe),kamera.lookAt(x,y,z)},p=cerceve.position;if(sn<1.65)bak(p.x,p.y,p.z,3.75-.24*sn,.5-sn*.33,.08);else if(sn<3.2)bak(3.5,.71,2.73,2.5,-.9+(sn-1.65)*.45,.34);else{const u=Math.max(
+0,(sn-7)/3),ileri=Math.min(1,(sn-3.2)/1.8);bak(0,.97,2.38-2.38*u,5.55-ileri+5.65*u,.62-.62*ileri+2*u,.61+4.8*u)}}return{yaz,kare}}Parcalar.tamam("uc_64a_patron3b","2026-12-28-92fd4ee1-7f39cbe0");

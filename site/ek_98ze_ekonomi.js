@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (ek_98ze_ekonomi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (ek_98ze_ekonomi.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/ekonomi",{async ac(kap){let pano=null,kamu=null,stok=null,lojistik=null,kapandi=!1,denetim=null,rapor=null,para=null,paraSehir=null;try{paraSehir=sessionStorage.getItem("civora.ekon\
 omi.sehir")||null,sessionStorage.removeItem("civora.ekonomi.sehir")}catch{}let ulkeSec=null;try{ulkeSec=sessionStorage.getItem("civora.ekonomi.ulke")||null}catch{}const sahne=EkonomiSahnesi.ac();sahne.
 dinle("sec",ad=>{if(ad==="pano"){$("#ekonomi-akis",kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"});return}const rota={pazar:"sehir/pazar",hazine:"ulke/ozet",belediye:"sehir\
@@ -120,6 +120,7 @@ netim yok")}</h2></div>
         <p class="kucuk" style="margin:0 0 10px">${\u00E7("Ba\u015Fkan ya da Maliye Bakan\u0131 bir \u015Fehre ya da bir \xFCr\xFCne {saat} saat m\xFCfetti\u015F g\xF6revlendirir; bedeli {kr} kredi, hazineden. Denetimdeki \u015Fehirde ya\
  da \xFCr\xFCnde ka\xE7ak y\xFCk\xFCn yakalanma ihtimali {s}, kara borsa al\u0131m\u0131n\u0131nki {k} artar. Denetim herkese a\xE7\u0131kt\u0131r.",{saat:Number(r.hours??24),kr:kr(r.cost_cr??0),s:ppmYuzde(
 r.smuggling_ppm??0),k:ppmYuzde(r.black_market_ppm??0)})}</p>
+        ${d.can_open&&d.personal_total_cr!=null?`<p class="kucuk">${\u00E7("C\xFCzdan ve birikim toplam\u0131")} \xB7 ${\u00E7("{kr} kredi",{kr:kr(d.personal_total_cr)})}</p>`:""}
         ${a?`<div class="liste-satir denetim-satir" data-denetim-id="${esc(a.audit_id)}"><span class="liste-ikon altin">${ikon("binoculars")}</span>
           <div><span class="tur">${esc(\u00E7("Biti\u015F {zaman}",{zaman:saatYaz(a.ends_at)}))}</span><b>${esc(denetimHedef(a))}</b>
             <div class="alt">${a.name?esc(\u00E7("G\xF6revlendiren: {ad} ({rol})",{ad:a.name,rol:rolAd(a.role)}))+" \xB7 ":""}${esc(denetimSonuc(a))}</div></div></div>`:""}
@@ -207,4 +208,4 @@ para hazineye).",{kr:kr(top)}):\u00E7("Miktar\u0131 denetle.")};p.form.addEventL
 dinle("ulke-olay",({olay})=>{/^(procurement\.|tax\.audit|treasury\.report|cabinet\.(appointed|ended))/.test(olay)&&tazele()}),b2=Sunucu.Canli.dinle("public:procurement",(olay,yuk)=>{yuk?.data?.country_id===
 biz()&&tazele()}),b3=Durum.dinle("olay",({olay})=>{/^(shipment\.|market\.)/.test(olay)&&tazele()}),zaman=setInterval(async()=>{if(document.visibilityState!=="visible")return;const ulke=biz(),yeni=await Sunucu.
 cagir("economy_board",ulke?{p_country:ulke}:{}).catch(()=>null);yeni&&!kapandi&&(pano=yeni,sahne.yaz(pano))},6e4);return()=>{kapandi=!0,b1(),b2(),b3(),clearInterval(zaman),sahne.kapat(),TamSahne.birak(
-kap)}}}),Parcalar.tamam("ek_98ze_ekonomi","2026-12-28-2dcd656c-8cc337a3");
+kap)}}}),Parcalar.tamam("ek_98ze_ekonomi","2026-12-28-92fd4ee1-7f39cbe0");

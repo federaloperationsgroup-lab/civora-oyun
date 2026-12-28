@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_49e_karakter_kume3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (uc_49e_karakter_kume3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KUME_EN=66,KUME_KARE=32,KUME_YAKIN=6,KUME_GECIS=.28,KUME_KLIP=new Map;let kumeKumanda=null;const kumeOturAyak=(A,one=0)=>{const yer=KARAKTER_VERI.iskelet.ayakSol[1]-A,fazla=A-.11,e=Math.min(.34,
 Math.max(0,fazla/.35)),z=fazla<0?.36-fazla*1.5:.36*Math.sqrt(1-e*e),y=Math.max(yer,fazla<0?yer:.062-.35*e);return{ayak:[[-.135,y,z+one],[.14,y,z+.02+one*.4]],ayakDon:Math.min(.3,(y-yer)*2.5)}},KUME_DURUS={
 bekle:{sure:5.2,poz:p=>({nefes:Math.sin(p*2)*.012,egim:.012,yat:Math.sin(p)*.018,bas:[.03*Math.sin(p*2),.2*Math.sin(p),0],kolS:[.03*Math.sin(p)-.02,-.13],kolD:[-.03*Math.sin(p)-.02,.13],bacS:[0,-.035],
@@ -84,9 +84,14 @@ i),k.getY(i),k.getZ(i)),renk.push(C.r,C.g,C.b);g2.dispose(),n.dispose()},ahsap="
 .24),0,-.012,-.23,ahsap,.12),ekle(new THREE.BoxGeometry(.044,.055,.24),0,.01,.28,ahsap),ekle(new THREE.CylinderGeometry(.012,.012,.34,7),0,.028,.5,celik,Math.PI/2),ekle(new THREE.BoxGeometry(.03,.12,.05),
 0,-.07,.12,celik,-.18),ekle(new THREE.BoxGeometry(.012,.035,.012),0,.055,.63,celik),ekle(new THREE.BoxGeometry(.03,.09,.04),0,-.06,-.03,celik,.3);const g=new THREE.BufferGeometry;return g.setAttribute(
 "position",new THREE.Float32BufferAttribute(konum,3)),g.setAttribute("normal",new THREE.Float32BufferAttribute(normal,3)),g.setAttribute("color",new THREE.Float32BufferAttribute(renk,3)),g}function karakterGolgeMalzemesi(THREE,uKisiler,ad){
-const m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide}),O=KARAKTER_VERI.olcek.toFixed(4);return m.defines={K_KUME:"",...ad==="beden"?{}:{K_BASA:KARAKTER_VERI.kemikler.
-indexOf("bas")},...ad==="sac"?{K_SAC:""}:{}},m.onBeforeCompile=g=>{g.uniforms.uKisiler=uKisiler,g.vertexShader=g.vertexShader.replace("#include <common>",`#include <common>
-`+KARAKTER_GLSL.kume).replace("#include <skinning_vertex>",`kIs = kumeKemik(); transformed = (kIs * vec4(transformed * ${O}, 1.0)).xyz;
+const m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide}),O=KARAKTER_VERI.olcek.toFixed(4),ortak=ad!=="beden"&&typeof bilgisayar=="function"&&!bilgisayar();return m.
+defines={K_KUME:"",...ad==="beden"?{}:{K_BASA:KARAKTER_VERI.kemikler.indexOf("bas")},...ad==="sac"&&!ortak?{K_SAC:""}:{}},m.onBeforeCompile=g=>{g.uniforms.uKisiler=uKisiler,ortak&&(g.uniforms.uSac={value:ad===
+"sac"}),g.vertexShader=g.vertexShader.replace("#include <common>",`#include <common>
+`+KARAKTER_GLSL.kume+(ortak?`
+uniform bool uSac;
+`:"")).replace("#include <skinning_vertex>",`kIs = kumeKemik(); transformed = (kIs * vec4(transformed * ${O}, 1.0)).xyz;
 #ifdef K_SAC
   if (kK(62).x < 90.0) transformed = vec3(0.0);
-#endif`)},m.customProgramCacheKey=()=>"karakter-golge-"+ad,m}Parcalar.tamam("uc_49e_karakter_kume3b","2026-12-28-2dcd656c-8cc337a3");
+#endif
+${ortak?"  if (uSac && kK(62).x < 90.0) transformed = vec3(0.0);":""}`)},m.customProgramCacheKey=()=>"karakter-golge-"+(ortak?"ortak":ad),m}Parcalar.tamam("uc_49e_karakter_kume3b","2026-12-28-92fd4ee1\
+-7f39cbe0");

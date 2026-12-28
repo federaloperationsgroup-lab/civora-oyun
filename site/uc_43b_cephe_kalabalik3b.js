@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_43b_cephe_kalabalik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (uc_43b_cephe_kalabalik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const cepheSekiller=new WeakMap;function cepheSekli(THREE,g){if(cepheSekiller.has(g))return cepheSekiller.get(g);const p=g.parameters,en=g instanceof THREE.SphereGeometry?p.widthSegments:g instanceof THREE.
 TorusGeometry?p.tubularSegments:g instanceof THREE.CapsuleGeometry?g.attributes.position.count/(p.radialSegments+1)-1:0;if(!g.index||en<10||!Number.isInteger(en))return g;const boy=g.attributes.position.
 count/(en+1)-1;if(!Number.isInteger(boy)||boy<6)return g;const adim=(x,n)=>x===n?x:x-x%2,yeni=new Map,dizin=[];function esle(j){const i=adim(Math.floor(j/(en+1)),boy)*(en+1)+adim(j%(en+1),en);return yeni.
@@ -88,9 +88,10 @@ bekle")&&yakin.get(a.id).poz(ad,t,azalt),a.poz=ad}return yeni?.grup.visible&&yen
 {kesim,bas:null}:null}const bas=a.kademe==="yakin"?ekran(v.set(a.px,a.olcek*.97,a.pz)):null;return{kesim:a.kesim,bas:bas?.arkada||bas?.disarida?null:bas}}function etiketler(kap,ekran,sinir,engeller){if(!kap)
 return;const dolu=[...engeller];for(const[id]of yakin){const a=kim.get(id);if(!a.arkadas&&!a.ilk5)continue;let el=adlar.get(id);el||(el=document.createElement("div"),el.style.cssText="position:absolut\
 e;left:0;top:0;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#17222dec;color:white;font:bold 11px/15px system-ui;padding:0 4px;border-radius:5px;pointer-events:no\
-ne",el.textContent=a.name,adlar.set(id,el)),el.parentElement!==kap&&kap.appendChild(el);const p=ekran(v.set(a.px,a.olcek*.87,a.pz)),gen=Math.min(98,12+a.name.length*8);let y=p.y-9;for(;y>sinir.ust&&dolu.
+ne",a.volunteer&&typeof GonulluCephe=="object"&&GonulluCephe.etiket(a)?(el.dataset.gonulluEtiket="",el.style.maxWidth="184px",el.innerHTML=GonulluCephe.ad(a)):el.textContent=a.name,adlar.set(id,el)),el.
+parentElement!==kap&&kap.appendChild(el);const p=ekran(v.set(a.px,a.olcek*.87,a.pz)),gen=a.volunteer&&el.dataset.gonulluEtiket!=null?194:Math.min(98,12+a.name.length*8);let y=p.y-9;for(;y>sinir.ust&&dolu.
 some(b=>Math.abs(b.x-p.x)<(gen+b.gen)/2&&Math.abs(b.y-y)<9+(b.boy??16)/2);)y-=17;el.hidden=p.disarida||p.arkada||y<=sinir.ust||y>sinir.alt||p.y-y>49,el.hidden||(dolu.push({x:p.x,y,gen}),el.style.transform=
 `translate(${p.x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`)}}function birak(){if(!birakildi){birakildi=!0;for(const id of yakin.keys())sil(id);for(const[ad,ag]of Object.entries(aglar))ag.
 geometry.dispose(),ag.material.dispose(),ag.dispose(),delete aglar[ad];yeni?.birak(),yeni=null,yakinlar=[],halka.geometry.dispose(),halka.material.dispose(),mat.dispose(),kok.removeFromParent(),kok.clear(),
 veri=ben=null,kim.clear(),bekleyen.clear(),sinirDisi.clear(),yerler=[],plan=[]}}function olc(){return{toplam:veri?.kisiler.size??0,cizilen:yerler.length,benYakin:!!ben&&yakin.has(ben.id),ates,kalite,yakin:yakin.
-size,orta:aglar.orta?.count??0,uzak:aglar.uzak?.count??0}}return{yaz,guncelle,etiketler,sozYeri,kendi,olc,birak}}Parcalar.tamam("uc_43b_cephe_kalabalik3b","2026-12-28-2dcd656c-8cc337a3");
+size,orta:aglar.orta?.count??0,uzak:aglar.uzak?.count??0}}return{yaz,guncelle,etiketler,sozYeri,kendi,olc,birak}}Parcalar.tamam("uc_43b_cephe_kalabalik3b","2026-12-28-92fd4ee1-7f39cbe0");

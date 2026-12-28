@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (ek_98zs_oyunlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (ek_98zs_oyunlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/oyunlar",{async ac(kap){let r=null,hata=null,sistem=null,kapandi=!1,kart=null,kartOyun=null;const sec={oyun:"tavla",kapsam:"dunya",sezonOyun:"tavla",sezonKapsam:"ulke"};try{const s=JSON.
 parse(localStorage.getItem("civora.oyunlar")??"null");s?.oyun&&OYUN_AD[s.oyun]&&(sec.oyun=s.oyun),s?.kapsam==="ulke"&&(sec.kapsam="ulke"),s?.sezonOyun&&OYUN_AD[s.sezonOyun]&&(sec.sezonOyun=s.sezonOyun),
 s?.sezonKapsam==="sehir"&&(sec.sezonKapsam="sehir")}catch{}const siralamalar=new Map,sezonlar=new Map,sehrim=()=>Durum.v.ozet?.character?.residence??null,ulkem=()=>Durum.v.ozet?.character?.citizenship??
@@ -7,19 +7,20 @@ const a=sec.oyun+"|"+sec.kapsam;if(!taze&&siralamalar.has(a))return siralamalar.
 if(kapandi)return;if(hata&&!r){kartBirak(),kap.innerHTML=`<div class="sayfa"><div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(hataMetni(hata))}</span></div>
           <button class="dugme ikincil" style="margin-top:14px" id="oyunlar-yeniden">${\u00E7("Yeniden dene")}</button></div>`,$("#oyunlar-yeniden",kap).onclick=()=>tazele();return}const aktif=r.active??
 null,kartKalsin=kart&&kartOyun&&(aktif?.game_id===kartOyun||!aktif&&["finished","cancelled"].includes(kart.oyun?.status)),kartYeri=kartKalsin?$("#oyunlar-masa",kap):null;kartYeri&&kartYeri.remove(),kartKalsin||
-kartBirak();const davetler=r.invites??[],son=r.recent??[],puanlar=r.ratings??[];kap.innerHTML=`<div class="sayfa">
+kartBirak();const kartta=!aktif&&!kartKalsin&&!bilgisayar(),kahve=sistem?`<button class="dugme altin" id="oyunlar-kahvehane">${ikon("door-open")}${esc(\u00E7("{ad}'ne git",{ad:mekanAdi(sistem)}))}</bu\
+tton>`:"",davetler=r.invites??[],son=r.recent??[],puanlar=r.ratings??[];kap.innerHTML=`<div class="sayfa">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("\u015Eehrim")}</p><h1 class="b1">${\u00E7("Oyunlar")}</h1>
           <p class="aciklama">${\u00E7("Kahvehanede tavla, satran\xE7 ve okey: masaya oturup oyun a\xE7ars\u0131n ya da bekleyen masaya kat\u0131l\u0131rs\u0131n; bo\u015F yerlere m\xFCdavim oturur. Oyunlar yaln\u0131z puan i\xE7indir (para, \
 e\u015Fya ya da bahis yok); puanl\u0131 oyunlar s\u0131ralamaya ve madalyalara say\u0131l\u0131r.")}</p></div>
-          ${sistem?`<button class="dugme altin" id="oyunlar-kahvehane">${ikon("door-open")}${esc(\u00E7("{ad}'ne git",{ad:mekanAdi(sistem)}))}</button>`:""}</div>
+          ${kartta?"":kahve}</div>
         <div class="izgara oyunlar-izgara">
           <div class="oyunlar-sol">
             <div id="oyunlar-masa-yer">${aktif||kartKalsin?"":`<section class="kart" id="oyunlar-bos"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Masan")}</p>
               <h2 class="b2">${\u00E7("\u015Eu an bir oyunda de\u011Filsin")}</h2></div><span class="ik-kutu">${ikon("dices")}</span></div>
-              <p class="aciklama">${\u00E7("Kahvehaneye gir, bir tavla masas\u0131na (tavla ya da satran\xE7) ya da kahvehane masas\u0131na (okey) otur ve oyunu a\xE7. Bekleyen bir masa varsa oturup kat\u0131l\u0131rs\u0131n.")}\
-</p>
-              ${sistem?`<div class="oneri-dugmeler"><button class="dugme altin kucuk-d" data-oyunlar-git="${esc(sistem.venue_id)}">${ikon("door-open")}${\u00E7("Kahvehaneye git")}</button></div>`:`<p \
-class="kucuk">${\u00E7("Yoldayken kahvehaneye girilmez; vard\u0131\u011F\u0131n \u015Fehrin kahvehanesine gidebilirsin.")}</p>`}</section>`}</div>
+              <p class="aciklama" data-az="i">${\u00E7("Kahvehaneye gir, bir tavla masas\u0131na (tavla ya da satran\xE7) ya da kahvehane masas\u0131na (okey) otur ve oyunu a\xE7. Bekleyen bir masa varsa oturup kat\u0131l\
+\u0131rs\u0131n.")}</p>
+              ${kartta&&sistem?kahve:sistem?`<div class="oneri-dugmeler"><button class="dugme altin kucuk-d" data-oyunlar-git="${esc(sistem.venue_id)}">${ikon("door-open")}${\u00E7("Kahvehaneye git")}\
+</button></div>`:`<p class="kucuk">${\u00E7("Yoldayken kahvehaneye girilmez; vard\u0131\u011F\u0131n \u015Fehrin kahvehanesine gidebilirsin.")}</p>`}</section>`}</div>
             ${davetler.length?`<section class="kart" id="oyunlar-davetler"><div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Davetler")}</p><h2 class="b2">${\u00E7("Seni masaya \xE7a\u011F\u0131ranlar")}\
 </h2></div>
               <span class="ik-kutu">${ikon("user-round-plus")}</span></div>
@@ -114,4 +115,4 @@ m]",kap)){const a=b.dataset.oyunlarKapsam===sec.kapsam;b.classList.toggle("ikinc
 "Y\xFCkleniyor\u2026")}</p>`),siralamaCiz()}const tazele=tazeleyici(async()=>{await yukle(),siralamalar.clear(),sezonlar.clear(),ciz()});if(await yukle(),!kap.isConnected)return()=>{};ciz();const durumlar=new Map,
 b1=Durum.dinle("olay",({olay,yuk})=>{if(olay==="board.invited"||olay==="board.ended"){tazele();return}if(olay==="board.update"){const d=yuk?.data??{},once=durumlar.get(d.game_id)??(r?.active?.game_id===
 d.game_id?r.active.status:void 0);durumlar.set(d.game_id,d.status),d.game_id!==kartOyun&&once!==d.status&&tazele()}}),saat=setInterval(()=>{!document.hidden&&(!kart||["finished","cancelled"].includes(
-kart.oyun?.status))&&tazele()},3e4);return()=>{kapandi=!0,b1(),clearInterval(saat),kartBirak()}}}),Parcalar.tamam("ek_98zs_oyunlar","2026-12-28-2dcd656c-8cc337a3");
+kart.oyun?.status))&&tazele()},3e4);return()=>{kapandi=!0,b1(),clearInterval(saat),kartBirak()}}}),Parcalar.tamam("ek_98zs_oyunlar","2026-12-28-92fd4ee1-7f39cbe0");

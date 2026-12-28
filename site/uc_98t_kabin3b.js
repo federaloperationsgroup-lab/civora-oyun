@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_98t_kabin3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (uc_98t_kabin3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KABIN_ZARF=[90,40];function kabinZarfYeri(i){const r=rastgele(9100+i);return{x:(r()-.5)*.4,z:(r()-.5)*.24,y:.012+i*.0042+r()*.002,don:(r()-.5)*1.4,egik:(r()-.5)*.18}}function kabin3bKur(THREE,cizici){
 if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,40);let w=1,h=1,kirli=!0,kapEl=null,d={secim:"",pusula:[],renk:"#C65A3B",oy:0,secmen:null},
 asama="pusula",tAt=0,yiginSayi=0;const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.78,...ek}),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(
@@ -41,21 +41,20 @@ x.fillText(\u00E7("OY KAB\u0130N\u0130").toLocaleUpperCase(DIL.yerel),t.width/2,
 textAlign="center",x.textBaseline="middle",x.fillText(\u00E7("SANDIK").toLocaleUpperCase(DIL.yerel),t.width/2,38),x.font="600 17px Figtree, system-ui, sans-serif",x.fillStyle="#55605F",x.fillText(String(
 d.secim??"").slice(0,24),t.width/2,72),etiket.doku.needsUpdate=!0}{const{x,t}=tahta;x.fillStyle="#2F4A3C",x.fillRect(0,0,t.width,t.height),x.fillStyle="rgba(240,240,230,0.85)",x.font="600 34px Figtree\
 , system-ui, sans-serif",x.textAlign="center",x.textBaseline="middle",x.fillText(String(d.secim??"").slice(0,30),t.width/2,92,t.width-40),x.font="500 24px Figtree, system-ui, sans-serif",x.fillText(\u00E7(
-"Oy gizlidir"),t.width/2,160),tahta.doku.needsUpdate=!0}{const{x,t}=bayrak;x.fillStyle=d.renk,x.fillRect(0,0,t.width,t.height),x.fillStyle="rgba(255,255,255,0.92)",x.fillRect(0,32,t.width,16),bayrak.doku.
-needsUpdate=!0}baslikMat.color.set(d.renk)}function yerlestir(){zarf.parent!==kabin&&(zarf.parent?.remove(zarf),kabin.add(zarf)),kagit.visible=!0,kagit.scale.set(1,1,1),kagit.position.set(-.12,rafUst+
-.003,-.12),pusulaMat.opacity=1,zarf.visible=!0,zarf.position.copy(zarfRaf),zarf.rotation.set(0,.25,0),parilti.material.opacity=0}const YON=new THREE.Vector3(.12,.42,1).normalize();function kameraKur(){
-kamera.aspect=w/h;const dar=w/h<1.25,V=dizi=>dizi.map(p=>new THREE.Vector3(...p));kameraSigdir(THREE,kamera,V([[-1.62,.55,.1],[1.72,.55,.1],[-1.62,2.02,-.9],[1.72,1.4,-.9],[0,.72,.25]]),YON,{x:dar?.93:
-.9,ust:.92,alt:-.94}),kirli=!0}const kolay=x=>{const k=Math.min(1,Math.max(0,x));return k*k*(3-2*k)},bez=(a,b,c,t,out)=>out.set((1-t)*(1-t)*a.x+2*(1-t)*t*b.x+t*t*c.x,(1-t)*(1-t)*a.y+2*(1-t)*t*b.y+t*t*
-c.y,(1-t)*(1-t)*a.z+2*(1-t)*t*b.z+t*t*c.z),yariK=new THREE.Vector3,tepe=new THREE.Vector3,basla=new THREE.Vector3,hedef=new THREE.Vector3,dunyaZarf=new THREE.Vector3,api={etiket:\u00E7("Oy kabini (3B)\
-: pusula, zarf ve sand\u0131k"),sahne,kamera,get kareMs(){return hareketAzalt?1e3:asama==="atiliyor"?telefon()?40:0:500},get asama(){return asama},kapBagla(el){kapEl=el??null,kapEl&&(kapEl.dataset.asama=
-asama),kirli=!0},durumYaz(y){d={...d,...y},yazilarBoya(),asama==="pusula"&&(yerlestir(),yiginKur(Number(d.oy??0))),kirli=!0},sifirla(y){asama="pusula",d={...d,...y},yazilarBoya(),yerlestir(),yiginKur(
-Number(d.oy??0)),kapEl&&(kapEl.dataset.asama=asama),kirli=!0},at(oy){if(d.oy=Number(oy??d.oy+1),hareketAzalt){kagit.visible=!1,zarf.visible=!1,yiginKur(d.oy),asama="atildi",kapEl&&(kapEl.dataset.asama=
-asama),kirli=!0;return}kabin.updateMatrixWorld(),basla.copy(zarfRaf).applyMatrix4(kabin.matrixWorld),yariK.set(masa.position.x,kapakUst+.2,masa.position.z),tepe.set((basla.x+yariK.x)/2,Math.max(basla.
-y,yariK.y)+.5,.15),hedef.copy(yiginUstu()),kabin.remove(zarf),sahne.add(zarf),zarf.position.copy(basla),asama="atiliyor",tAt=performance.now(),kapEl&&(kapEl.dataset.asama=asama),kirli=!0},kalite(k,golgeAcik=k!==
-"dusuk"){isik.castShadow=golgeAcik,kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){if(hareketAzalt||(perde.rotation.y=Math.sin(t*.9)*.025,bayrakM.rotation.
-y=Math.sin(t*1.6)*.08),asama!=="atiliyor"){hareketAzalt||(kirli=!0);return}const u=(performance.now()-tAt)/1e3,k1=kolay(u/.45);if(kagit.scale.set(1,1-.85*k1,1),kagit.position.x=-.12+(zarfRaf.x- -.12)*
-k1,pusulaMat.opacity=1-k1,kagit.visible=k1<1,u<.45)zarf.position.copy(basla);else if(u<1.55){const k2=kolay((u-.45)/1.1);bez(basla,tepe,yariK,k2,dunyaZarf),zarf.position.copy(dunyaZarf),zarf.rotation.
-set(k2*Math.PI/2,.25*(1-k2),0)}else if(u<2){const k3=kolay((u-1.55)/.45);zarf.position.set(yariK.x+(hedef.x-yariK.x)*k3,yariK.y+(hedef.y-yariK.y)*k3,yariK.z+(hedef.z-yariK.z)*k3),zarf.rotation.set(Math.
-PI/2*(1-Math.max(0,(k3-.6)/.4)),0,0)}else zarf.visible=!1,yiginKur(d.oy);parilti.material.opacity=u>1.9?Math.max(0,.9-(u-1.9)*3):0,parilti.scale.setScalar(1+Math.max(0,u-1.9)*.8),u>=KABIN_SURE&&(parilti.
-material.opacity=0,asama="atildi",kapEl&&(kapEl.dataset.asama=asama)),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}};return yazilarBoya(),yerlestir(),api}Parcalar.tamam("uc_98t_kabin3b","2026\
--12-28-2dcd656c-8cc337a3");
+"Oy gizlidir"),t.width/2,160),tahta.doku.needsUpdate=!0}susBayragi(bayrak.x,128,80,d.renk,()=>{bayrak.doku.needsUpdate=!0,kirli=!0}),bayrak.doku.needsUpdate=!0,baslikMat.color.set(d.renk)}function yerlestir(){
+zarf.parent!==kabin&&(zarf.parent?.remove(zarf),kabin.add(zarf)),kagit.visible=!0,kagit.scale.set(1,1,1),kagit.position.set(-.12,rafUst+.003,-.12),pusulaMat.opacity=1,zarf.visible=!0,zarf.position.copy(
+zarfRaf),zarf.rotation.set(0,.25,0),parilti.material.opacity=0}const YON=new THREE.Vector3(.12,.42,1).normalize();function kameraKur(){kamera.aspect=w/h;const dar=w/h<1.25,V=dizi=>dizi.map(p=>new THREE.
+Vector3(...p));kameraSigdir(THREE,kamera,V([[-1.62,.55,.1],[1.72,.55,.1],[-1.62,2.02,-.9],[1.72,1.4,-.9],[0,.72,.25]]),YON,{x:dar?.93:.9,ust:.92,alt:-.94}),kirli=!0}const kolay=x=>{const k=Math.min(1,
+Math.max(0,x));return k*k*(3-2*k)},bez=(a,b,c,t,out)=>out.set((1-t)*(1-t)*a.x+2*(1-t)*t*b.x+t*t*c.x,(1-t)*(1-t)*a.y+2*(1-t)*t*b.y+t*t*c.y,(1-t)*(1-t)*a.z+2*(1-t)*t*b.z+t*t*c.z),yariK=new THREE.Vector3,
+tepe=new THREE.Vector3,basla=new THREE.Vector3,hedef=new THREE.Vector3,dunyaZarf=new THREE.Vector3,api={etiket:\u00E7("Oy kabini (3B): pusula, zarf ve sand\u0131k"),sahne,kamera,get kareMs(){return hareketAzalt?
+1e3:asama==="atiliyor"?telefon()?40:0:500},get asama(){return asama},kapBagla(el){kapEl=el??null,kapEl&&(kapEl.dataset.asama=asama),kirli=!0},durumYaz(y){d={...d,...y},yazilarBoya(),asama==="pusula"&&
+(yerlestir(),yiginKur(Number(d.oy??0))),kirli=!0},sifirla(y){asama="pusula",d={...d,...y},yazilarBoya(),yerlestir(),yiginKur(Number(d.oy??0)),kapEl&&(kapEl.dataset.asama=asama),kirli=!0},at(oy){if(d.oy=
+Number(oy??d.oy+1),hareketAzalt){kagit.visible=!1,zarf.visible=!1,yiginKur(d.oy),asama="atildi",kapEl&&(kapEl.dataset.asama=asama),kirli=!0;return}kabin.updateMatrixWorld(),basla.copy(zarfRaf).applyMatrix4(
+kabin.matrixWorld),yariK.set(masa.position.x,kapakUst+.2,masa.position.z),tepe.set((basla.x+yariK.x)/2,Math.max(basla.y,yariK.y)+.5,.15),hedef.copy(yiginUstu()),kabin.remove(zarf),sahne.add(zarf),zarf.
+position.copy(basla),asama="atiliyor",tAt=performance.now(),kapEl&&(kapEl.dataset.asama=asama),kirli=!0},kalite(k,golgeAcik=k!=="dusuk"){isik.castShadow=golgeAcik,kirli=!0},boyut(gen,yuk){w=gen,h=yuk,
+kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){if(hareketAzalt||(perde.rotation.y=Math.sin(t*.9)*.025,bayrakM.rotation.y=Math.sin(t*1.6)*.08),asama!=="atiliyor"){hareketAzalt||(kirli=
+!0);return}const u=(performance.now()-tAt)/1e3,k1=kolay(u/.45);if(kagit.scale.set(1,1-.85*k1,1),kagit.position.x=-.12+(zarfRaf.x- -.12)*k1,pusulaMat.opacity=1-k1,kagit.visible=k1<1,u<.45)zarf.position.
+copy(basla);else if(u<1.55){const k2=kolay((u-.45)/1.1);bez(basla,tepe,yariK,k2,dunyaZarf),zarf.position.copy(dunyaZarf),zarf.rotation.set(k2*Math.PI/2,.25*(1-k2),0)}else if(u<2){const k3=kolay((u-1.55)/
+.45);zarf.position.set(yariK.x+(hedef.x-yariK.x)*k3,yariK.y+(hedef.y-yariK.y)*k3,yariK.z+(hedef.z-yariK.z)*k3),zarf.rotation.set(Math.PI/2*(1-Math.max(0,(k3-.6)/.4)),0,0)}else zarf.visible=!1,yiginKur(
+d.oy);parilti.material.opacity=u>1.9?Math.max(0,.9-(u-1.9)*3):0,parilti.scale.setScalar(1+Math.max(0,u-1.9)*.8),u>=KABIN_SURE&&(parilti.material.opacity=0,asama="atildi",kapEl&&(kapEl.dataset.asama=asama)),
+kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}};return yazilarBoya(),yerlestir(),api}Parcalar.tamam("uc_98t_kabin3b","2026-12-28-92fd4ee1-7f39cbe0");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (ek_26_pazar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-92fd4ee1-7f39cbe0 (ek_26_pazar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/pazar",{async ac(kap){let secili="erzak@1",yalnizBurada=!1;try{secili=sessionStorage.getItem("civora.pazar")||"erzak@1",yalnizBurada=sessionStorage.getItem("civora.pazar.burada")===
 "1"}catch{}PAZAR_URUNLER.includes(secili)||(secili="erzak@1");let kaynak="",satisHatasi=null,satisTaslak=null;const taslakOku=f=>({varlik:f.elements.namedItem("varlik")?.value??"",miktar:f.elements.namedItem(
 "miktar")?.value??"1",fiyat:f.elements.namedItem("fiyat")?.value??""});try{kaynak=sessionStorage.getItem("civora.pazar.kaynak")||"",sessionStorage.removeItem("civora.pazar.kaynak")}catch{}let ozetler=[],
@@ -99,15 +99,15 @@ pan></span></button>`}).join("")}const yerModu=()=>document.body.classList.conta
 "resize",boyutDinle);const ODAK={pazar:["#carsi-urunler",".pazar-urun[aria-selected='true']"],ilanlar:["#pazar-ilanlar","[data-al]"],butik:["#carsi-butik","#carsi-butik-git"],magaza:["#carsi-magaza","\
 #carsi-magaza-git"],depo:["#carsi-depo","#carsi-depo-git"]};function yerOdakla(ne){const[panel,odak]=ODAK[ne]??ODAK.pazar,hedef=$(panel,kap);if(!hedef)return;hedef.scrollIntoView({behavior:hareketAzalt?
 "auto":"smooth",block:ne==="ilanlar"?"start":"center"}),hedef.classList.remove("vurgu-yan"),hedef.offsetWidth,hedef.classList.add("vurgu-yan"),$(odak,hedef)?.focus({preventScroll:!0});const kisa=ne===
-"ilanlar"?"pazar":ne;for(const b of $$("[data-carsi-yer]",kap))b.setAttribute("aria-pressed",String(b.dataset.carsiYer===kisa))}function ilanlarimOp(soluk){const satir=o=>`<div class="op-liste-satir">\
-<img class="op-esya kucuk" src="${varlikResim(o.asset)}" alt="">
+"ilanlar"?"pazar":ne;for(const b of $$("[data-carsi-yer]",kap))b.setAttribute("aria-pressed",String(b.dataset.carsiYer===kisa))}function ilanlarimOp(soluk){const tezgah=o=>o.company_id?" \xB7 "+esc(o.
+company_name)+(o.automatic?" \xB7 "+\u00E7("\xDCrettik\xE7e sat"):""):"",satir=o=>`<div class="op-liste-satir"><img class="op-esya kucuk" src="${varlikResim(o.asset)}" alt="">
           <div><b>${esc(varlikAdi(o.asset))} \xB7 ${\u00E7("{kr} kr",{kr:kr(o.unit_price)})}</b><small>${\u00E7("{kalan} / {toplam} kald\u0131 \xB7 {yer}",{kalan:Number(o.qty_remaining),toplam:Number(
-o.qty_total),yer:esc(bolgeAdi(o.region_id))})}${o.warehouse_id?" \xB7 "+\u00E7("depodan"):""}</small></div>
-          <button class="dugme ikincil kucuk-d" type="button" data-iptal="${o.order_id}" data-depodan="${o.warehouse_id?1:0}">${\u00E7("Geri \xE7ek")}</button></div>`,bitti=o=>`<div class="op-liste-sa\
-tir bitti"><img class="op-esya kucuk" src="${varlikResim(o.asset)}" alt="">
+o.qty_total),yer:esc(bolgeAdi(o.region_id))})}${o.warehouse_id?" \xB7 "+\u00E7("depodan"):""}${tezgah(o)}</small></div>
+          <button class="dugme ikincil kucuk-d" type="button" data-iptal="${o.order_id}" data-depodan="${o.warehouse_id?1:0}" data-isletmeden="${o.company_id?1:0}">${o.automatic?\u00E7("Durdur"):\u00E7(
+"Geri \xE7ek")}</button></div>`,bitti=o=>`<div class="op-liste-satir bitti"><img class="op-esya kucuk" src="${varlikResim(o.asset)}" alt="">
           <div><b>${esc(varlikAdi(o.asset))} \xB7 ${\u00E7("{kr} kr",{kr:kr(o.unit_price)})}</b><small>${o.status==="filled"?\u00E7("sat\u0131ld\u0131"):o.status==="expired"?\u00E7("s\xFCresi doldu"):
-\u00E7("geri \xE7ekildi")} \xB7 ${\u00E7("{n} sat\u0131ld\u0131",{n:o.qty_total-o.qty_remaining})}</small></div></div>`,son=benim.recent.slice(0,5);return`<section class="op op-ilanlarim${soluk?" solu\
-k":""}" id="carsi-ilanlarim" style="--bolum:#6FA3C9">
+\u00E7("geri \xE7ekildi")} \xB7 ${\u00E7("{n} sat\u0131ld\u0131",{n:o.qty_total-o.qty_remaining})}${tezgah(o)}</small></div></div>`,son=benim.recent.slice(0,5);return`<section class="op op-ilanlarim${soluk?
+" soluk":""}" id="carsi-ilanlarim" style="--bolum:#6FA3C9">
           <div class="op-bas">${ikon("receipt-text")}<div class="op-bas-yazi"><p class="op-ust">${\u00E7("\u0130lanlar\u0131n")}</p><h2>${benim.open.length?\u00E7("{n} a\xE7\u0131k ilan",{n:benim.open.
 length}):\u00E7("A\xE7\u0131k ilan\u0131n yok")}</h2></div></div>
           ${benim.open.length||son.length?`<div class="op-liste">${benim.open.map(satir).join("")}${son.map(bitti).join("")}</div>`:`<p class="op-not">${ikon("store")}<span>${\u00E7("Sat\u0131\u015Fa koydu\u011Fun m\
@@ -278,22 +278,23 @@ key],a={ArrowUp:1,ArrowDown:-1}[e.key];y&&l[i+y]?(e.preventDefault(),silUrun(l[i
 async function islem(fn,args,mesaj,ik="store"){try{await Sunucu.yap(fn,args),mesaj&&tost(mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}function bagla(){for(const b of $$("[data-u\
 run]",kap))b.onclick=async()=>{secili=b.dataset.urun;try{sessionStorage.setItem("civora.pazar",secili)}catch{}for(const x of $$("[data-urun]",kap))x.setAttribute("aria-selected",String(x.dataset.urun===
 secili));carsiYaz(),await ilanTazele()};ilanlarBagla();for(const b of $$("[data-carsi-yer]",kap))b.onclick=()=>yerOdakla(b.dataset.carsiYer);for(const b of $$("[data-carsi-git]",kap))b.onclick=()=>Kabuk.
-git(b.dataset.carsiGit);for(const b of $$("[data-iptal]",kap))b.onclick=()=>islem("market_cancel_order",{p_order_id:b.dataset.iptal},b.dataset.depodan==="1"?\u00E7("\u0130lan geri \xE7ekildi; \xFCr\xFCnler depoya d\
-\xF6nd\xFC."):\u00E7("\u0130lan geri \xE7ekildi; \xFCr\xFCnler \xE7antana d\xF6nd\xFC."));for(const b of $$("[data-fis]",kap))b.onclick=()=>{const f2=fisler[Number(b.dataset.fis)];f2&&fisPenceresi(f2)};
-sozlesmeBagla();const f=$("#sat-form",kap);if(!f)return;const ks=$("select[name=kaynak]",f);ks&&(ks.onchange=()=>{kaynak=ks.value;const vs=$("select[name=varlik]",f);vs.innerHTML=urunSecenekleri(kaynak,
-secili)||`<option value="">${esc(\u00E7("Bu kaynakta sat\u0131lacak mal yok"))}</option>`,$("#sat-kaynak",f).textContent=kaynakNotu(kaynak),onHesap(f)}),f.addEventListener("input",e=>{e.isTrusted&&(satisHatasi=
-null,satisTaslak&&(satisTaslak=taslakOku(f))),onHesap(f)}),f.addEventListener("change",()=>onHesap(f)),onHesapIste(f),f.addEventListener("submit",async e=>{e.preventDefault();const v=new FormData(f),[
-urun,q]=String(v.get("varlik")??"").split("@"),miktar=adetAl(v.get("miktar")),fiyat=krediAlt(v.get("fiyat")),yer=$(".form-mesaj",f),dugme=$("button[type=submit]",f),elde=Number(kaynakStoklari(kaynak).
-find(b=>b.asset===`${urun}@${q}`)?.spendable??0),h=[...urun&&q?[]:[["varlik",\u00E7("Sat\u0131lacak \xFCr\xFCn\xFC se\xE7.")]],...miktar>0?urun&&miktar>elde?[["miktar",\u00E7("Elinde {n} tane var.",{n:sayi(
-elde)})]]:miktar>enCokMiktar()?[["miktar",\u00E7("Bir ilanda en \xE7ok {n} tane sat\u0131l\u0131r.",{n:sayi(enCokMiktar())})]]:[]:[["miktar",\u00E7("Miktar 1 ya da daha b\xFCy\xFCk bir tam say\u0131 olmal\u0131.")]],
-...fiyat>0?fiyat>enCokFiyat()?[["fiyat",\u00E7("Birim fiyat en \xE7ok {kr} kredi olabilir.",{kr:kr(enCokFiyat())})]]:[]:[["fiyat",\u00E7("Birim fiyat\u0131 yaz (\xF6r. 1,50).")]]];if(yer.innerHTML="",
-alanHatalari(f,h)){formSerbest(f);return}dugme&&(dugme.disabled=!0);try{await Sunucu.yap("market_create_order",{p_product:urun,p_quality:Number(q),p_qty:miktar,p_unit_price:fiyat,...kaynak?{p_warehouse:kaynak}:
-{}}),tost(\u00E7("\u0130lan\u0131n pazarda."),"store"),secili=`${urun}@${q}`,satisHatasi=null,satisTaslak=null,await tazele()}catch(err){const bayat=/^INSUFFICIENT_/.test(String(err?.kod??""));satisHatasi=
-{metin:hataMetni(err),bayat},bayat?(satisTaslak=taslakOku(f),await tazele()):yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(satisHatasi.metin)}</span></div>`}finally{dugme&&
-(dugme.disabled=!1),formSerbest(f)}})}const sozBul=id=>[...sozlesmeler.open??[],...sozlesmeler.recent??[]].find(k=>k.contract_id===id);function sozlesmeBagla(){$("#ozel-yeni",kap)?.addEventListener("c\
-lick",yeniSozlesme);for(const b of $$("[data-soz-kabul]",kap))b.onclick=()=>{const k=sozBul(b.dataset.sozKabul);pencere({ust:\u00E7("\xD6zel sipari\u015F"),baslik:\u00E7("Sipari\u015Fi kabul et"),govde:`\
-<p class="aciklama">${\u00E7("{n} {urun} teslim edeceksin; birimi {kr} kredi. Teslim {ulke} i\xE7inde: orada bulunmal\u0131s\u0131n ya da mal oradaki deponda olmal\u0131. S\xFCre kabulden itibaren {gun} g\xFCn.",
-{n:sayi(k?.qty_total??0),urun:esc(varlikAdi(k?.asset??"")),kr:kr(k?.unit_price??0),ulke:esc(ulkeAdi(k?.country_id)),gun:sayi(k?.days??0)})}</p>
+git(b.dataset.carsiGit);for(const b of $$("[data-iptal]",kap))b.onclick=()=>islem("market_cancel_order",{p_order_id:b.dataset.iptal},b.dataset.isletmeden==="1"?\u00E7("\u0130\u015Fletme")+" \xB7 "+\u00E7(
+"\u0130lan geri \xE7ekildi; \xFCr\xFCnler depoya d\xF6nd\xFC."):b.dataset.depodan==="1"?\u00E7("\u0130lan geri \xE7ekildi; \xFCr\xFCnler depoya d\xF6nd\xFC."):\u00E7("\u0130lan geri \xE7ekildi; \xFCr\xFCnler \xE7antan\
+a d\xF6nd\xFC."));for(const b of $$("[data-fis]",kap))b.onclick=()=>{const f2=fisler[Number(b.dataset.fis)];f2&&fisPenceresi(f2)};sozlesmeBagla();const f=$("#sat-form",kap);if(!f)return;const ks=$("se\
+lect[name=kaynak]",f);ks&&(ks.onchange=()=>{kaynak=ks.value;const vs=$("select[name=varlik]",f);vs.innerHTML=urunSecenekleri(kaynak,secili)||`<option value="">${esc(\u00E7("Bu kaynakta sat\u0131lacak mal y\
+ok"))}</option>`,$("#sat-kaynak",f).textContent=kaynakNotu(kaynak),onHesap(f)}),f.addEventListener("input",e=>{e.isTrusted&&(satisHatasi=null,satisTaslak&&(satisTaslak=taslakOku(f))),onHesap(f)}),f.addEventListener(
+"change",()=>onHesap(f)),onHesapIste(f),f.addEventListener("submit",async e=>{e.preventDefault();const v=new FormData(f),[urun,q]=String(v.get("varlik")??"").split("@"),miktar=adetAl(v.get("miktar")),
+fiyat=krediAlt(v.get("fiyat")),yer=$(".form-mesaj",f),dugme=$("button[type=submit]",f),elde=Number(kaynakStoklari(kaynak).find(b=>b.asset===`${urun}@${q}`)?.spendable??0),h=[...urun&&q?[]:[["varlik",\u00E7(
+"Sat\u0131lacak \xFCr\xFCn\xFC se\xE7.")]],...miktar>0?urun&&miktar>elde?[["miktar",\u00E7("Elinde {n} tane var.",{n:sayi(elde)})]]:miktar>enCokMiktar()?[["miktar",\u00E7("Bir ilanda en \xE7ok {n} tane s\
+at\u0131l\u0131r.",{n:sayi(enCokMiktar())})]]:[]:[["miktar",\u00E7("Miktar 1 ya da daha b\xFCy\xFCk bir tam say\u0131 olmal\u0131.")]],...fiyat>0?fiyat>enCokFiyat()?[["fiyat",\u00E7("Birim fiyat en \xE7o\
+k {kr} kredi olabilir.",{kr:kr(enCokFiyat())})]]:[]:[["fiyat",\u00E7("Birim fiyat\u0131 yaz (\xF6r. 1,50).")]]];if(yer.innerHTML="",alanHatalari(f,h)){formSerbest(f);return}dugme&&(dugme.disabled=!0);
+try{await Sunucu.yap("market_create_order",{p_product:urun,p_quality:Number(q),p_qty:miktar,p_unit_price:fiyat,...kaynak?{p_warehouse:kaynak}:{}}),tost(\u00E7("\u0130lan\u0131n pazarda."),"store"),secili=
+`${urun}@${q}`,satisHatasi=null,satisTaslak=null,await tazele()}catch(err){const bayat=/^INSUFFICIENT_/.test(String(err?.kod??""));satisHatasi={metin:hataMetni(err),bayat},bayat?(satisTaslak=taslakOku(
+f),await tazele()):yer.innerHTML=`<div class="hata-kutusu">${ikon("circle-alert")}<span>${esc(satisHatasi.metin)}</span></div>`}finally{dugme&&(dugme.disabled=!1),formSerbest(f)}})}const sozBul=id=>[...sozlesmeler.
+open??[],...sozlesmeler.recent??[]].find(k=>k.contract_id===id);function sozlesmeBagla(){$("#ozel-yeni",kap)?.addEventListener("click",yeniSozlesme);for(const b of $$("[data-soz-kabul]",kap))b.onclick=
+()=>{const k=sozBul(b.dataset.sozKabul);pencere({ust:\u00E7("\xD6zel sipari\u015F"),baslik:\u00E7("Sipari\u015Fi kabul et"),govde:`<p class="aciklama">${\u00E7("{n} {urun} teslim edeceksin; birimi {kr\
+} kredi. Teslim {ulke} i\xE7inde: orada bulunmal\u0131s\u0131n ya da mal oradaki deponda olmal\u0131. S\xFCre kabulden itibaren {gun} g\xFCn.",{n:sayi(k?.qty_total??0),urun:esc(varlikAdi(k?.asset??"")),
+kr:kr(k?.unit_price??0),ulke:esc(ulkeAdi(k?.country_id)),gun:sayi(k?.days??0)})}</p>
             <p class="kucuk">${\u00E7("Her teslim pazar sat\u0131\u015F\u0131 gibi vergilenir ({oran} vergi ve hizmet bedeli). B\u0131rak\u0131rsan kalan bedel isteyene d\xF6ner.",{oran:ppmYuzde(k?.tax_rate_ppm??
 0)})}</p>`,dugmeler:[{ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Kabul et"),sinif:"altin",ikon:"check",is:()=>islem("contract_respond",{p_contract:b.dataset.sozKabul,p_accept:!0},\u00E7("Sipari\u015Fi kabul ettin\
 ; teslim edebilirsin."),"notebook-pen")}]})};for(const b of $$("[data-soz-ret]",kap))b.onclick=()=>islem("contract_respond",{p_contract:b.dataset.sozRet,p_accept:!1},\u00E7("Sipari\u015Fi reddettin."),
@@ -377,4 +378,4 @@ some(o=>o.asset===x&&Number(o.qty)>0));let secildi=null;try{secildi=sessionStora
 test(olay),magaza=/^(store\.|medal\.)/.test(olay);!butik&&!magaza||(await ozetYukle({butik,magaza}),ciz())}),nabizZaman=setInterval(async()=>{if(document.visibilityState!=="visible")return;const[oz,nb,
 sh]=await Promise.all([Sunucu.cagir("market_overview").catch(()=>null),Sunucu.cagir("market_pulse").catch(()=>null),Sunucu.cagir("city_pulse").catch(()=>null)]);oz&&(ozetler=oz),nb&&(nabiz=nb),sh&&(sehir=
 sh),carsiYaz()},6e4);return()=>{b1(),b2(),b3(),clearInterval(nabizZaman),removeEventListener("resize",boyutDinle),removeEventListener("keydown",silTus),clearTimeout(silTeklifSaat),typeof Siluet=="obje\
-ct"&&Siluet.yerBirak(),carsi.kapat()}}}),Parcalar.tamam("ek_26_pazar","2026-12-28-2dcd656c-8cc337a3");
+ct"&&Siluet.yerBirak(),carsi.kapat()}}}),Parcalar.tamam("ek_26_pazar","2026-12-28-92fd4ee1-7f39cbe0");
