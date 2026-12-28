@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_25d_penalti3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_25d_penalti3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function penalti3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,90),KALE={en:3,boy:2,derin:1.1},NOKTA=6,TOP_R=.11;
 let w=1,h=1,kirli=!0,kapEl=null;const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.8,...ek}),golgeli=m=>(m.castShadow=!0,m.receiveShadow=!0,m),tuval=(gen,yuk,ciz)=>{const c=document.
 createElement("canvas");c.width=gen,c.height=yuk,ciz(c.getContext("2d"));const t=new THREE.CanvasTexture(c);return t.colorSpace=THREE.SRGBColorSpace,t};sahne.background=new THREE.Color("#BFD9EC"),sahne.
@@ -58,19 +58,20 @@ project(kamera).clone()),xs=p.map(q=>r.left+(q.x+1)/2*r.width),ys=p.map(q=>r.top
 n,halka.visible=nokta.visible=!!n&&d.rol==="sut",bolge.visible=!!n?.yon,n){const[x,y]=nisanDunya(n.u,n.v);halka.position.set(x,y,.04),nokta.position.set(x,y,.04),n.yon&&(bolge.position.x=BOLGE_X[n.yon]??
 0)}kirli=!0},sut(a){sifirla();const t0=performance.now()/1e3,kisa=hareketAzalt,tk=kisa?.15:.97,ucus=kisa?.3:.42;return atis={...a,t0,tk,tv:tk+ucus,...planla(a),sesler:{}},halka.visible=nokta.visible=!1,
 mod="sut",kirli=!0,{varisMs:Math.round((tk+ucus)*1e3),bitisMs:Math.round((tk+ucus+(kisa?.9:2.1))*1e3)}},get durum(){return{mod,rol:d.rol,nisan,top:top.position.toArray().map(x=>Math.round(x*100)/100),
-sonuc:atis?.sonuc??null,kaleci:atis?.kaleci??null,kaleciX:Math.round(kaleci.position.x*100)/100,gorunus:topGor}},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},kalite(k){
-gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){const simdi=performance.now()/1e3;if(dt=Math.min(.05,Math.max(0,dt)),fileYaz(
-simdi),atis){const a=atis,g=simdi-a.t0,kosu=yumusak(g/a.tk);sutcu.position.x=karis(SUTCU_BAS[0],SUTCU_VURUS[0],kosu),sutcu.position.z=karis(SUTCU_BAS[1],SUTCU_VURUS[1],kosu),sutcu.rotation.y=Math.PI+1*
-(1-kosu);const bitis=a.tv+.45;g<a.tk-.42&&!hareketAzalt?sutcuFp.pozla("kos",g/.9%1,g,!1,!0):g<a.tk+.58?sutcuFp.pozla("sut",Math.min(.999,Math.max(0,(g-(a.tk-.42))/1)),g,hareketAzalt,!1):g>bitis?sutcuFp.
-pozla(a.sonuc==="gol"?"sevin":"uzul",(g-bitis)/(a.sonuc==="gol"?2:3)%1,g-bitis,hareketAzalt,!0):sutcuFp.pozla("sut",.999,g,hareketAzalt,!1);const tepki=a.tk-.06;if(g>=tepki){const k=g-tepki;a.yan?(kaleciFp.
-pozla(a.yan<0?"uzanSol":"uzanSag",Math.min(.999,k/1.6),k,hareketAzalt,!1),kaleci.position.x=a.yan*.78*yumusak(k/.45)):kaleciFp.pozla("kaleci",Math.min(.999,k/1.2%1),k,hareketAzalt,!0),a.yan&&k>1.6&&a.
-sonuc==="kurtaris"&&kaleciFp.pozla("sevin",(k-1.6)/2%1,k-1.6,hareketAzalt,!0)}else kaleciFp.pozla("kaleci",g/1.2%1,g,hareketAzalt,!0);if(g<a.tk)top.position.set(0,TOP_R,NOKTA);else if(g<a.tv){const s=(g-
-a.tk)/(a.tv-a.tk),[hx,hy,hz]=a.hedef;top.position.set(karis(0,hx,s),karis(TOP_R,hy,s)+Math.sin(Math.PI*s)*.22,karis(NOKTA,hz,s)),top.rotation.x-=dt*22,a.sesler.vurus||(a.sesler.vurus=!0,api.olay?.("vu\
-rus"))}else{const s=Math.min(1,(g-a.tv)/(a.sonuc==="gol"?.35:.85)),[hx,hy,hz]=a.hedef,[sx,sy,sz]=a.son,zip=a.sonuc==="gol"?0:Math.abs(Math.sin(Math.PI*Math.min(1,s*1.6)))*(1-s)*.5;top.position.set(karis(
-hx,sx,yumusak(s)),Math.max(TOP_R,karis(hy,sy,s)+zip),karis(hz,sz,a.sonuc==="gol"?s:yumusak(s))),a.sesler.varis||(a.sesler.varis=!0,a.sonuc==="gol"&&(sisme={x:hx,y:hy,t0:simdi}),a.sonuc==="direk"&&!hareketAzalt&&
-(sars=1),api.olay?.(a.sonuc))}g>a.tv+(hareketAzalt?.9:2.1)&&!a.bitti&&(a.bitti=!0,mod="son")}else sutcuFp.pozla("bekle",t/3.2%1,t,hareketAzalt,!0),kaleciFp.pozla("kaleci",t/1.2%1,t,hareketAzalt,!0);if(hareketAzalt||
-(sutcuFp.canli(t),kaleciFp.canli(t+1.3)),halka.visible&&halka.scale.setScalar(1+Math.sin(t*6)*.08),Math.abs(kay.x-kayHedef.x)>1e-4||Math.abs(kay.y-kayHedef.y)>1e-4){const k=1-Math.exp(-dt/.12);kay.x+=
-(kayHedef.x-kay.x)*k,kay.y+=(kayHedef.y-kay.y)*k,Math.abs(kay.x-kayHedef.x)<.002&&Math.abs(kay.y-kayHedef.y)<.002&&(kay={...kayHedef}),kaydirUygula()}let yukHedef=0;if(atis){const g=simdi-atis.t0;yukHedef=
-hareketAzalt?g>=atis.tk?1:0:yumusak((g-(atis.tk-.3))/.8)}(Math.abs(yukselis-yukHedef)>.001||sars>.01||sars)&&(yukselis=atis||hareketAzalt?yukHedef:yukselis+(yukHedef-yukselis)*(1-Math.exp(-dt/.35)),Math.
-abs(yukselis-yukHedef)<=.001&&(yukselis=yukHedef),sars>.01?(kamYaz(v3.set((Math.random()-.5)*.03*sars,(Math.random()-.5)*.03*sars,0)),sars*=Math.exp(-dt/.08)):(sars=0,kamYaz())),kapEl&&Object.assign(kapEl.
-dataset,{mod,sonuc:atis?.sonuc??""}),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c},olay:null};return api}Parcalar.tamam("uc_25d_penalti3b","2026-12-28-de8ea6f9-73cd370a");
+sonuc:atis?.sonuc??null,kaleci:atis?.kaleci??null,kaleciX:Math.round(kaleci.position.x*100)/100,gorunus:topGor}},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},kalite(k,golgeAcik=k!==
+"dusuk"){gunes.castShadow=golgeAcik,kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){const simdi=performance.now()/1e3;if(dt=Math.min(.05,Math.max(0,
+dt)),fileYaz(simdi),atis){const a=atis,g=simdi-a.t0,kosu=yumusak(g/a.tk);sutcu.position.x=karis(SUTCU_BAS[0],SUTCU_VURUS[0],kosu),sutcu.position.z=karis(SUTCU_BAS[1],SUTCU_VURUS[1],kosu),sutcu.rotation.
+y=Math.PI+1*(1-kosu);const bitis=a.tv+.45;g<a.tk-.42&&!hareketAzalt?sutcuFp.pozla("kos",g/.9%1,g,!1,!0):g<a.tk+.58?sutcuFp.pozla("sut",Math.min(.999,Math.max(0,(g-(a.tk-.42))/1)),g,hareketAzalt,!1):g>
+bitis?sutcuFp.pozla(a.sonuc==="gol"?"sevin":"uzul",(g-bitis)/(a.sonuc==="gol"?2:3)%1,g-bitis,hareketAzalt,!0):sutcuFp.pozla("sut",.999,g,hareketAzalt,!1);const tepki=a.tk-.06;if(g>=tepki){const k=g-tepki;
+a.yan?(kaleciFp.pozla(a.yan<0?"uzanSol":"uzanSag",Math.min(.999,k/1.6),k,hareketAzalt,!1),kaleci.position.x=a.yan*.78*yumusak(k/.45)):kaleciFp.pozla("kaleci",Math.min(.999,k/1.2%1),k,hareketAzalt,!0),
+a.yan&&k>1.6&&a.sonuc==="kurtaris"&&kaleciFp.pozla("sevin",(k-1.6)/2%1,k-1.6,hareketAzalt,!0)}else kaleciFp.pozla("kaleci",g/1.2%1,g,hareketAzalt,!0);if(g<a.tk)top.position.set(0,TOP_R,NOKTA);else if(g<
+a.tv){const s=(g-a.tk)/(a.tv-a.tk),[hx,hy,hz]=a.hedef;top.position.set(karis(0,hx,s),karis(TOP_R,hy,s)+Math.sin(Math.PI*s)*.22,karis(NOKTA,hz,s)),top.rotation.x-=dt*22,a.sesler.vurus||(a.sesler.vurus=
+!0,api.olay?.("vurus"))}else{const s=Math.min(1,(g-a.tv)/(a.sonuc==="gol"?.35:.85)),[hx,hy,hz]=a.hedef,[sx,sy,sz]=a.son,zip=a.sonuc==="gol"?0:Math.abs(Math.sin(Math.PI*Math.min(1,s*1.6)))*(1-s)*.5;top.
+position.set(karis(hx,sx,yumusak(s)),Math.max(TOP_R,karis(hy,sy,s)+zip),karis(hz,sz,a.sonuc==="gol"?s:yumusak(s))),a.sesler.varis||(a.sesler.varis=!0,a.sonuc==="gol"&&(sisme={x:hx,y:hy,t0:simdi}),a.sonuc===
+"direk"&&!hareketAzalt&&(sars=1),api.olay?.(a.sonuc))}g>a.tv+(hareketAzalt?.9:2.1)&&!a.bitti&&(a.bitti=!0,mod="son")}else sutcuFp.pozla("bekle",t/3.2%1,t,hareketAzalt,!0),kaleciFp.pozla("kaleci",t/1.2%
+1,t,hareketAzalt,!0);if(hareketAzalt||(sutcuFp.canli(t),kaleciFp.canli(t+1.3)),halka.visible&&halka.scale.setScalar(1+Math.sin(t*6)*.08),Math.abs(kay.x-kayHedef.x)>1e-4||Math.abs(kay.y-kayHedef.y)>1e-4){
+const k=1-Math.exp(-dt/.12);kay.x+=(kayHedef.x-kay.x)*k,kay.y+=(kayHedef.y-kay.y)*k,Math.abs(kay.x-kayHedef.x)<.002&&Math.abs(kay.y-kayHedef.y)<.002&&(kay={...kayHedef}),kaydirUygula()}let yukHedef=0;
+if(atis){const g=simdi-atis.t0;yukHedef=hareketAzalt?g>=atis.tk?1:0:yumusak((g-(atis.tk-.3))/.8)}(Math.abs(yukselis-yukHedef)>.001||sars>.01||sars)&&(yukselis=atis||hareketAzalt?yukHedef:yukselis+(yukHedef-
+yukselis)*(1-Math.exp(-dt/.35)),Math.abs(yukselis-yukHedef)<=.001&&(yukselis=yukHedef),sars>.01?(kamYaz(v3.set((Math.random()-.5)*.03*sars,(Math.random()-.5)*.03*sars,0)),sars*=Math.exp(-dt/.08)):(sars=
+0,kamYaz())),kapEl&&Object.assign(kapEl.dataset,{mod,sonuc:atis?.sonuc??""}),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c},olay:null};return api}Parcalar.tamam("uc_25d_penalti3b","2026-12-28-\
+2dcd656c-8cc337a3");

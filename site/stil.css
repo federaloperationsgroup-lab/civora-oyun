@@ -9968,6 +9968,51 @@ simdi-ne { display: block; margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .gezi-perde, .gezi-sahne.kes, .gezi-damga.bas .gezi-damga-ic { animation: none; } }
 
+/* ---------- Yarın için bir neden (Ana Plan 3.6; D-473; 95g_yarin.js) ---------- */
+yarin-ne { display: block; margin-top: 12px; }
+yarin-ne[hidden] { display: none; }
+.yarin-bas { margin: 0 0 6px; font-size: max(var(--en-az, 0px), 0.8125rem); font-weight: 800; opacity: 0.75; }
+.yarin-satir { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--altin) 16%, transparent);
+  color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.yarin-satir + .yarin-satir { margin-top: 6px; }
+.yarin-satir > svg { width: 20px; height: 20px; margin: 0; }
+.yarin-satir small { display: block; font-size: max(var(--en-az, 0px), 0.75rem); font-weight: 700; opacity: 0.8; }
+.yarin-satir b { display: block; font-size: 0.9375rem; line-height: 1.25; }
+.yarin-satir:focus-visible { outline: 3px solid var(--altin); outline-offset: 2px; }
+.yokken-liste { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.yokken-liste li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 44px; font-size: 1rem; line-height: 1.3; }
+.yokken-liste li > svg { box-sizing: border-box; width: 34px; height: 34px; padding: 7px; margin: 0; border-radius: 10px; background: color-mix(in srgb, var(--altin) 24%, transparent); }
+.yokken-liste li > small { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 10%, transparent); font-weight: 800; }
+hedef-karti { display: block; margin-bottom: 14px; }
+hedef-karti:empty { display: none; }
+.hedef-durum { display: grid; gap: 6px; margin-top: 8px; }
+.hedef-durum .cubuk, .hedef-sec .cubuk { display: block; }
+.hedef-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hedef-secenek { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 12px; }
+.hedef-sec { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 16%, transparent); border-radius: 14px; background: none;
+  color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.hedef-sec > svg { width: 22px; height: 22px; margin: 0; }
+.hedef-sec .hedef-igne { width: 18px; height: 18px; opacity: 0.55; }
+.hedef-sec span:not(.cubuk) { display: grid; gap: 4px; min-width: 0; }
+.hedef-sec b { font-size: 0.9375rem; line-height: 1.2; }
+.hedef-sec small { font-size: max(var(--en-az, 0px), 0.75rem); opacity: 0.8; }
+.hedef-sec:focus-visible { outline: 3px solid var(--altin); outline-offset: 2px; }
+@media (hover: hover) { .hedef-sec:hover { background: color-mix(in srgb, var(--altin) 14%, transparent); } .hedef-sec:hover .hedef-igne { opacity: 1; } }
+/* Meydandaki not: sol üstte (telefonda oyuncunun altında), ince ilerleme çizgisiyle */
+.hedef-not { position: absolute; z-index: 2; inset-inline-start: calc(12px + var(--sol-pay, env(safe-area-inset-left, 0px))); top: calc(74px + env(safe-area-inset-top, 0px)); display: inline-grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 8px;
+  max-width: 190px; min-height: 48px; padding: 5px 12px 8px 10px; border: 0; border-radius: 13px; background: rgba(20, 32, 58, 0.82); color: #FBF6EA; font: inherit; text-align: start; cursor: pointer; pointer-events: auto; overflow: hidden; }
+.hedef-not > svg { width: 18px; height: 18px; margin: 0; color: #FFC65C; }
+.hedef-not span { display: grid; min-width: 0; }
+.hedef-not b { font-size: max(var(--en-az, 0px), 0.8125rem); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hedef-not small { font-size: max(var(--en-az, 0px), 0.75rem); opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hedef-not::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #FFC65C, #FFC65C) no-repeat 0 0 / calc(var(--oran, 0) * 100%) 100%, rgba(255, 255, 255, 0.18); }
+[dir="rtl"] .hedef-not::after { background-position: 100% 0, 0 0; }
+.hedef-not.bitti { background: #FFC65C; color: #1E3A6E; }
+.hedef-not.bitti > svg { color: inherit; }
+.hedef-not:focus-visible { outline: 3px solid #FFC65C; outline-offset: 2px; }
+/* "Kısa mola" (D-455) aynı köşede: hedef sabitliyse onun altına iner */
+:has(> .hedef-not:not([hidden])) > #meydan-yalniz:not([data-ust]) { top: calc(128px + env(safe-area-inset-top, 0px)) !important; }
+
 /* ---------- B · Siluet: bilgisayarın arayüzü (D-434, D-435, D-436; Ana Plan 1.3, 1.4; 95a1_siluet.js) ----------
    Ölçüler taslağın 1920 × 1080'indeki pikseller: --u bir taslak pikselinin ekrandaki boyudur. Pencere büyüdükçe hepsi birlikte büyür; çok geniş ekranda
    ortadaki 16:9 alanda kalır. Ekrandaki en küçük yazı 15 piksel. --yb: Ayarlar'daki yazı boyu (95a1_siluet.js yazar). Telefon ve tablette hiçbiri yok
@@ -10587,6 +10632,19 @@ body.sil .dugme[data-az="simge"] { gap: 0; font-size: 0; min-width: 40px; paddin
 body.sil .dugme[data-az="simge"] svg { width: 18px; height: 18px; }
 .sil-az-kutu { position: fixed; z-index: 4000; width: max-content; max-width: min(calc(560 * var(--u)), 80vw); box-sizing: border-box; padding: calc(16 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: #12203A; color: #FFFBF2; font: 500 max(15px, calc(20 * var(--u) * var(--yb, 1))) / 1.4 var(--f-sil); box-shadow: 0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(5, 11, 28, 0.4); pointer-events: none; }
 .sil-az-kutu p { margin: 0; } .sil-az-kutu p + p { margin-top: calc(10 * var(--u)); }
+
+/* Sabitlenen hedef (D-473): sol üstte, evlerin lacivertiyle; yürürken soluk */
+body.sil .hedef-not { inset-inline-start: calc(28 * var(--u) + var(--sol-pay, 0px)); top: calc(26 * var(--u)); grid-template-columns: calc(34 * var(--u)) minmax(0, 1fr); gap: calc(14 * var(--u)); max-width: calc(440 * var(--u)); min-height: calc(72 * var(--u));
+  padding: calc(10 * var(--u)) calc(24 * var(--u)) calc(14 * var(--u)) calc(18 * var(--u)); border-radius: calc(20 * var(--u)); background: #1E3A6E; transition: opacity 0.3s; }
+body.sil .hedef-not > svg { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+body.sil .hedef-not b { font-size: max(15px, calc(22 * var(--u))); }
+body.sil .hedef-not small { font-size: max(15px, calc(19 * var(--u))); }
+body.sil :has(> .hedef-not:not([hidden])) > #meydan-yalniz:not([data-ust]) { top: calc(114 * var(--u)) !important; }
+body.sil .hedef-not::after { height: calc(6 * var(--u)); }
+body.sil .hedef-not.bitti { background: #FFC65C; }
+body.sil .sil-katman.yuruyor .hedef-not { opacity: 0.7; }
+body.sil .yarin-satir b { font-size: max(15px, 1em); }
+body.sil .yarin-satir small, body.sil .yarin-bas, body.sil .hedef-sec small { font-size: 0.9375rem; }
 
 /* ---------- İlk Durak: bilgisayarın giriş ekranı (D-447) ----------
    Tasarım kullanıcının paketi (26 Aralık 2026; docs/tasarim/ilk_durak): solda bilet ve şehir planı dilinde panel, sağda üç durak. Buradaki kurallar pakettekilerin oyuna

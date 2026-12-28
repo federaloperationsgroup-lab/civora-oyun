@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (ek_98r_magaza.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (ek_98r_magaza.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/magaza",{async ac(kap){let v=null,l=null,tur="cerceve",suzgec="hepsi",hedefUrun=null,hedefPaket=null,hedefKarakter=MagazaGiris.hedef;MagazaGiris.hedef=null;let kapandi=!1,mesgul=!1;
 try{const s=JSON.parse(sessionStorage.getItem("civora.magaza")??"null");sessionStorage.removeItem("civora.magaza"),s&&MAGAZA_TURLER.some(([k])=>k===s.tur)&&(tur=s.tur,hedefUrun=typeof s.urun=="string"?
 s.urun:null),s&&Object.hasOwn(PAKET_RAF,s.paket??"")&&(hedefPaket=s.paket)}catch{}async function yukle(){const[s,m]=await Promise.all([Sunucu.cagir("store_view"),Sunucu.cagir("my_look"),Durum.kurallar()]);
@@ -80,12 +80,13 @@ i hareketi: {ad}",{ad:h.ad}))}</li>`:""}</ul>
             <div class="satir" style="flex-wrap:wrap;gap:8px"><button type="button" class="dugme ikincil kucuk-d" data-karakter-dene="${esc(p.id)}">${ikon(p.owned?"shirt":"eye")}${p.owned?\u00E7("Giy"):
 \u00E7("\xDCst\xFCnde dene")}</button>${alis(p)}</div></div></article>`}).join("")}</div>
         ${ikisi&&!ikisi.owned&&!liste.some(p=>p.owned)?`<div class="magaza-ikisi"><b>${esc(\u00E7("\u0130kisi birlikte"))}</b>${alis(ikisi)}</div>`:""}
-        <p class="kucuk magaza-destek">${ikon("info")}<span>${esc(destekYazisi())}</span></p>`;for(const el of $$("[data-karakter-resim]",kutu)){const p=urun(el.dataset.karakterResim);Kare.kisi({character_id:`\
-urun:${p.id}`,name:p.name,look:{renk:0,zemin:0,...p.data.look},rank:0},{poz:p.data.star==="bella"?"kahkaha":"kalp",gen:420,yuk:560,renkli:!0}).then(u=>{u&&el.isConnected&&(el.innerHTML=`<img src="${u}\
-" alt="">`)})}for(const b of $$("[data-karakter-dene]",kutu))b.onclick=()=>{MagazaGiris.dene=b.dataset.karakterDene,Kabuk.git("hayat/gorunum")};for(const b of $$("[data-karakter-al]",kutu))b.onclick=()=>{
-const p=urun(b.dataset.karakterAl);satinAl(p.id,\u00E7v(p.name),p.priceTry,!0)};if(hedefKarakter){const el=$(`[data-karakter="${CSS.escape(hedefKarakter)}"]`,kutu);el?.classList.add("hedef"),el?.scrollIntoView(
-{behavior:"smooth",block:"center"}),hedefKarakter=null}}function paketlerCiz(){const kutu=$("#magaza-paketler",kap),liste=urunler().filter(p=>p.kind==="pack"&&PAKET_RAF[p.id]?.acik());if(kutu.hidden=!liste.
-length,!!liste.length){kutu.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Paketler")}</p><h2 class="b2">${\u00E7("\xC7ektiklerin daha renkli")}</h2></div></div>
+        <p class="kucuk magaza-destek">${ikon("info")}<span>${esc(destekYazisi())}</span></p>`;for(const el of $$("[data-karakter-resim]",kutu)){const p=urun(el.dataset.karakterResim);if(bilgisayar()){
+Kare.urunPortresi(el,p);continue}Kare.kisi({character_id:`urun:${p.id}`,name:p.name,look:{renk:0,zemin:0,...p.data.look},rank:0},{poz:p.data.star==="bella"?"kahkaha":"kalp",gen:420,yuk:560,renkli:!0}).
+then(u=>{u&&el.isConnected&&(el.innerHTML=`<img src="${u}" alt="">`)})}for(const b of $$("[data-karakter-dene]",kutu))b.onclick=()=>{MagazaGiris.dene=b.dataset.karakterDene,Kabuk.git("hayat/gorunum")};
+for(const b of $$("[data-karakter-al]",kutu))b.onclick=()=>{const p=urun(b.dataset.karakterAl);satinAl(p.id,\u00E7v(p.name),p.priceTry,!0)};if(hedefKarakter){const el=$(`[data-karakter="${CSS.escape(hedefKarakter)}\
+"]`,kutu);el?.classList.add("hedef"),el?.scrollIntoView({behavior:"smooth",block:"center"}),hedefKarakter=null}}function paketlerCiz(){const kutu=$("#magaza-paketler",kap),liste=urunler().filter(p=>p.
+kind==="pack"&&PAKET_RAF[p.id]?.acik());if(kutu.hidden=!liste.length,!!liste.length){kutu.innerHTML=`<div class="kart-bas"><div><p class="ust-yazi" data-az="yok">${\u00E7("Paketler")}</p><h2 class="b2\
+">${\u00E7("\xC7ektiklerin daha renkli")}</h2></div></div>
         ${liste.map(p=>{const R=PAKET_RAF[p.id];return`<article class="magaza-paket" data-ustunde-yer data-paket="${esc(p.id)}"><div class="magaza-paket-resimler" aria-hidden="true"><i></i><i></i><i><\
 /i></div>
           <div class="magaza-paket-bilgi"><h3 class="b3">${esc(\u00E7v(p.name))}</h3><p class="kucuk">${esc(R.aciklama)}</p>
@@ -208,4 +209,4 @@ id?\u00E7("{ad} tak\u0131ld\u0131: {yer}.",{ad:\u00E7v(urun(id)?.name??id),yer})
 at\u0131ld\u0131 ({tl}); \xF6deme do\u011Frulan\u0131nca \xFCr\xFCnler eklenir.",{tl:tlYaz(r.price_try)}),"hourglass")})}]});await yukle(),ciz();const sayac=setInterval(()=>{const n=v?.showcase?.next_at?
 Date.parse(v.showcase.next_at):0;n&&Date.now()>=n&&!mesgul&&!kapandi&&Sunucu.cagir("store_view").then(x=>{v=x,kapandi||ciz()}).catch(()=>{})},6e4),b0=Gorunus.dinle(k=>{if(!kapandi&&l&&k.includes(l.character_id)){
 const x=Gorunus.al(l.character_id);x?.look&&(l={...l,look:x.look},ciz())}}),b1=typeof Ezgi=="object"?Ezgi.dinle(()=>{!kapandi&&tur==="mars"&&katalogCiz()}):()=>{};return()=>{kapandi=!0,b0(),b1(),clearInterval(
-sayac),typeof Ezgi=="object"&&String(Ezgi.calan??"").startsWith("mars:")&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98r_magaza","2026-12-28-de8ea6f9-73cd370a");
+sayac),typeof Ezgi=="object"&&String(Ezgi.calan??"").startsWith("mars:")&&Ezgi.durdur()}}}),Parcalar.tamam("ek_98r_magaza","2026-12-28-2dcd656c-8cc337a3");

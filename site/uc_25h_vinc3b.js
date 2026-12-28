@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_25h_vinc3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_25h_vinc3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function vinc3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(30,1,.1,60);let w=1,h=1,kirli=!0,kapEl=null,d={tur:"",ilerleme:0,
 ulke:null};const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.85,...ek}),KUTU=new THREE.BoxGeometry(1,1,1).translate(0,.5,0),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.
 Mesh(KUTU,mat);return m.scale.set(gx,gy,gz),m.position.set(x,y,z),m.castShadow=!0,m.receiveShadow=!0,ust.add(m),m};sahne.background=new THREE.Color("#BFE3F2"),sahne.fog=new THREE.Fog("#BFE3F2",14,34);
@@ -28,12 +28,12 @@ konan,.46,.1,.3,konanSay%2?TUGLA:BETON,(konanSay%3-1)*.3,0,(konanSay%2-.5)*.2);m
 sahne,kamera,surekli:!0,get kareMs(){return hareketAzalt?50:telefon()?33:16},kapBagla(el){kapEl=el??null,kirli=!0},durumYaz(y){const once=d.tur+":"+d.ulke;for(d={...d,...y},kat=0,konanSay=0;konan.children.
 length;)konan.remove(konan.children[0]);!model||once!==d.tur+":"+d.ulke?yapiKur():yapiBoyYaz(),kameraKur()},aletGorunus(){},mod(m){mod=m,kirli=!0},kaydir(x=0,y=0){kayHedef={x,y},hareketAzalt&&(kay={...kayHedef},
 kaydirUygula())},sogu(){},vur(bolge){inis={t0:performance.now()/1e3,bolge,kondu:!1},kirli=!0},get durum(){return{mod,vurus:inisSay,konan:konanSay,toz:tozAktif,boy:Math.round(yapiBoy*100)/100,tur:d.tur}},
-get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},kalite(k){gunes.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk2){w=gen,h=yuk2,kameraKur()},etkinlestir(acik){acik&&(kirli=
-!0)},guncelle(dt,t){const simdi=performance.now()/1e3;dt=Math.min(.05,Math.max(0,dt));const sal=hareketAzalt?0:Math.sin(t*(mod==="oyun"?1.3:.6))*(mod==="oyun"?.07:.04);kol.rotation.y=sal,araba.position.
-set(-VINC_X,0,0);const hedef=ustY()+.1-VINC_BOY;let y=YUK_UST,yana=0;if(inis){const s=simdi-inis.t0,iska=inis.bolge==="iska",alt=iska?(YUK_UST+hedef)/2:hedef;if(s<.16)y=YUK_UST+(alt-YUK_UST)*(s/.16)**
-2;else{inis.kondu||(inis.kondu=!0,inisSay++,iska||(yukKoy(),hareketAzalt||(tozSac(TOZ[inis.bolge]??0,0,ustY()+.05,0),inis.bolge==="kusursuz"&&(sars=1))));const u=Math.min(1,(s-.16)/.34);y=alt+(YUK_UST-
-alt)*u*u*(3-2*u),iska&&!hareketAzalt&&(yana=Math.sin((s-.16)*14)*.12*(1-u)),s>.5&&(inis=null)}}yuk.position.set(yana,y,0),yuk.visible=!(inis&&inis.kondu&&inis.bolge!=="iska"&&simdi-inis.t0<.3),halat.scale.
-y=Math.max(.01,-(y+.21)),halat.position.y=y+.21;for(const m of konan.children)m.position.y=ustY()+.001;if(tozYaz(dt),Math.abs(kay.x-kayHedef.x)>1e-4||Math.abs(kay.y-kayHedef.y)>1e-4){const a=1-Math.exp(
--dt/.12);kay.x+=(kayHedef.x-kay.x)*a,kay.y+=(kayHedef.y-kay.y)*a,Math.abs(kay.x-kayHedef.x)<.002&&Math.abs(kay.y-kayHedef.y)<.002&&(kay={...kayHedef}),kaydirUygula()}sars>.01?(kamera.position.copy(kamTaban).
-add(olc.set((rnd()-.5)*.03*sars,(rnd()-.5)*.03*sars,0)),sars*=Math.exp(-dt/.06)):sars&&(sars=0,kamera.position.copy(kamTaban)),kapEl&&Object.assign(kapEl.dataset,{mod,vurus:String(inisSay)}),kirli=!0},
-cizilmeli(){const c=kirli;return kirli=!1,c}}}Parcalar.tamam("uc_25h_vinc3b","2026-12-28-de8ea6f9-73cd370a");
+get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},kalite(k,golgeAcik=k!=="dusuk"){gunes.castShadow=golgeAcik,kirli=!0},boyut(gen,yuk2){w=gen,h=yuk2,kameraKur()},etkinlestir(acik){
+acik&&(kirli=!0)},guncelle(dt,t){const simdi=performance.now()/1e3;dt=Math.min(.05,Math.max(0,dt));const sal=hareketAzalt?0:Math.sin(t*(mod==="oyun"?1.3:.6))*(mod==="oyun"?.07:.04);kol.rotation.y=sal,
+araba.position.set(-VINC_X,0,0);const hedef=ustY()+.1-VINC_BOY;let y=YUK_UST,yana=0;if(inis){const s=simdi-inis.t0,iska=inis.bolge==="iska",alt=iska?(YUK_UST+hedef)/2:hedef;if(s<.16)y=YUK_UST+(alt-YUK_UST)*
+(s/.16)**2;else{inis.kondu||(inis.kondu=!0,inisSay++,iska||(yukKoy(),hareketAzalt||(tozSac(TOZ[inis.bolge]??0,0,ustY()+.05,0),inis.bolge==="kusursuz"&&(sars=1))));const u=Math.min(1,(s-.16)/.34);y=alt+
+(YUK_UST-alt)*u*u*(3-2*u),iska&&!hareketAzalt&&(yana=Math.sin((s-.16)*14)*.12*(1-u)),s>.5&&(inis=null)}}yuk.position.set(yana,y,0),yuk.visible=!(inis&&inis.kondu&&inis.bolge!=="iska"&&simdi-inis.t0<.3),
+halat.scale.y=Math.max(.01,-(y+.21)),halat.position.y=y+.21;for(const m of konan.children)m.position.y=ustY()+.001;if(tozYaz(dt),Math.abs(kay.x-kayHedef.x)>1e-4||Math.abs(kay.y-kayHedef.y)>1e-4){const a=1-
+Math.exp(-dt/.12);kay.x+=(kayHedef.x-kay.x)*a,kay.y+=(kayHedef.y-kay.y)*a,Math.abs(kay.x-kayHedef.x)<.002&&Math.abs(kay.y-kayHedef.y)<.002&&(kay={...kayHedef}),kaydirUygula()}sars>.01?(kamera.position.
+copy(kamTaban).add(olc.set((rnd()-.5)*.03*sars,(rnd()-.5)*.03*sars,0)),sars*=Math.exp(-dt/.06)):sars&&(sars=0,kamera.position.copy(kamTaban)),kapEl&&Object.assign(kapEl.dataset,{mod,vurus:String(inisSay)}),
+kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}}}Parcalar.tamam("uc_25h_vinc3b","2026-12-28-2dcd656c-8cc337a3");

@@ -1,0 +1,19 @@
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_94x_sehir_isaret3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";function sehirIsaretKaydi(plan,bag,veri,simdi=Date.now()){const acik=new Set,santiyeler=[],kayit=veri.bolge===plan.bolge?veri.isaret:null;if(!kayit||!bag)return{acik,santiyeler,kargoSon:0,uretim:!1};for(const k of bag.
+binalar.values()){const{bina:b,mekan:m,ev}=k;(kayit.guncel&&k.isletmeler.some(x=>x.slot_group==="dukkan"&&x.company_id&&(x.status==null||x.status==="active"))||m?.status==="open"&&!m.system&&m.venue_id)&&
+acik.add(b.id),ev?.build_status==="building"&&santiyeler.push({x:b.x,z:b.z,boy:Math.max(19,3.3*b.kat+6)})}const fark=Number.isFinite(kayit.saat)?kayit.saat:0;function santiye(p,yer){if(!yer||p.region_id&&
+p.region_id!==plan.bolge)return;const a=yer.a*Math.PI/180,r=yer.rr*plan.olcek,bitis=Date.parse(p.status==="building"?p.ready_at:p.status==="tender"?p.job?.tender_ends_at:void 0);bitis<=simdi+fark||santiyeler.
+push({x:Math.cos(a)*r,z:Math.sin(a)*r+(p.kind==="kultur"?8:0),boy:23,son:bitis-fark})}for(const p of kayit.projeler??[])["tender","building","contract"].includes(p.status)&&Object.hasOwn(SEHIR_PROJE_YER,
+p.kind)&&santiye(p,SEHIR_PROJE_YER[p.kind]);const h=kayit.hedef;h&&["tender","building"].includes(h.status)&&(h.kind==="havuz"&&santiye(h,{a:75,rr:2.35}),h.kind==="saat_kulesi"&&santiye(h,{a:-112,rr:2.7}));
+let kargoSon=0;for(const y of kayit.kargo??[])if(!(!(y.n>0&&y.qty>0&&y.from&&y.to)||y.from!==plan.bolge&&y.to!==plan.bolge))for(const ornek of y.samples??[]){if(!Array.isArray(ornek))continue;const bas=Date.
+parse(ornek[0])-fark,son=Date.parse(ornek[1])-fark;bas<=simdi&&simdi<son&&(kargoSon=Math.max(kargoSon,son))}return{acik,santiyeler,kargoSon,uretim:!!kayit.guncel}}function sehirVincKur(THREE,grup,G,M){
+const sari="#EDA92F",demir="#384954",kirmizi="#B44736",govde=[],kol=[],ekle=(liste,x,y,z,w,h,d,renk,egim=0)=>{const yer=new THREE.Matrix4().makeRotationZ(egim).scale(new THREE.Vector3(w,h,d)).setPosition(
+x,y,z);liste.push({yer,renk:new THREE.Color(renk)})};ekle(govde,0,.5,0,3.7,1,3.7,"#878994");for(const z of[-.72,.72]){for(const x of[-.72,.72])ekle(govde,x,11.5,z,.19,23,.19,sari);for(let i=0;i<12;i++)
+ekle(govde,0,.95+i*1.9,z,.13,2.38,.13,sari,i%2?.65:-.65)}for(let i=1;i<12;i++)ekle(govde,0,i*1.9,0,1.46,.11,1.46,sari);ekle(kol,0,0,0,3,.65,2.9,demir),ekle(kol,1.05,1.04,.68,1.75,1.56,1.52,"#344E63"),
+ekle(kol,1.05,1.84,.68,1.85,.11,1.62,sari);for(const y of[2.1,3.1])ekle(kol,3,y,0,16.6,.24,1.1,sari);for(let i=0;i<16;i++)ekle(kol,i-4.5,2.6,0,.14,1.43,.69,sari,(i%2?1:-1)*Math.PI/4);ekle(kol,-4.25,1.07,
+0,1.9,1.86,1.56,demir),ekle(kol,9.7,1.84,0,1.15,.49,1.23,kirmizi),ekle(kol,9.7,-2.3,0,.065,8,.065,demir),ekle(kol,9.7,-6.47,0,.48,.6,.52,kirmizi);const im=new THREE.InstancedMesh(G(new THREE.BoxGeometry),
+M("#FFFFFF"),8*(govde.length+kol.length));im.name="sehir_vinc",im.frustumCulled=!1,im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);const parcalar=[...govde,...kol];for(let i=0;i<im.count;i++)im.setColorAt(
+i,parcalar[i%parcalar.length].renk);grup.add(im);const taban=new THREE.Matrix4,m=new THREE.Matrix4;let sonKam,onceki,yakin=[];function yaz(liste){for(const parca of liste)im.setMatrixAt(im.count++,m.multiplyMatrices(
+taban,parca.yer))}return(liste,kam,t,dur,simdi)=>{if(sonKam!==kam||liste!==onceki){sonKam=kam,onceki=liste;const uzaklik=p=>Math.hypot(p.x-kam.x,p.z-kam.z);yakin=liste.filter(p=>uzaklik(p)<230).sort((a,b)=>uzaklik(
+a)-uzaklik(b))}im.count=0;for(const p of yakin)if(!(simdi>=p.son)&&(taban.makeScale(1,p.boy/23,1).setPosition(p.x,0,p.z),yaz(govde),taban.makeRotationY(dur?0:Math.sin(t*.25+p.x)*1.3).setPosition(p.x,p.
+boy,p.z),yaz(kol),im.count===im.instanceMatrix.count))break;im.visible=im.count>0,im.visible&&(im.instanceMatrix.needsUpdate=!0)}}Parcalar.tamam("uc_94x_sehir_isaret3b","2026-12-28-2dcd656c-8cc337a3");

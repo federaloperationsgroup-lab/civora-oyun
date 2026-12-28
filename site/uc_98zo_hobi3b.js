@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_98zo_hobi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_98zo_hobi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const HOBI_OLCEK=.64,HOBI_OTURAK=.26;function hobi3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(
 32,1,.1,120);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={anahtar:"",bolge:null,sehir:"",gece:0,kip:"bos",bitti:!1,seans:null,hak:{kullanilan:0,toplam:3},kiler:[],kilerToplam:0,ben:{id:"",
 ad:"",gorunus:null,ulke:null}};const dinleyici={},etkinMi=()=>cizici.etkin===api,malzeme=new Map,M=(renk,ek={})=>{const k=renk+JSON.stringify(ek);return malzeme.has(k)||malzeme.set(k,new THREE.MeshStandardMaterial(
@@ -100,8 +100,8 @@ kapEl){const ds=kapEl.dataset,yeni={kip:d.kip,bitti:d.bitti?"1":"0",kiler:String
 kuruldu=!0;const api={get etiket(){return \u00E7("Hobi k\xF6\u015Fesi (3B): mutfak tezg\xE2h\u0131, \xE7al\u0131\u015Fma masas\u0131, kiler ve diki\u015F makinesi")},sahne,kamera,surekli:!0,get kareMs(){
 return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(
 g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kisiAnahtar="",panoAnahtar="",yaz()},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){
-d={...d,...y},yaz()},kalite(k){gunes.castShadow=k!=="dusuk",modelli.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.
-environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(gorunur){if(benKok.visible){const sure=fp.eylemSuresi(ben.eylem)||3;fp.pozla(ben.eylem,(t+ben.faz*sure)%
-sure/sure,t+ben.faz*7,hareketAzalt,!0),hareketAzalt||fp.canli(t+ben.faz*5)}d.kip==="cooking"&&!d.bitti&&buharKonum(t),d.kip==="tailoring"&&!d.bitti&&!hareketAzalt&&(igne.position.y=.12-Math.abs(Math.sin(
-t*14))*.035,volan.rotation.x=t*5,tablaKumas.position.x=.16+Math.sin(t*.6)*.02),performance.now()-panoSaat>2e4&&(panoSaat=performance.now(),panoYaz()),kirli=!0}},cizilmeli(){const c=kirli;return kirli=
-!1,c}};return api}Parcalar.tamam("uc_98zo_hobi3b","2026-12-28-de8ea6f9-73cd370a");
+d={...d,...y},yaz()},kalite(k,golgeAcik=k!=="dusuk"){gunes.castShadow=golgeAcik,modelli.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){
+acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(gorunur){if(benKok.visible){const sure=fp.eylemSuresi(ben.eylem)||3;fp.pozla(ben.eylem,(t+
+ben.faz*sure)%sure/sure,t+ben.faz*7,hareketAzalt,!0),hareketAzalt||fp.canli(t+ben.faz*5)}d.kip==="cooking"&&!d.bitti&&buharKonum(t),d.kip==="tailoring"&&!d.bitti&&!hareketAzalt&&(igne.position.y=.12-Math.
+abs(Math.sin(t*14))*.035,volan.rotation.x=t*5,tablaKumas.position.x=.16+Math.sin(t*.6)*.02),performance.now()-panoSaat>2e4&&(panoSaat=performance.now(),panoYaz()),kirli=!0}},cizilmeli(){const c=kirli;
+return kirli=!1,c}};return api}Parcalar.tamam("uc_98zo_hobi3b","2026-12-28-2dcd656c-8cc337a3");

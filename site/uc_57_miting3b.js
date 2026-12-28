@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_57_miting3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_57_miting3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const MITING_EN=60,MITING_GONULLU=8,MITING_GOK={fisek:5.6,dron:6.3,balon:4.6};function miting3bKur(THREE,cizici,birlestir){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.
 PerspectiveCamera(30,1,.1,120);let w=1,h=1,kirli=!0,ciz=!1,kaliteAdi=typeof Gorunum=="object"?Gorunum.kalite():"orta",d={anahtar:"",ulke:null,durum:"yok",imza:0,esik:5,sebep:"other",yanit:!1,imzaladim:!1,
 sandik:!1,parti:null,konu:null,hatip:!1,gosteri:null},gosteri=null,kadrajAnahtar="",filmde=!1;const gosteriVar=()=>!!d.gosteri&&!!d.parti;let odakX=[-1,1],odakY=[-1,1];const azHareket=()=>matchMedia("\
@@ -96,8 +96,8 @@ get sure(){return gosteriVar()?gosteriSuresi():null},film:{ac(en,boy){filmde=!0,
 fov,p,b]=(FILM_KADRAJ[ad]??FILM_KADRAJ.yakin)(u,gosteri.hatipYeri[1],MITING_GOK[d.gosteri.show.opener]?1:0);d.gosteri.show.crowd==="dev"&&p[2]>KZ+4&&(p[1]+=.95),kamera.fov=fov,kamera.position.set(...p),
 kamera.lookAt(...b),kamera.updateProjectionMatrix()},kapat(){filmde=!1,kamera.fov=30,halkAnahtar="",kameraKur()}},get kalabalik(){return{kisi:gercek,cizilen:sayi,pankart:levhalar.count,sandik:sandik.visible,
 yanit:kagit.visible,halka:halka.visible,hatip:hatip.visible}},durumYaz(y){d={...d,...y},yaz()},odak(x0=-1,x1=1,y0=-1,y1=1){const x=[Math.max(-1,x0),Math.min(1,x1)],y=[Math.max(-1,y0),Math.min(1,y1)];x[0]===
-odakX[0]&&x[1]===odakX[1]&&y[0]===odakY[0]&&y[1]===odakY[1]||(odakX=x,odakY=y,kameraKur())},kalite(k){const modelDegisti=k==="dusuk"!=(kaliteAdi==="dusuk");kaliteAdi=k,gunes.castShadow=k!=="dusuk",doga.
-kalite(k),modelDegisti&&mitingModelGeldi(),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(){if(gosteriVar()){gosteriKare(),ciz=!0,kirli=!1;return}if(halk.
-gorunum!==sonGorunum&&(sonGorunum=halk.gorunum,anim||kalabalikYaz(0,0),kirli=!0),anim){const s=(performance.now()-anim)/1e3,guc=s<2.6?1:Math.max(0,1-(s-2.6)/1.2);kalabalikYaz(s,d.durum==="basarisiz"?0:
-guc),konfetiYaz(d.durum==="basarili"?s:-1);for(const[i,b]of bayraklar.entries())dalga(b,s+i*.7,.6+.4*guc);s>4.6&&(anim=0,konfetiYaz(-1)),kirli=!0}ciz=kirli,kirli=!1},cizilmeli(){return ciz}}}Parcalar.
-tamam("uc_57_miting3b","2026-12-28-de8ea6f9-73cd370a");
+odakX[0]&&x[1]===odakX[1]&&y[0]===odakY[0]&&y[1]===odakY[1]||(odakX=x,odakY=y,kameraKur())},kalite(k,golgeAcik=k!=="dusuk"){const modelDegisti=k==="dusuk"!=(kaliteAdi==="dusuk");kaliteAdi=k,gunes.castShadow=
+golgeAcik,doga.kalite(k),modelDegisti&&mitingModelGeldi(),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(){if(gosteriVar()){gosteriKare(),ciz=!0,kirli=!1;
+return}if(halk.gorunum!==sonGorunum&&(sonGorunum=halk.gorunum,anim||kalabalikYaz(0,0),kirli=!0),anim){const s=(performance.now()-anim)/1e3,guc=s<2.6?1:Math.max(0,1-(s-2.6)/1.2);kalabalikYaz(s,d.durum===
+"basarisiz"?0:guc),konfetiYaz(d.durum==="basarili"?s:-1);for(const[i,b]of bayraklar.entries())dalga(b,s+i*.7,.6+.4*guc);s>4.6&&(anim=0,konfetiYaz(-1)),kirli=!0}ciz=kirli,kirli=!1},cizilmeli(){return ciz}}}
+Parcalar.tamam("uc_57_miting3b","2026-12-28-2dcd656c-8cc337a3");

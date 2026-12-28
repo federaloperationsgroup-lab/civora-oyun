@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_98zzzh_kisla3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_98zzzh_kisla3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function kisla3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(36,1,.1,140),tuval=cizici.renderer.domElement;let w=1,h=1,
 kirli=!0,kapEl=null,gorunur=!0,gozcu=null;const dinleyici={};let d=kislaVerisi(null);const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.85,...ek}),KUTU=new THREE.BoxGeometry(1,
 1,1).translate(0,.5,0),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(KUTU,typeof mat=="string"?M(mat):mat);return m.scale.set(gx,gy,gz),m.position.set(x,y,z),m.castShadow=!0,m.receiveShadow=
@@ -60,11 +60,11 @@ addEventListener("pointercancel",()=>{basla=null}),tuval.addEventListener("point
 basla.t<450;if(basla=null,!kisa)return;const rr=tuval.getBoundingClientRect();imlec.set((ev.clientX-rr.left)/rr.width*2-1,-((ev.clientY-rr.top)/rr.height)*2+1),isin.setFromCamera(imlec,kamera);const vur=isin.
 intersectObjects(tiklanir.map(x=>x.nesne),!1)[0],t=vur?tiklanir.find(x=>x.nesne===vur.object):null;t&&dinleyici.sec?.(t.ad)});const YER={asker:[0,1.2,ON_Z],tatbikat:[POL_X,.8,-1.4],cepheler:[PANO[0],1.1,
 PANO[1]],sen:[0,.5,2.4]},api={get etiket(){return \u00E7("K\u0131\u015Fla (3B): arkada k\u0131\u015Fla binas\u0131, ortada talim yapan askerler, sa\u011Fda at\u0131\u015F poligonu, solda cephe panosu")},
-sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<
+sahne,kamera,kisla:!0,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<
 "u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),kapEl&&yaz()},durumYaz(y){d={...d,...y},yaz()},odak(x0=-1,x1=1,y0=-1,y1=1){const x=[x0,x1],
 y=[y0,y1];x[0]===odakX[0]&&x[1]===odakX[1]&&y[0]===odakY[0]&&y[1]===odakY[1]||(odakX=x,odakY=y,kameraKur())},yerKonum(ad){const p=YER[ad];return p?(mt.set(...p).project(kamera),{x:(mt.x*.5+.5)*w,y:(-mt.
-y*.5+.5)*h}):null},acikHava:!0,kalite(k){gunes.castShadow=k!=="dusuk",doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&
-(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),geceUygula(),kirli=!0)},guncelle(dt,t){if(gorunur){if(doga.guncelle(t),!hareketAzalt){kisiler.guncelle(t);for(let i=0;i<sancakPoz.
-count;i++){const x=sancakX[i];sancakPoz.setZ(i,Math.sin(t*2.6+x*3.2)*.07*(x/1.4))}sancakPoz.needsUpdate=!0,halka.material.opacity=.65+.3*Math.sin(t*2.4)}if(d.savas){const yan=hareketAzalt||Math.sin(t*
-6.5)>0;lambaMat.emissive.set(yan?"#FF3B2E":"#000000"),lambaMat.emissiveIntensity=yan?1.6:0}kirli=!0}},cizilmeli(){const x=kirli;return kirli=!1,x}};return yaz(),api}Parcalar.tamam("uc_98zzzh_kisla3b",
-"2026-12-28-de8ea6f9-73cd370a");
+y*.5+.5)*h}):null},acikHava:!0,kalite(k,golgeAcik=k!=="dusuk"){gunes.castShadow=golgeAcik,doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){
+acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),geceUygula(),kirli=!0)},guncelle(dt,t){if(gorunur){if(doga.guncelle(t),!hareketAzalt){kisiler.guncelle(t);for(let i=0;i<
+sancakPoz.count;i++){const x=sancakX[i];sancakPoz.setZ(i,Math.sin(t*2.6+x*3.2)*.07*(x/1.4))}sancakPoz.needsUpdate=!0,halka.material.opacity=.65+.3*Math.sin(t*2.4)}if(d.savas){const yan=hareketAzalt||Math.
+sin(t*6.5)>0;lambaMat.emissive.set(yan?"#FF3B2E":"#000000"),lambaMat.emissiveIntensity=yan?1.6:0}kirli=!0}},cizilmeli(){const x=kirli;return kirli=!1,x}};return yaz(),api}Parcalar.tamam("uc_98zzzh_kis\
+la3b","2026-12-28-2dcd656c-8cc337a3");

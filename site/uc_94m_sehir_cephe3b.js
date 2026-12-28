@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_94m_sehir_cephe3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_94m_sehir_cephe3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirCepheCiz(b,ekle,u,az,kus){const w=b.gx,d=b.gz,h=b.yuk,z=d/2,tur=b.cephe||b.cesit,sanayi=["atolye","depo","fabrika","tarla","maden"].includes(tur),han=tur==="is_hani",pazar=tur==="carsi"||
 tur==="kapali_carsi",dukkan=pazar||han||!!b.cephe||tur==="apartman_dukkanli",ince=!kus&&u<(az?27:49),orta=u<(az?58:105),kirik="#FFF1D5",kiremit=b.catiRenk,metal="#344B56",golge="#584338",boya={kahvehane:"\
 #157269",kulup:"#673F68",otel:"#9B3742",studyo:"#2D5C7F",kapali_carsi:"#277363",is_hani:"#32465A",maden:"#725447",tarla:"#92723C",depo:"#536775",fabrika:"#AC5540",atolye:"#447972"}[tur]??["#B94936","#\
@@ -17,10 +17,11 @@ floor(n/2),en=adim*(han?.89:.54);if(ekle(x,kapisi?0:y,z*yon,en,kapisi?2.58:1.64,
 .08,.08,kirik),ekle(x,y+1.67,z*yon,en+.34,.15,.39,kirik),kapisi||ekle(x,y-.12,z*yon,en+.3,.13,.35,kirik)}if(k&&!han&&!pazar&&(j===0||j===n-1)&&(ekle(x,taban+.11,(z+.42)*yon,adim*.83,.18,1.01,kirik),ekle(
 x,taban+.29,(z+.87)*yon,adim*.83,.64,.14,boya),ince)){ekle(x,taban+1.02,(z+.87)*yon,adim*.85,.082,.11,metal);for(const a of[-1,1])ekle(x+a*adim*.39,taban+.24,(z+.44)*yon,.12,.79,.92,boya);(k+j)%2&&ekle(
 x,taban+.86,(z+.72)*yon,1.3,.55,.5,"#649359","tac")}}}}if(dukkan){ekle(0,0,z,w+.09,3.2,.18,boya);for(let j=0;j<n;j++){const x=(j+.5)*adim-w/2,en=adim*.86,kapi=j===Math.floor(n/2);if(ekle(x,kapi?.02:.32,
-z+.11,en,kapi?2.6:2.28,.1,"#233D48","cam"),ince)if(ekle(x,.28,z+.17,.075,2.29,.08,kirik),ekle(x,2,z+.18,en,.08,.08,kirik),kapi)ekle(x-.26,1,z+.21,.1,.5,.08,"#E7AB4C");else{ekle(x,.1,z+.22,en+.1,.28,.56,
-kirik);for(let i=0;i<3;i++){const a=x+(i-1)*en*.26;ekle(a,.38,z+.24,.44,.32,.44,"#AC5534"),ekle(a,.63,z+.25,.62,.56+i%2*.23,.59,"#628442","tac"),ekle(a,1.1+i%2*.18,z+.32,.37,.22,.38,i===1?"#EDAC2B":"#\
-DE574D","tac")}}}for(let i=0;i<n*4;i++)ekle((i+.5)*adim/4-w/2,2.65,z+.56,adim/4,.27,1.36,i%2&&!han&&tur!=="otel"?kirik:boya);if(ince&&(tur==="kahvehane"||pazar||tur==="studyo"))for(const i of[-1,1]){const x=i*
-(w/2-1.25);ekle(x,2.15,z+.32,.2,.38,.25,"#FFA450","cam"),ekle(x,2.53,z+.32,.35,.07,.36,metal),tur==="kahvehane"?(ekle(x,0,z+1.27,.21,.8,.23,metal),ekle(x,.76,z+1.27,.87,.11,.82,"#A8663B"),ekle(x-i*.77,
-0,z+1.3,.41,.52,.41,boya)):tur==="studyo"&&ekle(x,3.15,z+.18,1.02,.97,.29,"#F9BA54","tac")}if(tur==="kapali_carsi"||tur==="otel"||tur==="kulup"){for(const i of[-1,1])ekle(i*1.63,0,z+.63,.28,3.1,.31,kirik),
-ekle(i*1.63,2,z+.91,.29,.72,.27,"#F9CC67","cam");ekle(0,2.95,z+.65,3.92,.36,1.47,boya),ekle(0,3.28,z+.65,3.8,.79,1.33,"#DF9A4B","kiremit")}}}function sehirCatiKur(THREE){const g=new THREE.ConeGeometry(
-Math.SQRT1_2,1,4).rotateY(Math.PI/4).translate(0,.5,0).toNonIndexed();return g.computeVertexNormals(),g}Parcalar.tamam("uc_94m_sehir_cephe3b","2026-12-28-de8ea6f9-73cd370a");
+z+.11,en,kapi?2.6:2.28,.1,"#233D48",b.acikVitrin==null?"cam":b.acikVitrin?"vitrin":"tas"),ince)if(ekle(x,.28,z+.17,.075,2.29,.08,kirik),ekle(x,2,z+.18,en,.08,.08,kirik),kapi)ekle(x-.26,1,z+.21,.1,.5,.08,
+"#E7AB4C");else{ekle(x,.1,z+.22,en+.1,.28,.56,kirik);for(let i=0;i<3;i++){const a=x+(i-1)*en*.26;ekle(a,.38,z+.24,.44,.32,.44,"#AC5534"),ekle(a,.63,z+.25,.62,.56+i%2*.23,.59,"#628442","tac"),ekle(a,1.1+
+i%2*.18,z+.32,.37,.22,.38,i===1?"#EDAC2B":"#DE574D","tac")}}}for(let i=0;i<n*4;i++)ekle((i+.5)*adim/4-w/2,2.65,z+.56,adim/4,.27,1.36,i%2&&!han&&tur!=="otel"?kirik:boya);if(ince&&(tur==="kahvehane"||pazar||
+tur==="studyo"))for(const i of[-1,1]){const x=i*(w/2-1.25);ekle(x,2.15,z+.32,.2,.38,.25,"#FFA450","cam"),ekle(x,2.53,z+.32,.35,.07,.36,metal),tur==="kahvehane"?(ekle(x,0,z+1.27,.21,.8,.23,metal),ekle(
+x,.76,z+1.27,.87,.11,.82,"#A8663B"),ekle(x-i*.77,0,z+1.3,.41,.52,.41,boya)):tur==="studyo"&&ekle(x,3.15,z+.18,1.02,.97,.29,"#F9BA54","tac")}if(tur==="kapali_carsi"||tur==="otel"||tur==="kulup"){for(const i of[
+-1,1])ekle(i*1.63,0,z+.63,.28,3.1,.31,kirik),ekle(i*1.63,2,z+.91,.29,.72,.27,"#F9CC67","cam");ekle(0,2.95,z+.65,3.92,.36,1.47,boya),ekle(0,3.28,z+.65,3.8,.79,1.33,"#DF9A4B","kiremit")}}}function sehirCatiKur(THREE){
+const g=new THREE.ConeGeometry(Math.SQRT1_2,1,4).rotateY(Math.PI/4).translate(0,.5,0).toNonIndexed();return g.computeVertexNormals(),g}Parcalar.tamam("uc_94m_sehir_cephe3b","2026-12-28-2dcd656c-8cc337\
+a3");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_25b_cekic3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_25b_cekic3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function cekic3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(30,1,.1,40);let w=1,h=1,kirli=!0,kapEl=null,d={anahtar:"",
 ad:"",gorunus:null,ulke:null,rutbe:{sira:0,sayi:12}};const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.8,...ek}),kutu=(gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(new THREE.
 BoxGeometry(gx,gy,gz),mat);return m.position.set(x,y+gy/2,z),m.castShadow=!0,m.receiveShadow=!0,m};sahne.background=new THREE.Color("#1E1410"),sahne.fog=new THREE.Fog("#1E1410",6,14);const yari=new THREE.
@@ -38,14 +38,14 @@ sahne,kamera,surekli:!0,get kareMs(){return hareketAzalt?50:telefon()?33:16},kap
 ulke,rutbe:d.rutbe}),figur.position.set(0,0,0),figur.rotation.y=0,aletGorunusTak(),yerlestir()},aletGorunus(id){aletGor=ALET_GORUNUS[id]&&id.startsWith("cekic_")?id:"cekic_demir",aletGorunusTak()},mod(m){
 mod=m,kirli=!0,m==="hazir"&&(soguma=0,yassi=0,vurusSay=0)},kaydir(x=0,y=0){kayHedef={x,y},hareketAzalt&&(kay={...kayHedef},kaydirUygula())},sogu(x){soguma=Math.max(0,Math.min(1,x))},vur(bolge){vurus={
 t0:performance.now()/1e3,bolge,sacti:!1},kirli=!0},get durum(){const bas=fp.parcalar?.esya?.cekic?.children?.[1];return{mod,vurus:vurusSay,kivilcim:kivAktif,yassi:Math.round(yassi*100)/100,gorunus:aletGor,
-basRenk:bas?.material?.color?"#"+bas.material.color.getHexString():null}},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},kalite(k){lamba.castShadow=k!=="dusuk",kirli=!0},
-boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){const simdi=performance.now()/1e3;dt=Math.min(.05,Math.max(0,dt));let k=mod==="oyun"?.95+Math.sin(t*2.2)*.03:
-.72+Math.sin(t*1.6)*.06;if(vurus){const s=simdi-vurus.t0;if(s<.06)k=1-(s/.06)**2;else{vurus.sacti||(vurus.sacti=!0,vurusSay++,parla=PARLA[vurus.bolge]??.3,vurus.bolge!=="iska"&&(yassi=Math.min(1,yassi+
-.04)),hareketAzalt||(kivilcimSac(Math.round((KIV[vurus.bolge]??0)*(ALET_GORUNUS[aletGor]?.kivilcim?1.6:1))),vurus.bolge==="kusursuz"&&(sars=1)));const u=Math.min(1,(s-.06)/.26);k=u*u*(3-2*u)*(mod==="o\
-yun"?.95:.72),s>.6&&(vurus=null)}}fp.pozla("calis",.5,tVur(k),!1,!0),hareketAzalt||fp.canli(t),demirMat.color.copy(sicak).lerp(soguk,soguma*.85),demirMat.emissive.copy(sicakI).lerp(sogukI,soguma*.85),
-demirMat.emissiveIntensity=.9+parla*2.6,demir.scale.set(1+yassi*.5,1-yassi*.45,1+yassi*.2),demirIsik.intensity=1.1*(1-soguma*.6)+parla*5,parla*=Math.exp(-dt/.12),ALET_GORUNUS[aletGor]?.kivilcim&&(gorMatOf(
-aletGor).bas.emissiveIntensity=(hareketAzalt?.7:.55+Math.sin(t*3.1)*.2)+parla*.8);const titre=hareketAzalt?0:Math.sin(t*9.3)*.18+Math.sin(t*23.1)*.08;if(ocakIsik.intensity=3.2*(1+titre),agizMat.color.
-setRGB(1,.48+titre*.2,.13),kivilcimYaz(dt),Math.abs(kay.x-kayHedef.x)>1e-4||Math.abs(kay.y-kayHedef.y)>1e-4){const a=1-Math.exp(-dt/.12);kay.x+=(kayHedef.x-kay.x)*a,kay.y+=(kayHedef.y-kay.y)*a,Math.abs(
-kay.x-kayHedef.x)<.002&&Math.abs(kay.y-kayHedef.y)<.002&&(kay={...kayHedef}),kaydirUygula()}sars>.01?(kamera.position.copy(kamTaban).add(olc.set((rnd()-.5)*.02*sars,(rnd()-.5)*.02*sars,0)),sars*=Math.
+basRenk:bas?.material?.color?"#"+bas.material.color.getHexString():null}},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},kalite(k,golgeAcik=k!=="dusuk"){lamba.castShadow=
+golgeAcik,kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},etkinlestir(acik){acik&&(kirli=!0)},guncelle(dt,t){const simdi=performance.now()/1e3;dt=Math.min(.05,Math.max(0,dt));let k=mod==="oyun"?.95+
+Math.sin(t*2.2)*.03:.72+Math.sin(t*1.6)*.06;if(vurus){const s=simdi-vurus.t0;if(s<.06)k=1-(s/.06)**2;else{vurus.sacti||(vurus.sacti=!0,vurusSay++,parla=PARLA[vurus.bolge]??.3,vurus.bolge!=="iska"&&(yassi=
+Math.min(1,yassi+.04)),hareketAzalt||(kivilcimSac(Math.round((KIV[vurus.bolge]??0)*(ALET_GORUNUS[aletGor]?.kivilcim?1.6:1))),vurus.bolge==="kusursuz"&&(sars=1)));const u=Math.min(1,(s-.06)/.26);k=u*u*
+(3-2*u)*(mod==="oyun"?.95:.72),s>.6&&(vurus=null)}}fp.pozla("calis",.5,tVur(k),!1,!0),hareketAzalt||fp.canli(t),demirMat.color.copy(sicak).lerp(soguk,soguma*.85),demirMat.emissive.copy(sicakI).lerp(sogukI,
+soguma*.85),demirMat.emissiveIntensity=.9+parla*2.6,demir.scale.set(1+yassi*.5,1-yassi*.45,1+yassi*.2),demirIsik.intensity=1.1*(1-soguma*.6)+parla*5,parla*=Math.exp(-dt/.12),ALET_GORUNUS[aletGor]?.kivilcim&&
+(gorMatOf(aletGor).bas.emissiveIntensity=(hareketAzalt?.7:.55+Math.sin(t*3.1)*.2)+parla*.8);const titre=hareketAzalt?0:Math.sin(t*9.3)*.18+Math.sin(t*23.1)*.08;if(ocakIsik.intensity=3.2*(1+titre),agizMat.
+color.setRGB(1,.48+titre*.2,.13),kivilcimYaz(dt),Math.abs(kay.x-kayHedef.x)>1e-4||Math.abs(kay.y-kayHedef.y)>1e-4){const a=1-Math.exp(-dt/.12);kay.x+=(kayHedef.x-kay.x)*a,kay.y+=(kayHedef.y-kay.y)*a,Math.
+abs(kay.x-kayHedef.x)<.002&&Math.abs(kay.y-kayHedef.y)<.002&&(kay={...kayHedef}),kaydirUygula()}sars>.01?(kamera.position.copy(kamTaban).add(olc.set((rnd()-.5)*.02*sars,(rnd()-.5)*.02*sars,0)),sars*=Math.
 exp(-dt/.06)):sars&&(sars=0,kamera.position.copy(kamTaban)),kapEl&&Object.assign(kapEl.dataset,{mod,vurus:String(vurusSay)}),kirli=!0},cizilmeli(){const c=kirli;return kirli=!1,c}}}Parcalar.tamam("uc_\
-25b_cekic3b","2026-12-28-de8ea6f9-73cd370a");
+25b_cekic3b","2026-12-28-2dcd656c-8cc337a3");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_98zzm_gece3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_98zzm_gece3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function gece3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(30,1,.1,60);let w=1,h=1,kirli=!0,kapEl=null,gorunusDegisti=!1,
 d=geceVerisi(null,"genel"),t0=performance.now(),asama="";const M=(renk,ek={})=>new THREE.MeshStandardMaterial({color:renk,roughness:.75,...ek}),kutu=(ust,gx,gy,gz,mat,x=0,y=0,z=0)=>{const m=new THREE.
 Mesh(new THREE.BoxGeometry(gx,gy,gz),typeof mat=="string"?M(mat):mat);return m.position.set(x,y+gy/2,z),m.castShadow=!0,m.receiveShadow=!0,ust.add(m),m},tuvalDoku=(gen,yuk)=>{const c=document.createElement(
@@ -29,11 +29,11 @@ function kameraKur(){kamera.aspect=w/h;const dar=w/h<1.2,V=dizi=>dizi.map(p=>new
 ust:.95,alt:-.95}),kamGenis.p.copy(kamera.position),kamGenis.q.copy(kamera.quaternion);const yx=dar?1.78:1.95;kameraSigdir(THREE,kamera,V([[-yx,.02,.62],[yx,.02,.62],[-yx,2.85,-.6],[yx,2.85,-.6]]),YON,
 {x:.97,ust:.96,alt:-.97}),kamYakin.p.copy(kamera.position),kamYakin.q.copy(kamera.quaternion),kirli=!0}const gecen=()=>(performance.now()-t0)/1e3;return{get etiket(){return \u00E7("Sezon kapan\u0131\u015F geces\
 i (3B): k\xFCrs\xFCde ilk \xFC\xE7, konfeti")},sahne,kamera,get kareMs(){return hareketAzalt?1e3:gecen()>9?250:telefon()?40:0},get asama(){return asama},kapBagla(el){kapEl=el??null,kapYaz(),kirli=!0},
-durumYaz(y,oynat=!0){d={...d,...y};for(const k of d.kursu)k?.id&&k.ad&&Gorunus.iste([k.id]);oynat&&(t0=performance.now(),asama=""),yaz()},oynat(){t0=performance.now(),asama="",kapYaz(),kirli=!0},kalite(k){
-spot.castShadow=k!=="dusuk",kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,
-ISIK.ortamPay),kirli=!0)},guncelle(dt,t){gorunusDegisti&&(gorunusDegisti=!1,figurleriKur());const g=gecen(),yeni=g<1?"giris":g<2.5?"an":g<6?"kutlama":"bitti";yeni!==asama&&(asama=yeni,kapYaz());const azalt=hareketAzalt,
-kk=azalt?.45:kolay((g-.5)/1.8)-.55*kolay((g-6.5)/1.5);kamera.position.lerpVectors(kamGenis.p,kamYakin.p,kk),kamera.quaternion.slerpQuaternions(kamGenis.q,kamYakin.q,kk);for(const b of basamaklar){if(!b.
-fp.grup.visible)continue;const eylem=azalt?"bekle":asama==="an"?b.s===1?"sevin":"alkis":asama==="kutlama"?"selamla":"bekle",sure=b.fp.eylemSuresi(eylem)||2.4;b.fp.pozla(eylem,(t+b.s*.37)%sure/sure,t,azalt,
-!0),azalt||b.fp.canli(t+b.s)}let n=0;if(!azalt&&g>1.2&&g<9&&d.kursu.some(Boolean))for(const p of parcalar){const u=g-1.2-p.gec;if(u<0)continue;const y=4-u*p.hiz;y<.02||(v.set(p.x+Math.sin(u*2+p.sal)*.25,
-y,p.z),q.setFromEuler(e.set(u*p.don,u*p.don*.7,p.sal)),mt.compose(v,q,s1),konfeti.setMatrixAt(n++,mt))}konfeti.count=n,konfeti.instanceMatrix.needsUpdate=!0,kirli=!0},cizilmeli(){const c=kirli;return kirli=
-!1,c}}}Parcalar.tamam("uc_98zzm_gece3b","2026-12-28-de8ea6f9-73cd370a");
+durumYaz(y,oynat=!0){d={...d,...y};for(const k of d.kursu)k?.id&&k.ad&&Gorunus.iste([k.id]);oynat&&(t0=performance.now(),asama=""),yaz()},oynat(){t0=performance.now(),asama="",kapYaz(),kirli=!0},kalite(k,golgeAcik=k!==
+"dusuk"){spot.castShadow=golgeAcik,kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(
+sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){gorunusDegisti&&(gorunusDegisti=!1,figurleriKur());const g=gecen(),yeni=g<1?"giris":g<2.5?"an":g<6?"kutlama":"bitti";yeni!==asama&&(asama=yeni,kapYaz());
+const azalt=hareketAzalt,kk=azalt?.45:kolay((g-.5)/1.8)-.55*kolay((g-6.5)/1.5);kamera.position.lerpVectors(kamGenis.p,kamYakin.p,kk),kamera.quaternion.slerpQuaternions(kamGenis.q,kamYakin.q,kk);for(const b of basamaklar){
+if(!b.fp.grup.visible)continue;const eylem=azalt?"bekle":asama==="an"?b.s===1?"sevin":"alkis":asama==="kutlama"?"selamla":"bekle",sure=b.fp.eylemSuresi(eylem)||2.4;b.fp.pozla(eylem,(t+b.s*.37)%sure/sure,
+t,azalt,!0),azalt||b.fp.canli(t+b.s)}let n=0;if(!azalt&&g>1.2&&g<9&&d.kursu.some(Boolean))for(const p of parcalar){const u=g-1.2-p.gec;if(u<0)continue;const y=4-u*p.hiz;y<.02||(v.set(p.x+Math.sin(u*2+
+p.sal)*.25,y,p.z),q.setFromEuler(e.set(u*p.don,u*p.don*.7,p.sal)),mt.compose(v,q,s1),konfeti.setMatrixAt(n++,mt))}konfeti.count=n,konfeti.instanceMatrix.needsUpdate=!0,kirli=!0},cizilmeli(){const c=kirli;
+return kirli=!1,c}}}Parcalar.tamam("uc_98zzm_gece3b","2026-12-28-2dcd656c-8cc337a3");

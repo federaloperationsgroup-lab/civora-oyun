@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_98x_belediye3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_98x_belediye3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const BLD_KASA={yigin:[15,9],sikke:8},BLD_MAKET_YER={yol:[-1.34,-.52],egitim:[1.34,-.52],kultur:[-1.34,.5],hizmet:[1.34,.5],spor:[0,.82],saglik:[0,-.86]},BLD_MAKET_KAIDE={spor:[.72,.5],saglik:[.72,.5]},
 BLD_MAKET_ARKA_LEVHA=new Set(["saglik"]),BLD_MAKET_OLCEK=.36,BLD_DURUM_RENK={none:"#A9A79F",building:"#D9A548",active:"#2F8F62",suspended:"#C65A3B"};function bldProjeModeli(THREE,tur,renk="#C65A3B"){const g=new THREE.
 Group,parcalar=[],canli=[];let oyna=()=>{},yuk=1,ayak=[1.5,1.1];const ekle=(geo,r,x,y,z,ek={})=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:r,roughness:ek.parlak?.35:.82,metalness:ek.
@@ -139,9 +139,9 @@ defter:String((d.defter??[]).length),maketEv:String(ev)};for(const[k,x]of Object
 kamera,V([[-4.35,2.95,-3.68],[4.15,2.95,-3.68],[-2.05,.8,1.8],[2.05,.8,1.8],[4.12,.6,-1.85],[-4.33,1.35,-3.6]]),YON,{x:.985*pay,ust:Math.min(.97,odakY[1]-.04),alt:Math.max(-.97,odakY[0]+.03)}),Math.abs(
 mer)>.001&&kamera.setViewOffset(w,h,-mer/2*w,0,w,h),kirli=!0}const api={get etiket(){return \u00E7("Belediye binas\u0131 (3B): ba\u015Fkan\u0131n masas\u0131, \u015Fehir maketi ve projeler, b\xFCt\xE7e kasas\u0131 ve defter")},
 sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(
-g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),yaz()},durumYaz(y){d={...d,...y},yaz()},kalite(k){isik.castShadow=k!=="dusuk",modelli.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,
-h=yuk,kameraKur()},odak(x0=-1,x1=1,y0=-1,y1=1){const x=[Math.max(-1,x0),Math.min(1,x1)],y=[Math.max(-1,y0),Math.min(1,y1)];x[0]===odakX[0]&&x[1]===odakX[1]&&y[0]===odakY[0]&&y[1]===odakY[1]||(odakX=x,
-odakY=y,kameraKur())},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),saatYazdir(),kirli=!0)},guncelle(dt,t){
+g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),yaz()},durumYaz(y){d={...d,...y},yaz()},kalite(k,golgeAcik=k!=="dusuk"){isik.castShadow=golgeAcik,modelli.kalite(k),kirli=!0},boyut(gen,yuk){
+w=gen,h=yuk,kameraKur()},odak(x0=-1,x1=1,y0=-1,y1=1){const x=[Math.max(-1,x0),Math.min(1,x1)],y=[Math.max(-1,y0),Math.min(1,y1)];x[0]===odakX[0]&&x[1]===odakX[1]&&y[0]===odakY[0]&&y[1]===odakY[1]||(odakX=
+x,odakY=y,kameraKur())},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),saatYazdir(),kirli=!0)},guncelle(dt,t){
 if(gorunur){if(saatYazdir(),!hareketAzalt){baskan.guncelle(t),kusak.visible=!!d.baskan&&baskan.gorunum!=="yeni";for(const tur of BLD_PROJE_SIRA){const y=yerler[tur],u=y.model.userData;u.durum==="activ\
 e"&&u.oyna(t+y.faz),y.vinc.visible&&(y.vinc.userData.ust.rotation.y=Math.sin(t*.35+y.faz)*1.2)}}kirli=!0}},cizilmeli(){const x=kirli;return kirli=!1,x}};return kuruldu=!0,yaz(),api}Parcalar.tamam("uc_\
-98x_belediye3b","2026-12-28-de8ea6f9-73cd370a");
+98x_belediye3b","2026-12-28-2dcd656c-8cc337a3");

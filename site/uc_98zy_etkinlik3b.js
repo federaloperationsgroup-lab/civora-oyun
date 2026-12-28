@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_98zy_etkinlik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_98zy_etkinlik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const ETK_W=12,ETK_D=7,ETK_KALABALIK=64,ETK_K=.62,etkOtur=yuk=>yuk/.62-.3;function etkinlik3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.
 Scene,kamera=new THREE.PerspectiveCamera(34,1,.1,160);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,sonGrup,d=etkinlikVerisi(null,null);const dinleyici={},etkinMi=()=>cizici.etkin===api,malzeme=new Map,
 M=(renk,ek={})=>{const k=renk+JSON.stringify(ek);return malzeme.has(k)||malzeme.set(k,new THREE.MeshStandardMaterial({color:renk,roughness:.8,...ek})),malzeme.get(k)},golgeli=m=>(m.castShadow=!0,m.receiveShadow=
@@ -119,7 +119,7 @@ if(!benYer){const b=kisiler3.find(k=>k.ben);b&&(benYer=[b.x,(b.y??0)*K,b.z])}hal
 olay.son?olay.tur:null);fisek.noktalar.visible=fisekAcik,fisekAcik&&fisek.guncelle(t)}const api={get etiket(){return d.bos?\u00E7("Etkinlik alan\u0131 (3B)"):\u00E7("{etkinlik} alan\u0131 (3B)",{etkinlik:etkinlikAdi(
 d.kind)})},sahne,kamera,acikHava:!0,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,
 kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),kirli=!0}),gozcu.observe(kapEl)),panoDoku.son="",agacDoku.son="",saatDoku.son="",yaz()},
-get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{(o.isMesh||o.isPoints)&&n++}),n},durumYaz(y){d=y,yaz()},olay(tur){olay={tur,son:performance.now()+9e3},kirli=!0},kalite(k){gunes.castShadow=k!==
-"dusuk",doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.
-ortamPay),kirli=!0)},guncelle(dt,t){gorunur&&(guncelle(t),doga.guncelle(t),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zy_etkinlik3b","2026-12-28-de8ea6f9-\
-73cd370a");
+get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{(o.isMesh||o.isPoints)&&n++}),n},durumYaz(y){d=y,yaz()},olay(tur){olay={tur,son:performance.now()+9e3},kirli=!0},kalite(k,golgeAcik=k!=="dusu\
+k"){gunes.castShadow=golgeAcik,doga.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),
+ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){gorunur&&(guncelle(t),doga.guncelle(t),kirli=!0)},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zy_etkinlik3b",
+"2026-12-28-2dcd656c-8cc337a3");

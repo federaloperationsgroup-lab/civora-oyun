@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (ek_23_ayarlar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/ayarlar",{async ac(kap){const[liste,silme,dog,guven]=await Promise.all([Sunucu.cagir("my_feedback").catch(()=>null),Sunucu.cagir("account_deletion_status").catch(()=>null),Sunucu.cagir(
 "verification_status").catch(()=>null),Sunucu.cagir("trust_status").catch(()=>null)]),email=Sunucu.Giris.kullanici?.email??"",misafir=Sunucu.Giris.misafirMi,gbler=Array.isArray(liste)?liste:liste?.items??
 [],bekleyenSilme=silme?.status==="pending",baslangicKarti=()=>{const o=Durum.v.ozet?.onboarding;if(!o||typeof Rehber!="object")return"";const rol=o.role?Rehber.ROL[o.role]:null;return`<section class="\
@@ -150,6 +150,7 @@ e")}</span></div>
             <label class="alan"><span class="gizli-ad">${\u00E7("Oyunun dili")}</span><select id="dil-secim">${dilSecenekleri()}</select></label>
           </section>
           ${Ceviri.ayarKarti()}
+          ${bilgisayar()?GoruntuAyari.kart()+Ses.bildirimKarti():""}
           ${typeof Siluet=="object"&&Siluet.acik()?TusAyari.kart()+`<section class="kart" id="olcum-kart">
             <div class="kart-bas"><div><p class="ust-yazi">${\u00E7("Bilgisayar")}</p><h2 class="b2">${\u00E7("Bilgisayar\u0131 \xF6l\xE7")}</h2></div><span class="ik-kutu">${ikon("activity")}</span><\
 /div>
@@ -269,4 +270,4 @@ count_deletion_cancel"),tost(\u00E7("Hesap silme talebin iptal edildi."),"check"
 {ad:\u00E7("Vazge\xE7")},{ad:\u00E7("Silme talebini g\xF6nder"),sinif:"mercan",is:async()=>{try{await Sunucu.yap("account_deletion_request",{p_confirm:onay}),tost(Durum.olaySozu("account.deletion_requ\
 ested",{}),"circle-alert"),Kabuk.git("hayat/ayarlar",{gecmis:!1})}catch(err){if(err.kod==="REAUTH_REQUIRED"){tost(\u00E7("G\xFCvenlik i\xE7in \xE7\u0131k\u0131\u015F yap\u0131p yeniden giri\u015F yap, sonra tekrar dene."),
 "lock");return}tost(hataMetni(err),"circle-alert")}}}]}),document.getElementById("silme-onay")?.addEventListener("input",e=>{onay=e.target.value})});const b1=Durum.dinle("ozet",()=>{const k=$("#baslan\
-gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-28-de8ea6f9-73cd370a");
+gic-kart",kap);k&&(k.outerHTML=baslangicKarti(),baslangicBagla())});return()=>b1()}}),Parcalar.tamam("ek_23_ayarlar","2026-12-28-2dcd656c-8cc337a3");

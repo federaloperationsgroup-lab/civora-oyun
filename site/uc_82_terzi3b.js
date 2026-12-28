@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_82_terzi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_82_terzi3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const TERZI_KIYAFETLER=["gunluk","takim","tulum","kazak","spor","yelek","uniforma"];function terziAynaKur(THREE,gen,yuk,cozunurluk=512){const dokuMatrisi=new THREE.Matrix4,hedef=new THREE.WebGLRenderTarget(
 cozunurluk,cozunurluk,{type:THREE.HalfFloatType}),yansiyan=new THREE.ShaderMaterial({uniforms:{renk:{value:new THREE.Color("#B4BBBE")},doku:{value:hedef.texture},dokuMatrisi:{value:dokuMatrisi}},vertexShader:`\
 uniform mat4 dokuMatrisi;
@@ -19,16 +19,20 @@ uniform mat4 dokuMatrisi;
 .55,"#B9C9CC"),d.addColorStop(1,"#D5E0E2"),g.fillStyle=d,g.fillRect(0,0,64,128),g.fillStyle="rgba(255,255,255,0.5)",g.beginPath(),g.moveTo(10,128),g.lineTo(26,128),g.lineTo(58,0),g.lineTo(42,0),g.fill()}
 const camDoku=new THREE.CanvasTexture(camTuval);camDoku.colorSpace=THREE.SRGBColorSpace;const duzCam=new THREE.MeshBasicMaterial({map:camDoku}),ayna=new THREE.Mesh(new THREE.PlaneGeometry(gen,yuk),yansiyan),
 sanal=new THREE.PerspectiveCamera,duzlem=new THREE.Plane,normal=new THREE.Vector3,aynaKonum=new THREE.Vector3,kameraKonum=new THREE.Vector3,donme=new THREE.Matrix4,bakis=new THREE.Vector3,bak=new THREE.
-Vector3,hedefN=new THREE.Vector3,kesit=new THREE.Vector4,q=new THREE.Vector4;let acik=!0;return ayna.onBeforeRender=(renderer,sahne,kamera)=>{if(!acik||(aynaKonum.setFromMatrixPosition(ayna.matrixWorld),
-kameraKonum.setFromMatrixPosition(kamera.matrixWorld),donme.extractRotation(ayna.matrixWorld),normal.set(0,0,1).applyMatrix4(donme),bakis.subVectors(aynaKonum,kameraKonum),bakis.dot(normal)>0))return;
-bakis.reflect(normal).negate().add(aynaKonum),donme.extractRotation(kamera.matrixWorld),bak.set(0,0,-1).applyMatrix4(donme).add(kameraKonum),hedefN.subVectors(aynaKonum,bak).reflect(normal).negate().add(
-aynaKonum),sanal.position.copy(bakis),sanal.up.set(0,1,0).applyMatrix4(donme).reflect(normal),sanal.lookAt(hedefN),sanal.far=kamera.far,sanal.updateMatrixWorld(),sanal.projectionMatrix.copy(kamera.projectionMatrix),
-dokuMatrisi.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),dokuMatrisi.multiply(sanal.projectionMatrix).multiply(sanal.matrixWorldInverse).multiply(ayna.matrixWorld),duzlem.setFromNormalAndCoplanarPoint(normal,
-aynaKonum).applyMatrix4(sanal.matrixWorldInverse),kesit.set(duzlem.normal.x,duzlem.normal.y,duzlem.normal.z,duzlem.constant);const pm=sanal.projectionMatrix.elements;q.set((Math.sign(kesit.x)+pm[8])/pm[0],
-(Math.sign(kesit.y)+pm[9])/pm[5],-1,(1+pm[10])/pm[14]),kesit.multiplyScalar(2/kesit.dot(q)),pm[2]=kesit.x,pm[6]=kesit.y,pm[10]=kesit.z+1-.003,pm[14]=kesit.w,ayna.visible=!1;const onceki=renderer.getRenderTarget(),
-xr=renderer.xr.enabled,golge=renderer.shadowMap.autoUpdate;renderer.xr.enabled=!1,renderer.shadowMap.autoUpdate=!1,renderer.setRenderTarget(hedef),renderer.state.buffers.depth.setMask(!0),renderer.autoClear===
-!1&&renderer.clear(),renderer.render(sahne,sanal),renderer.xr.enabled=xr,renderer.shadowMap.autoUpdate=golge,renderer.setRenderTarget(onceki),kamera.viewport!==void 0&&renderer.state.viewport(kamera.viewport),
-ayna.visible=!0},{ayna,get acik(){return acik},yansima(x){acik=!!x,ayna.material=acik?yansiyan:duzCam}}}function terziGiysiKur(THREE,mat,id,renk){const g=new THREE.Group;g.userData.kiyafet=id;const koyu=(r,f)=>"\
+Vector3,hedefN=new THREE.Vector3,kesit=new THREE.Vector4,q=new THREE.Vector4;let acik=!0,yakin=!1;function camaSigdir(){let sol=1/0,sag=-1/0,alt=1/0,ust=-1/0;for(let i=0;i<4;i++)bak.set((i&1?.5:-.5)*gen,
+(i&2?.5:-.5)*yuk,0).applyMatrix4(ayna.matrixWorld).project(sanal),sol=Math.min(sol,bak.x),sag=Math.max(sag,bak.x),alt=Math.min(alt,bak.y),ust=Math.max(ust,bak.y);if(sag-sol<.001||ust-alt<.001)return;const x=1.98/
+(sag-sol),y=1.98/(ust-alt);donme.makeScale(x,y,1).setPosition(-(sol+sag)*x*.5,-(alt+ust)*y*.5,0),sanal.projectionMatrix.premultiply(donme)}return ayna.onBeforeRender=(renderer,sahne,kamera)=>{if(!acik||
+(aynaKonum.setFromMatrixPosition(ayna.matrixWorld),kameraKonum.setFromMatrixPosition(kamera.matrixWorld),donme.extractRotation(ayna.matrixWorld),normal.set(0,0,1).applyMatrix4(donme),bakis.subVectors(
+aynaKonum,kameraKonum),bakis.dot(normal)>0))return;bakis.reflect(normal).negate().add(aynaKonum),donme.extractRotation(kamera.matrixWorld),bak.set(0,0,-1).applyMatrix4(donme).add(kameraKonum),hedefN.subVectors(
+aynaKonum,bak).reflect(normal).negate().add(aynaKonum),sanal.position.copy(bakis),sanal.up.set(0,1,0).applyMatrix4(donme).reflect(normal),sanal.lookAt(hedefN),sanal.far=kamera.far,sanal.updateMatrixWorld(),
+sanal.projectionMatrix.copy(kamera.projectionMatrix),yakin&&camaSigdir(),dokuMatrisi.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),dokuMatrisi.multiply(sanal.projectionMatrix).multiply(sanal.matrixWorldInverse).
+multiply(ayna.matrixWorld),duzlem.setFromNormalAndCoplanarPoint(normal,aynaKonum).applyMatrix4(sanal.matrixWorldInverse),kesit.set(duzlem.normal.x,duzlem.normal.y,duzlem.normal.z,duzlem.constant);const pm=sanal.
+projectionMatrix.elements;q.set((Math.sign(kesit.x)+pm[8])/pm[0],(Math.sign(kesit.y)+pm[9])/pm[5],-1,(1+pm[10])/pm[14]),kesit.multiplyScalar(2/kesit.dot(q)),pm[2]=kesit.x,pm[6]=kesit.y,pm[10]=kesit.z+
+1-.003,pm[14]=kesit.w,ayna.visible=!1;const onceki=renderer.getRenderTarget(),xr=renderer.xr.enabled,golge=renderer.shadowMap.autoUpdate,sifirla=renderer.info.autoReset;try{renderer.xr.enabled=!1,renderer.
+shadowMap.autoUpdate=!1,yakin&&(renderer.info.autoReset=!1),renderer.setRenderTarget(hedef),renderer.state.buffers.depth.setMask(!0),renderer.autoClear===!1&&renderer.clear(),renderer.render(sahne,sanal)}finally{
+renderer.xr.enabled=xr,renderer.shadowMap.autoUpdate=golge,renderer.info.autoReset=sifirla,renderer.setRenderTarget(onceki),kamera.viewport!==void 0&&renderer.state.viewport(kamera.viewport),ayna.visible=
+!0}},{ayna,get acik(){return acik},yakinPlan(k){yakin=k!=="dusuk"&&typeof bilgisayar=="function"&&bilgisayar();const en=k==="ultra"?768:k==="yuksek"?640:448;hedef.setSize(yakin?en:cozunurluk,yakin?en*
+2:cozunurluk)},birak(){hedef.dispose()},yansima(x){acik=!!x,ayna.material=acik?yansiyan:duzCam}}}function terziGiysiKur(THREE,mat,id,renk){const g=new THREE.Group;g.userData.kiyafet=id;const koyu=(r,f)=>"\
 #"+new THREE.Color(r).multiplyScalar(f).getHexString(),kutu=(gen,yuk,der,r,x,y,z=0,rz=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(gen,yuk,der),typeof r=="string"?mat(r):r);return m.position.set(
 x,y,z),m.rotation.z=rz,g.add(m),m},gomlek="#F1EADB",uniforma=id==="uniforma",ana=uniforma?UNIFORMA.kumas:id==="takim"?koyu(renk,.8):id==="tulum"||id==="yelek"?gomlek:renk,govdeGen=id==="yelek"?.27:.3;
 kutu(govdeGen,.42,.05,ana,0,-.33);const kol={gunluk:"kisa",spor:"uzun",takim:"uzun",tulum:"uzun",kazak:"uzun",uniforma:"uzun",yelek:null}[id];if(kol)for(const y of[-1,1]){const boy=kol==="kisa"?.13:.34,
@@ -68,4 +72,4 @@ noktalar=dar=>(dar?[[-2.05,Y0,-.35],[-2.05,2.45,-.95],[2.28,Y0,-.15],[2.28,2.6,-
 Vector3(...p));let anahtar="";function giydir({kiyafet,renk,uniformaAcik}){const k=`${renk}|${uniformaAcik?1:0}`;if(k!==anahtar){anahtar=k;for(const[id,a]of askilar)a.giysi&&a.kanca.remove(a.giysi),a.
 giysi=terziGiysiKur(THREE,mat,id,renk),a.giysi.userData.kilit.visible=id==="uniforma"&&!uniformaAcik,a.kanca.add(a.giysi)}for(const[id,a]of askilar){const bos=id===kiyafet;a.giysi.visible===bos&&(a.salla=
 performance.now()),a.giysi.visible=!bos}}return{grup,askilar,ayna,aynaGrup,aynaNokta,noktalar,giydir,tiklanir:()=>[...askilar.values()].map(a=>a.giysi).filter(g=>g?.visible),kalite:k=>modelli.kalite(k)}}
-Parcalar.tamam("uc_82_terzi3b","2026-12-28-de8ea6f9-73cd370a");
+Parcalar.tamam("uc_82_terzi3b","2026-12-28-2dcd656c-8cc337a3");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-de8ea6f9-73cd370a (uc_98zw_evcil3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-28-2dcd656c-8cc337a3 (uc_98zw_evcil3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const EVCIL_FIGUR_OLCEK=.64,EVCIL_OLCEK=1.25,EVCIL_BALIK_OLCEK=1,EVCIL_TUNEK_Y=1.132,EVCIL_SU={y0:.62,y1:.95,x:.3,z:.09},EVCIL_W=7.6,EVCIL_D=5;function evcil3bKur(THREE,cizici){if(!cizici.kur())throw new Error(
 "webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.1,120);let w=1,h=1,kirli=!0,kapEl=null,gorunur=!0,gozcu=null,d={bolge:null,sehir:"",gece:0,
 hayvanlar:[],mama:0,ben:{id:"",ad:"",gorunus:null,ulke:null}};const dinleyici={},etkinMi=()=>cizici.etkin===api,malzeme=new Map,M=(renk,ek={})=>{const k=renk+JSON.stringify(ek);return malzeme.has(k)||
@@ -88,8 +88,8 @@ konum[0],kalpHayvan.konum[1]);k.position.set(kalpHayvan.konum[0]+Math.sin(f*9+k.
 get etiket(){return \u00E7("Evcil hayvan k\xF6\u015Fesi (3B): yatak, mama ve su kab\u0131, oyuncak ve hayvanlar\u0131n")},sahne,kamera,surekli:!0,get kareMs(){return!gorunur||hareketAzalt?1e3:telefon()?
 50:33},dinle(ad,fn){dinleyici[ad]=fn},kapBagla(el){kapEl=el??null,gozcu?.disconnect(),gozcu=null,kapEl&&typeof IntersectionObserver<"u"&&(gozcu=new IntersectionObserver(g=>{gorunur=g.some(x=>x.isIntersecting),
 kirli=!0}),gozcu.observe(kapEl)),kisiAnahtar="",panoAnahtar="",yaz()},get cizimSayisi(){let n=0;return sahne.traverseVisible(o=>{o.isMesh&&n++}),n},durumYaz(y){d={...d,...y},yaz()},olay(tur,id,numara){
-olayOyna(tur,id,numara),yaz()},kalite(k){gunes.castShadow=k!=="dusuk",modelli.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,etkinlestir(acik){acik&&
-(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(gorunur){if(benKok.visible){benEylem==="alkis"&&performance.now()>benEylemSon&&(benEylem="yerde");
-const sure=fp.eylemSuresi(benEylem)||3;fp.pozla(benEylem,t%sure/sure,t,hareketAzalt,!0),hareketAzalt||fp.canli(t)}if(hayvanGuncelle(Math.min(dt,.1),t),kapEl){const durus=[...hayvanlar.values()].map(a=>a.
-hedef?.durus??"").join(",");kapEl.dataset.durus!==durus&&(kapEl.dataset.durus=durus)}kirli=!0}},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zw_evcil3b","2026-12-28-de\
-8ea6f9-73cd370a");
+olayOyna(tur,id,numara),yaz()},kalite(k,golgeAcik=k!=="dusuk"){gunes.castShadow=golgeAcik,modelli.kalite(k),kirli=!0},boyut(gen,yuk){w=gen,h=yuk,kameraKur()},tonlama:ISIK.tonlama,pozlama:ISIK.pozlama,
+etkinlestir(acik){acik&&(sahne.environment=cizici.ortam(ISIK.ortam),ortamPayi(sahne,ISIK.ortamPay),kirli=!0)},guncelle(dt,t){if(gorunur){if(benKok.visible){benEylem==="alkis"&&performance.now()>benEylemSon&&
+(benEylem="yerde");const sure=fp.eylemSuresi(benEylem)||3;fp.pozla(benEylem,t%sure/sure,t,hareketAzalt,!0),hareketAzalt||fp.canli(t)}if(hayvanGuncelle(Math.min(dt,.1),t),kapEl){const durus=[...hayvanlar.
+values()].map(a=>a.hedef?.durus??"").join(",");kapEl.dataset.durus!==durus&&(kapEl.dataset.durus=durus)}kirli=!0}},cizilmeli(){const c=kirli;return kirli=!1,c}};return api}Parcalar.tamam("uc_98zw_evci\
+l3b","2026-12-28-2dcd656c-8cc337a3");
