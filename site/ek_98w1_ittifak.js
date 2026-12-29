@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98w1_ittifak.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_98w1_ittifak.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/miting",{async ac(kap){let r=null,secili=null,durdur=()=>{},kapandi=!1,fark=0,masa=null,masaIste=!1;try{masaIste=JSON.parse(sessionStorage.getItem("civora.miting.masa")??"0"),sessionStorage.
 removeItem("civora.miting.masa")}catch{masaIste=null}const sahne=MitingSahne.ac(),yr=YerRehberi.durum(),tanisti=yerTanisti("miting");yerTanis("miting");let ilkCizim=!0,ilkIpucu=null,ipucuDegisti=!1;try{
 secili=sessionStorage.getItem("civora.miting"),sessionStorage.removeItem("civora.miting")}catch{}async function yukle(){const t0=Date.now();let t1=t0;[r]=await Promise.all([Sunucu.cagir("rallies").then(
@@ -27,10 +27,9 @@ mitingSesSon="-",masa.film=film,ciz())}const videoHtml=()=>mitingGosteriKurali(r
 ideosu"),\u00E7("K\xFCrs\xFCye sen \xE7\u0131k"))}
       <p class="kucuk">${\u00E7("Karakterin k\xFCrs\xFCde konu\u015Fsun; 20 saniyelik videoyu arkada\u015Flar\u0131na g\xF6nder. Se\xE7im beklemez.")}</p><button class="dugme ikincil" type="button" da\
 ta-miting-videosu>${ikon("video")}${\u00E7("Videonu haz\u0131rla")}</button></section>`:"";function odakYaz(){const p=$(".miting-masa",kap)??$(".yer-paneller",kap),ust=$(".yer-ust",kap);if(!(document.
-body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches)||!p){sahne.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().
-bottom:0;sahne.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){durdur();const s=sec();secili=s?.rally_id??null;const kayma=$(
-".yer-paneller",kap)?.scrollTop??0,riza=rizaSozu(s),ulke=r.country_id;kap.innerHTML=`<div class="sayfa yer-ekran miting-yer-ekran" id="miting-ekran" data-miting="${esc(s?.rally_id??"")}" style="--bolu\
-m:${MITING_BOLUM}">
+body.classList.contains("yer-modu")&&yatayDuzen())||!p){sahne.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;sahne.odak(x0,x1,-1,
+Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);function ciz(){durdur();const s=sec();secili=s?.rally_id??null;const kayma=$(".yer-paneller",kap)?.scrollTop??
+0,riza=rizaSozu(s),ulke=r.country_id;kap.innerHTML=`<div class="sayfa yer-ekran miting-yer-ekran" id="miting-ekran" data-miting="${esc(s?.rally_id??"")}" style="--bolum:${MITING_BOLUM}">
         ${yerUstHtml({ust:\u00E7("{ulke} \xB7 miting meydan\u0131",{ulke:ulkeAdi(ulke)}),ad:masa?masa.ad:s?s.party??"":\u00E7("Meydan bo\u015F"),kapi:"miting"})}
         <div class="sayfa-bas"><div>${ulkeUst(ulke,\u00E7("Miting"))}<h1 class="b1">${\u00E7("Miting meydan\u0131")}</h1>
           <p class="aciklama">${r.campaign?\u00E7("Se\xE7im kampanyas\u0131 s\xFCr\xFCyor."):\u00E7("\u015Eu an se\xE7im kampanyas\u0131 yok.")}</p></div></div>
@@ -49,4 +48,4 @@ e-alert")}await tazele()}function rizaEylem(e){e?.tur==="katil"?katil():e?.tur==
 e?.tur==="kaydir"&&$(e.hedef,kap)?.scrollIntoView({behavior:hareketAzalt?"auto":"smooth",block:"start"})}const tazele=tazeleyici(async()=>{await yukle(),!kapandi&&(masa&&(masa.film||!r.my?.blocker)||(masa=
 null,ciz()))});await yukle(),masaIste&&masaAc(typeof masaIste=="object"?masaIste:null),masa||ciz();const b2=Gorunus.dinle(()=>{!kapandi&&r&&sahne.yaz(masa?masa.veri(r.country_id):mitingSahneVerisi(sec(),
 r,r.country_id,fark))}),b1=Durum.dinle("ulke-olay",({olay})=>{olay==="party.rally"&&tazele()}),t=setInterval(()=>{!document.hidden&&(r?.live??[]).length&&tazele()},2e4);return()=>{kapandi=!0,durdur(),
-b1(),b2(),clearInterval(t),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),sahne.kapat()}}}),Parcalar.tamam("ek_98w1_ittifak","2026-12-28-0f84fa32-440ec03b");
+b1(),b2(),clearInterval(t),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr),sahne.kapat()}}}),Parcalar.tamam("ek_98w1_ittifak","2026-12-29-051f7fae-d0c7a795");

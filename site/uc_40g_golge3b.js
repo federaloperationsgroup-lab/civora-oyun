@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_40g_golge3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (uc_40g_golge3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydanGolgeKur(THREE,sahne,gunes){let yakin=null;function boyut(isik,boy){const g=isik.shadow;g.mapSize.x===boy&&isik.castShadow||(g.map?.dispose(),g.map=null,isik.castShadow=boy>0,boy&&g.mapSize.
 set(boy,boy),g.needsUpdate=!0)}function ayarla(k){const masa=bilgisayar(),buyuk=k==="yuksek"||k==="ultra",acik=(masa&&typeof GoruntuAyari=="object"?GoruntuAyari.deger?.()?.golge:null)??k!=="dusuk",cift=masa&&
 buyuk&&acik;boyut(gunes,acik?cift?4096:buyuk?2048:1024:0),gunes.shadow.autoUpdate=!cift,cift&&!yakin?(yakin=new THREE.DirectionalLight(16777215,0),yakin.shadow.autoUpdate=!1,yakin.shadow.bias=gunes.shadow.
@@ -23,4 +23,4 @@ replace(/directLight\.color \*= .*getShadow\( directionalShadowMap\[ i \].*;/,`#
       }
     #elif NUM_DIR_LIGHT_SHADOWS != 2
       $&
-    #endif`);program.fragmentShader=program.fragmentShader.replace(/#include <lights_fragment_begin>/,isik)}Parcalar.tamam("uc_40g_golge3b","2026-12-28-0f84fa32-440ec03b");
+    #endif`);program.fragmentShader=program.fragmentShader.replace(/#include <lights_fragment_begin>/,isik)}Parcalar.tamam("uc_40g_golge3b","2026-12-29-051f7fae-d0c7a795");

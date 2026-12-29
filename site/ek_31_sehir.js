@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_31_sehir.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_31_sehir.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/ev",{async ac(kap){let v=null,odaKapat=null,zy=null;const partiEl=document.createElement("div");partiEl.id="parti-yer",partiEl.style.marginTop="20px";const partiKapat=EvPartisiKart.
 ac(partiEl);let evIs=typeof Uyku=="object"&&Uyku.durum?"uyku":"ev",kilerYemek=null,kilerOkunuyor=!1,yiyen=null,uykuV=null,uykuIsliyor=!1,sabahDendi=!1,dolapZaman=null;async function yukle(){const[ev,kurallar,
 ,oda,harita,kariyer]=await Promise.all([Sunucu.cagir("my_home"),Durum.kurallar(),Durum.ozet(),Sunucu.cagir("home_layout"),Durum.harita().catch(()=>null),Sunucu.cagir("media_career").catch(()=>null)]),
@@ -146,7 +146,7 @@ d.get("fiyat"));if(!Number.isFinite(fiyat)||fiyat<100)throw new Error(\u00E7("Ge
 {kr:kr(enCok)}));await Sunucu.yap("house_list",{p_house:h.house_id,p_price:fiyat}),tost(\u00E7("Evin {kr} krediden sat\u0131\u015Fta.",{kr:kr(fiyat)}),"hand-coins"),await tazele()}})}function satinAlSor(x,ev,kurallar){
 evSatinAlSor(x,ev,kurallar,{once:()=>{for(const b of $$("button",kap))b.disabled=!0},sonra:()=>tazele()})}async function islem(fn,args,mesaj,ik){for(const b of $$("button",kap))b.disabled=!0;try{await Sunucu.
 yap(fn,args),tost(mesaj,ik)}catch(e){tost(hataMetni(e),"circle-alert")}await tazele()}const tazele=tazeleyici(async()=>{await yukle(),ciz(),zy&&!zy.s&&zy.gir()});await yukle(),zy=EvZiyareti.ac(null),ciz(),
-zy.gir();const b1=Durum.dinle("olay",({olay})=>{/^(house\.|travel\.)/.test(olay)&&tazele()}),b2=typeof Uyku=="object"?Uyku.dinle(()=>{!Uyku.durum&&evIs==="uyku"&&(sabahDendi=!1),uykuYaz()}):()=>{},b3=Durum.
-dinle("ozet",()=>{evIs==="kiler"&&!yiyen&&kilerYaz()}),b4=Durum.dinle("askerlik",()=>{evIs==="kiler"&&!yiyen&&kilerYaz()}),sayac=setInterval(()=>{!document.hidden&&typeof Uyku=="object"&&Uyku.durum&&uykuYaz()},
-6e4);return()=>{b1(),b2(),b3(),b4(),clearInterval(sayac),clearTimeout(dolapZaman),odaKapat?.(),partiKapat(),zy.kapat()}}}),Kabuk.kaydet("sehir/yol",{ac:kap=>yolYerEkrani(kap)}),Parcalar.tamam("ek_31_s\
-ehir","2026-12-28-0f84fa32-440ec03b");
+kap.isConnected&&zy.gir();const b1=Durum.dinle("olay",({olay})=>{/^(house\.|travel\.)/.test(olay)&&tazele()}),b2=typeof Uyku=="object"?Uyku.dinle(()=>{!Uyku.durum&&evIs==="uyku"&&(sabahDendi=!1),uykuYaz()}):
+()=>{},b3=Durum.dinle("ozet",()=>{evIs==="kiler"&&!yiyen&&kilerYaz()}),b4=Durum.dinle("askerlik",()=>{evIs==="kiler"&&!yiyen&&kilerYaz()}),sayac=setInterval(()=>{!document.hidden&&typeof Uyku=="object"&&
+Uyku.durum&&uykuYaz()},6e4);return()=>{b1(),b2(),b3(),b4(),clearInterval(sayac),clearTimeout(dolapZaman),odaKapat?.(),partiKapat(),zy.kapat()}}}),Kabuk.kaydet("sehir/yol",{ac:kap=>yolYerEkrani(kap)}),
+Parcalar.tamam("ek_31_sehir","2026-12-29-051f7fae-d0c7a795");

@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_22_cephe.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_22_cephe.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/cephe",{async ac(kap){const destek=typeof CepheDestegi=="object"&&CepheDestegi.etkin()?CepheDestegi.kur(kap):null,gonullu=typeof GonulluCephe=="object"&&GonulluCephe.etkin()?GonulluCephe.
 kur(id=>{izlenen=null,cepheAc(id)}):null;let kapanan=[],seferler=[];const yayinlariOku=eski=>Sunucu.cagir("campaigns").then(liste=>(destek&&(seferler=liste),kapanan=liste.filter(x=>x.rounds?.some(r=>r.
 status==="closed")),kislaCanliSeferler(liste))).catch(()=>eski);let[a,yayinlar]=await Promise.all([Durum.askerlik(),yayinlariOku([])]),oturum=null,sonuc=null,secim={kesim:"center",durus:"assault",vurus:0},
@@ -81,14 +81,14 @@ e.tur==="ye"&&yeKisla())}async function yeKisla(){try{const r=await Sunucu.yap("
 "croissant"),Durum.ozet().catch(()=>{})}catch(err){tost(hataMetni(err),"circle-alert")}a=await Durum.askerlik(),kislaCiz()}function kislaCiz(){if(kapandi)return;const soz=rizaSozu(),rh=$("#kisla-rehbe\
 r",kap);rh.innerHTML=YerRehberi.html("riza",soz,yr),YerRehberi.bagla(rh,yr,{eylem:()=>rizaEylem(soz.eylem)});const ask=$("#kisla-asker",kap);ask.innerHTML=kislaAskerHtml(a),$("#kisla-ye",ask)?.addEventListener(
 "click",yeKisla);for(const b of $$("[data-kisla-git]",ask))b.onclick=()=>Kabuk.git(b.dataset.kislaGit);sahne.yaz(kislaVerisi({a,ozet:Durum.v.ozet}))}function odakYaz(){if(!sahne)return;const p=$(".yer\
--paneller",kap),ust=$(".yer-ust",kap);if(!(document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches)||!p||p.getClientRects().length===0){sahne.odak(-1,1,-1,1);return}
-const H=Math.max(1,innerHeight),[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;sahne.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();let kapandi=!1;$("#kisla-s\
-ahne-yer",kap).replaceWith(sahne.el),yerUstBagla(kap),addEventListener("resize",boyutDinle),sahne.sec(m=>vurgula(m==="asker"?"#kisla-asker":m==="tatbikat"?"#cephe-tatbikat":"#cephe-kampanyalar")),$("#\
-kisla-don",kap).addEventListener("click",kislayaDon);function tribuneGir(id){yayinlar.some(x=>x.campaign_id===id)&&(izlenen=id,cepheAc(id))}function cepheAc(id){const c=(a.campaigns??[]).find(x=>x.campaign_id===
-id)??yayinlar.find(x=>x.campaign_id===id);$("#kisla-cephe-ad",kap).textContent=c?bolgeAdi(c.target_region_id):"",$("#kisla-ekran",kap).dataset.gorunum="cephe",$("#kisla-cephe",kap).hidden=!1,sahne.birak(),
-arenaAc(id)}function kislayaDon(){if(gonullu?.birak(),arenaBirak){try{arenaBirak()}catch(e){console.error(e)}arenaBirak=null}secili=null,izlenen=null;try{sessionStorage.removeItem("civora.kampanya")}catch{}
-ar.innerHTML="",$("#kisla-cephe",kap).hidden=!0,$("#kisla-ekran",kap).dataset.gorunum="kisla",kampanyalarCiz(),yayinlariTazele(),seferlerCiz(),sahne.sahneBagla(),requestAnimationFrame(odakYaz)}function kampanyalarCiz(){
-if($("#cephe-aciklama",kap).textContent=a.live_war?\u00E7("\xDClkenin s\xFCren bir sava\u015F\u0131 var: cepheye gir, vur."):a.campaigns?.length?\u00E7("\xDClkenin haz\u0131rl\u0131ktaki bir kampanyas\u0131 var."):
+-paneller",kap),ust=$(".yer-ust",kap);if(!(document.body.classList.contains("yer-modu")&&yatayDuzen())||!p||p.getClientRects().length===0){sahne.odak(-1,1,-1,1);return}const H=Math.max(1,innerHeight),
+[x0,x1]=acikPay(p),alt=ust?ust.getBoundingClientRect().bottom:0;sahne.odak(x0,x1,-1,Math.min(1,1-2*(alt+8)/H))}const boyutDinle=()=>odakYaz();let kapandi=!1;$("#kisla-sahne-yer",kap).replaceWith(sahne.
+el),yerUstBagla(kap),addEventListener("resize",boyutDinle),sahne.sec(m=>vurgula(m==="asker"?"#kisla-asker":m==="tatbikat"?"#cephe-tatbikat":"#cephe-kampanyalar")),$("#kisla-don",kap).addEventListener(
+"click",kislayaDon);function tribuneGir(id){yayinlar.some(x=>x.campaign_id===id)&&(izlenen=id,cepheAc(id))}function cepheAc(id){const c=(a.campaigns??[]).find(x=>x.campaign_id===id)??yayinlar.find(x=>x.
+campaign_id===id);$("#kisla-cephe-ad",kap).textContent=c?bolgeAdi(c.target_region_id):"",$("#kisla-ekran",kap).dataset.gorunum="cephe",$("#kisla-cephe",kap).hidden=!1,sahne.birak(),arenaAc(id)}function kislayaDon(){
+if(gonullu?.birak(),arenaBirak){try{arenaBirak()}catch(e){console.error(e)}arenaBirak=null}secili=null,izlenen=null;try{sessionStorage.removeItem("civora.kampanya")}catch{}ar.innerHTML="",$("#kisla-ce\
+phe",kap).hidden=!0,$("#kisla-ekran",kap).dataset.gorunum="kisla",kampanyalarCiz(),yayinlariTazele(),seferlerCiz(),sahne.sahneBagla(),requestAnimationFrame(odakYaz)}function kampanyalarCiz(){if($("#ce\
+phe-aciklama",kap).textContent=a.live_war?\u00E7("\xDClkenin s\xFCren bir sava\u015F\u0131 var: cepheye gir, vur."):a.campaigns?.length?\u00E7("\xDClkenin haz\u0131rl\u0131ktaki bir kampanyas\u0131 var."):
 \u00E7("\u015Eu an \xFClkenin s\xFCren bir sava\u015F\u0131 yok; tatbikatla haz\u0131rlanabilirsin."),typeof Rehber=="object"&&Rehber.kilitli("war"))kl.innerHTML=Rehber.kilitIcerik("war")+(yayinlar.length?
 kislaCephelerHtml(null,yayinlar):""),kl.classList.add("kilit-karti"),Rehber.kilitBagla(kl);else{kl.classList.remove("kilit-karti"),kl.innerHTML=kislaCephelerHtml(a,yayinlar);for(const b of $$("[data-k\
 ampanya]",kl))b.onclick=()=>cepheAc(b.dataset.kampanya)}for(const b of $$("[data-izle]",kl))b.onclick=()=>tribuneGir(b.dataset.izle);secili||destek?.liste(kl,seferler),secili||gonullu?.liste(kl,yayinlar)}
@@ -113,4 +113,4 @@ b2=Durum.dinle("ulke-olay",({olay})=>{/^nation\.drill_tournament_ended$/.test(ol
 dinle("ulke-olay",({olay})=>{/^country\.war_|^war\.(round_|campaign_)/.test(olay)&&(Durum.askerlik().catch(()=>{}),secili||yayinlariTazele())}),kislaSaat=setInterval(()=>{!document.hidden&&$("#kisla-e\
 kran",kap)?.dataset.gorunum==="kisla"?(kislaCiz(),yayinlariTazele()):!document.hidden&&secili&&(destek?.yenile(ar),gonullu?.yenile())},3e4);return()=>{kapandi=!0,clearInterval(kislaSaat),destek?.kapat(),
 gonullu?.kapat(),ozetKapat?.(),b1(),b2(),b3(),b4(),mil._dur?.(),arenaBirak&&arenaBirak(),sahne.kapat(),removeEventListener("resize",boyutDinle),YerRehberi.birak(yr)}}}),Parcalar.tamam("ek_22_cephe","2\
-026-12-28-0f84fa32-440ec03b");
+026-12-29-051f7fae-d0c7a795");

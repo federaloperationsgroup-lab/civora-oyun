@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_94w_mudavim3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (uc_94w_mudavim3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function mudavim3bKur(THREE,tiklanir,dinleyici){const yuvalar=Array.from({length:3},()=>{const nesne=new THREE.Object3D,kutu=new THREE.Box3,p=new THREE.Vector3;return nesne.visible=!1,nesne.raycast=(isin,vuruslar)=>{
 if(!nesne.visible||!isin.ray.intersectBox(kutu,p))return;const distance=p.distanceTo(isin.ray.origin);distance>=isin.near&&distance<=isin.far&&vuruslar.push({object:nesne,distance,point:p.clone()})},tiklanir.
 push(nesne),{nesne,kutu,kisi:null,el:null}});function yaz(liste,gelen,tip){yuvalar.forEach((y,i)=>{const k=gelen?.[i];if(y.nesne.visible=!!k,(k?.id!==y.kisi?.id||k?.ad!==y.kisi?.ad)&&(y.el?.remove(),y.
@@ -7,4 +7,4 @@ push({x,z,yon,y:otur?.47:.03,eylem:otur?"otur":"bekle",tip,kadin:!1,tohum:y.nesn
 const k=y.kisi;if(k){if(y.el?.parentNode!==kap){y.el?.remove();const el=y.el=document.createElement("button");if(el.type="button",el.className="meydan-rehber",el.dataset.mudavim=k.id,el.style.pointerEvents=
 "auto",el.innerHTML=`<b>${esc(k.ad)}</b><small>${esc(\u00E7("M\xFCdavim"))}</small>`,bilgisayar())for(const satir of el.children)satir.style.fontSize="max(15px, 18 * var(--u))";el.addEventListener("cl\
 ick",e=>{e.stopPropagation(),dinleyici.git?.(y.nesne.userData.git)}),kap.appendChild(el)}yerlestir(y.el,nokta.set(k.x,k.otur?1.27:1.54,k.z),"rehber")}}}return{yaz,konumla,yer:id=>yuvalar.find(y=>y.kisi?.
-id===id)?.kisi}}Parcalar.tamam("uc_94w_mudavim3b","2026-12-28-0f84fa32-440ec03b");
+id===id)?.kisi}}Parcalar.tamam("uc_94w_mudavim3b","2026-12-29-051f7fae-d0c7a795");

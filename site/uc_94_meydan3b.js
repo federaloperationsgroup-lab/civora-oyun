@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_94_meydan3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (uc_94_meydan3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function meydan3bKur(THREE,cizici){if(!cizici.kur())throw new Error("webgl-yok");const tuval=cizici.renderer.domElement,sahne=new THREE.Scene,kamera=new THREE.PerspectiveCamera(32,1,.3,1700);let w=1,h=1,
 kirli=!0,kapEl=null,etiketKap=null,gorunur=!0,gozcu=null,kaliteAdi=typeof Gorunum=="object"?Gorunum.kalite():"orta";const hareketAzalt=matchMedia("(prefers-reduced-motion: reduce)").matches;let simge=null,
 simgeAnahtar="",saygi=null,simgePus=()=>{},anitG=null,anitAnahtar="",anitYafta=null,masaAyrinti=bilgisayar(),sehirK=null,sehirP=null,sehirAnahtar="",sehirEvler=[],evYafta={},evYer=new Map,sehirBag=null,
@@ -994,4 +994,4 @@ simdi.has(el)||kabuk.unobserve(el);for(const el of simdi)izlenen.has(el)||kabuk.
 continue;const b=el.getBoundingClientRect();if(!b.width||!b.height||b.right<a.left||b.left>a.right||b.bottom<a.top||b.top>a.bottom)continue;const p=el.id==="oyun-kol"&&el.classList.contains("basili")?
 30:el.classList.contains("tost")?20:6,kutu={x0:b.left-a.left-p,x1:b.right-a.left+p,y0:b.top-a.top-p,y1:b.bottom-a.top+p};el.id==="oyun-kol-alan"?kolAlani=kutu:kutular.push(kutu)}return kutular}function olcu(el){
 return olculer.has(el)||(boyut?.observe(el),olculer.set(el,{en:el.offsetWidth||80,boy:el.offsetHeight||25})),olculer.get(el)}return{bagla,birak,oku,olcu,degisti,get kolAlani(){return kolAlani}}}Parcalar.
-tamam("uc_94_meydan3b","2026-12-28-0f84fa32-440ec03b");
+tamam("uc_94_meydan3b","2026-12-29-051f7fae-d0c7a795");

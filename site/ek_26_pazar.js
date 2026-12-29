@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_26_pazar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_26_pazar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/pazar",{async ac(kap){let secili="erzak@1",yalnizBurada=!1;try{secili=sessionStorage.getItem("civora.pazar")||"erzak@1",yalnizBurada=sessionStorage.getItem("civora.pazar.burada")===
 "1"}catch{}PAZAR_URUNLER.includes(secili)||(secili="erzak@1");let kaynak="",satisHatasi=null,satisTaslak=null;const taslakOku=f=>({varlik:f.elements.namedItem("varlik")?.value??"",miktar:f.elements.namedItem(
 "miktar")?.value??"1",fiyat:f.elements.namedItem("fiyat")?.value??""});try{kaynak=sessionStorage.getItem("civora.pazar.kaynak")||"",sessionStorage.removeItem("civora.pazar.kaynak")}catch{}let ozetler=[],
@@ -94,13 +94,12 @@ k.qty_total)))}%"></i></div>
         ${dugmeler.length?`<div class="oneri-dugmeler">${dugmeler.join("")}</div>`:""}
       </article>`}function urunDugmeleri(oz){return PAZAR_URUNLER.map(a=>{const x=oz.get(a);return`<button class="pazar-urun" role="tab" aria-selected="${a===secili}" data-urun="${a}">
             <img src="${varlikResim(a)}" alt=""><span><b>${esc(varlikAdi(a))}</b><span class="kucuk">${x?\u00E7("{kr} kr'den \xB7 {n}",{kr:kr(x.min_unit_price),n:Number(x.qty)}):\u00E7("ilan yok")}</s\
-pan></span></button>`}).join("")}const yerModu=()=>document.body.classList.contains("yer-modu")&&matchMedia("(orientation: landscape)").matches;function odakYaz(){const p=$(".yer-paneller",kap);if(!yerModu()||
-!p){carsi.odak(-1,1);return}const ust=($(".yer-ust",kap)?.getBoundingClientRect().bottom??0)+6;carsi.odak(...acikPay(p),1-2*ust/Math.max(1,innerHeight))}const boyutDinle=()=>odakYaz();addEventListener(
-"resize",boyutDinle);const ODAK={pazar:["#carsi-urunler",".pazar-urun[aria-selected='true']"],ilanlar:["#pazar-ilanlar","[data-al]"],butik:["#carsi-butik","#carsi-butik-git"],magaza:["#carsi-magaza","\
-#carsi-magaza-git"],depo:["#carsi-depo","#carsi-depo-git"]};function yerOdakla(ne){const[panel,odak]=ODAK[ne]??ODAK.pazar,hedef=$(panel,kap);if(!hedef)return;kartaGit(hedef,ne==="ilanlar"?"start":"cen\
-ter"),$(odak,hedef)?.focus({preventScroll:!0});const kisa=ne==="ilanlar"?"pazar":ne;for(const b of $$("[data-carsi-yer]",kap))b.setAttribute("aria-pressed",String(b.dataset.carsiYer===kisa))}function ilanlarimOp(soluk){
-const tezgah=o=>o.company_id?" \xB7 "+esc(o.company_name)+(o.automatic?" \xB7 "+\u00E7("\xDCrettik\xE7e sat"):""):"",satir=o=>`<div class="op-liste-satir"><img class="op-esya kucuk" src="${varlikResim(
-o.asset)}" alt="">
+pan></span></button>`}).join("")}const yerModu=()=>document.body.classList.contains("yer-modu")&&yatayDuzen();function odakYaz(){const p=$(".yer-paneller",kap);if(!yerModu()||!p){carsi.odak(-1,1);return}
+const ust=($(".yer-ust",kap)?.getBoundingClientRect().bottom??0)+6;carsi.odak(...acikPay(p),1-2*ust/Math.max(1,innerHeight))}const boyutDinle=()=>odakYaz();addEventListener("resize",boyutDinle);const ODAK={
+pazar:["#carsi-urunler",".pazar-urun[aria-selected='true']"],ilanlar:["#pazar-ilanlar","[data-al]"],butik:["#carsi-butik","#carsi-butik-git"],magaza:["#carsi-magaza","#carsi-magaza-git"],depo:["#carsi\
+-depo","#carsi-depo-git"]};function yerOdakla(ne){const[panel,odak]=ODAK[ne]??ODAK.pazar,hedef=$(panel,kap);if(!hedef)return;kartaGit(hedef,ne==="ilanlar"?"start":"center"),$(odak,hedef)?.focus({preventScroll:!0});
+const kisa=ne==="ilanlar"?"pazar":ne;for(const b of $$("[data-carsi-yer]",kap))b.setAttribute("aria-pressed",String(b.dataset.carsiYer===kisa))}function ilanlarimOp(soluk){const tezgah=o=>o.company_id?
+" \xB7 "+esc(o.company_name)+(o.automatic?" \xB7 "+\u00E7("\xDCrettik\xE7e sat"):""):"",satir=o=>`<div class="op-liste-satir"><img class="op-esya kucuk" src="${varlikResim(o.asset)}" alt="">
           <div><b>${esc(varlikAdi(o.asset))} \xB7 ${\u00E7("{kr} kr",{kr:kr(o.unit_price)})}</b><small>${\u00E7("{kalan} / {toplam} kald\u0131 \xB7 {yer}",{kalan:Number(o.qty_remaining),toplam:Number(
 o.qty_total),yer:esc(bolgeAdi(o.region_id))})}${o.warehouse_id?" \xB7 "+\u00E7("depodan"):""}${tezgah(o)}</small></div>
           <button class="dugme ikincil kucuk-d" type="button" data-iptal="${o.order_id}" data-depodan="${o.warehouse_id?1:0}" data-isletmeden="${o.company_id?1:0}">${o.automatic?\u00E7("Durdur"):\u00E7(
@@ -378,4 +377,4 @@ some(o=>o.asset===x&&Number(o.qty)>0));let secildi=null;try{secildi=sessionStora
 test(olay),magaza=/^(store\.|medal\.)/.test(olay);!butik&&!magaza||(await ozetYukle({butik,magaza}),ciz())}),nabizZaman=setInterval(async()=>{if(document.visibilityState!=="visible")return;const[oz,nb,
 sh]=await Promise.all([Sunucu.cagir("market_overview").catch(()=>null),Sunucu.cagir("market_pulse").catch(()=>null),Sunucu.cagir("city_pulse").catch(()=>null)]);oz&&(ozetler=oz),nb&&(nabiz=nb),sh&&(sehir=
 sh),carsiYaz()},6e4);return()=>{b1(),b2(),b3(),clearInterval(nabizZaman),removeEventListener("resize",boyutDinle),removeEventListener("keydown",silTus),clearTimeout(silTeklifSaat),typeof Siluet=="obje\
-ct"&&Siluet.yerBirak(),carsi.kapat()}}}),Parcalar.tamam("ek_26_pazar","2026-12-28-0f84fa32-440ec03b");
+ct"&&Siluet.yerBirak(),carsi.kapat()}}}),Parcalar.tamam("ek_26_pazar","2026-12-29-051f7fae-d0c7a795");

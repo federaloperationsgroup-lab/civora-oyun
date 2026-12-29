@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_94f_trafik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (uc_94f_trafik3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirTrafik3bKur(THREE,grup,ag,D,{G,M,kendi,yan=1,kalite="orta"}){const GORUS=kalite==="dusuk"?150:kalite==="yuksek"?260:220,TEKER_UZAK=90,_m=new THREE.Matrix4,_m2=new THREE.Matrix4,_q=new THREE.
 Quaternion,_v=new THREE.Vector3,_s=new THREE.Vector3,_c=new THREE.Color,_y=new THREE.Vector3(0,1,0),_x=new THREE.Vector3(1,0,0),_d={};function birlestir(parcalar){const pos=[],nor=[],col=[];for(const[
 g0,renk]of parcalar){const g2=g0.index?g0.toNonIndexed():g0;g2.attributes.normal||g2.computeVertexNormals();const p=g2.attributes.position.array,n=g2.attributes.normal.array,c=g2.attributes.color?.array;
@@ -72,4 +72,4 @@ isik.instanceColor.needsUpdate=!0,seritAg.count=ns,seritAg.instanceMatrix.needsU
 setScalar(.5+.55*oran),huzme.material.opacity=.55*oran,huzme.material.emissiveIntensity=.6*oran}return{ciz,gece,birak:()=>yeni?.birak(),get modeller(){return yeni?{...yeni.sayi,hazir:Object.keys(tipler).
 filter(ad=>yeni.hazir(ad))}:null},get sayi(){const m=yeni?.sayi??{},mt=(m.teker??0)+(m.teker_uzak??0),mg=Object.entries(m).reduce((t,[k,n])=>t+(/_(yakin|orta|uzak)$/.test(k)&&!k.startsWith("teker")?n:
 0),0);return{hareket:araclar.length,park:parkta.length,cizilen:Object.values(tipler).reduce((t,x)=>t+x.i,0)+mg+(kamyon?.visible?1:0),modelli:mg,teker:nt+mt,isik:ni,huzme:nh,gece:geceOran}}}}Parcalar.tamam(
-"uc_94f_trafik3b","2026-12-28-0f84fa32-440ec03b");
+"uc_94f_trafik3b","2026-12-29-051f7fae-d0c7a795");

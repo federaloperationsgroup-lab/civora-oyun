@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (uc_40g_son3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (uc_40g_son3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const SON_ISIK={gunduz:{poz:.8,g1:1.6,g2:1.5,r2:3.4,bloom:.25,esik:3,kon:.42,doy:1.18,yansi:.85,puruz:.05,gok:[.45,.58,.72],sis:.28,sisBas:20,sisBoy:80,sisRenk:[.8,.92,1.08],fener:0,ayir:.7},batim:{poz:.85,
 g1:1.6,g2:1.5,r2:3.4,bloom:.45,esik:1.6,kon:.42,doy:1.15,yansi:.9,puruz:.05,gok:[.95,.62,.4],sis:.45,sisBas:14,sisBoy:70,sisRenk:[1,.7,.46],fener:0,ayir:.9},gece:{poz:1.05,g1:1.5,g2:1.3,r2:3,bloom:.9,
 esik:.8,kon:.35,doy:1.15,yansi:1,puruz:.04,gok:[.03,.05,.11],sis:.3,sisBas:16,sisBoy:60,sisRenk:[.05,.07,.14],fener:8,ayir:.7},kisla:{poz:.92,g1:1.5,g2:1.3,r2:3.2,bloom:.2,esik:3,kon:.32,doy:1.12,yansi:0,
@@ -189,4 +189,4 @@ x,1/boy.y);const sifirla=renderer.info.autoReset;try{return sifirla&&renderer.in
 yansimaCiz(sahne,kamera,ayar),u.uKucuk.value&&temasYaz(SON_ISIK.r1,karis("g1"),kucuk,kucukSon),u.uBuyuk.value&&temasYaz(karis("r2"),karis("g2"),buyuk,buyukSon),u.uBloom.value>0&&(gec(isik,parlak),isikYay(
 parlak,ara1,par1,1),isikYay(par1,ara2,par2,2)),u.tKucuk.value=u.uKucuk.value?kucukSon.texture:null,u.tBuyuk.value=u.uBuyuk.value?buyukSon.texture:null,u.tPar1.value=u.uBloom.value?par1.texture:null,u.
 tPar2.value=u.uBloom.value?par2.texture:null,gec(son,null),!0}finally{renderer.setRenderTarget(null),renderer.info.autoReset=sifirla}}function yokEt(){for(const{h}of hedefler)h.dispose();for(const m of malzemeler)
-m.dispose();yansiBirak(),perde.geometry.dispose()}return{ana,ciz,yokEt}}Parcalar.tamam("uc_40g_son3b","2026-12-28-0f84fa32-440ec03b");
+m.dispose();yansiBirak(),perde.geometry.dispose()}return{ana,ciz,yokEt}}Parcalar.tamam("uc_40g_son3b","2026-12-29-051f7fae-d0c7a795");

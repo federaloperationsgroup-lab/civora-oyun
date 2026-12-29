@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-28-0f84fa32-440ec03b (ek_98zzh_millet.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_98zzh_millet.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/tarih",{async ac(kap){let t=null,h=null,sekme="tarih",kapandi=!1,muzeAyr="",muzeKapak=null,muzeBekliyor=!1,ulke=null,acikUlkeler=[],kars=null,karsB=null,karsHata=null;try{sekme=sessionStorage.
 getItem("civora.tarih")||"tarih"}catch{}try{ulke=sessionStorage.getItem(TARIH_ULKE)||null,sessionStorage.removeItem(TARIH_ULKE)}catch{}try{karsB=sessionStorage.getItem(TARIH_KARSI)||null,sessionStorage.
 removeItem(TARIH_KARSI)}catch{}const benimUlke=()=>Durum.v.ozet?.character?.citizenship??null,baskasi=()=>!!t&&t.country_id!==benimUlke(),ulkeYaz=u=>{ulke=u&&u!==benimUlke()?u:null};ulke===benimUlke()&&
@@ -149,4 +149,4 @@ t.country_id)&&karsAc()};$("#karsi-ulke",kap)?.addEventListener("change",e=>{kar
 async function karsAc(){kars=null,karsHata=null,!kapandi&&sekme==="karsilastir"&&ciz(),await karsYukle(),!kapandi&&sekme==="karsilastir"&&ciz()}const tazele=tazeleyici(async()=>{await yukle(),sekme===
 "karsilastir"&&await karsYukle(),ciz()});await Promise.all([yukle(),ulkeleriYukle(),Durum.kurallar().catch(()=>null)]),sekme==="karsilastir"&&await karsYukle(),ciz();const b1=Durum.dinle("ulke-olay",({
 olay})=>{!baskasi()&&/^(nation\.(goal_|drill_|holiday|anthem)|office\.installed|country\.war_closed|region\.annexed)/.test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{muzeKapak&&(Gorunum.uc()?muzeEtkin()||
-muzeBagla():(muzeBirak(),muzeKapak.durum("hata")))});return()=>{kapandi=!0,b1(),b2(),muzeBirak()}}}),Parcalar.tamam("ek_98zzh_millet","2026-12-28-0f84fa32-440ec03b");
+muzeBagla():(muzeBirak(),muzeKapak.durum("hata")))});return()=>{kapandi=!0,b1(),b2(),muzeBirak()}}}),Parcalar.tamam("ek_98zzh_millet","2026-12-29-051f7fae-d0c7a795");
