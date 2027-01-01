@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (uc_64a_patron3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (uc_64a_patron3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function patron3bKur(THREE,{sahne,kamera,figur,fp,M,kutu,silindir,urunEtiketi}){const lacivert=M("#162947"),pirinc=M("#E9AE49",{metalness:.36,roughness:.36}),doseme=M("#146765"),sedef=M("#FFF1BF",{emissive:"\
 #8A642B"}),sus=new THREE.Group,vitrin=new THREE.Group,cerceve=new THREE.Group;sahne.add(sus),sus.add(vitrin,cerceve),vitrin.position.set(3.5,0,2.73),vitrin.rotation.y=-.22,vitrin.add(kutu(1.44,.3,.51,
 lacivert),kutu(1.5,.065,.54,pirinc,0,.3),kutu(1.38,.78,.055,doseme,0,.36,-.19),kutu(1.5,.08,.52,pirinc,0,1.1),kutu(1.35,.035,.38,sedef,0,1.06),kutu(1.43,.07,.5,lacivert,0,1.18),kutu(1.35,.7,.018,M("#C\
@@ -16,4 +16,4 @@ yaz([-1,1].map(x=>({...PatronPaket.kiyafet,x:1.3*x,z:2.07,yon:-.28*x,eylem:"sela
 k.position.set((i%2?1:-1)*(1.8-(1+Math.sin(a))*t),1+v*t-2.4*t*t,2.2+Math.cos(a)*t),k.rotation.set(a+t*8,t*3,a-t*4),k.updateMatrix(),pul.setMatrixAt(i,k.matrix)}pul.instanceMatrix.needsUpdate=!0}}return{
 grup,oyna}}function kare(sn,az){if(!acilis||sn==null)return;acilis.oyna(sn,az);const bak=(x,y,z,en,dx,dy)=>{const mesafe=en/(2*Math.tan(kamera.fov*Math.PI/360)*Math.min(2.1,kamera.aspect));kamera.position.
 set(x+dx,y+dy,z+mesafe),kamera.lookAt(x,y,z)},p=cerceve.position;if(sn<1.65)bak(p.x,p.y,p.z,3.75-.24*sn,.5-sn*.33,.08);else if(sn<3.2)bak(3.5,.71,2.73,2.5,-.9+(sn-1.65)*.45,.34);else{const u=Math.max(
-0,(sn-7)/3),ileri=Math.min(1,(sn-3.2)/1.8);bak(0,.97,2.38-2.38*u,5.55-ileri+5.65*u,.62-.62*ileri+2*u,.61+4.8*u)}}return{yaz,kare}}Parcalar.tamam("uc_64a_patron3b","2026-12-29-051f7fae-d0c7a795");
+0,(sn-7)/3),ileri=Math.min(1,(sn-3.2)/1.8);bak(0,.97,2.38-2.38*u,5.55-ileri+5.65*u,.62-.62*ileri+2*u,.61+4.8*u)}}return{yaz,kare}}Parcalar.tamam("uc_64a_patron3b","2027-01-01-81ecfb07-e13b42f3");

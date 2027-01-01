@@ -1,0 +1,24 @@
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (uc_43p_sokak_kamera3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+"use strict";function sokakKameraKur(THREE,kap,tuval,tuslar,eylem,ayar){const goz=new THREE.PerspectiveCamera(56,1,.045,180),radyan=Math.PI*2/65536,basili=new Set,dinleyici=new AbortController,dinle=(hedef,ad,f)=>hedef.
+addEventListener(ad,f,{capture:!0,signal:dinleyici.signal});let yon=0,egim=-261,tek={},ates=!1,nisan=!1,kilitli=!1,kilitAn=0,sicradi=!1;const yeni=ayar.denetim.isler.slice(6);tuslar.TANIM.push(...yeni);
+const kod=is=>ayar.tercih.tus[is],teker=sokakCagriKur(THREE,kap);function sifirla(){teker.kapat(),basili.clear(),tek={},nisan=ates=!1}function birak(){sifirla(),kilitli=!1,document.pointerLockElement===
+tuval&&document.exitPointerLock()}function kilit(){if(!(ayar.telefon||!tuval.isConnected||!eylem.oynuyor())&&(tuval.focus({preventScroll:!0}),document.pointerLockElement!==tuval))try{tuval.requestPointerLock?.()?.
+catch(()=>{})}catch{}}function don(a){yon=a.yon,egim=a.egim}function tus(e){if(e.ctrlKey||e.metaKey||e.altKey||!kap.isConnected)return;if(eylem.ayarTus(e)){e.stopImmediatePropagation();return}if(eylem.
+oynuyor()&&teker.tus(e,kod("cagri"))){e.stopImmediatePropagation(),e.preventDefault(),basili.clear(),tek={},ates=nisan=!1;return}if(e.code==="Escape"||e.key==="Escape"){e.stopImmediatePropagation(),e.
+preventDefault(),e.type==="keydown"&&!e.repeat&&eylem.esc();return}if(!eylem.oynuyor()){e.code==="Enter"&&e.type==="keydown"&&!e.repeat&&!e.target?.matches?.("button")&&(e.stopImmediatePropagation(),e.
+preventDefault(),eylem.devam());return}e.stopImmediatePropagation(),e.preventDefault();const c=tuslar.norm?.(e.code)??(e.code==="ShiftRight"?"ShiftLeft":e.code);if(e.type==="keyup"){basili.delete(c);return}
+if(!e.repeat){basili.add(c);for(const t of yeni)c===kod(t.is)&&(tek[t.is]=!0)}}for(const ad of["keydown","keyup"])dinle(window,ad,tus);dinle(tuval,"contextmenu",e=>e.preventDefault()),dinle(tuval,"mou\
+sedown",e=>{if(!(!eylem.oynuyor()||ayar.telefon)){if(teker.acik){e.preventDefault(),teker.secili();return}e.stopImmediatePropagation(),e.preventDefault(),kilit(),e.button||(ates=tek.ates=!0),e.button===
+2&&(nisan=ayar.tercih.gecis?!nisan:!0)}}),dinle(window,"mouseup",e=>{e.button||(ates=!1),e.button===2&&!ayar.tercih.gecis&&(nisan=!1)}),dinle(document,"mousemove",e=>{if(ayar.telefon||!eylem.oynuyor())
+return;if(teker.acik){teker.hareket(e.movementX,e.movementY);return}if(!kilitli&&e.target!==tuval||(kilitli?performance.now()-kilitAn<80:document.pointerLockElement===tuval))return;const once=sicradi;
+if(sicradi=Math.abs(e.movementX)>300||Math.abs(e.movementY)>300,sicradi&&!once)return;const hiz=(nisan?.0011*ayar.tercih.nisan:.00265*ayar.tercih.hiz)/(100*radyan);yon=(yon+e.movementX*hiz+65536)%65536,
+egim=Math.max(-1.32/radyan,Math.min(1.32/radyan,egim-e.movementY*hiz))}),dinle(document,"pointerlockchange",()=>{const once=kilitli;kilitli=document.pointerLockElement===tuval,kilitli&&!once&&(kilitAn=
+performance.now()),once&&!kilitli&&eylem.mola(),kilitli&&!eylem.oynuyor()&&birak()}),dinle(window,"blur",e=>{e.target===window&&eylem.mola()}),dinle(document,"visibilitychange",()=>{document.hidden&&eylem.
+mola()});const bas=(ad,ok)=>basili.has(kod(ad))||!!ok&&basili.has(ok);function oku(bak=!1){const g={...tek,yon:Math.round(yon)&65535,egim:Math.round(egim),ileri:1e3*(Number(bas("ileri","ArrowUp"))-Number(
+bas("geri","ArrowDown"))),sag:1e3*(Number(bas("sag","ArrowRight"))-Number(bas("sol","ArrowLeft"))),kos:bas("kos"),nisan,ates:ates||!!tek.ates,barikat:bas("eylem")};return bak||(tek={}),g}let atis=-1,patlama=-1,
+guc=0;function sars(t,yakinlik){ayar.tercih.azalt||(yakinlik===void 0?atis=t:yakinlik>0&&(guc=Math.max(yakinlik,guc*Math.max(0,1-(t-patlama)*4)**2),patlama=t))}function sil(){atis=patlama=-1,guc=0}function ciz(s,ben,once,u,dt,t){
+const a=s.askerler[ben],b=once[ben],iz=b.cekilme&&!a.cekilme?a:{...a,x:Math.round(b.x+(a.x-b.x)*u),z:Math.round(b.z+(a.z-b.z)*u)},k=SokakCekirdek.kamera(s,iz);if(goz.position.set(k.x/100,k.y/100,k.z/100),
+goz.rotation.set(k.egim*radyan,-k.yon*radyan,0,"YXZ"),ayar.tercih.azalt)sil();else if(t-atis<.25||t-patlama<.25){const sure=t-patlama,dalga=1.2*guc*Math.max(0,1-4*sure)**2,tepme=.15*Math.max(0,1-4*(t-
+atis))**2,pay=Math.min(dalga,1.2-tepme)*Math.PI/180;goz.rotateX(tepme*Math.PI/180+pay*Math.cos(sure*90)),goz.rotateY(pay*Math.sin(sure*90)*.65)}goz.fov+=(k.fov-goz.fov)*(1-Math.exp(-dt*27)),goz.updateProjectionMatrix(),
+goz.updateMatrixWorld()}function kapat(){dinleyici.abort(),birak();for(const t of yeni){const i=tuslar.TANIM.indexOf(t);i>=0&&tuslar.TANIM.splice(i,1)}}return{goz,don,oku,get tetik(){return!!tek.ates},
+sars,sil,ciz,birak,kilit,sifirla,kapat,teker}}Parcalar.tamam("uc_43p_sokak_kamera3b","2027-01-01-81ecfb07-e13b42f3");

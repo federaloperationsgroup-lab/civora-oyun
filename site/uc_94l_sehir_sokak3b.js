@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (uc_94l_sehir_sokak3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (uc_94l_sehir_sokak3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";function sehirSokakKur(THREE,grup,p,{G,M,kup,kalite,esya}){const mat=M("#FFFFFF"),cam=M("#FFFFFF",{roughness:.32,emissive:"#FFBD64",emissiveIntensity:0}),havuz=(g,m2=mat,golge=!1)=>({g,m:m2,golge,ag:null}),
 turler={tas:havuz(kup),yakin:havuz(kup,mat,!0),cam:havuz(kup,cam),zemin:havuz(G(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2))),tac:havuz(G(new THREE.IcosahedronGeometry(.5,0).translate(0,.5,0))),kiremit:havuz(
 G(sehirCatiKur(THREE)))},m=new THREE.Matrix4,renkler=new Map,kure=new THREE.Sphere;let b,c,s,yakin;function yer(yapi,golge){b=yapi,c=Math.cos(b.yon),s=Math.sin(b.yon),yakin=golge}function ekle(x,y,z,w,h,d,renk,tur="\
@@ -38,4 +38,4 @@ i)%2)for(const k of[-1,1])ekle(x+k*bosluk*.22,-.08,z+.42,bosluk*.4,.75+.2*k,.62,
 yapi.duvar)%3*.13,.78,["#7FAB52","#6D9C4A","#8DB65C"][(k+i+3)%3],"tac");if(u<34)for(let k=0;k<cali;k++)ekle(x+((k+.5)/cali-.5)*en*.94,.5,on-.62,.26,.24,.26,k%2?"#F0B94E":"#E06F5A","tac")}}}return{basla,
 bitir,avlu,ufuk(yapi){yer(yapi,!1),ekle(0,0,0,yapi.gx,yapi.yuk,yapi.gz,yapi.duvarRenk)},cephe(yapi,u,kus){yer(yapi,!kus&&u<38),sehirCepheCiz(yapi,ekle,u,az,kus)},baca(yapi){yer(yapi,!1);const r=(yapi.
 cephe||yapi.cesit)==="fabrika"?1.1:.65,x=.31*yapi.gx,z=-.335*yapi.gz,h=yapi.yuk;ekle(x,h*.4,z,r,h*.6+5*r,r,"#785347");for(const y of[3,4])ekle(x,h+y*r,z,r+.11,.44*r,r+.11,"#FFF1D5")},gece(oran){cam.emissiveIntensity=
-oran*.94}}}Parcalar.tamam("uc_94l_sehir_sokak3b","2026-12-29-051f7fae-d0c7a795");
+oran*.94}}}Parcalar.tamam("uc_94l_sehir_sokak3b","2027-01-01-81ecfb07-e13b42f3");

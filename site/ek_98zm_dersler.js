@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_98zm_dersler.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (ek_98zm_dersler.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/dersler",{async ac(kap){let v=null,kapandi=!1,durdur=()=>{},odak=null;const sahne=SinifSahnesi.ac();sahne.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}
 const el=(ad==="tahta"&&id?$(`[data-ders-satir="${CSS.escape(id)}"]`,kap):null)??$(ad==="ben"?"#dersler-ogrenci":"#dersler-sehir",kap);kartaGit(el,"center")});const ben=()=>Durum.v.ozet?.character??{};
 let gorunus,bekleyen=null;const yakinda=()=>{clearTimeout(bekleyen),bekleyen=setTimeout(()=>{kapandi||tazele()},600)};let kirli=!1,ertelendi=!1;kap.addEventListener("input",e=>{e.target.closest("#ders\
@@ -192,4 +192,4 @@ yap("lesson_open",{p_skill:dil?"language":konu,p_starts_at:zaman.toISOString(),p
 !1,odak=l?.lesson_id??null,tost(\u00E7("Ders a\xE7t\u0131n: {beceri}, {saat}.",{beceri:dersKonuAdi(l?.skill??(dil?"language":konu),l?.lang??dil),saat:saatYaz(l?.starts_at??zaman.toISOString())}),"pres\
 entation"),await tazele()})})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});await Promise.all([Durum.kurallar().catch(()=>null),Durum.ozet().catch(()=>null)]),await yukle(),ciz();const b1=Durum.
 dinle("olay",({olay})=>{/^(lesson\.|travel\.arrived|training\.|media\.stream_)/.test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazeleIste()},3e4);return()=>{
-kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zm_dersler","2026-12-29-051f7fae-d0c7a795");
+kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),sahne.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zm_dersler","2027-01-01-81ecfb07-e13b42f3");

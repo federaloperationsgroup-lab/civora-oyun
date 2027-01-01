@@ -19,6 +19,9 @@
   Cache-Control: no-store
 /surum.json
   Cache-Control: no-cache
+# Sahip paneli (D-550): her açılışta ağdan gelir
+/sahip/*
+  Cache-Control: no-cache
 /manifest.webmanifest
   Cache-Control: no-cache
 /acilis.js

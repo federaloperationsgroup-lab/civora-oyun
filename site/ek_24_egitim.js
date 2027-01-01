@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_24_egitim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (ek_24_egitim.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/egitim",{async ac(kap){let durdur=()=>{},kapandi=!1;const saha=EgitimSahasi.ac();let sahne=null,gorunus,asker=null,sahneAn=0;async function sahaYukle(){const[s,bak]=await Promise.all(
 [Sunucu.cagir("training_scene").catch(()=>sahne),gorunus===void 0?Sunucu.cagir("my_look").catch(()=>null):null]);sahne=s,sahneAn=Date.now(),gorunus===void 0&&(gorunus=bak?.look??null)}const sahaYaz=()=>saha.
 yaz({sahne,gorunus,ozet:Durum.v.ozet,asker});async function ciz(){durdur();const[a,kurallar,ben,sehir]=await Promise.all([Durum.askerlik(),Durum.kurallar(),Sunucu.cagir("coop_me").catch(()=>null),Sunucu.
@@ -86,8 +86,8 @@ training_start",{p_skill:b.dataset.beceri},\u00E7("E\u011Fitime ba\u015Flad\u013
 ()=>Kabuk.git(b.dataset.git);$("#egitim-iptal",kap)?.addEventListener("click",()=>islem("training_cancel",{},\u00E7("E\u011Fitimden vazge\xE7tin."))),durdur=geriSay(kap,()=>ciz().catch(()=>{})),keyifKur(
 v.keyif)}function silSec(k){secili=k;try{sessionStorage.setItem("civora.beceri",k)}catch{}durdur(),silCiz(silVeri),$(".sil-kapi",kap)?.focus({preventScroll:!0})}const silTus=e=>{const y={ArrowRight:1,
 ArrowLeft:-1}[e.key];if(!y||!silVeri||silVeri.egitim||typeof Siluet!="object"||!Siluet.tusSerbest(e))return;const l=$$("[data-kule], .sil-secili",kap).map(x=>x.dataset.kule??x.dataset.egitimBeceri),i=l.
-indexOf(secili),k=l[(i+y+l.length)%l.length];k&&(e.preventDefault(),silSec(k))};addEventListener("keydown",silTus);async function islem(fn,args,mesaj){for(const b of $$("button",kap))b.disabled=!0;try{
-await Sunucu.yap(fn,args),tost(mesaj,"graduation-cap")}catch(e){tost(hataMetni(e),"circle-alert")}await ciz()}await ciz();const b1=Durum.dinle("olay",({olay})=>{/^(training\.|clinic\.treated$|lesson\.completed|mood\.)/.
-test(olay)&&setTimeout(()=>{kapandi||ciz().catch(()=>{})},400)}),sahaSaat=setInterval(async()=>{kapandi||document.hidden||!saha.el.isConnected||Date.now()-sahneAn<55e3||(await sahaYukle(),kapandi||sahaYaz())},
-15e3);return()=>{kapandi=!0,durdur(),b1(),clearInterval(sahaSaat),clearTimeout(keyifZaman),saha.kapat(),TamSahne.birak(kap),removeEventListener("keydown",silTus),typeof Siluet=="object"&&Siluet.yerBirak()}}}),
-Parcalar.tamam("ek_24_egitim","2026-12-29-051f7fae-d0c7a795");
+indexOf(secili),k=l[(i+y+l.length)%l.length];k&&(e.preventDefault(),silSec(k))};addEventListener("keydown",silTus);async function islem(fn,args,mesaj){const acik=$$("button",kap).filter(b=>!b.disabled);
+for(const b of acik)b.disabled=!0;try{await Sunucu.yap(fn,args),tost(mesaj,"graduation-cap")}catch(e){tost(hataMetni(e),"circle-alert")}try{await ciz()}catch{for(const b of acik)b.isConnected&&(b.disabled=
+!1)}}await ciz();const b1=Durum.dinle("olay",({olay})=>{/^(training\.|clinic\.treated$|lesson\.completed|mood\.)/.test(olay)&&setTimeout(()=>{kapandi||ciz().catch(()=>{})},400)}),sahaSaat=setInterval(
+async()=>{kapandi||document.hidden||!saha.el.isConnected||Date.now()-sahneAn<55e3||(await sahaYukle(),kapandi||sahaYaz())},15e3);return()=>{kapandi=!0,durdur(),b1(),clearInterval(sahaSaat),clearTimeout(
+keyifZaman),saha.kapat(),TamSahne.birak(kap),removeEventListener("keydown",silTus),typeof Siluet=="object"&&Siluet.yerBirak()}}}),Parcalar.tamam("ek_24_egitim","2027-01-01-81ecfb07-e13b42f3");

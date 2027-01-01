@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_42_harita.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (ek_42_harita.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("dunya/harita",{async ac(kap){const[veriTam]=await Promise.all([haritaVerisi(),Durum.ozet(),Durum.kurallar()]),istekBolge=typeof haritaIstekAl=="function"?haritaIstekAl():null;istekBolge&&
 DUNYA.bolgeler?.[istekBolge]&&haritaAcilan.add(DUNYA.bolgeler[istekBolge].ulke);let harita=await Durum.harita(!0);Devletler.haritaya(veriTam);let yolDurum=await Sunucu.cagir("travel_status").catch(()=>null),
 isb=await Sunucu.cagir("coop_map").catch(()=>null),trafik=await Sunucu.cagir("world_pulse").catch(()=>null);const filmIstek=HaritaFilm.bekleyen;HaritaFilm.bekleyen=null;let filmVeri=filmIstek?.veri??null;
@@ -341,9 +341,9 @@ return{soz:yerSoz(tanisti,once,ic.soz),eylem:ic.eylem}}function bolgeyeGit(id,{y
 add(DUNYA.bolgeler[id].ulke),haritaBolgeIste(id),Kabuk.git("dunya/harita",{gecmis:!1}))}}function yerYaz(){if(kapandi)return;const ust=$("#harita-ust",kap),konum=ch().location;ust.innerHTML=yerUstHtml(
 {ust:\u00E7("D\xFCnya haritas\u0131"),ad:konum?`${bolgeAdi(konum)}, ${ulkeAdi(harita.sahip?.[konum]??DUNYA.bolgeler?.[konum]?.ulke)}`:\u00E7("D\xFCnya"),kapi:""}),yerUstBagla(ust);const soz=defneSozu(),
 rh=$("#harita-rehber",kap);rh.innerHTML=YerRehberi.html("defne",soz,yr),YerRehberi.bagla(rh,yr,{eylem:()=>{const e=soz.eylem;e?.tur==="yolculuk"?Kabuk.git("sehir/yol"):e?.tur==="bolge"&&bolgeyeGit(e.id)}});
-const hedefler=yolHedefleri({ys:yolDurum,harita,kurallar:Durum.v.kurallar}),np=$("#harita-nereye",kap);np.innerHTML=dunyaNereyeHtml(hedefler);for(const b of $$("[data-dunya-hedef]",np))b.onclick=()=>bolgeyeGit(
-b.dataset.dunyaHedef);$("[data-dunya-yolculuk]",np)?.addEventListener("click",()=>Kabuk.git("sehir/yol")),$("#harita-dunya-canli",kap).innerHTML=dunyaCanliHtml(trafik)}const yenile=tazeleyici(async()=>{
-[harita,yolDurum,isb,trafik]=await Promise.all([Durum.harita(!0),Sunucu.cagir("travel_status").catch(()=>yolDurum),Sunucu.cagir("coop_map").catch(()=>isb),Sunucu.cagir("world_pulse").catch(()=>trafik)]),
+const hedefler=yolHedefleri({ys:yolDurum,harita,kurallar:Durum.v.kurallar}),np=$("#harita-nereye",kap);np.innerHTML=dunyaNereyeHtml(hedefler);for(const b of $$("[data-dunya-hedef]",np))b.onclick=()=>{
+film&&filmKapat(),bolgeyeGit(b.dataset.dunyaHedef)};$("[data-dunya-yolculuk]",np)?.addEventListener("click",()=>Kabuk.git("sehir/yol")),$("#harita-dunya-canli",kap).innerHTML=dunyaCanliHtml(trafik)}const yenile=tazeleyici(
+async()=>{[harita,yolDurum,isb,trafik]=await Promise.all([Durum.harita(!0),Sunucu.cagir("travel_status").catch(()=>yolDurum),Sunucu.cagir("coop_map").catch(()=>isb),Sunucu.cagir("world_pulse").catch(()=>trafik)]),
 harita.server_time&&(saatFarki=Date.parse(harita.server_time)-Date.now()),await Durum.ozet(),!kapandi&&(mod==="3b"?harita3bOrnek?.durumYaz(durumNesnesi()):mod==="2b"&&ciz2b(),kartCiz(),listeCiz(),canliYaz(),
 yerYaz())});listeCiz(),canliYaz(),yerYaz(),OyunDili.canlandir($(".harita-paneller",kap),{ilk:!0}),await modKur(),istekBolge&&!kapandi&&bolgeyeGit(istekBolge,{yeniden:!1}),kapandi||Gezi.harita(),filmVeri&&
 !kapandi&&filmBaslat(filmIstek.no??null,filmVeri,filmIstek.an??null,filmIstek.anlar??null);const birakGorunum=Gorunum.dinle(()=>{kapandi||modKur()}),b1=Durum.dinle("ulke-olay",({olay})=>{/^(country\.war_|seizure\.(struggle|result)|autonomy\.(started|ended|drive_opened|drive_closed|referendum_opened|governor_elected)|occupation\.(started|ended)|resistance\.(opened|vote_closed|closed))/.
@@ -354,4 +354,4 @@ yenile()},olay==="coop.line_progress"?4e3:300))}),zamanlayici=setInterval(()=>{d
 "")){el.dataset.yolArac=kendi?.tur??"",$(".arac2b-govde",el)?.setAttribute("style",kendi?`fill:${aracRengi(kendi.renk)}`:"");const ik=$(".arac2b-ikon",el);ik&&(ik.setAttribute("style",kendi?`fill:${aracKarsit(
 kendi.renk)};stroke:${aracKarsit(kendi.renk)}`:""),ik.innerHTML=aracMini2b(kendi?.tur??""))}gorunumUygula()},5e3),trafikSaat=setInterval(()=>{mod!=="2b"||!trafik2b.length||document.hidden||(trafik2bYerlestir(),
 gorunumUygula())},1500);return()=>{kapandi=!0,clearInterval(zamanlayici),clearInterval(aracSaat),clearInterval(trafikSaat),clearInterval(filmSaat),birakGorunum(),b1(),b2(),b3(),b4(),b5(),clearTimeout(
-hatSaat),YerRehberi.birak(yr),gozlem2b?.disconnect(),harita3bOrnek&&Uc.cizici?.birak(harita3bOrnek)}}}),Parcalar.tamam("ek_42_harita","2026-12-29-051f7fae-d0c7a795");
+hatSaat),YerRehberi.birak(yr),gozlem2b?.disconnect(),harita3bOrnek&&Uc.cizici?.birak(harita3bOrnek)}}}),Parcalar.tamam("ek_42_harita","2027-01-01-81ecfb07-e13b42f3");

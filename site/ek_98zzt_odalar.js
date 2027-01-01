@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_98zzt_odalar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (ek_98zzt_odalar.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/odalar",{async ac(kap){let o=null,h=null,secili=null,kapandi=!1,ayr="",kapak=null,bekliyor=!1;async function yukle(){o=await Sunucu.cagir("chambers"),secili??=o?.member_kind??o?.kinds?.
 find(k=>k.members>0)?.kind??"sanayi",h=await Sunucu.cagir("chamber_hall",{p_kind:secili})}const veri=()=>odaSalonVerisi(h,secili),kural=()=>Durum.v.kurallar?.data?.profession?.chambers??{},sec_=()=>({
 minMembers:2,voidRetryDays:2,...kural().election??{},...h?.chamber?.rule?.election??{}}),yazi_=()=>({minLen:10,maxLen:280,perDay:1,...kural().post??{},...h?.chamber?.rule?.post??{}});function sec(ad){
@@ -79,4 +79,4 @@ const kutu=$("#oda-sahne",kap),k=kapak;if(!(!kutu||!k||kapandi||bekliyor)){if(k.
 a),a.dinle("sec",sec),a.kapBagla(kutu),a.durumYaz(veri()),!cizici.bagla(a,kutu))throw new Error("webgl-bagla")}catch(e){if(console.warn("3B oda salonu a\xE7\u0131lamad\u0131:",e),kapandi||$("#oda-sahn\
 e",kap)!==kutu)return;birak(),k.durum("hata")}finally{bekliyor=!1,!kapandi&&$("#oda-sahne",kap)&&$("#oda-sahne",kap)!==kutu&&sahneBagla()}}}const tazele=tazeleyici(async()=>{await yukle(),kapandi||ciz()});
 await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^chamber\./.test(olay)&&tazele()}),b2=Gorunum.dinle(()=>{kapak&&(Gorunum.uc()?etkin3b()||sahneBagla():(birak(),kapak.durum("hata")))});return()=>{
-kapandi=!0,b1(),b2(),birak(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzt_odalar","2026-12-29-051f7fae-d0c7a795");
+kapandi=!0,b1(),b2(),birak(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzt_odalar","2027-01-01-81ecfb07-e13b42f3");

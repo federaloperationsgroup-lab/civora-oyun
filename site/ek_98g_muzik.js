@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (ek_98g_muzik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/muzik",{async ac(kap){let v=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},oda=ProvaOdasi.ac();oda.dinle("sec",(ad,id)=>{if(ad==="kisi"){id&&
 profilAc(id,()=>tazele());return}if(ad==="calgi"){sahneRolu();return}const el=$({afis:"#muzik-ayar",gosterge:"#muzik-provalar",pano:"#muzik-repertuvar"}[ad]??"#yok",kap);kartaGit(el)});const ben=()=>Durum.
 v.ozet?.character??{},R=()=>v?.m?.rule??Durum.v.kurallar?.data?.culture??{},RK=()=>({...R(),studio:v?.m?.studio_rule??R().studio??{},ep:v?.m?.ep_rule??R().ep??{}}),B=()=>v?.m?.band??null,yetki=a=>!!B()?.
@@ -265,7 +265,8 @@ zaman:esc(saatYaz(new Date(usBekle).toISOString()))}):""].filter(Boolean).join("
 re"),RK())}${sarkilarHtml(b)}${repertuvarHtml(b)}${provalarHtml(b)}</div>
           <div class="yigin">${uyelerHtml(b)}${sahneEzgileriHtml()}${enstrumanHtml()}${payHtml(b)}${kasaHtml(b)}${dukkanHtml()}${biletlerHtml()}${koleksiyonHtml(v.m)}${ayarHtml(b)}</div>
         </div>`}function ciz(){durdur();const girdi=$("#muzik-ara input",kap),odak=!!girdi&&document.activeElement===girdi;girdi&&(arama.q=girdi.value);const acikDetay=new Set($$("details[data-ac]",kap).
-filter(x=>x.open).map(x=>x.dataset.ac)),kapaliDetay=new Set($$("details[data-ac]",kap).filter(x=>!x.open).map(x=>x.dataset.ac)),b=B();if(kap.innerHTML=`<div class="sayfa">
+filter(x=>x.open).map(x=>x.dataset.ac)),kapaliDetay=new Set($$("details[data-ac]",kap).filter(x=>!x.open).map(x=>x.dataset.ac)),b=B();if(typeof OyunModu=="object"&&OyunModu.sayfaGibi?.(!b,kap),kap.innerHTML=
+`<div class="sayfa">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("M\xFCzik")}</p>
           ${b?`<h1 class="b1 birlik-baslik">${muzikAfis(b)}<span id="muzik-ad">${esc(b.name)}</span></h1>
             <p class="aciklama">${b.solo?\u00E7("Solo sanat\xE7\u0131 \xB7 {tur} \xB7 \xFCs {sehir}",{tur:esc(MUZIK_TUR[b.genre]??b.genre),sehir:esc(bolgeAdi(b.base_region_id))}):\u00E7("{tur} grubu \xB7\
@@ -534,4 +535,4 @@ tost(\u00E7("Kasadan {ulke} hazinesine {kr} kredi ba\u011F\u0131\u015Fland\u0131
 kapandi||ciz()});await yukle(),ciz();const ayir=KonserHedef.ayirAl();ayir&&(B()&&yetki("rehearse")?konserAyir(ayir.bolge):tost(B()?\u00E7("Konseri y\xF6netici ya da vekil ay\u0131r\u0131r."):\u00E7("K\
 onser vermek i\xE7in \xF6nce bir gruba kat\u0131l ya da grup kur."),"circle-alert"));const b1=Durum.dinle("olay",({olay})=>{/^band\./.test(olay)?(yakinda(),konusmaTazele()):/^(concert\.|instrument\.|contest\.)/.
 test(olay)&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),
-kanalBirak=null,kanal=null,oda.kapat(),TamSahne.birak(kap),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2026-12-29-051f7fae-d0c7a795");
+kanalBirak=null,kanal=null,oda.kapat(),TamSahne.birak(kap),Ezgi.durdur()}}}),Parcalar.tamam("ek_98g_muzik","2027-01-01-81ecfb07-e13b42f3");

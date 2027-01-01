@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (ek_98zzd_futbol.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("sehir/futbol",{async ac(kap){let v=null,mac=null,hata=null,kapandi=!1,mesgul=!1,saatFarki=0,izlenen=futbolIzlenecek;futbolIzlenecek=null;let sonCanli=0,sonGenel=0,yoklamaZaman=null,sonEvre=null;
 const saha=HaliSaha.ac(),spiker=MacSpikeri.ac("futbol-spiker"),ben=()=>Durum.v.ozet?.character??{},R=()=>futbolKurali()??v?.rule??{},simdi=()=>Date.now()+saatFarki,me=()=>v?.me??{},git=sec=>kartaGit($(
 sec,kap));saha.dinle("sec",(ad,id)=>{if(ad==="kisi"&&id){profilAc(id);return}if(ad==="ben"){git("#futbol-ben");return}git("#futbol-macim")});const sonBiten=()=>{const x=(v?.history??[])[0],bitis=x?Date.
@@ -260,8 +260,8 @@ kap.innerHTML=`<div class="sayfa" data-futbol-bolge="${esc(v.here??"")}">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("\u015Eehrim")}</p><h1 class="b1">${esc(burada?\u00E7("{sehir} hal\u0131 sahas\u0131",{sehir:bolgeAdi(v.here)}):\u00E7("Hal\u0131 saha"))}\
 </h1>
           <p class="aciklama">${\u00E7("5'e 5 ma\xE7lar: kur ya da kat\u0131l, sahada karar ver, gol at. Futbol becerin ma\xE7 ma\xE7 geli\u015Fir.")}</p></div>
-          <div class="oneri-dugmeler">${kareSahneDugmeHtml("stadium",mac?.id?`football:${mac.id}`:null)}<span class="cip ${burada?"yesil":""}" id="futbol-burada">${ikon("map-pin")}${esc(burada?\u00E7(
-"\u015Eehirdesin"):\u00E7("Yoldas\u0131n"))}</span></div></div>
+          <div class="oneri-dugmeler">${mac?.phase==="live"?kareSahneDugmeHtml("stadium",`football:${mac.id}`):""}<span class="cip ${burada?"yesil":""}" id="futbol-burada">${ikon("map-pin")}${esc(burada?
+\u00E7("\u015Eehirdesin"):\u00E7("Yoldas\u0131n"))}</span></div></div>
         <div id="futbol-saha-yer"></div>
         <div class="izgara iki futbol-izgara" style="margin-top:20px">
           <div class="yigin">${davetlerHtml()}${macimHtml()}<div id="futbol-spiker-yer"></div>${penaltiKartHtml()}${ligKartHtml()}${programHtml()}${kurHtml()}</div>
@@ -363,4 +363,4 @@ x>150&&x<bekle&&(bekle=x)}const Z=futbolZaman();for(const x of[-el+300,Z.yari-el
 hidden){sonrakiYoklama();return}const evre=mac?.phase;canli?(await canliYukle(),mac?.phase!==evre||mac?.phase==="finished"||Date.now()-sonGenel>3e4?(await yukle(),!kapandi&&!mesgul&&!document.querySelector(
 ".perde")&&ciz()):canliCiz()):(await yukle(),!kapandi&&!mesgul&&!document.querySelector(".perde")&&ciz()),sonEvre=mac?.phase??null,sonrakiYoklama()},Math.max(150,bekle))}if(await yukle(),!kap.isConnected)
 return saha.kapat(),()=>{};ciz(),sonrakiYoklama();const b1=Durum.dinle("olay",({olay})=>{/^football\./.test(olay)&&tazele().then(()=>sonrakiYoklama())});return()=>{kapandi=!0,b1(),clearTimeout(yoklamaZaman),
-kararKapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzd_futbol","2026-12-29-051f7fae-d0c7a795");
+kararKapat(),saha.kapat(),spiker.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98zzd_futbol","2027-01-01-81ecfb07-e13b42f3");

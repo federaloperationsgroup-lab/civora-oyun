@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_98zb_moderasyon.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (ek_98zb_moderasyon.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("hayat/moderasyon",{async ac(kap){const roller=Durum.v.ozet?.character?.staff??[],moderator=roller.some(r=>r==="moderator"||r==="admin"),teknik=roller.some(r=>["admin","release","support"].
 includes(r)),yayincili=roller.includes("admin")&&typeof Yayinci=="object",sorulu=roller.some(r=>r==="admin"||r==="support"),v={genel:null,sekme:moderator?"rapor":"sunucu",tur:null,kuyruk:null,bekleyen:null,
 arama:"",sonuc:null,kayit:null,kayitSonu:!1,sunucu:null,isler:!1,guven:null,guvenTur:null};try{const s=sessionStorage.getItem("civora.moderasyon");(moderator&&["rapor","bekleyen","inceleme","ritim","o\
@@ -108,9 +108,10 @@ div>`:""}
         <p class="ust-yazi" style="margin-top:14px">${\u00E7("Son kapanan uyar\u0131lar ({n})",{n:gecmis.length})}</p>
         <div class="yigin" id="ops-gecmis">${gecmis.slice(0,10).map(a=>uyari(a,!0)).join("")||`<p class="bos">${\u00E7("Kapanan uyar\u0131 yok.")}</p>`}</div>${gunluk?"</details>":""}`}function ciz(){
 const g=v.genel,sekmeler=[...moderator?[["rapor",\u00E7("Raporlar"),Number(g.open_subjects??0)],["bekleyen",\u00E7("Onay ve itiraz"),Number(g.pending_approvals??0)+Number(g.pending_appeals??0)+Number(
-g.review_needed??0)],["inceleme",\u00E7("\u0130nceleme"),Object.values(v.guven?.counts??{}).reduce((a,b)=>a+Number(b),0)],...modRitimAcik(roller,g)?[["ritim",\u00E7("Vuru\u015F ritmi"),g.hit_flags.length]]:
-[],["oyuncu",\u00E7("Oyuncu"),0],["kayit",\u00E7("Kay\u0131t"),0]]:[],...sorulu?[["sorular",\u00E7("Sorular"),Object.values(v.sorular?.open??{}).reduce((a,b)=>a+Number(b),0)]]:[],...yayincili?[["yayin\
-cilar",\u00E7("Yay\u0131nc\u0131lar"),0]]:[],...teknik?[["sayilar",\u00E7("Say\u0131lar"),0],["sunucu",\u00E7("Sunucu"),(v.sunucu?.open??[]).length]]:[]];kap.innerHTML=`<div class="sayfa sayfa-dar">
+g.review_needed??0)],["inceleme",\u00E7("\u0130nceleme"),Object.values(v.guven?.counts??{}).reduce((a,b)=>a+Number(b),0)],...modRitimAcik(roller,g)?[["ritim",\u00E7("Vuru\u015F ritmi"),g.hit_flags.length+
+modSokakIzleri(g).length]]:[],["oyuncu",\u00E7("Oyuncu"),0],["kayit",\u00E7("Kay\u0131t"),0]]:[],...sorulu?[["sorular",\u00E7("Sorular"),Object.values(v.sorular?.open??{}).reduce((a,b)=>a+Number(b),0)]]:
+[],...yayincili?[["yayincilar",\u00E7("Yay\u0131nc\u0131lar"),0]]:[],...teknik?[["sayilar",\u00E7("Say\u0131lar"),0],["sunucu",\u00E7("Sunucu"),(v.sunucu?.open??[]).length]]:[]];kap.innerHTML=`<div cl\
+ass="sayfa sayfa-dar">
         <div class="sayfa-bas"><div><p class="ust-yazi">${\u00E7("Hayat\u0131m")}</p><div class="baslik-satir"><h1 class="b1">${\u00E7("Moderasyon")}</h1>${yenileDugmesi("mod-yenile")}</div>
           <p class="aciklama">${\u00E7("Raporlara bak, gerek\xE7eyle karar ver. Her i\u015Flem kayda ge\xE7er. Kendinle ilgili kay\u0131tta i\u015Flem yapamazs\u0131n; a\u011F\u0131r ask\u0131y\u0131 ikinci bir yetkili onaylar.")}\
 </p></div></div>
@@ -144,4 +145,4 @@ async e=>{if(e.preventDefault(),v.arama=String(new FormData(e.target).get("q")??
 sler-ac",kap)?.addEventListener("click",()=>{v.isler=!v.isler,ciz()}),$("#mod-kayit-daha",kap)?.addEventListener("click",async()=>{const son=(v.kayit??[]).at(-1);try{const x=await Sunucu.cagir("mod_lo\
 g",{p_before:son?Number(son.id):null,p_limit:50});v.kayit=[...v.kayit??[],...x],v.kayitSonu=x.length<50,ciz()}catch(err){tost(hataMetni(err),"circle-alert")}})}const tazele=tazeleyici(async()=>{await yukle(),
 ciz()});await yukle(),ciz();const saat=setInterval(()=>{!document.hidden&&kap.isConnected&&!document.querySelector(".perde")&&tazele()},6e4);return()=>clearInterval(saat)}}),Parcalar.tamam("ek_98zb_mo\
-derasyon","2026-12-29-051f7fae-d0c7a795");
+derasyon","2027-01-01-81ecfb07-e13b42f3");

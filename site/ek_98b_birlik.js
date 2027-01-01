@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (ek_98b_birlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (ek_98b_birlik.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";Kabuk.kaydet("ulke/birlik",{async ac(kap){let v=null,secTur=null,kanal=null,kanalBirak=null,kapandi=!1,durdur=()=>{};const arama={q:"",sonuc:null},karargah=BirlikKarargah.ac();karargah.dinle("sec",(ad,id)=>{
 if(ad==="kisi"){id&&profilAc(id,()=>tazele());return}const el=$({takvim:"#birlik-takvim",depo:"#birlik-depo",duyuru:"#birlik-duyuru"}[ad]??"#yok",kap);kartaGit(el)});const ben=()=>Durum.v.ozet?.character??
 {},R=()=>birlikKurali()??{};async function yukle(){await Durum.kurallar();const[mine,liste]=await Promise.all([Sunucu.cagir("unit_mine"),Sunucu.cagir("units").catch(()=>({units:[],country_id:null}))]);
@@ -171,7 +171,7 @@ v>
           <div class="yigin">${duyuruHtml(u)}${takvimHtml(u)}${uyelerHtml(u)}</div>
           <div class="yigin">${depoHtml(u)}${ayarHtml(u)}</div>
         </div>`}function ciz(){durdur();const girdi=$("#birlik-ara input",kap),odak=!!girdi&&document.activeElement===girdi;girdi&&(arama.q=girdi.value);const acikDetay=new Set($$("details[data-ac]",kap).
-filter(x=>x.open).map(x=>x.dataset.ac)),u=v.mine.unit,ulke=u?.country_id??v.ulke;if(kap.innerHTML=`<div class="sayfa">
+filter(x=>x.open).map(x=>x.dataset.ac)),u=v.mine.unit,ulke=u?.country_id??v.ulke;if(typeof OyunModu=="object"&&OyunModu.sayfaGibi?.(!u,kap),kap.innerHTML=`<div class="sayfa">
         <div class="sayfa-bas"><div>${ulke?ulkeUst(ulke,\u00E7("Birlik")):`<p class="ust-yazi">${\u00E7("Birlik")}</p>`}
           ${u?`<h1 class="b1 birlik-baslik">${birlikAmblem(u)}<span id="birlik-ad">${esc(u.name)}</span></h1>
             <p class="aciklama">${\u00E7("{n} \xFCye \xB7 lider {ad}",{n:Number(u.members),ad:esc(u.leader??"")})}</p>`:`<h1 class="b1">${\u00E7("Asker\xEE birlikler")}</h1><p class="aciklama">${\u00E7(
@@ -315,4 +315,4 @@ lerine, tahsisler kayna\u011F\u0131na d\xF6ner; kasa ve depo \xFClkenin hazinesi
 ikon:"trash",is:async()=>{await islem("unit_dissolve",{},\u00E7("Birli\u011Fi da\u011F\u0131tt\u0131n."),"trash")&&(secTur=null,konusmaTazele())}}]})}const tazele=tazeleyici(async()=>{await yukle(),kapandi||
 ciz()});await yukle(),ciz();const b1=Durum.dinle("olay",({olay})=>{/^(unit\.|citizenship\.changed)/.test(olay)&&(yakinda(),olay!=="unit.invited"&&konusmaTazele())}),b2=Durum.dinle("ulke-olay",({olay})=>{
 /^unit\.(founded|dissolved)$/.test(olay)&&!v?.mine?.unit&&yakinda()}),saat=setInterval(()=>{!document.hidden&&!document.querySelector(".perde")&&tazele()},6e4);return()=>{kapandi=!0,durdur(),b1(),b2(),
-clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),kanalBirak=null,kanal=null,karargah.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98b_birlik","2026-12-29-051f7fae-d0c7a795");
+clearInterval(saat),clearTimeout(bekleyen),kanalBirak?.(),kanalBirak=null,kanal=null,karargah.kapat(),TamSahne.birak(kap)}}}),Parcalar.tamam("ek_98b_birlik","2027-01-01-81ecfb07-e13b42f3");

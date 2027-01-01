@@ -1,4 +1,4 @@
-// Civora istemcisi 2026-12-29-051f7fae-d0c7a795 (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
+// Civora istemcisi 2027-01-01-81ecfb07-e13b42f3 (uc_49a_karakter3b.js; sıkıştırılmış: esbuild, adlar korunur). Kaynak: apps/istemci/kaynak.
 "use strict";const KARAKTER_VERI={olcek:2.5,boy:2.18,kemikler:["kalca","bel","gogus","boyun","bas","ustkolSol","onkolSol","elSol","ustkolSag","onkolSag","elSag","uylukSol","baldirSol","ayakSol","uylukSag","baldirS\
 ag","ayakSag"],iskelet:{kalca:[0,.9658,-.008],bel:[0,1.0943,-.0149],gogus:[0,1.2227,-.0219],boyun:[0,1.4476,-.034],bas:[0,1.5584,-.04],ustkolSol:[-.254,1.3816,-.0379],ustkolSag:[.254,1.3816,-.0379],onkolSol:[
 -.3833,1.1394,-.0436],onkolSag:[.3833,1.1394,-.0436],elSol:[-.5291,.9372,.0126],elSag:[.5291,.9372,.0126],uylukSol:[-.1077,.8707,-.008],uylukSag:[.1077,.8707,-.008],baldirSol:[-.1576,.4904,.0518],baldirSag:[
@@ -638,4 +638,9 @@ values())a.mesh.material.dispose(),karakterBirak(a.ad,a.parca);aglar.clear(),isk
 orta:[1,1,1,1,1,1,1,1,1,1],iri:[1.13,1.1,1.16,1.14,1.12,1.1,1.15,1.13,1.1,1.07]}[beden]??[1,1,1,1,1,1,1,1,1,1],k=Math.max(0,Math.min(5,Number(kas)||0)),w=Math.max(-1,Math.min(1,(Number(kilo)||0)/100)),
 c=kadin?[.93,.95,.87,.9,1.04,1.02,.87,.95,.88,.92]:[1,1,1,1,1,1,1,1,1,1],o=(i,a,b)=>T[i]*c[i]*(1+a*k)*(1+b*w),v=(x,z)=>({x,y:1,z});return{gogus:v(o(0,.045,.09),o(1,.035,.1)),bel:v(o(2,.008,.2),o(3,.004,
 .34)),kalca:v(o(4,.01,.13),o(5,.01,.15)),kol:o(6,.065,.09),onkol:1+(o(6,.05,.06)-1)*.8,uyluk:o(7,.032,.12),baldir:1+(o(7,.03,.06)-1)*.8,boyun:v(o(8,.03,.08),o(8,.03,.08)),omuz:o(9,.028,.03),ara:1+(o(4,
-.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}Parcalar.tamam("uc_49a_karakter3b","2026-12-29-051f7fae-d0c7a795");
+.01,.13)-1)*.7,gogusKab:kadin?.034*(1+.25*w):0}}function karakterCephePozu(K,veri=CEPHE_POZLARI){const poz={},degerler=[],hareketler=new Map;for(const ad of[...K.kemikler,"migfer","mimik"])poz[ad]={x:0,
+y:0,z:0},degerler.push(poz[ad]);for(const[ad,[ms,kanallar]]of Object.entries(veri)){const izler=[];for(const[bag,anahtar]of Object.entries(kanallar)){if(!poz[bag])throw new Error("cephe-iskelet");const u=bag===
+"mimik"?1:["bas","bel","gogus"].includes(bag)?Math.PI/180:.01;izler.push({v:poz[bag],noktalar:anahtar.map(([t,x,y,z])=>[t,x*u,y*u,z*u])})}hareketler.set(ad,{sn:ms/1e3,izler})}return poz.sifirla=()=>{for(const v of degerler)
+v.x=v.y=v.z=0},poz.sure=ad=>hareketler.get(ad).sn,poz.ekle=(ad,oran,agirlik=1)=>{if(!agirlik)return;const t=Math.max(0,Math.min(1,oran));for(const{v,noktalar}of hareketler.get(ad).izler){let i=1;for(;t>
+noktalar[i][0];)i++;const a=noktalar[i-1],b=noktalar[i],u=(t-a[0])/(b[0]-a[0]);v.x+=agirlik*(a[1]+(b[1]-a[1])*u),v.y+=agirlik*(a[2]+(b[2]-a[2])*u),v.z+=agirlik*(a[3]+(b[3]-a[3])*u)}},poz}Parcalar.tamam(
+"uc_49a_karakter3b","2027-01-01-81ecfb07-e13b42f3");
